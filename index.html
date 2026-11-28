@@ -475,27 +475,56 @@ function confusedWith(q,picked){if(q.k[0]==='j')return null;const k=q.k,e=q.e;co
 function diffTable(a,b){const cut=s=>[...s].slice(0,5).join(' · ');const R=[['과',a.fam,b.fam],['학명',a.sci,b.sci],['부위',a.part,b.part],['성분',cut(a.ct),cut(b.ct)],['작용',cut(a.at),cut(b.at)],['자리',LAYOUT[a.room].title+' '+a.no+'번',LAYOUT[b.room].title+' '+b.no+'번']].filter(r=>r[1]||r[2]);
   return `<div class="diff"><div class="dh"><span></span><b>${esc(a.name)}</b><b>${esc(b.name)}</b></div>${R.map(r=>`<div class="${r[1]===r[2]?'same':''}"><span>${r[0]}</span><i>${esc(r[1]||'—')}</i><i>${esc(r[2]||'—')}</i></div>`).join('')}</div>`}
 
-// ── 저장 (이 기기 + 계정이 있으면 방별 문서로 동기화)
+// ── 브라우저 학습 기록
 const SKEY='palace:srs:v1';
 let S={cards:{},seen:{}};
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(SKEY)||'null');if(j&&j.cards)S=j}catch(e){}}
-function saveLocal(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+let saveStatus='이 기기에 저장';
 function merge(o){if(!o)return;S.mix=S.mix||{};Object.entries(o.mix||{}).forEach(([k,m])=>{const t=S.mix[k]=S.mix[k]||{};Object.entries(m).forEach(([u,n])=>{t[u]=Math.max(t[u]||0,n)})});Object.entries(o.cards||{}).forEach(([k,c])=>{const m=S.cards[k];if(!m||(c.l||0)>(m.l||0))S.cards[k]=c});Object.entries(o.seen||{}).forEach(([k,t])=>{if(!S.seen[k]||t<S.seen[k])S.seen[k]=t})}
-const SYNC={db:null,uid:null,dirty:new Set(),timer:null,status:'이 기기에 저장'};
 function roomSlice(r){const pre=r+':';const o={cards:{},seen:{},mix:{}};Object.entries(S.mix||{}).forEach(([k,v])=>{if(k.startsWith(pre))o.mix[k]=v});Object.entries(S.cards).forEach(([k,v])=>{if(k.startsWith(pre))o.cards[k]=v});Object.entries(S.seen).forEach(([k,v])=>{if(k.startsWith(pre))o.seen[k]=v});return o}
-async function syncInit(){try{if(!window.claude||!claude.use)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const uid=await user.id();if(!uid)return;
-  SYNC.db=db;SYNC.uid=uid;const t=setTimeout(()=>{SYNC.status='계정 동기화 응답 없음 · 이 기기에 저장';refresh()},10000);
-  for(const r of ORDER){try{const snap=await db.doc('data/users/'+uid+'/srs_'+r).get();const d=snap&&snap.data&&snap.data();if(d&&d.j)merge(JSON.parse(d.j))}catch(e){}}
-  clearTimeout(t);saveLocal();SYNC.status='계정에 저장 · 다른 기기에서도 이어짐';refresh()}catch(e){}}
-function markDirty(u){SYNC.dirty.add(u.split(':')[0]);saveLocal();if(!SYNC.db)return;clearTimeout(SYNC.timer);SYNC.timer=setTimeout(flush,1500)}
-async function flush(){if(!SYNC.db)return;const rooms=[...SYNC.dirty];SYNC.dirty.clear();for(const r of rooms){try{await SYNC.db.doc('data/users/'+SYNC.uid+'/srs_'+r).set({j:JSON.stringify(roomSlice(r)),t:Date.now()})}catch(e){SYNC.status='계정 저장 실패 · 이 기기에는 저장됨';refresh()}}}
+function backupRecords(){
+  const docs={};
+  const t=Date.now();
+  for(const r of ORDER)docs['srs_'+r]={j:JSON.stringify(roomSlice(r)),t};
+  return {...docs,opt:S.opt};
+}
+const isRecordObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const isStudyKey=k=>ORDER.includes(k.split(':')[0])&&k.includes(':');
+function readRecord(doc){
+  const o=typeof doc?.j==='string'?JSON.parse(doc.j):doc;
+  const valid={
+    cards:c=>isRecordObject(c)&&['s','d','l','n','x'].every(k=>!Object.hasOwn(c,k)||Number.isFinite(c[k])),
+    seen:Number.isFinite,
+    mix:m=>isRecordObject(m)&&Object.entries(m).every(([k,n])=>isStudyKey(k)&&Number.isFinite(n))
+  };
+  const fields=Object.keys(valid).filter(k=>Object.hasOwn(o||{},k));
+  if(!isRecordObject(o)||!fields.length||fields.some(k=>!isRecordObject(o[k])||
+    Object.entries(o[k]).some(([id,v])=>!isStudyKey(id)||!valid[k](v))))throw new Error('Invalid study record');
+  return o;
+}
+function mergeBackup(backup){
+  if(!isRecordObject(backup))throw new Error('Invalid study backup');
+  const docs=ORDER.filter(r=>Object.hasOwn(backup,'srs_'+r)).map(r=>readRecord(backup['srs_'+r]));
+  if(['cards','seen','mix','j'].some(k=>Object.hasOwn(backup,k)))docs.push(readRecord(backup));
+  const order=backup.opt?.order;
+  if(!docs.length)throw new Error('Empty study backup');
+  docs.forEach(merge);
+  if(order==='tour'||order==='jokbo')S.opt={order};
+}
+function loadLocal(){
+  try{const raw=localStorage.getItem(SKEY);if(raw)mergeBackup(JSON.parse(raw))}
+  catch(e){saveStatus='이 기기의 기록을 읽지 못했어요.'}
+}
+function saveLocal(){
+  try{localStorage.setItem(SKEY,JSON.stringify(backupRecords()));saveStatus='이 기기에 저장';return true}
+  catch(e){saveStatus='이 기기에 기록을 저장하지 못했어요.';return false}
+}
 
 // ── 일정
 const now=()=>Date.now();
 function dueList(t=now()){return Object.entries(S.cards).filter(([k,c])=>CARDS[k]&&c.d<=t).sort((a,b)=>a[1].d-b[1].d).map(([k])=>k)}
 function nextDue(){let m=Infinity;Object.entries(S.cards).forEach(([k,c])=>{if(CARDS[k]&&c.d<m)m=c.d});return m}
 function nextNew(){const L=EXA.filter(e=>!S.seen[e.u]);if((S.opt||{}).order==='tour')return L[0];let b=L[0];L.forEach(e=>{if(TIERN[jb(e).tier]>TIERN[jb(b).tier])b=e});return b}
-function schedule(cid,ok){const c=S.cards[cid]||{s:-1,n:0,x:0};if(ok&&c.d&&c.d>now()+STEPS[0]){c.l=now();c.n=(c.n||0)+1;markDirty(cid);return c}c.s=ok?Math.min(c.s+1,STEPS.length-1):0;c.d=now()+STEPS[c.s];c.l=now();c.n=(c.n||0)+1;if(!ok)c.x=(c.x||0)+1;S.cards[cid]=c;markDirty(cid);return c}
+function schedule(cid,ok){const c=S.cards[cid]||{s:-1,n:0,x:0};if(ok&&c.d&&c.d>now()+STEPS[0]){c.l=now();c.n=(c.n||0)+1;return c}c.s=ok?Math.min(c.s+1,STEPS.length-1):0;c.d=now()+STEPS[c.s];c.l=now();c.n=(c.n||0)+1;if(!ok)c.x=(c.x||0)+1;S.cards[cid]=c;return c}
 function fmtDur(ms){if(ms<=0)return '지금';const m=Math.round(ms/6e4);if(m<60)return m+'분';const h=Math.round(m/60);if(h<48)return h+'시간';return Math.round(h/24)+'일'}
 function roomStats(r){const ex=EXA.filter(e=>e.room===r);const seen=ex.filter(e=>S.seen[e.u]).length;const t=now();let due=0;ex.forEach(e=>e.cards.forEach(c=>{const s=S.cards[c];if(s&&s.d<=t)due++}));return {n:ex.length,seen,due}}
 function roomBadge(r){const s=roomStats(r);return (s.due?`<span class="due">복습 ${s.due}</span> · `:'')+`${s.seen}/${s.n}`}
@@ -505,19 +534,38 @@ function studyCard(){const t=now();const un=EXA.find(e=>S.seen[e.u]&&e.cards.som
   const cards=Object.keys(S.cards).length;const total=EXA.reduce((a,e)=>a+e.cards.length,0);
   return `<div class="sc"><div class="big"><div><b class="${due?'due':''}">${due}</b><span>지금 복습할 문제</span></div><div><b>${seen}/${EXA.length}</b><span>본 전시대</span></div><div><b>${cards}/${total}</b><span>익힌 문제</span></div></div>
   <div class="note">${un?`이어서: ${esc(LAYOUT[un.room].title)} ${un.no}번 ${esc(un.name)} (남은 문제 ${un.cards.filter(c=>!S.cards[c]).length}개)`:due?'밀린 복습부터 풀고 새 전시대로 넘어가요.':nx?`다음 새 전시대: ${esc(LAYOUT[nx.room].title)} ${nx.no}번 ${esc(nx.name)}`:'모든 전시대를 한 번씩 봤어요.'}${!due&&isFinite(nd)?` · 다음 복습까지 ${fmtDur(nd-t)}`:''}</div>
-  <div class="row2"><button class="enter" id="bStudy">${seen?'학습 이어 하기':'학습 시작'}</button><button id="bExam" ${cards?'':'disabled'} title="익힌 문제만 섞어서, 방·층 이름과 장면을 가리고 풀어요">실전 모드</button><button id="bExport">기록 내보내기</button><button id="bImport">불러오기</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>
+  <div class="row2"><button class="enter" id="bStudy">${seen?'학습 이어 하기':'학습 시작'}</button><button id="bExam" ${cards?'':'disabled'} title="익힌 문제만 섞어서, 방·층 이름과 장면을 가리고 풀어요">실전 모드</button><button id="bExport">기록 내보내기</button><button id="bImport">기록 가져오기</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>
   <div class="note">새 전시대 순서: <button id="bOrder" style="padding:3px 8px;font-size:12px">${(S.opt||{}).order==='tour'?'건물 동선 순서':'족보 많이 나온 생약부터'}</button> · 족보 ★ ${EXA.filter(e=>jb(e).tier==='A').length}개 · 기출 있음 ${EXA.filter(e=>jb(e).tier!=='-'&&jb(e).y.length).length}/${EXA.length}</div>
-  <div class="note">${esc(SYNC.status)}</div></div>`}
+  <div class="note">${esc(saveStatus)}</div></div>`}
 function bindStudyCard(){const bo=$('bOrder');if(bo)bo.onclick=()=>{S.opt=S.opt||{};S.opt.order=S.opt.order==='tour'?'jokbo':'tour';saveLocal();draw()};const b=$('bStudy');if(b)b.onclick=()=>studyStart(false);const be=$('bExam');if(be)be.onclick=()=>studyStart(true);const x=$('bExport');if(x)x.onclick=exportRec;const i=$('bImport');if(i)i.onclick=()=>$('fImport').click();const f=$('fImport');if(f)f.onchange=importRec}
-async function exportRec(){const data=JSON.stringify({app:'생약 궁전',v:1,at:new Date().toISOString(),...S});const name='생약궁전_학습기록_'+new Date().toISOString().slice(0,10)+'.json';
-  try{const d=window.claude&&claude.use?await claude.use('downloads'):null;if(d){await d.save({filename:name,data});return}}catch(e){if(e&&e.code==='not_granted')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-function importRec(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);merge(j);saveLocal();ORDER.forEach(r=>SYNC.dirty.add(r));flush();refresh()}catch(e){alert('학습 기록 파일을 읽지 못했어요.')}})}
+function exportRec(){
+  const at=new Date().toISOString();
+  const data=JSON.stringify({app:'생약 궁전',v:1,at,...backupRecords()});
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='생약궁전_학습기록_'+at.slice(0,10)+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function importRec(ev){
+  const input=ev.target;
+  const file=input.files[0];
+  if(!file)return;
+  input.value='';
+  try{
+    mergeBackup(JSON.parse(await file.text()));
+    if(!saveLocal())alert(saveStatus);
+    refresh();
+  }catch(e){alert('학습 기록 파일을 읽지 못했어요.')}
+}
 function refresh(){if(!STUDY.on&&!$('hub').hidden)draw();else if(STUDY.on)renderPanel()}
 
 // ── 학습 진행
 const api=()=>{try{return $('frame').contentWindow.ROOMAPI}catch(e){return null}};
-function studyInit(){loadLocal();syncInit();setInterval(()=>{if(!$('hub').hidden)draw();else if(STUDY.on&&STUDY.item&&STUDY.item.type==='idle')renderPanel()},60000)}
+function studyInit(){loadLocal();setInterval(()=>{if(!$('hub').hidden)draw();else if(STUDY.on&&STUDY.item&&STUDY.item.type==='idle')renderPanel()},60000)}
 function studyStart(exam){STUDY.on=true;STUDY.exam=!!exam;STUDY.recent=[];STUDY.recentUnits=[];$('room').classList.toggle('exam',STUDY.exam);STUDY.sessionN=0;STUDY.sessionOk=0;$('rbody').classList.add('study');$('studyPanel').hidden=false;$('bStudyX').hidden=false;['bUp','bDown'].forEach(i=>$(i).hidden=true);nextItem()}
 function studyOff(){STUDY.on=false;STUDY.exam=false;$('room').classList.remove('exam');STUDY.item=null;STUDY.queue=[];$('rbody').classList.remove('study');$('studyPanel').hidden=true;$('cover').hidden=true;$('bStudyX').hidden=true;['bUp','bDown'].forEach(i=>$(i).hidden=false);const a=api();if(a){a.study(false);a.recall(false)}}
 $('bStudyX').onclick=()=>{studyOff();leave()};
@@ -546,7 +594,8 @@ function showQ(cid,fresh){const q=makeQ(cid);if(!q){if(!S.cards[cid])S.cards[cid
   renderPanel()}
 function answer(i){const it=STUDY.item;if(!it||it.type!=='q'||STUDY.answered!=null)return;const q=it.q;const ok=q.opts[i]===q.ans;STUDY.answered=i;
   const c=schedule(q.cid,ok);STUDY.sessionN++;if(ok)STUDY.sessionOk++;it.next=c;
-  if(!ok){const x=confusedWith(q,q.opts[i]);if(x){it.conf=x;S.mix=S.mix||{};const m=S.mix[q.e.u]=S.mix[q.e.u]||{};m[x.u]=(m[x.u]||0)+1;const m2=S.mix[x.u]=S.mix[x.u]||{};m2[q.e.u]=(m2[q.e.u]||0)+1;markDirty(q.e.u);markDirty(x.u)}}
+  if(!ok){const x=confusedWith(q,q.opts[i]);if(x){it.conf=x;S.mix=S.mix||{};const m=S.mix[q.e.u]=S.mix[q.e.u]||{};m[x.u]=(m[x.u]||0)+1;const m2=S.mix[x.u]=S.mix[x.u]||{};m2[q.e.u]=(m2[q.e.u]||0)+1}}
+  saveLocal();
   // 맞힌 복습 문제는 장면으로 날아가지 않음 (원하면 '장면 보기')
   if(ok&&!it.fresh){it.stay=true}else{$('cover').hidden=true;goEx(q.e,q.cue)}
   renderPanel()}
@@ -569,10 +618,10 @@ function renderPanel(){const P=$('studyPanel');const it=STUDY.item;if(!it){P.inn
       <div class="acts"><button class="primary" id="sNext">다음<kbd>Enter</kbd></button>${it.stay?'<button id="sShow">장면 보기</button>':''}</div>`}}
   else if(STUDY.exam){h+=`<h3>실전 모드로 풀 문제가 없어요</h3><div class="wh">먼저 학습 모드에서 전시대를 익히면, 익힌 문제가 여기서 섞여 나와요.</div>`}
   else{const nd=nextDue();h+=`<h3>지금 풀 문제를 다 풀었어요</h3><div class="wh">${isFinite(nd)?'다음 복습까지 '+fmtDur(nd-now())+'. 그때 다시 오면 복습 문제가 생겨요.':''}</div><div class="acts"><button id="sEarly">${isFinite(nd)?'가장 가까운 복습 미리 풀기':'처음부터 다시'}</button></div>`}
-  h+=`<div class="wh" style="margin-top:auto">${esc(SYNC.status)}</div>`;
+  h+=`<div class="wh" style="margin-top:auto">${esc(saveStatus)}</div>`;
   P.innerHTML=h;
   P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
-  if($('sGo'))$('sGo').onclick=()=>{const e=it.e;if(!S.seen[e.u]){S.seen[e.u]=now();markDirty(e.u)}STUDY.queue=e.cards.filter(c=>!S.cards[c]).sort((a,b)=>cardPri(b)-cardPri(a));nextItem()};
+  if($('sGo'))$('sGo').onclick=()=>{const e=it.e;if(!S.seen[e.u]){S.seen[e.u]=now();saveLocal()}STUDY.queue=e.cards.filter(c=>!S.cards[c]).sort((a,b)=>cardPri(b)-cardPri(a));nextItem()};
   if($('sNext'))$('sNext').onclick=nextItem;
   if($('sShow'))$('sShow').onclick=()=>{it.stay=false;$('cover').hidden=true;goEx(it.q.e,it.q.cue);renderPanel()};
   if($('sEarly'))$('sEarly').onclick=()=>{const L=Object.entries(S.cards).filter(([k])=>CARDS[k]).sort((a,b)=>a[1].d-b[1].d);if(L.length)showQ(L[0][0],false)};
