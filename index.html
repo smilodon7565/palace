@@ -618,7 +618,26 @@ function loadLocal(){
   catch(e){saveStatus='이 기기의 기록을 읽지 못했어요.'}
 }
 function saveLocal(){
-  try{localStorage.setItem(SKEY,JSON.stringify(backupRecords()));saveStatus='이 기기에 저장';return true}
+  try{localStorage.setItem(SKEY,JSON.stringify(backupRecords()));
+    // 로컬 동기화 서버로 데이터 전송 (실패해도 무시)
+    (function syncToLocal() {
+      try {
+        const records = JSON.parse(localStorage.getItem(SKEY));
+        const payload = {};
+        for (const [k, record] of Object.entries(records)) {
+          if (k.startsWith('srs_')) {
+            payload[k] = JSON.stringify(record);
+          }
+        }
+        fetch('http://127.0.0.1:7765/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch(e) {}
+    })();
+    saveStatus='이 기기에 저장';return true}
   catch(e){saveStatus='이 기기에 기록을 저장하지 못했어요.';return false}
 }
 
