@@ -454,13 +454,45 @@ function near(e){const used=new Set([e]);const take=a=>{const o=a.filter(x=>!use
   const same=take(shuffle(EXA.filter(x=>x.room===e.room)));const rest=take(shuffle(EXA));
   return [...pair,...mix,...gen,...fam,...same,...rest]}
 let DSRC=new Map();
-const sciKey=e=>(e.sci||'').replace(/\s*\([^)]*\)/g,'').replace(/\s+등\s*$/,'').trim().toLowerCase().replace(/\s+/g,' ');
-const nameParts=e=>e.name.split(/[·/]/).map(nrm).filter(n=>n.length>=2);
+function speciesKeys(s){
+  const keys=new Set();
+  let genus='';
+  for(const part of (s||'').split(/[(),·;+/=]/)){
+    const text=part.split(/\s+(?:var|subsp|ssp|f)\.\s*/i,1)[0].trim().replace(/\s+등$/,'');
+    const full=text.match(/^([A-Z][a-z]+|[A-Z]\.)\s+([a-z][a-z-]+)\b/);
+    if(full){
+      const [,g,species]=full;
+      if(g.endsWith('.')){
+        if(!genus.startsWith(g[0]))continue;
+      }else genus=g;
+      keys.add(`${genus} ${species}`.toLowerCase());
+    }else{
+      const genusOnly=text.match(/^([A-Z][a-z]+)$/);
+      if(genusOnly)genus=genusOnly[1];
+      else if(genus&&/^[a-z][a-z-]+$/.test(text))keys.add(`${genus} ${text}`.toLowerCase());
+    }
+  }
+  return keys;
+}
+// 학명이 비어 있거나 속만 적힌 전시대의 이명·부위 관계도 반영한다.
+const drugNameGroups=[
+  ['계피','육계','계지','계심','계피유'],
+  ['조각자','조협'],
+  ['꿀','황납','백납'],
+  ['송지','테레핀유'],
+];
+EXA.forEach(e=>{
+  e.speciesKeys=speciesKeys(e.sci);
+  e.nameKeys=new Set(e.name.split(/[()·/,;]/).map(nrm).filter(Boolean));
+  for(const group of drugNameGroups){
+    if(group.some(name=>e.nameKeys.has(name)))group.forEach(name=>e.nameKeys.add(name));
+  }
+});
 function relatedDrug(e,x){
-  const sci=sciKey(e);
-  return (sci&&sci===sciKey(x))
+  return [...e.speciesKeys].some(key=>x.speciesKeys.has(key))
     ||(e.room===x.room&&(e.pair===x.id||x.pair===e.id))
-    ||nameParts(e).some(a=>nameParts(x).some(b=>a.includes(b)||b.includes(a)));
+    ||[...e.nameKeys].some(a=>[...x.nameKeys].some(b=>a===b||
+      (a.length>=2&&b.length>=2&&(a.includes(b)||b.includes(a)))));
 }
 function distract(e,getVals,bad,n){const out=[];for(const x of near(e)){if(relatedDrug(e,x))continue;for(const v of shuffle(getVals(x))){if(out.length>=n)return out;if(!v||bad(v,x)||out.includes(v))continue;out.push(v);if(!DSRC.has(v))DSRC.set(v,x);break}}return out}
 
