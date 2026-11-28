@@ -433,7 +433,11 @@ const canon=t=>{for(const [r,k] of SYN)if(r.test(t))return k;return null};
 function sim(a,b){const ca=canon(a);if(ca&&ca===canon(b))return true;const x=nrm(a),y=nrm(b);if(x===y||x.includes(y)||y.includes(x))return true;const wa=a.toLowerCase().split(/[\s\-→]+/).filter(w=>w.length>=3),wb=new Set(b.toLowerCase().split(/[\s\-→]+/).filter(w=>w.length>=3));return wa.some(w=>wb.has(w))}
 const hasSim=(set,v)=>[...set].some(t=>sim(t,v));
 function rowsOf(e,cat){return e.rows.filter(r=>r[3]===cat&&!/^이름:/.test(r[2]))}
-EXA.forEach(e=>{e.ct=new Set(rowsOf(e,'comp').flatMap(r=>toks(r[2])));e.at=new Set(rowsOf(e,'act').flatMap(r=>toks(r[2])));e.ctx=new Set(rowsOf(e,'comp').flatMap(r=>toksx(r[2])));e.atx=new Set(rowsOf(e,'act').flatMap(r=>toksx(r[2])))});
+function rowTerms(s){
+  const text=clean(s);
+  return [...toksx(text),...text.replace(/[()]/g,'·').split(/[:/=→>]/).flatMap(toks)];
+}
+EXA.forEach(e=>{e.ct=new Set(rowsOf(e,'comp').flatMap(r=>toks(r[2])));e.at=new Set(rowsOf(e,'act').flatMap(r=>toks(r[2])));e.ctx=new Set(rowsOf(e,'comp').flatMap(r=>rowTerms(r[2])));e.atx=new Set(rowsOf(e,'act').flatMap(r=>rowTerms(r[2])))});
 const OWN={comp:{},act:{}};EXA.forEach(e=>{e.ct.forEach(t=>(OWN.comp[t]=OWN.comp[t]||[]).push(e.u));e.at.forEach(t=>(OWN.act[t]=OWN.act[t]||[]).push(e.u))});
 let seed=Date.now()%2147483647||1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -450,7 +454,15 @@ function near(e){const used=new Set([e]);const take=a=>{const o=a.filter(x=>!use
   const same=take(shuffle(EXA.filter(x=>x.room===e.room)));const rest=take(shuffle(EXA));
   return [...pair,...mix,...gen,...fam,...same,...rest]}
 let DSRC=new Map();
-function distract(e,getVals,bad,n){const out=[];for(const x of near(e)){for(const v of shuffle(getVals(x))){if(out.length>=n)return out;if(!v||bad(v,x)||out.includes(v))continue;out.push(v);if(!DSRC.has(v))DSRC.set(v,x);break}}return out}
+const sciKey=e=>(e.sci||'').replace(/\s*\([^)]*\)/g,'').replace(/\s+등\s*$/,'').trim().toLowerCase().replace(/\s+/g,' ');
+const nameParts=e=>e.name.split(/[·/]/).map(nrm).filter(n=>n.length>=2);
+function relatedDrug(e,x){
+  const sci=sciKey(e);
+  return (sci&&sci===sciKey(x))
+    ||(e.room===x.room&&(e.pair===x.id||x.pair===e.id))
+    ||nameParts(e).some(a=>nameParts(x).some(b=>a.includes(b)||b.includes(a)));
+}
+function distract(e,getVals,bad,n){const out=[];for(const x of near(e)){if(relatedDrug(e,x))continue;for(const v of shuffle(getVals(x))){if(out.length>=n)return out;if(!v||bad(v,x)||out.includes(v))continue;out.push(v);if(!DSRC.has(v))DSRC.set(v,x);break}}return out}
 
 // 카드 목록 (안정적인 id)
 function cardsOf(e){const L=[];const u=e.u;
