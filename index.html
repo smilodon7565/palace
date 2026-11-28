@@ -504,14 +504,24 @@ function cardsOf(e){const L=[];const u=e.u;
   if(e.ct.size>=3)L.push(u+'|cn');
   rowsOf(e,'act').forEach((r,i)=>{if(toks(r[2]).length)L.push(u+'|a'+i)});
   if(e.at.size>=3)L.push(u+'|an');
-  rowsOf(e,'prep').forEach((r,i)=>{const t=clean(r[2]);if(t.length>=6&&!/^학명|과명/.test(t))L.push(u+'|p'+i)});
+  rowsOf(e,'prep').forEach((r,i)=>{if(statementOf(r))L.push(u+'|p'+i)});
   if([...e.ct].some(t=>OWN.comp[t].length===1))L.push(u+'|r');
   (JQ[u]||[]).forEach((_,i)=>L.push(u+'|j'+i));
   return L}
 const NAMERX=new RegExp(EXA.map(x=>x.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').split(/\s*·\s*/)[0]).filter(n=>n.length>=2).join('|'));
 const STOP=new Set(['확인시험','반응','제법','생약','함유','시험','→','+','의','및','등']);
 function words(v){return v.replace(/[()·,:;/=→+]/g,' ').split(/\s+/).filter(w=>w.length>=2&&!STOP.has(w))}
-const STMETA=/^학명|과명|^[가-힣]+\s*\([A-Z][a-z]+ [A-Z][a-z]+\)$/;
+const STMETA=/^(?:이름\s*:|학명)|과명/;
+const STNAMES=new Set(EXA.flatMap(e=>[e.name,e.hz,e.sci,...e.name.split(/\s*·\s*/)]).filter(Boolean).map(nrm));
+function statementOf([key,label,value]){
+  const text=clean(value);
+  const context=key===null?label.trim().match(/^\((.+)\)$/)?.[1].trim():'';
+  if(!text||STMETA.test(text)||/국시|구별|비교|차이|고르기|^성상$/.test(context||''))return null;
+  if(context&&context!=='소품 없음'&&context!=='★')return context==='대체 생약'?context+'은 '+text:context+': '+text;
+  if(text.length<6||STNAMES.has(nrm(text))||/^[가-힣]+\s*\([A-Z][a-z]+ [A-Z][a-z]+\)$/.test(text))return null;
+  return text;
+}
+const statementVals=e=>rowsOf(e,'prep').map(statementOf).filter(Boolean);
 function stmtKind(v){return /시험|반응|정색|확인/.test(v)?'test':/달여|볶|굽|구우|찌|말려|제법|가공|추출|증류|압착|녹여|정제|졸/.test(v)?'make':/주의|금기|독|부작용/.test(v)?'warn':'etc'}
 const CARDS={};EXA.forEach(e=>{e.cards=cardsOf(e);e.cards.forEach(c=>CARDS[c]=e)});
 // ── 족보 (2016~2024 기말 기출 정리에서 생약별 출제 연도·유형)
@@ -547,11 +557,13 @@ function makeQ(cid){DSRC=new Map();const e=CARDS[cid];const k=cid.split('|')[1];
   else if(k==='cn'){const own=shuffle([...e.ct]).slice(0,4);ans=distract(e,x=>[...x.ct],v=>hasSim(e.ctx,v),1)[0];q=`${N}의 성분이 <u>아닌</u> 것은?`;opts=own;expl=`${esc(e.name)} 성분: ${[...e.ct].join(' · ')}`}
   else if(k[0]==='a'&&k!=='an'){const r=rowsOf(e,'act')[+k.slice(1)];const T=toks(r[2]).map(actOpt).filter(Boolean);ans=T.length?pick(T):maskName(toks(r[2])[0]||'');q=`${N}의 작용·용도로 옳은 것은?`;opts=likeLen(ans,distract(e,actVals,v=>hasSim(e.atx,v),10),4);cue=r[0];expl=`${r[1]} → ${clean(r[2])}`}
   else if(k==='an'){const own=shuffle(actVals(e)).slice(0,4);const c=distract(e,actVals,v=>hasSim(e.atx,v),8);ans=likeLen(own[0]||'',c,1)[0];q=`${N}의 작용·용도가 <u>아닌</u> 것은?`;opts=own;expl=`${esc(e.name)} 작용: ${[...e.at].join(' · ')}`}
-  else if(k[0]==='p'){const r=rowsOf(e,'prep')[+k.slice(1)];ans=ownMask(e,clean(r[2]));q=`${N}에 대한 설명으로 옳은 것은?`;
+  else if(k[0]==='p'){const r=rowsOf(e,'prep')[+k.slice(1)];ans=ownMask(e,statementOf(r));q=`${N}에 대한 설명으로 옳은 것은?`;
     const kind=stmtKind(ans);const own=[...e.ctx,...e.atx].filter(t=>t.length>=2);
-    const aw=words(ans);const ok=v=>v!==ans&&!STMETA.test(v)&&!words(v).some(w=>aw.some(a=>a.includes(w)||w.includes(a)))&&!NAMERX.test(v)&&!/[=\/]/.test(v)&&stmtKind(v)===kind&&!own.some(t=>v.includes(t))&&!rowsOf(e,'prep').some(y=>clean(y[2])===v)&&!/생약$|생약을|생약은/.test(v);
-    opts=likeLen(ans,distract(e,x=>rowsOf(x,'prep').map(y=>clean(y[2])).filter(s=>s.length>=6),v=>!ok(v),10),4);
-    if(opts.length<3)opts=opts.concat(distract(e,x=>rowsOf(x,'prep').map(y=>clean(y[2])).filter(s=>s.length>=6),v=>v===ans||NAMERX.test(v)||/[=\/]/.test(v)||own.some(t=>v.includes(t))||opts.includes(v),4-opts.length));
+    const ownStatements=new Set([...statementVals(e),...rowsOf(e,'prep').map(y=>clean(y[2]))]);
+    const bad=v=>v===ans||ownStatements.has(v)||NAMERX.test(v)||/[=\/]/.test(v)||own.some(t=>v.includes(t));
+    const aw=words(ans);const ok=v=>!bad(v)&&!words(v).some(w=>aw.some(a=>a.includes(w)||w.includes(a)))&&stmtKind(v)===kind&&!/생약$|생약을|생약은/.test(v.replace(/^대체 생약은 /,''));
+    opts=likeLen(ans,distract(e,statementVals,v=>!ok(v),10),4);
+    if(opts.length<3)opts=opts.concat(distract(e,statementVals,v=>bad(v)||opts.includes(v),4-opts.length));
     cue=r[0];expl=r[0]?`${r[1]}`:''}
   else if(k==='r'){const t=pick([...e.ct].filter(t=>OWN.comp[t].length===1));const row=rowsOf(e,'comp').find(r=>toks(r[2]).includes(t));ans=e.name;q=`다음 성분을 함유하는 생약은? <em>${esc(t)}</em>`;opts=distract(e,x=>[x.name],(v,x)=>v===e.name||hasSim(x.ctx,t),4);cue=row&&row[0];expl=row?`${row[1]} → ${clean(row[2])}`:''}
   if(!ans)return null;
@@ -560,7 +572,7 @@ function makeQ(cid){DSRC=new Map();const e=CARDS[cid];const k=cid.split('|')[1];
   return {cid,e,q,ans,opts:all,cue,expl,not:k==='cn'||k==='an',k,src:DSRC}}
 // 틀렸을 때 헷갈린 상대 생약 찾기
 function confusedWith(q,picked){if(q.k[0]==='j')return null;const k=q.k,e=q.e;const v=q.not?q.ans:picked;let x=q.src&&q.src.get(v);
-  if(!x){const L=near(e);x=L.find(y=>k==='fam'?y.fam===v:k==='sci'?y.sci===v:k==='r'?y.name===v:k[0]==='c'?y.ct.has(v):k[0]==='a'?y.at.has(v):rowsOf(y,'prep').some(r=>clean(r[2])===v))}
+  if(!x){const L=near(e);x=L.find(y=>k==='fam'?y.fam===v:k==='sci'?y.sci===v:k==='r'?y.name===v:k[0]==='c'?y.ct.has(v):k[0]==='a'?y.at.has(v):statementVals(y).includes(v))}
   if(!x||x===e){const p=EXA.find(y=>y.room===e.room&&(y.id===e.pair||y.pair===e.id));x=p||null}
   return x}
 function diffTable(a,b){const cut=s=>[...s].slice(0,5).join(' · ');const R=[['과',a.fam,b.fam],['학명',a.sci,b.sci],['부위',a.part,b.part],['성분',cut(a.ct),cut(b.ct)],['작용',cut(a.at),cut(b.at)],['자리',LAYOUT[a.room].title+' '+a.no+'번',LAYOUT[b.room].title+' '+b.no+'번']].filter(r=>r[1]||r[2]);
