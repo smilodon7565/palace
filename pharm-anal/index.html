@@ -192,30 +192,43 @@
     h1 { font-size: 23px; margin-bottom: 12px; }
     p { margin-bottom: 12px; font-size: 15px; }
     .analogy-box {
-      background: var(--primary-light);
-      padding: 15px;
+      background: #f5f7ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid var(--primary);
+      padding: 16px 18px;
       border-radius: 12px;
       margin: 14px 0;
       font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .analogy-box code, .trap-box code {
+      background: rgba(15, 23, 42, 0.07);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
     }
     .trap-box {
       background: var(--warn-bg);
       border: 1px solid #fde68a;
-      padding: 15px;
+      border-left: 4px solid var(--warn);
+      padding: 16px 18px;
       border-radius: 12px;
       margin: 14px 0;
       font-size: 14.5px;
+      line-height: 1.75;
     }
-    .trap-box strong { color: var(--warn); }
+    .trap-box strong { color: #b45309; }
     .formula-box {
-      background: #1e293b;
-      color: #f8fafc;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
       padding: 14px 18px;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13.5px;
+      border-radius: 12px;
+      font-size: 14px;
       line-height: 1.8;
-      margin: 12px 0;
+      margin: 14px 0;
       overflow-x: auto;
       white-space: pre-wrap;
     }
@@ -355,9 +368,10 @@
     .feedback.ok { background: var(--success-bg); border: 1px solid #a7f3d0; }
     .feedback.no { background: var(--danger-bg); border: 1px solid #fecaca; }
     .exp-section {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed rgba(0,0,0,0.12);
+      line-height: 1.75;
     }
 
     .btn-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
@@ -5178,8 +5192,16 @@ window.BORA_CH12 = [
                 💡 <strong>2) 용해도곱(Ksp)이란?</strong><br>
                 물이 꽉 차서 더 이상 못 녹는 상태(포화)일 때, <strong>물속에 녹아있는 이온들의 농도를 곱한 값</strong>입니다. 온도가 변하지 않는 한 <strong>Ksp는 절대 변하지 않는 '방 정원(최대 수용 한도)'</strong>입니다!
               </div>
-              <div class="formula-box">• 1:1 염 (AgCl ⇌ Ag⁺ + Cl⁻)  →  Ksp = [Ag⁺][Cl⁻] = s · s = s²
-• 1:2 염 (Ag₂CrO₄ ⇌ 2Ag⁺ + CrO₄²⁻)  →  Ksp = [Ag⁺]²[CrO₄²⁻] = (2s)² · s = 4s³</div>
+              <div class="kv-grid">
+                <div class="kv-card">
+                  <div class="kv-title">📐 1:1 염 (AgCl ⇌ Ag⁺ + Cl⁻)</div>
+                  <code>Ksp = [Ag⁺][Cl⁻] = s · s = s²</code>
+                </div>
+                <div class="kv-card">
+                  <div class="kv-title">📐 1:2 염 (Ag₂CrO₄ ⇌ 2Ag⁺ + CrO₄²⁻)</div>
+                  <code>Ksp = [Ag⁺]²[CrO₄²⁻] = (2s)² · s = 4s³</code>
+                </div>
+              </div>
               <div class="trap-box">
                 ⚠️ <strong>족보·보라돌이 함정 포인트:</strong><br>
                 1) <strong>Ksp는 온도에만 변함!</strong> pH가 바꾸는 건 Ksp가 아니라 '용해도(s)'입니다.<br>
@@ -5385,15 +5407,19 @@ window.BORA_CH12 = [
                 • <strong>대상 & 조건:</strong> 이 방법으로 잴 수 있는 <strong>'목표 이온'</strong>과, 실험이 잘 되기 위한 <strong>'환경(pH 등)'</strong><br>
                 • <strong>종말점:</strong> 지시약 색이 변하거나 탁해져서 <strong>실험을 멈추는 순간</strong>
               </div>
-              <table>
-                <tr><th>적정법</th><th>표준액</th><th>지시약</th><th>대상 & 조건</th><th>종말점</th></tr>
-                <tr><td><strong>Mohr</strong></td><td>AgNO₃</td><td>K₂CrO₄</td><td>Cl⁻, Br⁻ (<strong>I⁻·SCN⁻ 불가</strong>), pH 6.5~10.5</td><td>적갈색 Ag₂CrO₄</td></tr>
-                <tr><td><strong>Fajans</strong></td><td>AgNO₃</td><td>흡착지시약</td><td>할로겐 (I⁻ 포함)</td><td>침전 표면 색변화</td></tr>
-                <tr><td><strong>Liebig</strong></td><td>AgNO₃</td><td><strong>없음</strong></td><td>CN⁻ (<strong>Ag⁺ : CN⁻ = 1 : 2</strong>)</td><td>백탁 Ag[Ag(CN)₂]</td></tr>
-                <tr><td><strong>Liebig-Dénigès</strong></td><td>AgNO₃</td><td>KI (NH₃ 알칼리)</td><td>CN⁻</td><td>황색 AgI</td></tr>
-                <tr><td><strong>Volhard</strong></td><td>NH₄SCN</td><td>황산암모늄철(III)</td><td>Ag⁺, Hg²⁺ (할로겐은 역적정), HNO₃ 산성</td><td>적색</td></tr>
-                <tr><td><strong>Gay-Lussac</strong></td><td>NaCl</td><td><strong>없음</strong></td><td>Ag⁺ (등탁법)</td><td>탁도 증가 멈춤</td></tr>
-              </table>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>적정법</th><th>표준액</th><th>지시약</th><th>대상 &amp; 조건</th><th>종말점</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Mohr</strong></td><td>AgNO₃</td><td>K₂CrO₄</td><td>Cl⁻, Br⁻ (<span class="chip chip-red">I⁻·SCN⁻ 불가</span>), pH 6.5~10.5</td><td><span class="chip chip-red">적갈색 Ag₂CrO₄</span></td></tr>
+                    <tr><td><strong>Fajans</strong></td><td>AgNO₃</td><td>흡착지시약</td><td>할로겐 (I⁻ 포함)</td><td>침전 표면 색변화</td></tr>
+                    <tr><td><strong>Liebig</strong></td><td>AgNO₃</td><td><strong>없음</strong></td><td>CN⁻ (<span class="chip chip-amber">Ag⁺ : CN⁻ = 1 : 2</span>)</td><td><span class="chip chip-blue">백탁 Ag[Ag(CN)₂]</span></td></tr>
+                    <tr><td><strong>Liebig-Dénigès</strong></td><td>AgNO₃</td><td>KI (NH₃ 알칼리)</td><td>CN⁻</td><td><span class="chip chip-amber">황색 AgI</span></td></tr>
+                    <tr><td><strong>Volhard</strong></td><td>NH₄SCN</td><td>황산암모늄철(III)</td><td>Ag⁺, Hg²⁺ (할로겐은 역적정), HNO₃ 산성</td><td><span class="chip chip-red">적색</span></td></tr>
+                    <tr><td><strong>Gay-Lussac</strong></td><td>NaCl</td><td><strong>없음</strong></td><td>Ag⁺ (등탁법)</td><td>탁도 증가 멈춤</td></tr>
+                  </tbody>
+                </table>
+              </div>
               <details class="detail-box">
                 <summary>🔬 6대 적정법이 실제로 돌아가는 실험 그림 보기 (클릭)</summary>
                 <div class="detail-body">
@@ -5601,16 +5627,28 @@ window.BORA_CH12 = [
                 • <strong>칭량형:</strong> 뜨겁게 태워서(강열) 물기를 다 날린 뒤, <strong>최종적으로 저울에 다는 순수한 상태</strong><br>
                 • <strong>항량:</strong> "이제 물기가 완전히 다 날아가서, <strong>1시간 더 말려도 무게가 거의 안 변하는(차이 0.1% 이하)</strong> 상태"
               </div>
-              <table>
-                <tr><th>목적 성분</th><th>침전제</th><th>침전형</th><th>칭량형</th></tr>
-                <tr><td><strong>Mg²⁺</strong></td><td>(NH₄)₂HPO₄</td><td><strong>MgNH₄PO₄·6H₂O</strong></td><td><strong>Mg₂P₂O₇ (피로인산마그네슘)</strong></td></tr>
-                <tr><td>Al³⁺, Fe³⁺</td><td>NaOH, NH₃</td><td>Al(OH)₃, Fe(OH)₃</td><td>Al₂O₃, Fe₂O₃ (강열)</td></tr>
-                <tr><td>Ca²⁺</td><td>(NH₄)₂C₂O₄</td><td>CaC₂O₄·H₂O</td><td>CaCO₃ 또는 CaO</td></tr>
-                <tr><td>Ba²⁺ ↔ SO₄²⁻</td><td>H₂SO₄ ↔ BaCl₂</td><td>BaSO₄</td><td>BaSO₄ (같음)</td></tr>
-              </table>
-              <div class="formula-box">• 환산계수 = (목적 성분 원자량 × 개수) ÷ 칭량형 화학식량
-  (예: Fe₂O₃ → Fe 구할 때, Fe 2개이므로 2 × 55.85 / 159.7 ≈ 0.699)
-• 중량분석 4가지: 침전법, 휘발법, 용매추출법(이노시톨), 전해법</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>목적 성분</th><th>침전제</th><th>침전형</th><th>칭량형</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Mg²⁺</strong></td><td>(NH₄)₂HPO₄</td><td><strong>MgNH₄PO₄·6H₂O</strong></td><td><code>Mg₂P₂O₇ (피로인산마그네슘)</code></td></tr>
+                    <tr><td>Al³⁺, Fe³⁺</td><td>NaOH, NH₃</td><td>Al(OH)₃, Fe(OH)₃</td><td><code>Al₂O₃, Fe₂O₃</code> (강열)</td></tr>
+                    <tr><td>Ca²⁺</td><td>(NH₄)₂C₂O₄</td><td>CaC₂O₄·H₂O</td><td><code>CaCO₃</code> 또는 <code>CaO</code></td></tr>
+                    <tr><td>Ba²⁺ ↔ SO₄²⁻</td><td>H₂SO₄ ↔ BaCl₂</td><td>BaSO₄</td><td><code>BaSO₄</code> (같음)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="kv-grid">
+                <div class="kv-card">
+                  <div class="kv-title">📐 환산계수 공식</div>
+                  <code>환산계수 = (목적 성분 원자량 × 개수) ÷ 칭량형 화학식량</code><br>
+                  (예: Fe₂O₃ → Fe 구할 때, Fe 2개이므로 <code>2 × 55.85 / 159.7 ≈ 0.699</code>)
+                </div>
+                <div class="kv-card">
+                  <div class="kv-title">🧪 중량분석 4대 분류</div>
+                  침전법 · 휘발법 · 용매추출법(이노시톨) · 전해법
+                </div>
+              </div>
               <details class="detail-box">
                 <summary>🔬 실험이 실제로 돌아가는 그림 & 📝 시험 출제 패턴 (클릭)</summary>
                 <div class="detail-body">
@@ -5921,8 +5959,17 @@ window.BORA_CH12 = [
                 • <strong>pM 비약:</strong> 적정이 딱 끝나는 순간(당량점)에 남은 금속이 EDTA에 싹 잡히면서 <strong>pM 숫자가 수직으로 확 치솟는 현상</strong>입니다! 이 비약이 커야 지시약 색깔이 딱 변해서 끝을 알 수 있습니다.<br>
                 • <strong>NH₃(암모니아)의 양면성:</strong> 적당히 넣으면 금속이 가라앉지 않게 도와주는 <strong>보조착화제</strong>(좋은 점)이지만, 너무 많이 넣으면 EDTA랑 금속을 뺏으려고 싸우는 <strong>경쟁 리간드</strong>(나쁜 점)가 되어 적정을 방해합니다!
               </div>
-              <div class="formula-box">• 조건생성상수(조건상수, K'): 실제 실험 환경(pH, NH₃ 등 방해 요소 포함)에서의 '진짜 체감 결합력'! → 최소 10⁸ 이상(log K' ≥ 8)이어야 pM 비약이 생겨 적정 가능!
-• 0.01 M EDTA 1 mL = CaCO₃ 1 mg</div>
+              <div class="kv-grid">
+                <div class="kv-card">
+                  <div class="kv-title">📊 조건생성상수 (K')</div>
+                  실제 실험 환경(pH, NH₃ 등 포함)에서의 체감 결합력<br>
+                  → <span class="chip chip-blue">최소 10⁸ 이상 (log K' ≥ 8)</span> 이어야 pM 비약 발생!
+                </div>
+                <div class="kv-card">
+                  <div class="kv-title">💧 물의 경도 기본 당량</div>
+                  <code>0.01 M EDTA 1 mL = CaCO₃ 1 mg</code>
+                </div>
+              </div>
               <div class="analogy-box">
                 💡 <strong>2) 물의 경도 측정 (Ca²⁺ + Mg²⁺ 재기):</strong><br>
                 • <strong>EBT (에리오크롬 블랙 T) & NN (칼콘카복실산):</strong> 둘 다 금속과 만나면 색이 변하는 <strong>'금속지시약' 이름 약자</strong>입니다!<br>
@@ -6093,9 +6140,18 @@ window.BORA_CH12 = [
                 • <strong>기전력(E°cell):</strong> 두 전극이 전자를 당기는 <strong>힘의 차이(전압)</strong>입니다! 힘이 센 쪽이 전자를 뺏어 환원되고, 약한 쪽이 전자를 뺏겨 산화됩니다. <strong>(E° > 0 이면 반응이 저절로 진행!)</strong><br>
                 • <strong>네른스트(Nernst) 식:</strong> 실제 농도(1 M이 아닐 때)나 온도가 변할 때 전압 E가 어떻게 달라지는지 계산하는 식입니다. → <code>E = E° - (0.0592/n) log Q</code>
               </div>
-              <div class="formula-box">• 기전력(E°) = E°(환원전극, 오른쪽) - E°(산화전극, 왼쪽)  [※ 반응식 계수는 절대 곱하지 않음!]
-• 표준환원전위(E°)가 가장 음수(-)일수록 → 자기가 산화되기 쉬움 → 남을 환원시키는 힘(환원력)이 가장 강함!
-• 전지 표기 약속: 염다리(||) 왼쪽 = 산화전극, 오른쪽 = 환원전극 (예: Zn | Zn²⁺ || Cu²⁺ | Cu)</div>
+              <div class="kv-grid">
+                <div class="kv-card">
+                  <div class="kv-title">🔋 표준기전력 (E°)</div>
+                  <code>E° = E°(환원전극, 우) - E°(산화전극, 좌)</code><br>
+                  <span class="chip chip-red">※ 반응식 계수는 절대 곱하지 않음!</span>
+                </div>
+                <div class="kv-card">
+                  <div class="kv-title">⚡ 환원력 &amp; 전지 표기 약속</div>
+                  • E°가 가장 음수(-)일수록 → <span class="chip chip-green">환원력 최대!</span><br>
+                  • 염다리(<code>||</code>) 왼쪽 = 산화전극 / 오른쪽 = 환원전극
+                </div>
+              </div>
 
               <div class="trap-box">
                 ⚠️ <strong>보라돌이 5장 필수 개념 추가:</strong><br>
@@ -8280,17 +8336,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1144";
+    const APP_VERSION = "2026.12.02-1146";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1144" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1146" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1144" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1146" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
