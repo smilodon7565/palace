@@ -210,17 +210,71 @@
     .formula-box {
       background: #1e293b;
       color: #f8fafc;
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13.5px;
+      line-height: 1.8;
       margin: 12px 0;
       overflow-x: auto;
       white-space: pre-wrap;
     }
-    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    th { background: #f1f5f9; font-weight: 700; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .table-wrap table { margin: 0; border: none; }
+    .table-wrap th:first-child, .table-wrap td:first-child { border-left: none; }
+    .table-wrap th:last-child, .table-wrap td:last-child { border-right: none; }
+    .table-wrap tr:first-child th { border-top: none; }
+    .table-wrap tr:last-child td { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; line-height: 1.55; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--text); white-space: nowrap; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kv-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .kv-card .kv-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .kv-card code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .chip {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip-red { background: var(--danger-bg); color: var(--danger); }
+    .chip-blue { background: var(--primary-light); color: var(--primary); }
+    .chip-green { background: var(--success-bg); color: var(--success); }
+    .chip-amber { background: var(--warn-bg); color: var(--warn); }
 
     details.detail-box {
       background: #f8fafc;
@@ -6585,16 +6639,55 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 3장 전 문항 (침전·콜로이드) [65문항]",
         briefing: "보라돌이 3장(3-1 ~ 3-65) 전체 문항입니다. Ksp, 공통이온 효과, 분별침전, 양쪽성 수산화물, 콜로이드 해교·응결을 완벽히 마스터하세요.",
         conceptHtml: `<h1>보라돌이 3장. 침전, 양쪽성물질, 콜로이드</h1>
-      <p>총 <strong>65문항(3-1 ~ 3-65)</strong>을 다 풀기 위한 핵심 개념 정리입니다. 아래 5가지 패턴만 잡으면 65문항이 모두 풀립니다.</p>
-      <div class="formula-box">• 1:1 염(AgCl, CuS, CaCO₃): Ksp = s²  |  1:2 염(Ag₂CrO₄, Mg(OH)₂, Hg₂Cl₂): Ksp = 4s³  |  1:3 염(Fe(OH)₃): Ksp = 27s⁴
-• 침전 생성 조건: 이온곱 Q &gt; Ksp (Q = Ksp 포화, Q &lt; Ksp 불포화·침전 안 생김)
-• 분별침전: Ksp가 작은 염부터 먼저 침전 / 동시 포화 시 [A⁻]/[B⁻] = Ksp(MA)/Ksp(MB)</div>
-      <div class="analogy-box">
-        💡 <strong>3장 단골 출제 4대 함정:</strong><br>
-        1) <strong>산성에서 용해도(s) 증가:</strong> 약산의 염(CaCO₃, CaC₂O₄, Ag₂CrO₄, Mg(OH)₂, ZnS)은 산성에서 용해도가 커집니다. (강산의 염 AgCl, BaSO₄는 거의 무관)<br>
-        2) <strong>공통이온 vs 염류효과:</strong> 공통이온을 넣으면 용해도 <strong>감소</strong>, 무관한 전해질(KNO₃ 등)을 넣으면 이온세기↑로 용해도 <strong>증가</strong>(염류효과).<br>
-        3) <strong>양쪽성 수산화물(산·강염기 둘 다 녹음):</strong> <strong>Al, Zn, Sn, Pb, Cr, As, Sb</strong> (예: Zn(OH)₂, Al(OH)₃).<br>
-        4) <strong>콜로이드 &amp; 해교 방지:</strong> 반투막 투과 불가(투석 정제), 세척 시 해교 방지를 위해 <strong>휘발성 전해질(묽은 HNO₃, NH₄Cl+NH₃)</strong> 사용.
+      <p>총 <strong>65문항(3-1 ~ 3-65)</strong>의 핵심 공식과 함정을 한눈에 보기 쉽게 정리했습니다.</p>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">📐 1:1 염 (AgCl, CuS, CaCO₃)</div>
+          <code>Ksp = s²</code><br>
+          [양이온] = [음이온] = <code>s</code>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">📐 1:2 염 (Ag₂CrO₄, Mg(OH)₂, Hg₂Cl₂)</div>
+          <code>Ksp = 4s³</code><br>
+          단독 용해 시 2개짜리 이온 농도 = <code>2s</code>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">📐 1:3 염 &amp; 침전 조건</div>
+          1:3 염(Fe(OH)₃): <code>Ksp = 27s⁴</code><br>
+          침전 조건: <span class="chip chip-red">이온곱 Q &gt; Ksp</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>핵심 주제</th><th>핵심 원리 &amp; 구분</th><th>시험 함정 포인트</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>분별침전</strong></td>
+              <td><strong>Ksp가 작은 염</strong>부터 먼저 침전<br>동시 포화 시 <code>[A⁻]/[B⁻] = Ksp(MA)/Ksp(MB)</code></td>
+              <td>같은 용액에선 [Ag⁺]가 공통이므로 비례식 바로 적용</td>
+            </tr>
+            <tr>
+              <td><strong>pH와 용해도(s)</strong></td>
+              <td><strong>약산의 염</strong>(CaCO₃, CaC₂O₄, Ag₂CrO₄, ZnS)은 산성에서 용해도 <strong>증가</strong></td>
+              <td>강산의 염(AgCl, BaSO₄)은 pH 영향 거의 없음 / <span class="chip chip-amber">Ksp는 온도만 변함</span></td>
+            </tr>
+            <tr>
+              <td><strong>공통이온 vs 염류효과</strong></td>
+              <td>공통이온 추가 → 용해도 <span class="chip chip-red">감소</span><br>무관한 염(KNO₃) → 용해도 <span class="chip chip-green">증가</span></td>
+              <td>염류효과는 이온세기↑ → 활동도계수↓ 때문</td>
+            </tr>
+            <tr>
+              <td><strong>양쪽성 수산화물</strong></td>
+              <td>산과 강염기 둘 다 녹음:<br><span class="chip chip-blue">Al, Zn, Sn, Pb, Cr, As, Sb</span></td>
+              <td>Al³⁺+Fe³⁺ 혼액에 과량 NaOH → Al만 녹아 분리</td>
+            </tr>
+            <tr>
+              <td><strong>콜로이드 &amp; 세척</strong></td>
+              <td>거름종이 통과 O / 반투막 통과 X (투석)</td>
+              <td>맹물 세척 시 해교 → <strong>휘발성 전해질</strong>(묽은 HNO₃, NH₄Cl+NH₃) 사용</td>
+            </tr>
+          </tbody>
+        </table>
       </div>`,
         basicQuiz: [
               {
@@ -6688,17 +6781,66 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 10장 전 문항 (침전적정법) [118문항]",
         briefing: "보라돌이 10장(10-1 ~ 10-118) 전체 문항(객관식 89 + 주관식 대비 29)입니다. Mohr, Volhard, Fajans, Liebig, Liebig-Dénigès, Gay-Lussac법을 한 번에 정복하세요.",
         conceptHtml: `<h1>보라돌이 10장. 침전적정법 전 문항</h1>
-      <p>총 <strong>118문항(10-1 ~ 10-118)</strong>(주관식 29문항 포함)의 모든 핵심 조건과 계산 공식을 한눈에 정리했습니다.</p>
-      <div class="formula-box">• Mohr법: 표준액 AgNO₃ | 지시약 K₂CrO₄(적갈색 Ag₂CrO₄) | pH 6.5~10.5 | Cl⁻, Br⁻ (I⁻·SCN⁻ 불가)
-• Volhard법: 표준액 NH₄SCN | 지시약 NH₄Fe(SO₄)₂(혈적색) | HNO₃ 산성 | Cl⁻는 여과 또는 Nitrobenzene(Caldwell법)
-• Fajans법: 흡착지시약 | Cl⁻=Fluorescein(중성) | Br⁻·I⁻·SCN⁻=Eosin(HAc 산성) | 덱스트린(보호콜로이드)
-• Liebig법: Ag⁺ + 2CN⁻ → [Ag(CN)₂]⁻ (1:2 반응!) | 지시약 없음(백탁) | 0.1 M AgNO₃ 1 mL = KCN 13.022 mg
-• Liebig-Dénigès법: NH₃ 알칼리성 + KI 지시약(황색 AgI) | Gay-Lussac법: NaCl 표준액, 지시약 없음(등탁법)</div>
-      <div class="trap-box">
-        ⚠️ <strong>10장 주관식·계산 필수 암기:</strong><br>
-        • AgNO₃ 일차표준물질: <strong>NaCl</strong> (또는 KCl) / 차광 보관.<br>
-        • Volhard법으로 백강홍(HgNH₂Cl) 정량 시 <code>Hg²⁺ + 2SCN⁻ → Hg(SCN)₂</code> (<strong>1 : 2 반응</strong>!).<br>
-        • Mohr법 적정 오차 없는 최적 지시약 농도: <code>[CrO₄²⁻] = Ksp(Ag₂CrO₄) / Ksp(AgCl) ≈ 1.1 × 10⁻² M</code>.
+      <p>총 <strong>118문항(10-1 ~ 10-118)</strong>(주관식 29문항 포함)의 적정법별 조건을 한눈에 비교하세요.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>적정법</th><th>표준액</th><th>지시약 (종말점)</th><th>대상 &amp; 핵심 조건</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Mohr법</strong></td>
+              <td><code>AgNO₃</code></td>
+              <td>K₂CrO₄<br><span class="chip chip-red">적갈색 Ag₂CrO₄</span></td>
+              <td>Cl⁻, Br⁻ (<span class="chip chip-red">I⁻·SCN⁻ 불가</span>)<br><strong>pH 6.5~10.5</strong> (중성~약알칼리)</td>
+            </tr>
+            <tr>
+              <td><strong>Volhard법</strong></td>
+              <td><code>NH₄SCN</code></td>
+              <td>황산암모늄철(III)<br><span class="chip chip-red">혈적색 [Fe(SCN)]²⁺</span></td>
+              <td>Ag⁺, Hg²⁺ (할로겐은 역적정), <strong>HNO₃ 산성</strong><br>Cl⁻는 여과 또는 <strong>Nitrobenzene(Caldwell법)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Fajans법</strong></td>
+              <td><code>AgNO₃</code></td>
+              <td>흡착지시약<br>(침전 표면 색변화)</td>
+              <td>Cl⁻: <strong>Fluorescein</strong>(중성) / Br⁻·I⁻·SCN⁻: <strong>Eosin</strong>(HAc 산성)<br>응결 방지용 보호콜로이드: <strong>덱스트린</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Liebig법</strong></td>
+              <td><code>AgNO₃</code></td>
+              <td>없음<br>(<span class="chip chip-blue">백탁 Ag[Ag(CN)₂]</span>)</td>
+              <td>CN⁻ 전용 — <span class="chip chip-amber">Ag⁺ : CN⁻ = 1 : 2 반응!</span><br><code>0.1 M AgNO₃ 1 mL = KCN 13.022 mg</code></td>
+            </tr>
+            <tr>
+              <td><strong>Liebig-Dénigès</strong></td>
+              <td><code>AgNO₃</code></td>
+              <td>KI<br>(<span class="chip chip-amber">황색 AgI</span>)</td>
+              <td>CN⁻ — <strong>NH₃ 알칼리성</strong> 조건 추가해 종말점 선명화</td>
+            </tr>
+            <tr>
+              <td><strong>Gay-Lussac</strong></td>
+              <td><code>NaCl</code></td>
+              <td>없음 (탁도 멈춤)</td>
+              <td>Ag⁺ 정량 (등탁법)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">🧪 일차표준물질 &amp; 보관</div>
+          AgNO₃ 표정: 순수 <strong>NaCl</strong>(또는 KCl)<br>
+          빛 분해 방지를 위해 <strong>갈색병(차광)</strong> 보관
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">⚖️ Volhard 백강홍(HgNH₂Cl)</div>
+          <code>Hg²⁺ + 2SCN⁻ → Hg(SCN)₂</code> (<strong>1:2 반응</strong>)<br>
+          0.1 M NH₄SCN 1 mL = <code>12.605 mg</code>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">🎯 Mohr 최적 지시약 농도</div>
+          <code>[CrO₄²⁻] = Ksp(Ag₂CrO₄) / Ksp(AgCl)</code><br>
+          ≈ <code>1.1 × 10⁻² M</code>
+        </div>
       </div>`,
         basicQuiz: [
               {
@@ -6812,17 +6954,71 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 13장 전 문항 (중량분석법) [61문항]",
         briefing: "보라돌이 13장(13-1 ~ 13-61) 전체 문항(객관식 35 + 주관식 대비 26)입니다. 침전형→칭량형, 환산계수 f, 분할 세척, 항량 기준을 총정리합니다.",
         conceptHtml: `<h1>보라돌이 13장. 중량분석법 전 문항</h1>
-      <p>총 <strong>61문항(13-1 ~ 13-61)</strong>(주관식 26문항 포함)을 풀기 위한 침전형·칭량형·환산계수·세척 공식 총정리입니다.</p>
-      <div class="formula-box">• 환산계수 f = (목적성분 화학식량 × 개수) ÷ (칭량형 화학식량 × 개수)
-• Fe³⁺ → Fe(OH)₃ → Fe₂O₃ (f = 2Fe / Fe₂O₃)  |  Al³⁺ → Al(OH)₃ → Al₂O₃ (f = 2Al / Al₂O₃)
-• Mg²⁺ 또는 PO₄³⁻ → MgNH₄PO₄·6H₂O → Mg₂P₂O₇ (Mg 2개, P 2개 주의!)
-• SO₄²⁻ ↔ Ba²⁺ → BaSO₄ → BaSO₄  |  Cl⁻ ↔ Ag⁺ → AgCl → AgCl
-• Pb²⁺ → PbCrO₄(황색) 또는 PbSO₄(백색)  |  Hg²⁺ → HgS (유리 황 S는 CCl₄로 세척)</div>
-      <div class="analogy-box">
-        💡 <strong>13장 단골 계산 &amp; 세척 원칙:</strong><br>
-        1) <strong>분할 세척 공식:</strong> 불순물 잔류량은 세척 횟수(n)가 많을수록 급감! (50 mL × 2회보다 <strong>20 mL × 5회</strong>나 10 mL × 10회가 압도적으로 효율적)<br>
-        2) <strong>세척액:</strong> Al(OH)₃는 해교 방지를 위해 <strong>NH₄Cl + NH₃ 혼합액</strong>, AgCl은 <strong>묽은 HNO₃</strong>.<br>
-        3) <strong>항량:</strong> 1시간 더 건조/강열했을 때 질량 변화가 <strong>0.3 mg 이하(또는 0.1% 이하)</strong>일 때.
+      <p>총 <strong>61문항(13-1 ~ 13-61)</strong>(주관식 26문항 포함)의 침전형·칭량형·환산계수를 표로 정리했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>목적 성분</th><th>침전제</th><th>침전형</th><th>칭량형</th><th>환산계수 f &amp; 주의사항</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Fe³⁺</strong></td>
+              <td>NH₃</td>
+              <td>Fe(OH)₃</td>
+              <td><code>Fe₂O₃</code></td>
+              <td><code>2Fe / Fe₂O₃</code> (계수 2 주의!)</td>
+            </tr>
+            <tr>
+              <td><strong>Al³⁺</strong></td>
+              <td>NH₃</td>
+              <td>Al(OH)₃</td>
+              <td><code>Al₂O₃</code></td>
+              <td><code>2Al / Al₂O₃</code> / 세척: <strong>NH₄Cl+NH₃</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Mg²⁺ / PO₄³⁻</strong></td>
+              <td>(NH₄)₂HPO₄ / MgCl₂</td>
+              <td>MgNH₄PO₄·6H₂O</td>
+              <td><code>Mg₂P₂O₇</code></td>
+              <td><code>2Mg / Mg₂P₂O₇</code> (Mg 2개, P 2개!)</td>
+            </tr>
+            <tr>
+              <td><strong>SO₄²⁻ ↔ Ba²⁺</strong></td>
+              <td>BaCl₂ ↔ H₂SO₄</td>
+              <td>BaSO₄</td>
+              <td><code>BaSO₄</code></td>
+              <td>침전형 = 칭량형 동일</td>
+            </tr>
+            <tr>
+              <td><strong>Pb²⁺</strong></td>
+              <td>K₂CrO₄ / H₂SO₄</td>
+              <td>PbCrO₄ / PbSO₄</td>
+              <td><code>PbCrO₄</code> / <code>PbSO₄</code></td>
+              <td>초산 산성 K₂CrO₄ → <span class="chip chip-amber">황색 PbCrO₄</span></td>
+            </tr>
+            <tr>
+              <td><strong>Hg²⁺</strong></td>
+              <td>H₂S</td>
+              <td>HgS</td>
+              <td><code>HgS</code></td>
+              <td>공존 유리 황(S)은 <strong>CCl₄</strong>로 세척 제거</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">📐 환산계수 &amp; 함량 공식</div>
+          <code>f = (목적성분×계수) ÷ (칭량형×계수)</code><br>
+          <code>함량(%) = (b × f ÷ S) × 100</code>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">💧 분할 세척 원칙</div>
+          총량이 같다면 <strong>소량씩 여러 번</strong>(예: 10 mL×10회) 씻을수록 잔류 불순물이 급감합니다.
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">⚖️ 항량 &amp; 4대 분류</div>
+          항량: 1시간 더 건조 시 변화 <strong>≤ 0.3 mg(0.1%)</strong><br>
+          분류: 침전·휘발·용매추출(이노시톨)·전해
+        </div>
       </div>`,
         basicQuiz: [
               {
@@ -6920,15 +7116,41 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 4장 전 문항 (착화합물) [56문항]",
         briefing: "보라돌이 4장(4-1 ~ 4-56) 전체 문항입니다. 배위수·산화수, 명명법, 킬레이트 안정도 조건, 치오착이온(As, Sb, Sn(IV), Hg(II))을 완벽히 정리합니다.",
         conceptHtml: `<h1>보라돌이 4장. 착화합물 전 문항</h1>
-      <p>총 <strong>56문항(4-1 ~ 4-56)</strong>의 핵심인 배위수·산화수·명명법·킬레이트 안정 조건·치오착이온을 정리했습니다.</p>
-      <div class="formula-box">• 배위자(리간드) = 루이스 염기(전자쌍 주개)  /  중심금속이온 = 루이스 산(전자쌍 받개)
-• 킬레이트 안정 조건: ① 5원환(포화) 형성 ② 다좌배위자(킬레이트 효과) ③ 강한 염기성 배위자 ④ 고리 내 공액이중결합(공명) ⑤ 작은 입체장애
-• 치오착이온 형성: As(III,V), Sb(III,V), Sn(IV), Hg(II) — Sn(II)인 SnS는 (NH₄)₂S로 안 녹고 (NH₄)₂S₂로 산화시켜야 녹음!</div>
-      <div class="trap-box">
-        ⚠️ <strong>4장 자주 틀리는 포인트:</strong><br>
-        • <strong>AgCl vs Hg₂Cl₂ vs PbCl₂ 분리:</strong> 온수 → PbCl₂ 녹음 / NH₄OH → AgCl은 [Ag(NH₃)₂]⁺로 녹고, Hg₂Cl₂는 검게 변함.<br>
-        • <strong>안정도 순서:</strong> 보통 시아노(CN⁻) 착이온 &gt; 암민(NH₃) 착이온.<br>
-        • <strong>금속지시약 조건:</strong> 지시약-금속 착물 안정도가 <strong>EDTA-금속 착물보다 작아야</strong>(K_M-In &lt; K_M-EDTA) 종말점에서 변색이 일어납니다!
+      <p>총 <strong>56문항(4-1 ~ 4-56)</strong>의 배위결합·킬레이트 안정 조건·분리 반응을 정리했습니다.</p>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">🔗 산-염기 &amp; 안정도</div>
+          • 배위자(리간드) = <strong>루이스 염기</strong>(전자쌍 주개)<br>
+          • 중심금속 = <strong>루이스 산</strong>(전자쌍 받개)<br>
+          • 안정도: <strong>CN⁻ 착이온 &gt; NH₃ 착이온</strong>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">💍 킬레이트 안정 5대 조건</div>
+          ① <span class="chip chip-blue">5원환</span>(포화) 형성 ② <strong>다좌배위자</strong>(킬레이트 효과)<br>
+          ③ <strong>강한 염기성</strong> 배위자 ④ <strong>공액이중결합</strong>(공명) ⑤ 작은 입체장애
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>대상 물질 / 이온</th><th>시약 &amp; 반응 결과</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>치오착이온 형성</strong></td>
+              <td><span class="chip chip-green">As(III,V), Sb(III,V), Sn(IV), Hg(II)</span></td>
+              <td>(NH₄)₂S 등에 녹음.<br><span class="chip chip-red">주의: Sn(II)(SnS)</span>는 (NH₄)₂S₂로 산화해야 녹음!</td>
+            </tr>
+            <tr>
+              <td><strong>1족 염화물 분리</strong></td>
+              <td>PbCl₂ / AgCl / Hg₂Cl₂</td>
+              <td><strong>온수</strong>: PbCl₂만 용해<br><strong>NH₄OH</strong>: AgCl은 녹음([Ag(NH₃)₂]⁺) / Hg₂Cl₂는 <strong>흑변</strong></td>
+            </tr>
+            <tr>
+              <td><strong>금속지시약 조건</strong></td>
+              <td>지시약(In) - 금속(M)</td>
+              <td><code>K(M-In) &lt; K(M-EDTA)</code> 여야 종말점에서 EDTA가 금속을 뺏어 변색됨</td>
+            </tr>
+          </tbody>
+        </table>
       </div>`,
         basicQuiz: [
               {
@@ -7024,16 +7246,45 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 11장 전 문항 (킬레이트 적정) [25문항]",
         briefing: "보라돌이 11장(11-1 ~ 11-25) 전체 문항입니다. EDTA 1:1 반응, 조건생성상수(K'f ≥ 10⁸), EBT/NN/Cu-PAN/디티존, 물의 경도 및 Al 역적정 계산을 끝냅니다.",
         conceptHtml: `<h1>보라돌이 11장. 킬레이트 적정법 전 문항</h1>
-      <p>총 <strong>25문항(11-1 ~ 11-25)</strong>을 완벽히 풀기 위한 EDTA 반응비·조건상수·지시약·역적정 정리입니다.</p>
-      <div class="formula-box">• EDTA(6좌배위자)는 금속 전하와 무관하게 1 : 1 결합 (단, Al₂O₃ 1몰 ≡ 2 EDTA)
-• 정량 가능 조건: 조건생성상수 K'f ≥ 10⁸ (log K'f ≥ 8)
-• 물의 경도: pH 10 + EBT(적→청, Ca²⁺+Mg²⁺ 총경도) / pH 12 + NN(적→청, Ca²⁺만) / 0.01 M EDTA 1 mL = CaCO₃ 1 mg
-• Al³⁺ 정량: pH 3~4 Cu-PAN 직접적정 또는 과량 EDTA + pH 4.8 디티존 + Zn(Ac)₂ 역적정</div>
-      <div class="analogy-box">
-        💡 <strong>11장 핵심 체크:</strong><br>
-        • <strong>EDTA 표정:</strong> 금속 Zn을 묽은 HCl + 브롬시액에 녹여 ZnBr₂로 만들어 표정.<br>
-        • <strong>은폐제(마스킹제):</strong> 총경도 측정 시 <strong>KCN</strong>은 방해 중금속(Fe, Cu, Zn 등) 은폐, <strong>MgCl₂</strong>는 EBT 변색을 예민하게 하기 위해 소량 첨가.<br>
-        • <strong>NH₃ 보조착화제:</strong> 적정량이면 수산화물 침전을 막아주지만, 과량이면 EDTA와 경쟁해 조건상수 K'f를 낮춥니다.
+      <p>총 <strong>25문항(11-1 ~ 11-25)</strong>의 EDTA 적정 핵심 조건과 경도·Al³⁺ 정량을 정리했습니다.</p>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">📌 EDTA 기본 수치</div>
+          • 6좌배위자, 금속과 무조건 <code>1 : 1</code> 결합<br>
+          • 단, <code>Al₂O₃ 1몰 ≡ 2 EDTA</code><br>
+          • <code>0.01 M EDTA 1 mL = CaCO₃ 1 mg</code>
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">📊 적정 가능 조건 &amp; 표정</div>
+          • 조건생성상수 <span class="chip chip-blue">K'f ≥ 10⁸</span> (log K'f ≥ 8)<br>
+          • 표정: 아연(Zn) + HCl + Br₂ → <strong>ZnBr₂ 시액</strong><br>
+          • 과량 NH₃는 EDTA와 경쟁해 K'f를 낮춤
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>적정 대상</th><th>pH 조건</th><th>지시약 (색변화)</th><th>핵심 시약 &amp; 비고</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>물의 총경도</strong> (Ca²⁺+Mg²⁺)</td>
+              <td><code>pH 10</code></td>
+              <td>EBT (<span class="chip chip-red">적</span> → <span class="chip chip-blue">청</span>)</td>
+              <td><strong>KCN</strong>: 중금속 마스킹 / <strong>MgCl₂</strong>: 변색 예민화</td>
+            </tr>
+            <tr>
+              <td><strong>칼슘경도</strong> (Ca²⁺만)</td>
+              <td><code>pH 12</code></td>
+              <td>NN (<span class="chip chip-red">적</span> → <span class="chip chip-blue">청</span>)</td>
+              <td>강염기에서 Mg²⁺는 Mg(OH)₂로 침전되어 제외</td>
+            </tr>
+            <tr>
+              <td><strong>Al³⁺ 정량</strong> (직접 / 역적정)</td>
+              <td>pH 3~4 / pH 4.8</td>
+              <td>Cu-PAN / 디티존</td>
+              <td>역적정 시 과량 EDTA 가열 후 <strong>Zn(Ac)₂</strong> 표준액 사용</td>
+            </tr>
+          </tbody>
+        </table>
       </div>`,
         basicQuiz: [
               {
@@ -7107,16 +7358,26 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 5장 전 문항 (산화와 환원) [40문항]",
         briefing: "보라돌이 5장(5-1 ~ 5-40) 전체 문항입니다. 표준환원전위(E°), 갈바니전지 표기, Nernst 식, 평형상수 K, 유리전극 pH 미터(Na⁺ 알칼리 오차)를 마스터합니다.",
         conceptHtml: `<h1>보라돌이 5장. 산화와 환원 전 문항</h1>
-      <p>총 <strong>40문항(5-1 ~ 5-40)</strong>의 전지 표기·표준환원전위·네른스트 식·pH 미터 핵심 공식입니다.</p>
-      <div class="formula-box">• 전지 표기: 산화전극(왼쪽) | 산화이온 || 환원이온 | 환원전극(오른쪽)
-• 기전력: E°cell = E°(환원, 우) - E°(산화, 좌) &gt; 0 이면 정반응 자발 진행 (※ 계수 곱하지 않음!)
-• Nernst 식(25℃): E = E° - (0.0592 / n) log Q  |  평형(E=0)일 때: E° = (0.0592 / n) log K
-• 표준수소전극(SHE): Pt | H₂(1 atm) | H⁺(a=1), E° = 0.000 V</div>
+      <p>총 <strong>40문항(5-1 ~ 5-40)</strong>의 전지 표기·기전력·Nernst 식·pH 미터 핵심을 정리했습니다.</p>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">🔋 전지 표기 &amp; 자발성</div>
+          <code>산화전극(좌) | 이온 || 이온 | 환원전극(우)</code><br>
+          <code>E°cell = E°(환원, 우) - E°(산화, 좌)</code><br>
+          <span class="chip chip-green">E°cell &gt; 0</span> 이면 자발 진행 (※ 계수 곱하지 않음!)
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">📐 Nernst 식 &amp; 평형</div>
+          <code>E = E° - (0.0592 / n) log Q</code> (25℃)<br>
+          평형 도달 시 <code>E = 0</code> → <code>E° = (0.0592/n) log K</code><br>
+          표준수소전극(SHE): <code>E° = 0.000 V</code>
+        </div>
+      </div>
       <div class="trap-box">
         ⚠️ <strong>5장 빈출 함정:</strong><br>
-        • <strong>환원력 vs 산화력:</strong> E°가 <strong>가장 작은(음수)</strong> 금속일수록 산화되기 쉽고 = <strong>환원력이 가장 강함</strong>!<br>
-        • <strong>H₂O₂:</strong> 산화제·환원제 겸용 가능.<br>
-        • <strong>유리전극 pH 미터:</strong> 고농도 Na⁺(강알칼리)에서 실제보다 낮은 pH로 측정되는 <strong>알칼리 오차</strong> 발생, 사용 후 건조 금지(물/전해질 용액에 보관).
+        • <strong>환원력 비교:</strong> 표준환원전위(E°)가 <strong>가장 작은(음수)</strong> 금속일수록 자신이 산화되기 쉬워 <strong>환원력이 가장 강합니다</strong>!<br>
+        • <strong>H₂O₂:</strong> 조건에 따라 산화제와 환원제 역할을 모두 합니다.<br>
+        • <strong>유리전극 pH 미터:</strong> 고농도 Na⁺(강알칼리)에서 실제보다 낮게 측정(<strong>알칼리 오차</strong>), 2종 이상 완충액 보정, 사용 후 물/전해질 용액에 보관(건조 금지).
       </div>`,
         basicQuiz: [
               {
@@ -7195,18 +7456,74 @@ window.BORA_CH12 = [
         title: "📘 보라돌이 12장 전 문항 (산화환원적정) [139문항]",
         briefing: "보라돌이 12장(12-1 ~ 12-139) 전체 문항(객관식 78 + 주관식 대비 61)입니다. KMnO₄(R-Z 시액), Iodimetry/Iodometry/Hypoiodimetry, Bromimetry, Andrews(KIO₃), 디아조화(NaNO₂)까지 총망라합니다.",
         conceptHtml: `<h1>보라돌이 12장. 산화환원적정법 전 문항</h1>
-      <p>총 <strong>139문항(12-1 ~ 12-139)</strong>(주관식 61문항 포함)을 다 풀기 위한 5대 산화환원 적정법 총정리입니다.</p>
-      <div class="formula-box">• KMnO₄(5e⁻): H₂SO₄ 산성, 55~80℃, Na₂C₂O₄ 표정(2:5), FeCl₂엔 R-Z 시액(MnSO₄+H₃PO₄+H₂SO₄)
-• Iodimetry(직접): I₂ 표준액(KI+HCl 첨가), As₂O₃ 표정(NaHCO₃ 완충), 전분 처음에 투입 (예: 아스코르빈산)
-• Iodometry(간접·치환): 유리된 I₂를 Na₂S₂O₃로 적정, KIO₃ 표정, Na₂CO₃ 안정제, 전분 나중에(담황색 때) 투입
-• Hypoiodimetry: 알칼리성에서 과량 I₂로 산화 → 산성화 후 Na₂S₂O₃ 역적정 (포르말린, 포도당, 아세톤)
-• Andrews법: 강 HCl 산성 + CHCl₃(자→무), 0.05 M KIO₃ (2KI ≡ KIO₃)
-• Bromimetry: KBrO₃+KBr+HCl → Br₂ 유리 (페놀, 살리실산) | Diazo법: 5~15℃, 0.1 M NaNO₂ (술파민산 표정, KI-전분지)</div>
-      <div class="trap-box">
-        ⚠️ <strong>12장 계산·단답 1순위:</strong><br>
-        • 전분 지시약은 <strong>약산성</strong>에서 가장 예민하며, 가열하면 감도가 떨어집니다.<br>
-        • 유기 안정제가 든 H₂O₂는 KMnO₄ 대신 <strong>Iodometry</strong> 사용!<br>
-        • <code>0.1 M KMnO₄ 1 mL = Fe 5.585 mg</code> / <code>0.05 M I₂ 1 mL = 아스코르빈산(176.12) 8.806 mg</code>.
+      <p>총 <strong>139문항(12-1 ~ 12-139)</strong>(주관식 61문항 포함)의 모든 산화환원 적정법을 한 표에 정리했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>적정법</th><th>표준액</th><th>표정물질</th><th>지시약 (투입 시점)</th><th>핵심 조건 &amp; 대표 검체</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>과망간산법</strong><br>(KMnO₄, 5e⁻)</td>
+              <td><code>KMnO₄</code></td>
+              <td>Na₂C₂O₄ (2:5)<br>Fe, As₂O₃</td>
+              <td>자가지시약<br>(담홍색 30초)</td>
+              <td><strong>H₂SO₄ 산성</strong>, <strong>55~80℃</strong>, 유리여과기·갈색병<br>FeCl₂엔 <strong>R-Z 시액</strong>(MnSO₄+H₃PO₄+H₂SO₄)</td>
+            </tr>
+            <tr>
+              <td><strong>직접요오드법</strong><br>(Iodimetry)</td>
+              <td><code>I₂</code><br>(KI+HCl 첨가)</td>
+              <td>As₂O₃<br>(NaHCO₃ 완충)</td>
+              <td>전분<br>(<strong>처음</strong>에 투입)</td>
+              <td>환원성 시료 직접 적정 (아스코르빈산+메타인산)<br><code>0.05 M I₂ 1 mL = 아스코르빈산 8.806 mg</code></td>
+            </tr>
+            <tr>
+              <td><strong>간접요오드법</strong><br>(Iodometry, 치환)</td>
+              <td><code>Na₂S₂O₃</code><br>(안정제 Na₂CO₃)</td>
+              <td>KIO₃</td>
+              <td>전분<br>(<strong>나중</strong> 담황색 때)</td>
+              <td>KI와 반응해 유리된 I₂를 적정 (표백분 유효염소,<br>유기 안정제 든 H₂O₂ 등)</td>
+            </tr>
+            <tr>
+              <td><strong>Hypoiodimetry</strong><br>(알칼리 역적정)</td>
+              <td>과량 <code>I₂</code><br>→ <code>Na₂S₂O₃</code></td>
+              <td>-</td>
+              <td>전분 (역적정 말기)</td>
+              <td>알칼리성에서 과량 I₂로 산화 → <strong>산성화 후 역적정</strong><br>(포르말린 HCHO, 포도당, 아세톤)</td>
+            </tr>
+            <tr>
+              <td><strong>Andrews법</strong><br>(염화요오드법)</td>
+              <td><code>0.05 M KIO₃</code></td>
+              <td>-</td>
+              <td>CHCl₃ 층<br>(자색 → 무색)</td>
+              <td>강 HCl 산성, <span class="chip chip-amber">KIO₃ : KI = 1 : 2 반응!</span></td>
+            </tr>
+            <tr>
+              <td><strong>Bromimetry</strong><br>(브롬적정)</td>
+              <td>KBrO₃+KBr<br>(→ Br₂)</td>
+              <td>-</td>
+              <td>전분 (KI 추가 후)</td>
+              <td>HCl 산성에서 Br₂ 발생 치환 (페놀, 살리실산)</td>
+            </tr>
+            <tr>
+              <td><strong>Diazo법</strong><br>(디아조화)</td>
+              <td><code>0.1 M NaNO₂</code></td>
+              <td>술파민산<br>(HOSO₂NH₂)</td>
+              <td>KI-전분지<br>(외부지시약)</td>
+              <td><strong>5~15℃ 저온</strong> 유지, 방향족 1급 아민<br>(프로카인염산염, 설파민)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-title">💡 전분 지시약 &amp; 조제 핵심</div>
+          • 전분은 <strong>약산성</strong>에서 가장 예민 (가열 시 감도↓)<br>
+          • I₂ 조제 시 <strong>HCl</strong>은 불순물 <code>IO₃⁻</code> 제거용
+        </div>
+        <div class="kv-card">
+          <div class="kv-title">📐 단골 당량 계산</div>
+          • <code>0.1 M KMnO₄ 1 mL = Fe 5.585 mg</code><br>
+          • <code>KIO₃ + 5KI + 6HCl → 3I₂</code> (KIO₃ 1몰 = I₂ 3몰)
+        </div>
       </div>`,
         basicQuiz: [
               {
@@ -7963,17 +8280,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1014";
+    const APP_VERSION = "2026.12.02-1144";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1014" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1144" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1014" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1144" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
