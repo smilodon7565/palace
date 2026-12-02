@@ -7742,6 +7742,7 @@ window.BORA_CH12 = [
     let isReviewMode = false;
     let isScheduleMode = false;
     let scheduleFilter = "all";
+    let scheduleLevelFilter = "all";
     let reviewQueue = [];
 
     function buildStudyPayload() {
@@ -8060,11 +8061,50 @@ window.BORA_CH12 = [
       isReviewMode = false;
       isScheduleMode = true;
       scheduleFilter = "all";
+      scheduleLevelFilter = "all";
       renderMain();
     }
 
     function setScheduleFilter(f) {
       scheduleFilter = f;
+      renderMain();
+    }
+
+    function setScheduleLevelFilter(lv) {
+      scheduleLevelFilter = lv;
+      renderMain();
+    }
+
+    function getScheduleItemLevel(rec) {
+      return rec.lastWrong ? 0 : Math.min(Math.max(rec.level || 0, 0), 4);
+    }
+
+    function getFilteredScheduleItems(items, now = Date.now()) {
+      return items.filter(({ rec }) => {
+        const rem = (rec.nextReview || 0) - now;
+        if (scheduleFilter === "due" && rem > 0) return false;
+        if (scheduleFilter === "soon" && !(rem > 0 && rem <= 3600 * 1000)) return false;
+        if (scheduleFilter === "day" && !(rem > 3600 * 1000 && rem <= 24 * 3600 * 1000)) return false;
+        if (scheduleFilter === "later" && rem <= 24 * 3600 * 1000) return false;
+        if (scheduleLevelFilter !== "all" && getScheduleItemLevel(rec) !== scheduleLevelFilter) return false;
+        return true;
+      });
+    }
+
+    function startFilteredReview() {
+      const items = getAllScheduledReviews();
+      const filtered = getFilteredScheduleItems(items);
+      if (filtered.length === 0) {
+        alert("선택한 조건에 해당하는 문제가 없습니다.");
+        return;
+      }
+      isScheduleMode = false;
+      isReviewMode = true;
+      reviewQueue = filtered;
+      currentUnitIdx = reviewQueue[0].ui;
+      currentTopicIdx = reviewQueue[0].ti;
+      quizIdx = reviewQueue[0].qi;
+      currentStep = reviewQueue[0].type === "basic" ? 2 : 3;
       renderMain();
     }
 
@@ -8095,18 +8135,10 @@ window.BORA_CH12 = [
         else if (rem <= 24 * 3600 * 1000) day1Cnt++;
         else laterCnt++;
 
-        const lvl = rec.lastWrong ? 0 : Math.min(Math.max(rec.level || 0, 0), 4);
-        lvlCounts[lvl]++;
+        lvlCounts[getScheduleItemLevel(rec)]++;
       });
 
-      const filtered = items.filter(({ rec }) => {
-        const rem = (rec.nextReview || 0) - now;
-        if (scheduleFilter === "due") return rem <= 0;
-        if (scheduleFilter === "soon") return rem > 0 && rem <= 3600 * 1000;
-        if (scheduleFilter === "day") return rem > 3600 * 1000 && rem <= 24 * 3600 * 1000;
-        if (scheduleFilter === "later") return rem > 24 * 3600 * 1000;
-        return true;
-      });
+      const filtered = getFilteredScheduleItems(items, now);
 
       const rowsHtml = filtered.slice(0, 80).map(item => {
         const rem = (item.rec.nextReview || 0) - now;
@@ -8131,9 +8163,12 @@ window.BORA_CH12 = [
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <h1 style="margin:0;">📅 망각곡선 복습 예정표</h1>
-            <button class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" onclick="goStep(1)">학습 화면으로 돌아가기</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${filtered.length > 0 ? `<button class="btn btn-primary" style="padding:7px 14px;font-size:13px;" onclick="startFilteredReview()">🔁 선택한 ${filtered.length}문제 바로 복습</button>` : ""}
+              <button class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" onclick="goStep(1)">학습 화면으로 돌아가기</button>
+            </div>
           </div>
-          <p>지금까지 푼 기본·실전 문항 <strong>${items.length}개</strong>의 다음 복습 주기와 예정 시각입니다. (주기: 오답 10분 → 1단계 4시간 → 2단계 12시간 → 3단계 24시간 → 4단계 48시간)</p>
+          <p>지금까지 푼 기본·실전 문항 <strong>${items.length}개</strong>의 다음 복습 주기와 예정 시각입니다. 아래 <strong>단계(Level)</strong>나 <strong>시간</strong>을 눌러 원하는 그룹만 먼저 복습할 수 있습니다.</p>
           <div class="kv-grid">
             <div class="kv-card"><div class="kv-title">🔴 지금 복습 필요</div><strong style="font-size:20px;color:var(--danger);">${dueCnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">바로 복습 큐에 대기 중</span></div>
             <div class="kv-card"><div class="kv-title">🟡 1시간 이내 예정</div><strong style="font-size:20px;color:var(--warn);">${hour1Cnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">10분 뒤 오답 재도전 등</span></div>
@@ -8141,15 +8176,18 @@ window.BORA_CH12 = [
             <div class="kv-card"><div class="kv-title">🟢 24시간 이후</div><strong style="font-size:20px;color:var(--success);">${laterCnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">장기 기억 단계 (48h)</span></div>
           </div>
           <div class="analogy-box" style="padding:12px 16px;">
-            <strong>📈 현재 기억 단계(Level) 분포:</strong>
-            <span class="chip chip-red">Lv.0(오답): ${lvlCounts[0]}</span>
-            <span class="chip chip-amber">Lv.1(4h): ${lvlCounts[1]}</span>
-            <span class="chip chip-blue">Lv.2(12h): ${lvlCounts[2]}</span>
-            <span class="chip chip-green">Lv.3(24h): ${lvlCounts[3]}</span>
-            <span class="chip chip-green">Lv.4(48h): ${lvlCounts[4]}</span>
+            <div style="margin-bottom:8px;"><strong>📈 기억 단계(Level)별 분류 — 클릭하면 해당 단계만 모아봅니다:</strong></div>
+            <div class="filter-bar" style="margin-bottom:0;">
+              <button class="filter-btn ${scheduleLevelFilter === 'all' ? 'active' : ''}" onclick="setScheduleLevelFilter('all')">전체 단계 (${items.length})</button>
+              <button class="filter-btn ${scheduleLevelFilter === 0 ? 'active' : ''}" onclick="setScheduleLevelFilter(0)">🟥 Lv.0 오답 (${lvlCounts[0]})</button>
+              <button class="filter-btn ${scheduleLevelFilter === 1 ? 'active' : ''}" onclick="setScheduleLevelFilter(1)">🟧 Lv.1 · 4h (${lvlCounts[1]})</button>
+              <button class="filter-btn ${scheduleLevelFilter === 2 ? 'active' : ''}" onclick="setScheduleLevelFilter(2)">🟦 Lv.2 · 12h (${lvlCounts[2]})</button>
+              <button class="filter-btn ${scheduleLevelFilter === 3 ? 'active' : ''}" onclick="setScheduleLevelFilter(3)">🟩 Lv.3 · 24h (${lvlCounts[3]})</button>
+              <button class="filter-btn ${scheduleLevelFilter === 4 ? 'active' : ''}" onclick="setScheduleLevelFilter(4)">🏆 Lv.4 · 48h (${lvlCounts[4]})</button>
+            </div>
           </div>
           <div class="filter-bar" style="margin-top:14px;">
-            <button class="filter-btn ${scheduleFilter === 'all' ? 'active' : ''}" onclick="setScheduleFilter('all')">전체 (${items.length})</button>
+            <button class="filter-btn ${scheduleFilter === 'all' ? 'active' : ''}" onclick="setScheduleFilter('all')">전체 시간 (${items.length})</button>
             <button class="filter-btn ${scheduleFilter === 'due' ? 'active' : ''}" onclick="setScheduleFilter('due')">🔴 지금 필요 (${dueCnt})</button>
             <button class="filter-btn ${scheduleFilter === 'soon' ? 'active' : ''}" onclick="setScheduleFilter('soon')">🟡 1시간 이내 (${hour1Cnt})</button>
             <button class="filter-btn ${scheduleFilter === 'day' ? 'active' : ''}" onclick="setScheduleFilter('day')">🔵 1~24시간 (${day1Cnt})</button>
@@ -8161,7 +8199,7 @@ window.BORA_CH12 = [
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
-          ${filtered.length > 80 ? `<p style="font-size:12.5px;color:var(--muted);">※ 가장 빠른 순 80개까지 표시됩니다. (전체 ${filtered.length}개)</p>` : ""}
+          ${filtered.length > 80 ? `<p style="font-size:12.5px;color:var(--muted);">※ 표에는 가장 빠른 순 80개까지 표시되며, 상단 [바로 복습] 버튼은 필터링된 전체 ${filtered.length}문제를 순서대로 출제합니다.</p>` : ""}
         </div>
       `;
     }
@@ -8532,17 +8570,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-2110";
+    const APP_VERSION = "2026.12.03-0426";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-2110" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.03-0426" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-2110" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.03-0426" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
