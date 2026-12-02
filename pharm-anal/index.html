@@ -7333,6 +7333,7 @@ window.BORA_CH12 = [
     if (!state.completed) state.completed = {};
     if (!state.srs) state.srs = {};
     if (!state.solvedExam) state.solvedExam = {};
+    if (!state.solvedBasic) state.solvedBasic = {};
     if (!state.qSrs) state.qSrs = {};
     if (!state.logs) state.logs = [];
 
@@ -7340,6 +7341,7 @@ window.BORA_CH12 = [
     let currentTopicIdx = 0;
     let currentStep = 1;
     let quizIdx = 0;
+    let basicFilter = "all"; // 'all' | 'wrong' | 'due' | 'unsolved'
     let examFilter = "all"; // 'all' | 'wrong' | 'due' | 'unsolved'
     let isReviewMode = false;
     let reviewQueue = [];
@@ -7425,11 +7427,15 @@ window.BORA_CH12 = [
       syncStudyData(replace);
     }
 
+    function getQid(topicId, type, idx) {
+      return type === "basic" ? `${topicId}-basic-${idx}` : `${topicId}-${idx}`;
+    }
+
     function getQStatus(qid) {
       const rec = state.qSrs[qid];
       const now = Date.now();
       if (!rec) {
-        if (state.solvedExam[qid]) return "solved";
+        if (state.solvedExam[qid] || (state.solvedBasic && state.solvedBasic[qid])) return "solved";
         return "unsolved";
       }
       if (rec.lastWrong) return "wrong";
@@ -7450,11 +7456,18 @@ window.BORA_CH12 = [
       const due = [];
       CURRICULUM.forEach((u, ui) => {
         u.topics.forEach((t, ti) => {
-          (t.examQuiz || []).forEach((q, qi) => {
-            const qid = `${t.id}-${qi}`;
+          (t.basicQuiz || []).forEach((q, qi) => {
+            const qid = getQid(t.id, "basic", qi);
             const rec = state.qSrs[qid];
             if (rec && rec.nextReview <= now) {
-              due.push({ ui, ti, qi, qid, rec, topic: t });
+              due.push({ ui, ti, qi, qid, type: "basic", rec, topic: t });
+            }
+          });
+          (t.examQuiz || []).forEach((q, qi) => {
+            const qid = getQid(t.id, "exam", qi);
+            const rec = state.qSrs[qid];
+            if (rec && rec.nextReview <= now) {
+              due.push({ ui, ti, qi, qid, type: "exam", rec, topic: t });
             }
           });
         });
@@ -7472,6 +7485,7 @@ window.BORA_CH12 = [
       mapEl.innerHTML = "";
       let total = 0, doneCount = 0;
       let totalQ = 0, solvedQ = 0;
+      let totalBasicQ = 0, solvedBasicQ = 0;
 
       CURRICULUM.forEach((u, ui) => {
         const group = document.createElement("div");
@@ -7480,11 +7494,23 @@ window.BORA_CH12 = [
 
         u.topics.forEach((t, ti) => {
           total++;
+          const bList = t.basicQuiz || [];
+          let bSolved = 0;
+          bList.forEach((_, qi) => {
+            totalBasicQ++;
+            const qid = getQid(t.id, "basic", qi);
+            const st = getQStatus(qid);
+            if (st === "solved" || st === "due") {
+              solvedBasicQ++;
+              bSolved++;
+            }
+          });
+
           const qList = t.examQuiz || [];
           let tSolved = 0;
           qList.forEach((_, qi) => {
             totalQ++;
-            const qid = `${t.id}-${qi}`;
+            const qid = getQid(t.id, "exam", qi);
             if (state.solvedExam[qid] && !(state.qSrs[qid] && state.qSrs[qid].lastWrong)) {
               solvedQ++;
               tSolved++;
@@ -7495,9 +7521,11 @@ window.BORA_CH12 = [
           const isActive = !isReviewMode && ui === currentUnitIdx && ti === currentTopicIdx;
           const btn = document.createElement("button");
           btn.className = `topic-btn ${isActive ? "active" : ""} ${isDone ? "done" : ""}`;
-          btn.innerHTML = `<span>${t.title}</span><span>${isDone ? "✅" : `${tSolved}/${qList.length}`}</span>`;
+          const rightBadge = isDone ? "✅" : `<span style="font-size:11px;white-space:nowrap;">기${bSolved}/${bList.length}·실${tSolved}/${qList.length}</span>`;
+          btn.innerHTML = `<span>${t.title}</span>${rightBadge}`;
           btn.onclick = () => {
             isReviewMode = false;
+            basicFilter = "all";
             examFilter = "all";
             currentUnitIdx = ui;
             currentTopicIdx = ti;
@@ -7511,24 +7539,74 @@ window.BORA_CH12 = [
       });
 
       document.getElementById("progress-text").textContent = `${doneCount} / ${total} 완료`;
-      document.getElementById("q-progress-text").textContent = `${solvedQ} / ${totalQ} 문제`;
+      document.getElementById("q-progress-text").textContent = `기본 ${solvedBasicQ}/${totalBasicQ} · 실전 ${solvedQ}/${totalQ}`;
       const due = getDueReviews();
       document.getElementById("review-count").textContent = `${due.length}개`;
       document.getElementById("review-badge").textContent = due.length;
     }
 
-    function setExamFilter(f) {
-      examFilter = f;
+    function setQuizFilter(type, f) {
+      if (type === "basic") basicFilter = f;
+      else examFilter = f;
       const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
+      const list = type === "basic" ? (t.basicQuiz || []) : (t.examQuiz || []);
       const matches = [];
-      t.examQuiz.forEach((_, idx) => {
-        const st = getQStatus(`${t.id}-${idx}`);
+      list.forEach((_, idx) => {
+        const st = getQStatus(getQid(t.id, type, idx));
         if (f === "all" || st === f) matches.push(idx);
       });
       if (matches.length > 0 && !matches.includes(quizIdx)) {
         quizIdx = matches[0];
       }
       renderMain();
+    }
+
+    function renderSrsPill(qid) {
+      const rec = state.qSrs[qid];
+      if (rec) {
+        if (rec.lastWrong) {
+          return `<span class="srs-pill wrong">🔄 오답 ${rec.wrongCount}회 · Level 0</span>`;
+        }
+        const rem = rec.nextReview - Date.now();
+        return `<span class="srs-pill ${rem <= 0 ? 'due' : 'ok'}">📈 Level ${rec.level} · ${formatRemaining(rem)}</span>`;
+      }
+      return `<span class="srs-pill">🆕 미학습</span>`;
+    }
+
+    function renderQuizNav(t, type, activeFilter) {
+      if (isReviewMode) {
+        return `
+          <div class="review-banner">
+            <span>🔁 망각곡선 복습 진행 중 (남은 복습 문항: ${reviewQueue.length}개)</span>
+            <button class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="exitReviewMode()">복습 나가기</button>
+          </div>
+        `;
+      }
+      const list = type === "basic" ? (t.basicQuiz || []) : (t.examQuiz || []);
+      const counts = { all: list.length, wrong: 0, due: 0, unsolved: 0 };
+      list.forEach((_, idx) => {
+        const st = getQStatus(getQid(t.id, type, idx));
+        if (st === "wrong") counts.wrong++;
+        else if (st === "due") counts.due++;
+        else if (st === "unsolved") counts.unsolved++;
+      });
+
+      const dotsHtml = list.map((_, idx) => {
+        const st = getQStatus(getQid(t.id, type, idx));
+        if (activeFilter !== "all" && st !== activeFilter) return "";
+        const cls = st === "wrong" ? "wrong" : st === "due" ? "due" : st === "solved" ? "solved" : "";
+        return `<button class="q-dot ${idx === quizIdx ? 'active' : ''} ${cls}" onclick="jumpQuiz(${idx})">${idx + 1}번</button>`;
+      }).join("") || `<span style="font-size:13px;color:var(--muted);">해당 조건의 문항이 없습니다.</span>`;
+
+      return `
+        <div class="filter-bar">
+          <button class="filter-btn ${activeFilter === 'all' ? 'active' : ''}" onclick="setQuizFilter('${type}', 'all')">전체 (${counts.all})</button>
+          <button class="filter-btn ${activeFilter === 'wrong' ? 'active' : ''}" onclick="setQuizFilter('${type}', 'wrong')">🟥 틀린 문제 (${counts.wrong})</button>
+          <button class="filter-btn ${activeFilter === 'due' ? 'active' : ''}" onclick="setQuizFilter('${type}', 'due')">🟧 복습 필요 (${counts.due})</button>
+          <button class="filter-btn ${activeFilter === 'unsolved' ? 'active' : ''}" onclick="setQuizFilter('${type}', 'unsolved')">⬜ 안 푼 문제 (${counts.unsolved})</button>
+        </div>
+        <div class="q-nav-dots">${dotsHtml}</div>
+      `;
     }
 
     function exitReviewMode() {
@@ -7568,9 +7646,20 @@ window.BORA_CH12 = [
         `;
       } else if (currentStep === 2) {
         const qObj = t.basicQuiz[quizIdx];
+        const qid = getQid(t.id, "basic", quizIdx);
+        const srsPillHtml = renderSrsPill(qid);
+        const navHeaderHtml = renderQuizNav(t, "basic", basicFilter);
+        const nextBtnText = isReviewMode
+          ? (reviewQueue.length > 1 ? "다음 복습 문제 →" : "오늘의 복습 완료 🎉")
+          : (quizIdx + 1 < t.basicQuiz.length ? "다음 문제 →" : "실전 퀴즈로 →");
+
         area.innerHTML = `
           <div class="card">
-            <span class="q-tag tag-basic">Step 2. 기본 개념 확인 (${quizIdx + 1}/${t.basicQuiz.length})</span>
+            ${navHeaderHtml}
+            <div>
+              <span class="q-tag tag-basic">Step 2. 기본 개념 확인 (${quizIdx + 1}/${t.basicQuiz.length})</span>
+              ${srsPillHtml}
+            </div>
             <div class="q-text">${qObj.q}</div>
             <div class="options">
               ${qObj.options.map((opt, idx) => `<button class="opt-btn" onclick="checkAnswer(${idx}, 'basic')">${opt}</button>`).join("")}
@@ -7579,62 +7668,15 @@ window.BORA_CH12 = [
             <div class="feedback" id="feedback"></div>
             <div class="btn-row" id="next-row" style="display:none;">
               <button class="btn btn-secondary" onclick="goStep(1)">개념 다시 보기</button>
-              <button class="btn btn-primary" onclick="nextQuiz('basic')">다음으로 →</button>
+              <button class="btn btn-primary" onclick="nextQuiz('basic')">${nextBtnText}</button>
             </div>
           </div>
         `;
       } else if (currentStep === 3) {
         const qObj = t.examQuiz[quizIdx];
-        const qid = `${t.id}-${quizIdx}`;
-        const rec = state.qSrs[qid];
-        const status = getQStatus(qid);
-
-        let srsPillHtml = "";
-        if (rec) {
-          if (rec.lastWrong) {
-            srsPillHtml = `<span class="srs-pill wrong">🔄 오답 ${rec.wrongCount}회 · Level 0</span>`;
-          } else {
-            const rem = rec.nextReview - Date.now();
-            srsPillHtml = `<span class="srs-pill ${rem <= 0 ? 'due' : 'ok'}">📈 Level ${rec.level} · ${formatRemaining(rem)}</span>`;
-          }
-        } else {
-          srsPillHtml = `<span class="srs-pill">🆕 미학습</span>`;
-        }
-
-        let navHeaderHtml = "";
-        if (isReviewMode) {
-          navHeaderHtml = `
-            <div class="review-banner">
-              <span>🔁 망각곡선 복습 진행 중 (남은 복습 문항: ${reviewQueue.length}개)</span>
-              <button class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="exitReviewMode()">복습 나가기</button>
-            </div>
-          `;
-        } else {
-          const counts = { all: t.examQuiz.length, wrong: 0, due: 0, unsolved: 0 };
-          t.examQuiz.forEach((_, idx) => {
-            const st = getQStatus(`${t.id}-${idx}`);
-            if (st === "wrong") counts.wrong++;
-            else if (st === "due") counts.due++;
-            else if (st === "unsolved") counts.unsolved++;
-          });
-
-          const dotsHtml = t.examQuiz.map((_, idx) => {
-            const st = getQStatus(`${t.id}-${idx}`);
-            if (examFilter !== "all" && st !== examFilter) return "";
-            const cls = st === "wrong" ? "wrong" : st === "due" ? "due" : st === "solved" ? "solved" : "";
-            return `<button class="q-dot ${idx === quizIdx ? 'active' : ''} ${cls}" onclick="jumpExam(${idx})">${idx + 1}번</button>`;
-          }).join("") || `<span style="font-size:13px;color:var(--muted);">해당 조건의 문항이 없습니다.</span>`;
-
-          navHeaderHtml = `
-            <div class="filter-bar">
-              <button class="filter-btn ${examFilter === 'all' ? 'active' : ''}" onclick="setExamFilter('all')">전체 (${counts.all})</button>
-              <button class="filter-btn ${examFilter === 'wrong' ? 'active' : ''}" onclick="setExamFilter('wrong')">🟥 틀린 문제 (${counts.wrong})</button>
-              <button class="filter-btn ${examFilter === 'due' ? 'active' : ''}" onclick="setExamFilter('due')">🟧 복습 필요 (${counts.due})</button>
-              <button class="filter-btn ${examFilter === 'unsolved' ? 'active' : ''}" onclick="setExamFilter('unsolved')">⬜ 안 푼 문제 (${counts.unsolved})</button>
-            </div>
-            <div class="q-nav-dots">${dotsHtml}</div>
-          `;
-        }
+        const qid = getQid(t.id, "exam", quizIdx);
+        const srsPillHtml = renderSrsPill(qid);
+        const navHeaderHtml = renderQuizNav(t, "exam", examFilter);
 
         area.innerHTML = `
           <div class="card">
@@ -7665,7 +7707,7 @@ window.BORA_CH12 = [
       renderMain();
     }
 
-    function jumpExam(idx) {
+    function jumpQuiz(idx) {
       quizIdx = idx;
       renderMain();
     }
@@ -7699,30 +7741,29 @@ window.BORA_CH12 = [
         isIdk: isIdk
       });
 
-      if (type === "exam") {
-        const qid = `${t.id}-${quizIdx}`;
-        const prev = state.qSrs[qid] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false };
-        if (isCorrect) {
-          state.solvedExam[qid] = true;
-          const nextLevel = Math.min((prev.level || 0) + 1, SRS_INTERVALS_HOURS.length);
-          const hours = SRS_INTERVALS_HOURS[nextLevel - 1];
-          state.qSrs[qid] = {
-            level: nextLevel,
-            nextReview: Date.now() + hours * 3600 * 1000,
-            wrongCount: prev.wrongCount || 0,
-            lastWrong: false
-          };
-          srsMsg = `<div style="margin-top:8px;font-size:13px;font-weight:700;color:#065f46;">📅 망각곡선 ${nextLevel}단계 통과 — ${hours}시간 뒤 복습 예약됨</div>`;
-        } else {
-          const wc = (prev.wrongCount || 0) + 1;
-          state.qSrs[qid] = {
-            level: 0,
-            nextReview: Date.now() + WRONG_RETRY_MS,
-            wrongCount: wc,
-            lastWrong: true
-          };
-          srsMsg = `<div style="margin-top:8px;font-size:13px;font-weight:700;color:#991b1b;">🔄 ${isIdk ? "미숙지(모름)" : "오답"} 초기화 (Level 0) — 10분 뒤 '오늘의 복습'에 재출제 (누적 ${wc}회)</div>`;
-        }
+      const qid = getQid(t.id, type, quizIdx);
+      const prev = state.qSrs[qid] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false };
+      if (isCorrect) {
+        if (type === "basic") state.solvedBasic[qid] = true;
+        else state.solvedExam[qid] = true;
+        const nextLevel = Math.min((prev.level || 0) + 1, SRS_INTERVALS_HOURS.length);
+        const hours = SRS_INTERVALS_HOURS[nextLevel - 1];
+        state.qSrs[qid] = {
+          level: nextLevel,
+          nextReview: Date.now() + hours * 3600 * 1000,
+          wrongCount: prev.wrongCount || 0,
+          lastWrong: false
+        };
+        srsMsg = `<div style="margin-top:8px;font-size:13px;font-weight:700;color:#065f46;">📅 망각곡선 ${nextLevel}단계 통과 — ${hours}시간 뒤 복습 예약됨</div>`;
+      } else {
+        const wc = (prev.wrongCount || 0) + 1;
+        state.qSrs[qid] = {
+          level: 0,
+          nextReview: Date.now() + WRONG_RETRY_MS,
+          wrongCount: wc,
+          lastWrong: true
+        };
+        srsMsg = `<div style="margin-top:8px;font-size:13px;font-weight:700;color:#991b1b;">🔄 ${isIdk ? "미숙지(모름)" : "오답"} 초기화 (Level 0) — 10분 뒤 '오늘의 복습'에 재출제 (누적 ${wc}회)</div>`;
       }
       saveState();
 
@@ -7735,14 +7776,15 @@ window.BORA_CH12 = [
     function nextQuiz(type) {
       const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
       const list = type === "basic" ? t.basicQuiz : t.examQuiz;
+      const activeFilter = type === "basic" ? basicFilter : examFilter;
 
-      if (type === "exam" && isReviewMode) {
+      if (isReviewMode) {
         reviewQueue.shift();
         if (reviewQueue.length > 0) {
           currentUnitIdx = reviewQueue[0].ui;
           currentTopicIdx = reviewQueue[0].ti;
           quizIdx = reviewQueue[0].qi;
-          currentStep = 3;
+          currentStep = reviewQueue[0].type === "basic" ? 2 : 3;
           renderMain();
           return;
         } else {
@@ -7753,9 +7795,9 @@ window.BORA_CH12 = [
         }
       }
 
-      if (type === "exam" && examFilter !== "all") {
+      if (activeFilter !== "all") {
         for (let i = quizIdx + 1; i < list.length; i++) {
-          if (getQStatus(`${t.id}-${i}`) === examFilter) {
+          if (getQStatus(getQid(t.id, type, i)) === activeFilter) {
             quizIdx = i;
             renderMain();
             return;
@@ -7763,7 +7805,7 @@ window.BORA_CH12 = [
         }
       }
 
-      if (quizIdx + 1 < list.length && examFilter === "all") {
+      if (quizIdx + 1 < list.length && activeFilter === "all") {
         quizIdx++;
         renderMain();
       } else if (type === "basic") {
@@ -7780,6 +7822,7 @@ window.BORA_CH12 = [
         } else {
           alert("🎉 6~9장 기말고사 족보·보라돌이 전 문항을 완료했습니다!");
         }
+        basicFilter = "all";
         examFilter = "all";
         goStep(1);
       }
@@ -7796,7 +7839,7 @@ window.BORA_CH12 = [
       currentUnitIdx = reviewQueue[0].ui;
       currentTopicIdx = reviewQueue[0].ti;
       quizIdx = reviewQueue[0].qi;
-      currentStep = 3;
+      currentStep = reviewQueue[0].type === "basic" ? 2 : 3;
       renderMain();
     }
 
@@ -7837,6 +7880,7 @@ window.BORA_CH12 = [
       return (
         Object.keys(target.completed || {}).length > 0 ||
         Object.keys(target.solvedExam || {}).length > 0 ||
+        Object.keys(target.solvedBasic || {}).length > 0 ||
         Object.keys(target.qSrs || {}).length > 0 ||
         (target.logs || []).length > 0
       );
@@ -7856,6 +7900,7 @@ window.BORA_CH12 = [
         completed: { ...(base.completed || {}), ...(incoming.completed || {}) },
         srs: { ...(base.srs || {}), ...(incoming.srs || {}) },
         solvedExam: { ...(base.solvedExam || {}), ...(incoming.solvedExam || {}) },
+        solvedBasic: { ...(base.solvedBasic || {}), ...(incoming.solvedBasic || {}) },
         qSrs: { ...(base.qSrs || {}), ...(incoming.qSrs || {}) },
         logs: mergedLogs
       };
@@ -7876,6 +7921,7 @@ window.BORA_CH12 = [
             completed: imported.completed || {},
             srs: imported.srs || {},
             solvedExam: imported.solvedExam || {},
+            solvedBasic: imported.solvedBasic || {},
             qSrs: imported.qSrs || {},
             logs: Array.isArray(imported.logs) ? imported.logs : []
           };
@@ -7917,17 +7963,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1011";
+    const APP_VERSION = "2026.12.02-1014";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1011" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1014" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1011" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1014" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
