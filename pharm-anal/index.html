@@ -5438,7 +5438,8 @@ window.BORA_CH12 = [
                 2) <strong>Volhard법 Cl⁻ 오차 방지 (Caldwell법):</strong> AgCl이 AgSCN보다 용해도가 커서 적정 중 <code>AgCl + SCN⁻ → AgSCN + Cl⁻</code> 치환 오차가 생깁니다! 이를 막으려면 AgCl을 걸러내거나 <strong>니트로벤젠(nitrobenzene)</strong>을 넣어 침전 표면을 코팅합니다.<br>
                 3) <strong>Fajans법 흡착지시약:</strong> Cl⁻는 중성에서 <strong>Fluorescein</strong>, Br⁻/I⁻/SCN⁻는 초산 산성에서 <strong>Eosin</strong> 사용. 침전이 뭉치지 않게 덱스트린(보호콜로이드)을 넣기도 합니다.<br>
                 4) <strong>Liebig / Dénigès법 계산 함정:</strong> <code>Ag⁺ + 2CN⁻ → [Ag(CN)₂]⁻</code> (<strong>1 : 2 반응!</strong>)이므로 <strong>0.1 M AgNO₃ 1 mL = KCN(65.11) 13.022 mg</strong> (분자량의 1/10이 아니라 <strong>2/10</strong>!).<br>
-                5) <strong>일차표준물질:</strong> AgNO₃ 표준액 표정에는 순수 <strong>NaCl</strong>(또는 KCl)을 씁니다.
+                5) <strong>Volhard법 반응비 구분 (1:1 vs 1:2):</strong> Ag⁺·할로겐(Cl⁻·Br⁻·I⁻) 적정 시엔 <strong>1 : 1</strong>(<code>Ag⁺ + SCN⁻</code>)이지만, <strong>수은(Hg²⁺, 백강홍 HgNH₂Cl)</strong> 적정 시엔 Hg²⁺가 2가라서 <strong>1 : 2</strong>(<code>Hg²⁺ + 2SCN⁻ → Hg(SCN)₂</code>)로 반응합니다! (그래서 <code>0.1 M NH₄SCN 1 mL = HgNH₂Cl 12.605 mg</code>)<br>
+                6) <strong>일차표준물질:</strong> AgNO₃ 표준액 표정에는 순수 <strong>NaCl</strong>(또는 KCl)을 씁니다.
               </div>
             `,
             basicQuiz: [
@@ -6888,9 +6889,10 @@ window.BORA_CH12 = [
           빛 분해 방지를 위해 <strong>갈색병(차광)</strong> 보관
         </div>
         <div class="kv-card">
-          <div class="kv-title">⚖️ Volhard 백강홍(HgNH₂Cl)</div>
-          <code>Hg²⁺ + 2SCN⁻ → Hg(SCN)₂</code> (<strong>1:2 반응</strong>)<br>
-          0.1 M NH₄SCN 1 mL = <code>12.605 mg</code>
+          <div class="kv-title">⚖️ Volhard법 반응비 (1:1 vs 1:2)</div>
+          • Ag⁺·할로겐: <code>Ag⁺ + SCN⁻</code> (<span class="chip chip-blue">1:1</span>)<br>
+          • <strong>백강홍(HgNH₂Cl)</strong>: <code>Hg²⁺ + 2SCN⁻</code> (<span class="chip chip-amber">1:2</span>)<br>
+          → 0.1 M NH₄SCN 1 mL = <code>12.605 mg</code>
         </div>
         <div class="kv-card">
           <div class="kv-title">🎯 Mohr 최적 지시약 농도</div>
@@ -8336,17 +8338,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1146";
+    const APP_VERSION = "2026.12.02-1313";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1146" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1313" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1146" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1313" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
