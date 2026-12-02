@@ -455,6 +455,22 @@
     .version-tag {
       font-size: 11px; color: var(--muted); text-align: center; margin-top: 2px;
     }
+    .schedule-btn {
+      width: 100%;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .schedule-btn:hover { background: #eef2ff; border-color: #c7d2fe; color: var(--primary); }
 
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -483,6 +499,10 @@
     <button class="review-btn" onclick="startReviewMode()">
       <span>🔁 오늘의 복습 시작</span>
       <span id="review-badge">0</span>
+    </button>
+    <button class="schedule-btn" onclick="openScheduleMode()">
+      <span>📅 복습 예정표 보기</span>
+      <span id="scheduled-total-badge" style="font-size:11.5px;color:var(--muted);">0개</span>
     </button>
 
     <div class="data-actions">
@@ -7719,6 +7739,8 @@ window.BORA_CH12 = [
     let basicFilter = "all"; // 'all' | 'wrong' | 'due' | 'unsolved'
     let examFilter = "all"; // 'all' | 'wrong' | 'due' | 'unsolved'
     let isReviewMode = false;
+    let isScheduleMode = false;
+    let scheduleFilter = "all";
     let reviewQueue = [];
 
     function buildStudyPayload() {
@@ -7900,6 +7922,7 @@ window.BORA_CH12 = [
           btn.innerHTML = `<span>${t.title}</span>${rightBadge}`;
           btn.onclick = () => {
             isReviewMode = false;
+            isScheduleMode = false;
             basicFilter = "all";
             examFilter = "all";
             currentUnitIdx = ui;
@@ -7918,6 +7941,8 @@ window.BORA_CH12 = [
       const due = getDueReviews();
       document.getElementById("review-count").textContent = `${due.length}개`;
       document.getElementById("review-badge").textContent = due.length;
+      const schedBadge = document.getElementById("scheduled-total-badge");
+      if (schedBadge) schedBadge.textContent = `${Object.keys(state.qSrs || {}).length}개`;
     }
 
     function setQuizFilter(type, f) {
@@ -7984,8 +8009,165 @@ window.BORA_CH12 = [
       `;
     }
 
+    function getAllScheduledReviews() {
+      const items = [];
+      CURRICULUM.forEach((u, ui) => {
+        u.topics.forEach((t, ti) => {
+          [["basic", t.basicQuiz || []], ["exam", t.examQuiz || []]].forEach(([type, list]) => {
+            list.forEach((q, qi) => {
+              const qid = getQid(t.id, type, qi);
+              const rec = state.qSrs[qid];
+              if (rec) {
+                items.push({ ui, ti, qi, qid, type, rec, topic: t, qObj: q });
+              }
+            });
+          });
+        });
+      });
+      items.sort((a, b) => (a.rec.nextReview || 0) - (b.rec.nextReview || 0));
+      return items;
+    }
+
+    function formatExactTime(ts) {
+      if (!ts) return "-";
+      const d = new Date(ts);
+      const now = new Date();
+      const sameDay = d.toDateString() === now.toDateString();
+      const tmr = new Date(now);
+      tmr.setDate(tmr.getDate() + 1);
+      const isTomorrow = d.toDateString() === tmr.toDateString();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      if (sameDay) return `오늘 ${hh}:${mm}`;
+      if (isTomorrow) return `내일 ${hh}:${mm}`;
+      return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
+    }
+
+    function formatRemainingDetailed(ms) {
+      if (ms <= 0) return "지금 복습 필요";
+      const mins = Math.ceil(ms / 60000);
+      if (mins < 60) return `${mins}분 뒤`;
+      const hrs = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      if (hrs < 24) return remMins > 0 ? `${hrs}시간 ${remMins}분 뒤` : `${hrs}시간 뒤`;
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      return remHrs > 0 ? `${days}일 ${remHrs}시간 뒤` : `${days}일 뒤`;
+    }
+
+    function openScheduleMode() {
+      isReviewMode = false;
+      isScheduleMode = true;
+      scheduleFilter = "all";
+      renderMain();
+    }
+
+    function setScheduleFilter(f) {
+      scheduleFilter = f;
+      renderMain();
+    }
+
+    function jumpToQuestion(ui, ti, type, qi) {
+      isReviewMode = false;
+      isScheduleMode = false;
+      basicFilter = "all";
+      examFilter = "all";
+      currentUnitIdx = ui;
+      currentTopicIdx = ti;
+      currentStep = type === "basic" ? 2 : 3;
+      quizIdx = qi;
+      renderMain();
+    }
+
+    function renderScheduleView() {
+      const area = document.getElementById("content-area");
+      const now = Date.now();
+      const items = getAllScheduledReviews();
+
+      let dueCnt = 0, hour1Cnt = 0, day1Cnt = 0, laterCnt = 0;
+      const lvlCounts = [0, 0, 0, 0, 0];
+
+      items.forEach(({ rec }) => {
+        const rem = (rec.nextReview || 0) - now;
+        if (rem <= 0) dueCnt++;
+        else if (rem <= 3600 * 1000) hour1Cnt++;
+        else if (rem <= 24 * 3600 * 1000) day1Cnt++;
+        else laterCnt++;
+
+        const lvl = rec.lastWrong ? 0 : Math.min(Math.max(rec.level || 0, 0), 4);
+        lvlCounts[lvl]++;
+      });
+
+      const filtered = items.filter(({ rec }) => {
+        const rem = (rec.nextReview || 0) - now;
+        if (scheduleFilter === "due") return rem <= 0;
+        if (scheduleFilter === "soon") return rem > 0 && rem <= 3600 * 1000;
+        if (scheduleFilter === "day") return rem > 3600 * 1000 && rem <= 24 * 3600 * 1000;
+        if (scheduleFilter === "later") return rem > 24 * 3600 * 1000;
+        return true;
+      });
+
+      const rowsHtml = filtered.slice(0, 80).map(item => {
+        const rem = (item.rec.nextReview || 0) - now;
+        const badgeCls = item.rec.lastWrong ? "chip-red" : (rem <= 0 ? "chip-amber" : "chip-green");
+        const typeLabel = item.type === "basic" ? '<span class="chip chip-blue">기본</span>' : '<span class="chip chip-amber">실전</span>';
+        const lvlLabel = item.rec.lastWrong
+          ? `<span class="chip chip-red">Lv.0 (오답 ${item.rec.wrongCount || 1}회)</span>`
+          : `<span class="chip chip-green">Lv.${item.rec.level} (${SRS_INTERVALS_HOURS[(item.rec.level || 1) - 1] || 4}h)</span>`;
+        const qTitle = (item.qObj.q || "").replace(/<[^>]+>/g, " ").trim().slice(0, 46);
+        return `
+          <tr>
+            <td><span class="chip ${badgeCls}">${formatRemainingDetailed(rem)}</span></td>
+            <td style="white-space:nowrap;">${formatExactTime(item.rec.nextReview)}</td>
+            <td>${typeLabel} <strong>${item.topic.title.replace(/\[.*?\]/g, "").trim()}</strong> (${item.qi + 1}번)<br><span style="font-size:12px;color:var(--muted);">${qTitle}...</span></td>
+            <td style="white-space:nowrap;">${lvlLabel}</td>
+            <td><button class="filter-btn" onclick="jumpToQuestion(${item.ui}, ${item.ti}, '${item.type}', ${item.qi})">풀기 →</button></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">해당 조건에 예정된 복습 문항이 없습니다.</td></tr>`;
+
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <h1 style="margin:0;">📅 망각곡선 복습 예정표</h1>
+            <button class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" onclick="goStep(1)">학습 화면으로 돌아가기</button>
+          </div>
+          <p>지금까지 푼 기본·실전 문항 <strong>${items.length}개</strong>의 다음 복습 주기와 예정 시각입니다. (주기: 오답 10분 → 1단계 4시간 → 2단계 12시간 → 3단계 24시간 → 4단계 48시간)</p>
+          <div class="kv-grid">
+            <div class="kv-card"><div class="kv-title">🔴 지금 복습 필요</div><strong style="font-size:20px;color:var(--danger);">${dueCnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">바로 복습 큐에 대기 중</span></div>
+            <div class="kv-card"><div class="kv-title">🟡 1시간 이내 예정</div><strong style="font-size:20px;color:var(--warn);">${hour1Cnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">10분 뒤 오답 재도전 등</span></div>
+            <div class="kv-card"><div class="kv-title">🔵 1~24시간 이내</div><strong style="font-size:20px;color:var(--primary);">${day1Cnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">오늘~내일 복습 예정</span></div>
+            <div class="kv-card"><div class="kv-title">🟢 24시간 이후</div><strong style="font-size:20px;color:var(--success);">${laterCnt}문제</strong><br><span style="font-size:12px;color:var(--muted);">장기 기억 단계 (48h)</span></div>
+          </div>
+          <div class="analogy-box" style="padding:12px 16px;">
+            <strong>📈 현재 기억 단계(Level) 분포:</strong>
+            <span class="chip chip-red">Lv.0(오답): ${lvlCounts[0]}</span>
+            <span class="chip chip-amber">Lv.1(4h): ${lvlCounts[1]}</span>
+            <span class="chip chip-blue">Lv.2(12h): ${lvlCounts[2]}</span>
+            <span class="chip chip-green">Lv.3(24h): ${lvlCounts[3]}</span>
+            <span class="chip chip-green">Lv.4(48h): ${lvlCounts[4]}</span>
+          </div>
+          <div class="filter-bar" style="margin-top:14px;">
+            <button class="filter-btn ${scheduleFilter === 'all' ? 'active' : ''}" onclick="setScheduleFilter('all')">전체 (${items.length})</button>
+            <button class="filter-btn ${scheduleFilter === 'due' ? 'active' : ''}" onclick="setScheduleFilter('due')">🔴 지금 필요 (${dueCnt})</button>
+            <button class="filter-btn ${scheduleFilter === 'soon' ? 'active' : ''}" onclick="setScheduleFilter('soon')">🟡 1시간 이내 (${hour1Cnt})</button>
+            <button class="filter-btn ${scheduleFilter === 'day' ? 'active' : ''}" onclick="setScheduleFilter('day')">🔵 1~24시간 (${day1Cnt})</button>
+            <button class="filter-btn ${scheduleFilter === 'later' ? 'active' : ''}" onclick="setScheduleFilter('later')">🟢 24시간 이후 (${laterCnt})</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>남은 시간</th><th>예정 시각</th><th>단원 · 문항</th><th>단계</th><th>이동</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          ${filtered.length > 80 ? `<p style="font-size:12.5px;color:var(--muted);">※ 가장 빠른 순 80개까지 표시됩니다. (전체 ${filtered.length}개)</p>` : ""}
+        </div>
+      `;
+    }
+
     function exitReviewMode() {
       isReviewMode = false;
+      isScheduleMode = false;
       reviewQueue = [];
       goStep(1);
     }
@@ -7994,6 +8176,15 @@ window.BORA_CH12 = [
       renderSidebar();
       const u = CURRICULUM[currentUnitIdx];
       const t = u.topics[currentTopicIdx];
+
+      if (isScheduleMode) {
+        document.getElementById("breadcrumb").textContent = "📅 망각곡선 복습 예정표";
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById(`pill-${i}`).className = "step-pill";
+        }
+        renderScheduleView();
+        return;
+      }
 
       document.getElementById("breadcrumb").textContent =
         isReviewMode ? `🔁 망각곡선 복습 모드 > ${t.title}` : `🗺️ 전체 지도 > ${u.unit} > ${t.title}`;
@@ -8077,6 +8268,7 @@ window.BORA_CH12 = [
     }
 
     function goStep(step) {
+      isScheduleMode = false;
       currentStep = step;
       if (!isReviewMode) quizIdx = 0;
       renderMain();
@@ -8204,6 +8396,7 @@ window.BORA_CH12 = [
     }
 
     function startReviewMode() {
+      isScheduleMode = false;
       const due = getDueReviews();
       if (due.length === 0) {
         alert("현재 망각곡선 복습 시기가 된 문제가 없습니다! 새로운 문제를 풀어보세요.");
@@ -8338,17 +8531,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1313";
+    const APP_VERSION = "2026.12.02-1840";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1313" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1840" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1313" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1840" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
