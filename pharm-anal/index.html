@@ -8269,8 +8269,15 @@ window.BORA_CH12 = [
             <div class="options">
               ${qObj.options.map((opt, idx) => `<button class="opt-btn" onclick="checkAnswer(${idx}, 'basic')">${opt}</button>`).join("")}
             </div>
-            <button class="btn-idk" id="idk-btn" onclick="checkAnswer(-1, 'basic')">🤷 답 모르겠음 (찍지 않고 정답·풀이 바로 보기)</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn-idk" id="self-grade-btn" style="flex:1;min-width:220px;margin-top:0;background:#eef2ff;border-color:#c7d2fe;color:var(--primary);font-weight:700;" onclick="revealForSelfGrade('basic')">👀 정답·풀이 먼저 보고 직접 채점하기</button>
+              <button class="btn-idk" id="idk-btn" style="flex:1;min-width:220px;margin-top:0;" onclick="checkAnswer(-1, 'basic')">🤷 답 모르겠음 (바로 오답·복습 처리)</button>
+            </div>
             <div class="feedback" id="feedback"></div>
+            <div class="btn-row" id="self-grade-row" style="display:none;">
+              <button class="btn" style="flex:1;background:var(--danger-bg);color:var(--danger);border:1px solid #fca5a5;" onclick="commitSelfGrade(false, 'basic')">❌ 놓친 부분 있음 (오답·복습)</button>
+              <button class="btn" style="flex:1;background:var(--success);color:#fff;" onclick="commitSelfGrade(true, 'basic')">✅ 내 생각 맞음 (정답 처리)</button>
+            </div>
             <div class="btn-row" id="next-row" style="display:none;">
               <button class="btn btn-secondary" onclick="goStep(1)">개념 다시 보기</button>
               <button class="btn btn-primary" onclick="nextQuiz('basic')">${nextBtnText}</button>
@@ -8295,8 +8302,15 @@ window.BORA_CH12 = [
             <div class="options">
               ${qObj.options.map((opt, idx) => `<button class="opt-btn" onclick="checkAnswer(${idx}, 'exam')">${idx + 1}. ${opt}</button>`).join("")}
             </div>
-            <button class="btn-idk" id="idk-btn" onclick="checkAnswer(-1, 'exam')">🤷 답 모르겠음 (찍지 않고 정답·풀이 바로 보기)</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn-idk" id="self-grade-btn" style="flex:1;min-width:220px;margin-top:0;background:#eef2ff;border-color:#c7d2fe;color:var(--primary);font-weight:700;" onclick="revealForSelfGrade('exam')">👀 정답·풀이 먼저 보고 직접 채점하기</button>
+              <button class="btn-idk" id="idk-btn" style="flex:1;min-width:220px;margin-top:0;" onclick="checkAnswer(-1, 'exam')">🤷 답 모르겠음 (바로 오답·복습 처리)</button>
+            </div>
             <div class="feedback" id="feedback"></div>
+            <div class="btn-row" id="self-grade-row" style="display:none;">
+              <button class="btn" style="flex:1;background:var(--danger-bg);color:var(--danger);border:1px solid #fca5a5;" onclick="commitSelfGrade(false, 'exam')">❌ 놓친 부분 있음 (오답·복습)</button>
+              <button class="btn" style="flex:1;background:var(--success);color:#fff;" onclick="commitSelfGrade(true, 'exam')">✅ 내 생각 맞음 (정답 처리)</button>
+            </div>
             <div class="btn-row" id="next-row" style="display:none;">
               <button class="btn btn-secondary" onclick="goStep(1)">개념 다시 보기</button>
               <button class="btn btn-primary" onclick="nextQuiz('exam')">${isReviewMode ? (reviewQueue.length > 1 ? "다음 복습 문제 →" : "오늘의 복습 완료 🎉") : (quizIdx + 1 < t.examQuiz.length ? "다음 문제 →" : "단원 완료하기 🎉")}</button>
@@ -8318,23 +8332,20 @@ window.BORA_CH12 = [
       renderMain();
     }
 
-    function checkAnswer(selected, type) {
-      const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
-      const qObj = type === "basic" ? t.basicQuiz[quizIdx] : t.examQuiz[quizIdx];
-      const isIdk = selected === -1;
+    function lockQuizInputs(answerIdx, selectedIdx = -1) {
       const btns = document.querySelectorAll(".opt-btn");
       btns.forEach((b, i) => {
         b.disabled = true;
-        if (i === qObj.answer) b.classList.add("correct");
-        if (!isIdk && i === selected && i !== qObj.answer) b.classList.add("wrong");
+        if (i === answerIdx) b.classList.add("correct");
+        if (selectedIdx >= 0 && i === selectedIdx && i !== answerIdx) b.classList.add("wrong");
       });
       const idkBtn = document.getElementById("idk-btn");
       if (idkBtn) idkBtn.disabled = true;
+      const sgBtn = document.getElementById("self-grade-btn");
+      if (sgBtn) sgBtn.disabled = true;
+    }
 
-      const fb = document.getElementById("feedback");
-      const isCorrect = !isIdk && selected === qObj.answer;
-      let srsMsg = "";
-
+    function recordQuizResult(t, qObj, selected, isCorrect, isIdk, type, customTitle) {
       state.logs.push({
         ts: new Date().toISOString(),
         type: type,
@@ -8349,6 +8360,7 @@ window.BORA_CH12 = [
 
       const qid = getQid(t.id, type, quizIdx);
       const prev = state.qSrs[qid] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false };
+      let srsMsg = "";
       if (isCorrect) {
         if (type === "basic") state.solvedBasic[qid] = true;
         else state.solvedExam[qid] = true;
@@ -8373,10 +8385,46 @@ window.BORA_CH12 = [
       }
       saveState();
 
-      const title = isCorrect ? "✅ 정답입니다!" : (isIdk ? "🤔 모르는 문제로 체크했습니다 — 풀이를 확인해 보세요!" : "❌ 아쉽습니다!");
+      const fb = document.getElementById("feedback");
+      const title = customTitle || (isCorrect ? "✅ 정답입니다!" : (isIdk ? "🤔 모르는 문제로 체크했습니다 — 풀이를 확인해 보세요!" : "❌ 아쉽습니다!"));
       fb.className = `feedback show ${isCorrect ? "ok" : "no"}`;
       fb.innerHTML = `<strong>${title}</strong>${srsMsg}<div class="exp-section">${qObj.exp}</div>`;
+      const sgRow = document.getElementById("self-grade-row");
+      if (sgRow) sgRow.style.display = "none";
       document.getElementById("next-row").style.display = "flex";
+    }
+
+    function revealForSelfGrade(type) {
+      const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
+      const qObj = type === "basic" ? t.basicQuiz[quizIdx] : t.examQuiz[quizIdx];
+      lockQuizInputs(qObj.answer, -1);
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback show";
+      fb.style.background = "#f8fafc";
+      fb.style.border = "1px solid #cbd5e1";
+      fb.innerHTML = `<strong>👀 정답과 풀이를 확인한 뒤, 아래에서 직접 채점해 주세요!</strong><div class="exp-section">${qObj.exp}</div>`;
+      const sgRow = document.getElementById("self-grade-row");
+      if (sgRow) sgRow.style.display = "flex";
+    }
+
+    function commitSelfGrade(isCorrect, type) {
+      const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
+      const qObj = type === "basic" ? t.basicQuiz[quizIdx] : t.examQuiz[quizIdx];
+      const fb = document.getElementById("feedback");
+      fb.style.background = "";
+      fb.style.border = "";
+      const selected = isCorrect ? qObj.answer : -1;
+      const customTitle = isCorrect ? "✅ 생각한 과정이 맞았습니다! (정답 처리)" : "🔄 놓친 부분을 체크했습니다! (오답·복습 처리)";
+      recordQuizResult(t, qObj, selected, isCorrect, !isCorrect, type, customTitle);
+    }
+
+    function checkAnswer(selected, type) {
+      const t = CURRICULUM[currentUnitIdx].topics[currentTopicIdx];
+      const qObj = type === "basic" ? t.basicQuiz[quizIdx] : t.examQuiz[quizIdx];
+      const isIdk = selected === -1;
+      lockQuizInputs(qObj.answer, selected);
+      const isCorrect = !isIdk && selected === qObj.answer;
+      recordQuizResult(t, qObj, selected, isCorrect, isIdk, type);
     }
 
     function nextQuiz(type) {
@@ -8570,17 +8618,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.03-0426";
+    const APP_VERSION = "2026.12.03-0450";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.03-0426" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.03-0450" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.03-0426" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.03-0450" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
