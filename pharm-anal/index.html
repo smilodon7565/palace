@@ -2015,7 +2015,7 @@ window.BORA_CH10 = [
       "Fajans법을 도법으로 하면 Ag₂CrO₄의 침전이 먼저 생기기 때문에 불가하다."
     ],
     answer: 1,
-    exp: "정답: ②\n• 풀이: NaCl(Cl⁻)을 Volhard 역적정할 때 생성된 AgCl이 NH₄SCN과 치환 반응(AgCl + SCN⁻ → AgSCN + Cl⁻)을 일으키는 오차를 막기 위해 nitrobenzene을 넣어 AgCl 표면을 코팅(피복)합니다(Caldwell 개량법)."
+    exp: "정답: ②\n• 풀이: NaCl(Cl⁻)을 Volhard 역적정할 때 생성된 AgCl이 NH₄SCN과 치환 반응(AgCl + SCN⁻ → AgSCN + Cl⁻)을 일으키는 오차를 막기 위해 nitrobenzene을 넣어 AgCl 표면을 코팅(피복)합니다(Caldwell 개량법).\n• 오답 분석:\n  - ①(X): FeNH₄(SO₄)₂는 SCN⁻와 붉게 변하는 Volhard법 지시약이므로 AgNO₃ 직접 적정 지시약이 아니며, 게다가 Fe³⁺는 I⁻를 I₂로 산화시켜 방해합니다.\n  - ③(X): HgNH₂Cl(Hg²⁺)은 양이온이므로 0.1 M AgNO₃가 아니라 0.1 M NH₄SCN 표준액으로 직접 적정합니다.\n  - ④(X): Volhard법의 종말점 변색 성분은 Ag₂SO₄가 아니라 [Fe(SCN)]²⁺ (혈적색 착이온)입니다.\n  - ⑤(X): Ag₂CrO₄ 침전이 먼저 생겨 도법이 불가한 것은 Fajans법이 아니라 Mohr법입니다."
   },
   {
     source: "보라돌이 10-27",
@@ -8532,17 +8532,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-2054";
+    const APP_VERSION = "2026.12.02-2110";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-2054" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-2110" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-2054" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-2110" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
