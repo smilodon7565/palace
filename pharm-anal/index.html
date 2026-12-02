@@ -369,6 +369,21 @@
       padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .update-btn:hover { opacity: 0.9; }
+    .migrate-banner {
+      display: none; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #f0fdf4; border: 1px solid #86efac; color: #166534;
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
+    }
+    .migrate-actions { display: flex; gap: 6px; align-items: center; }
+    .migrate-btn {
+      background: var(--success); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .migrate-btn:hover { opacity: 0.9; }
+    .migrate-close {
+      background: transparent; color: #166534; border: 1px solid #86efac; border-radius: 8px;
+      padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
     .version-tag {
       font-size: 11px; color: var(--muted); text-align: center; margin-top: 2px;
     }
@@ -414,6 +429,13 @@
     <div id="update-banner" class="update-banner">
       <span>✨ 새 버전이 업데이트되었습니다! (기존 학습 기록은 그대로 유지됩니다)</span>
       <button class="update-btn" onclick="applyAppUpdate()">지금 업데이트</button>
+    </div>
+    <div id="migrate-banner" class="migrate-banner">
+      <span>📂 기존 HTML 파일에서 풀던 기록이 있나요? (기존 파일에서 <b>📤 내보내기</b> → 여기서 불러오기)</span>
+      <div class="migrate-actions">
+        <button class="migrate-btn" onclick="triggerImportStudyData()">📥 기존 기록 불러오기</button>
+        <button class="migrate-close" onclick="dismissMigrateBanner()">닫기</button>
+      </div>
     </div>
     <div class="breadcrumb" id="breadcrumb">🗺️ 전체 지도</div>
 
@@ -6411,6 +6433,34 @@ window.BORA_CH12 = [
       }
     }
 
+    function hasAnyStudyData(target = state) {
+      return (
+        Object.keys(target.completed || {}).length > 0 ||
+        Object.keys(target.solvedExam || {}).length > 0 ||
+        Object.keys(target.qSrs || {}).length > 0 ||
+        (target.logs || []).length > 0
+      );
+    }
+
+    function mergeStudyStates(base, incoming) {
+      const mergedLogsMap = new Map();
+      for (const item of [...(base.logs || []), ...(incoming.logs || [])]) {
+        if (!item || typeof item !== "object") continue;
+        const key = `${item.ts || ""}|${item.qid || ""}|${item.selected ?? ""}`;
+        if (!mergedLogsMap.has(key)) mergedLogsMap.set(key, item);
+      }
+      const mergedLogs = Array.from(mergedLogsMap.values()).sort((a, b) =>
+        String(a.ts || "").localeCompare(String(b.ts || ""))
+      );
+      return {
+        completed: { ...(base.completed || {}), ...(incoming.completed || {}) },
+        srs: { ...(base.srs || {}), ...(incoming.srs || {}) },
+        solvedExam: { ...(base.solvedExam || {}), ...(incoming.solvedExam || {}) },
+        qSrs: { ...(base.qSrs || {}), ...(incoming.qSrs || {}) },
+        logs: mergedLogs
+      };
+    }
+
     function importStudyData(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -6422,14 +6472,25 @@ window.BORA_CH12 = [
           if (!imported || typeof imported !== "object") {
             throw new Error("올바른 학습 데이터 JSON 형식이 아닙니다.");
           }
-          state = {
+          const incomingState = {
             completed: imported.completed || {},
             srs: imported.srs || {},
             solvedExam: imported.solvedExam || {},
             qSrs: imported.qSrs || {},
             logs: Array.isArray(imported.logs) ? imported.logs : []
           };
+          if (hasAnyStudyData(state)) {
+            const shouldMerge = confirm(
+              "현재 브라우저에 이미 학습 기록이 있습니다.\n" +
+              "[확인] 기존 기록 + 파일 기록 합치기\n" +
+              "[취소] 불러온 파일 기록으로 완전히 덮어쓰기"
+            );
+            state = shouldMerge ? mergeStudyStates(state, incomingState) : incomingState;
+          } else {
+            state = incomingState;
+          }
           saveState(true);
+          dismissMigrateBanner();
           renderMain();
           alert(`✅ 학습 데이터를 불러왔습니다!\n- 완료 단원: ${Object.keys(state.completed).length}개\n- 푼 실전 문항: ${Object.keys(state.solvedExam).length}개\n- 누적 풀이 로그: ${state.logs.length}건`);
         } catch (err) {
@@ -6439,17 +6500,34 @@ window.BORA_CH12 = [
       reader.readAsText(file, "utf-8");
     }
 
-    const APP_VERSION = "2026.12.02-0959";
+    function initMigrateBanner() {
+      const banner = document.getElementById("migrate-banner");
+      if (!banner) return;
+      if (window.location.protocol === "file:") return;
+      if (hasAnyStudyData(state) || localStorage.getItem("pharm_anal_migrate_dismissed") === "1") {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "flex";
+    }
+
+    function dismissMigrateBanner() {
+      localStorage.setItem("pharm_anal_migrate_dismissed", "1");
+      const banner = document.getElementById("migrate-banner");
+      if (banner) banner.style.display = "none";
+    }
+
+    const APP_VERSION = "2026.12.02-1004";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-0959" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-1004" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-0959" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-1004" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
@@ -6487,6 +6565,7 @@ window.BORA_CH12 = [
       syncStudyData();
     }
     initVersionLabel();
+    initMigrateBanner();
     checkAppUpdate();
     renderMain();
   </script>
