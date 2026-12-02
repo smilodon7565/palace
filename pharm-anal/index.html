@@ -3419,7 +3419,7 @@ window.BORA_CH11 = [
       "1 / (K_MgY)²"
     ],
     answer: 0,
-    exp: "정답: ① √(0.05 / K_MgY)\n• 풀이: 0.1 M 100 mL + 0.1 M 100 mL = 총 200 mL이므로 당량점에서 [MgY²⁻] = 0.05 M. [Mg²⁺] = [Y⁴⁻] = x라 하면 K_MgY = 0.05 / x² → x = √(0.05 / K_MgY)."
+    exp: "정답: ① √(0.05 / K_MgY)\n• 차근차근 풀이 과정:\n1) 왜 0.1 M이 0.05 M이 되나요? (부피 2배 희석!)\n   - 처음에 0.1 M MgCl₂ 100 mL가 있고, 1:1로 반응하는 0.1 M EDTA도 똑같이 100 mL를 넣어야 당량점이 됩니다.\n   - 따라서 전체 부피가 100 + 100 = 200 mL(2배)로 늘어나, 생성된 착이온 [MgY²⁻]의 농도는 절반인 0.1 ÷ 2 = 0.05 M이 됩니다!\n2) 왜 pH 12 조건이 있나요?\n   - 강염기(pH 12)에서는 EDTA의 수소가 모두 떨어져 전부 Y⁴⁻ 형태로 존재(α₄ ≈ 1)하므로 순수 생성상수 K_MgY를 그대로 쓸 수 있습니다.\n3) 생성상수 식 세우기:\n   - Mg²⁺ + Y⁴⁻ ⇌ MgY²⁻ 이므로 K_MgY = [MgY²⁻] / ([Mg²⁺][Y⁴⁻])\n4) 당량점에서 [Mg²⁺] = [Y⁴⁻] = x 대입:\n   - 당량점에서는 대부분 MgY²⁻(0.05 M)로 변해 있고, 아주 조금 해리된 [Mg²⁺]와 [Y⁴⁻]의 농도가 서로 같으므로 둘 다 x로 둡니다.\n   - K_MgY = 0.05 / (x · x) = 0.05 / x²\n   - 따라서 x² = 0.05 / K_MgY → [Mg²⁺] = √(0.05 / K_MgY)\n• 오답 함정: ② √(0.1 / K_MgY)는 EDTA 100 mL가 더해져 부피가 2배(200 mL)로 늘어난 것을 빼먹은 가장 흔한 실수입니다!"
   },
   {
     source: "보라돌이 11-16",
@@ -8618,17 +8618,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.03-0450";
+    const APP_VERSION = "2026.12.03-0509";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.03-0450" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.03-0509" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.03-0450" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.03-0509" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
