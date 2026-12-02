@@ -1949,7 +1949,7 @@ window.BORA_CH10 = [
       "HCl 시료를 MO를 지시약으로 하여 0.1 M-NaOH로 적정"
     ],
     answer: 2,
-    exp: "정답: ③\n• 풀이: 도법(역방향 적정)이란 뷰렛과 플라스크를 서로 바꾸는 것입니다. Mohr법에서 Ag⁺ 시료에 K₂CrO₄를 먼저 넣으면 처음부터 Ag₂CrO₄ 침전이 왕창 생겨 NaCl을 넣어도 잘 안 풀리므로 도법이 불가합니다! (지문이 'KCl 시료를...'로 되어 있으나 핵심은 Mohr법은 도법이 안 된다는 점입니다.)"
+    exp: "정답: ③ (KCl 시료를 K₂CrO₄로 AgNO₃ 적정 = Mohr법)\n• 핵심 뜻: '도법(倒法)'이란 비커(시료)와 뷰렛(표준액)을 거꾸로 뒤집어 적정하는 방법입니다. 보기 1~5번에는 원래(정방향) 적정법이 적혀 있고, 문제는 '이 적정법들을 거꾸로(도법) 바꿨을 때 불가능한 것은?'을 묻는 것입니다!\n• 왜 ③번 Mohr법만 도법이 안 되나요?\n  → 거꾸로 하면 'Ag⁺ 시료가 든 비커에 K₂CrO₄ 지시약을 먼저 넣고 NaCl로 적정'하게 되는데, 처음부터 Ag⁺와 CrO₄²⁻가 만나 붉은 Ag₂CrO₄ 침전이 왕창 생겨버려 NaCl을 넣어도 잘 안 녹고 종말점을 잡을 수 없기 때문입니다.\n• 나머지 보기(뒤집어도 가능): ① Ag⁺↔NaCl(가능), ② NaOH↔HCl(가능), ④ H₂C₂O₄↔KMnO₄(보라색이 사라지는 순간으로 가능), ⑤ HCl↔NaOH(가능)."
   },
   {
     source: "보라돌이 10-21",
@@ -5459,7 +5459,8 @@ window.BORA_CH12 = [
                 3) <strong>Fajans법 흡착지시약:</strong> Cl⁻는 중성에서 <strong>Fluorescein</strong>, Br⁻/I⁻/SCN⁻는 초산 산성에서 <strong>Eosin</strong> 사용. 침전이 뭉치지 않게 덱스트린(보호콜로이드)을 넣기도 합니다.<br>
                 4) <strong>Liebig / Dénigès법 계산 함정:</strong> <code>Ag⁺ + 2CN⁻ → [Ag(CN)₂]⁻</code> (<strong>1 : 2 반응!</strong>)이므로 <strong>0.1 M AgNO₃ 1 mL = KCN(65.11) 13.022 mg</strong> (분자량의 1/10이 아니라 <strong>2/10</strong>!).<br>
                 5) <strong>Volhard법 반응비 구분 (1:1 vs 1:2):</strong> Ag⁺·할로겐(Cl⁻·Br⁻·I⁻) 적정 시엔 <strong>1 : 1</strong>(<code>Ag⁺ + SCN⁻</code>)이지만, <strong>수은(Hg²⁺, 백강홍 HgNH₂Cl)</strong> 적정 시엔 Hg²⁺가 2가라서 <strong>1 : 2</strong>(<code>Hg²⁺ + 2SCN⁻ → Hg(SCN)₂</code>)로 반응합니다! (그래서 <code>0.1 M NH₄SCN 1 mL = HgNH₂Cl 12.605 mg</code>)<br>
-                6) <strong>일차표준물질:</strong> AgNO₃ 표준액 표정에는 순수 <strong>NaCl</strong>(또는 KCl)을 씁니다.
+                6) <strong>도법(역방향 적정) 불가 — Mohr법:</strong> '도법'이란 비커(시료)와 뷰렛(표준액)을 거꾸로 바꿔 적정하는 것입니다. Mohr법을 뒤집어 Ag⁺ 시료에 K₂CrO₄를 먼저 넣으면 처음부터 붉은 Ag₂CrO₄ 침전이 왕창 생겨 종말점을 못 잡으므로 <strong>Mohr법은 도법이 불가</strong>합니다.<br>
+                7) <strong>일차표준물질:</strong> AgNO₃ 표준액 표정에는 순수 <strong>NaCl</strong>(또는 KCl)을 씁니다.
               </div>
             `,
             basicQuiz: [
@@ -6867,7 +6868,7 @@ window.BORA_CH12 = [
               <td><strong>Mohr법</strong></td>
               <td><code>AgNO₃</code></td>
               <td>K₂CrO₄<br><span class="chip chip-red">적갈색 Ag₂CrO₄</span></td>
-              <td>Cl⁻, Br⁻ (<span class="chip chip-red">I⁻·SCN⁻ 불가</span>)<br><strong>pH 6.5~10.5</strong> (중성~약알칼리)</td>
+              <td>Cl⁻, Br⁻ (<span class="chip chip-red">I⁻·SCN⁻ 불가</span>, <span class="chip chip-red">도법 불가</span>)<br><strong>pH 6.5~10.5</strong> (중성~약알칼리)</td>
             </tr>
             <tr>
               <td><strong>Volhard법</strong></td>
@@ -8531,17 +8532,17 @@ window.BORA_CH12 = [
       if (banner) banner.style.display = "none";
     }
 
-    const APP_VERSION = "2026.12.02-1840";
+    const APP_VERSION = "2026.12.02-2054";
     let latestRemoteVersion = null;
 
     function initVersionLabel() {
       const el = document.getElementById("app-version-label");
       if (!el) return;
-      el.textContent = APP_VERSION === "2026.12.02-1840" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
+      el.textContent = APP_VERSION === "2026.12.02-2054" ? "편집본 (로컬)" : `버전 ${APP_VERSION}`;
     }
 
     async function checkAppUpdate() {
-      if (APP_VERSION === "2026.12.02-1840" || window.location.protocol === "file:") return;
+      if (APP_VERSION === "2026.12.02-2054" || window.location.protocol === "file:") return;
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
