@@ -200,7 +200,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1729</small>
+      <small id="ver-label">v2026.12.03-1730</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -250,7 +250,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1729";
+    const APP_VERSION = "2026.12.03-1730";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = ""; // 보스가 Apps Script URL 확정 시 여기에 넣으면 전원 자동 연동
@@ -645,17 +645,24 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
         </div>
 
         <div class="mnemonic-box">
-          <div style="font-weight:700; margin-bottom:4px;">💡 말만들기 (이름 암기)</div>
-          ${h.mnemonic ? `<div class="mnemonic-item"><span><b>[기본]</b> ${escapeHtml(h.mnemonic)}</span></div>` : ""}
+          <div style="font-weight:700; margin-bottom:4px;">💡 말만들기 (문장 + 어디에 해당하는지 해설)</div>
+          ${h.mnemonic ? `<div class="mnemonic-item" style="flex-direction:column; align-items:flex-start;">
+            <div><b>[기본]</b> ${escapeHtml(h.mnemonic)}</div>
+            ${(h.mnemonicParts && h.mnemonicParts.length) ? `<div class="map-chips">${h.mnemonicParts.map(mp => `<span class="map-chip"><b>${escapeHtml(mp.token)}</b> → ${escapeHtml(mp.meaning)}</span>`).join("")}</div>` : ""}
+          </div>` : ""}
           ${allShared.map(m => `
-            <div class="mnemonic-item">
-              <span><b>[${escapeHtml(m.author)}]</b> ${escapeHtml(m.text)}</span>
-              <button class="btn btn-sm" onclick="likeMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')">👍 ${m.likes || 0}</button>
+            <div class="mnemonic-item" style="flex-direction:column; align-items:flex-start;">
+              <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
+                <span><b>[${escapeHtml(m.author)}]</b> ${escapeHtml(m.text)}</span>
+                <button class="btn btn-sm" onclick="likeMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')">👍 ${m.likes || 0}</button>
+              </div>
+              ${m.mapping ? `<div class="map-chips"><span class="map-chip">해설: ${escapeHtml(m.mapping)}</span></div>` : ""}
             </div>
           `).join("")}
           <div class="mnemonic-form">
-            <input id="mn_${escapeHtml(h.id)}" placeholder="나만의 말만들기 추가 (저장 시 친구들과 공유)..." onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}')" />
-            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeJs(h.id)}')">+ 올리기</button>
+            <input id="mn_${escapeHtml(h.id)}" placeholder="연상 문장 입력..." onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')" />
+            <input id="mnmap_${escapeHtml(h.id)}" placeholder="해설 매핑 (선택, 예: 소파→Sophora, 꽃→Flos)" style="max-width:260px;" onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')" />
+            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')">+ 올리기</button>
           </div>
         </div>
 
