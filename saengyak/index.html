@@ -206,7 +206,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1804</small>
+      <small id="ver-label">v2026.12.03-1805</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -256,7 +256,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1804";
+    const APP_VERSION = "2026.12.03-1805";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -752,12 +752,6 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
       return `<div class="card">
         <div class="herb-header">
-          <div class="char-box">
-            ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHtml(h.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ""}
-            <div style="display:${imgUrl ? 'none' : 'flex'}; flex-direction:column; align-items:center; padding:6px;">
-              <span style="font-size:22px;">🌿</span>
-              <span>${escapeHtml(h.name)}</span>
-            </div>
           </div>
           <div class="herb-meta" style="flex:1; min-width:220px;">
             <h2>
