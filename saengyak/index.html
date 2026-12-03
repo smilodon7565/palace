@@ -206,7 +206,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1803</small>
+      <small id="ver-label">v2026.12.03-1804</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -256,7 +256,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1803";
+    const APP_VERSION = "2026.12.03-1804";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -695,7 +695,14 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
       const groupMap = {};
       const singles = [];
 
+      const expanded = [];
       items.forEach(raw => {
+        String(raw || "").split(/\s+\/\s+|,\s*(?=[A-Za-z0-9가-힣\-]{2,20}\s*[:：])/).forEach(part => {
+          const t = part.trim();
+          if (t) expanded.push(t);
+        });
+      });
+      expanded.forEach(raw => {
         const txt = String(raw || "").trim();
         if (!txt) return;
         // Match "key: desc" or "key은/는 desc" (key up to 28 chars, Latin/Korean)
