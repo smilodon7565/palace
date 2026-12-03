@@ -200,7 +200,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1747</small>
+      <small id="ver-label">v2026.12.03-1748</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -250,7 +250,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1747";
+    const APP_VERSION = "2026.12.03-1748";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -602,22 +602,6 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
     function renderSidebar() {
       const sb = document.getElementById("sidebar");
       if (currentMode === "unit") {
-        if (focusedHerbId) {
-          const found = getAllHerbs().find(({ h }) => h.id === focusedHerbId);
-          if (found) {
-            const { u, h } = found;
-            const qs = filterQuestions(h.questions.map(q => ({ q, h, u })), "unit");
-            main.innerHTML = `<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div>
-                <h2 style="margin:0; font-size:18px;">🎯 ${escapeHtml(h.name)} 집중 기출 (${qs.length}/${h.questions.length}문항)</h2>
-                <div style="font-size:12px; color:var(--muted);">${escapeHtml(h.latin)} · ${escapeHtml(h.family)}</div>
-              </div>
-              <button class="btn" onclick="focusedHerbId=''; renderMain();">← 단원 보기로 돌아가기</button>
-            </div>` + renderFilterBar() + (qs.length ? qs.map(({ q }) => renderQuestionCard(q, "unit")).join("") : `<div class="card">해당 필터에 맞는 문항이 없습니다.</div>`);
-            return;
-          }
-          focusedHerbId = "";
-        }
         let html = `<input class="search-box" placeholder="생약명·라틴명·성분 검색..." value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderMain();" />`;
         html += `<div class="side-title">단원 목록 (${DATA.units.length})</div>`;
         DATA.units.forEach((u, ui) => {
@@ -864,6 +848,22 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
       const main = document.getElementById("main");
 
       if (currentMode === "unit") {
+        if (focusedHerbId) {
+          const found = getAllHerbs().find(({ h }) => h.id === focusedHerbId);
+          if (found) {
+            const { u, h } = found;
+            const qs = filterQuestions(h.questions.map(q => ({ q, h, u })), "unit");
+            main.innerHTML = `<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 style="margin:0; font-size:18px;">🎯 ${escapeHtml(h.name)} 집중 기출 (${qs.length}/${h.questions.length}문항)</h2>
+                <div style="font-size:12px; color:var(--muted);">${escapeHtml(h.latin)} · ${escapeHtml(h.family)}</div>
+              </div>
+              <button class="btn" onclick="focusedHerbId=''; renderMain();">← 단원 보기로 돌아가기</button>
+            </div>` + renderFilterBar() + (qs.length ? qs.map(({ q }) => renderQuestionCard(q, "unit")).join("") : `<div class="card">해당 필터에 맞는 문항이 없습니다.</div>`);
+            return;
+          }
+          focusedHerbId = "";
+        }
         if (searchQuery.trim()) {
           const q = searchQuery.trim().toLowerCase();
           const matches = getAllHerbs().filter(({ h }) =>
