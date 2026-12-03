@@ -200,7 +200,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1742</small>
+      <small id="ver-label">v2026.12.03-1747</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -250,7 +250,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1742";
+    const APP_VERSION = "2026.12.03-1747";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -274,6 +274,8 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
     let qFilter = "all"; // all | unstudied | wrong | due
     let reviewScope = "unit"; // unit | year
     let searchQuery = "";
+    let focusedHerbId = ""; // "" = normal unit list, else show only that herb's questions
+    let expandedHerbs = {}; // { [herbId]: true }
 
     function defaultState() {
       return {
@@ -412,6 +414,30 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
       } catch (e) {
         console.warn("Mnemonic fetch failed", e);
       }
+    }
+
+    function autoMnemonicChips(text, herbObj, manualMapping) {
+      const chips = [];
+      // 1) Auto-extract "단어(힌트)" patterns
+      const re = /([가-힣A-Za-z0-9'‘’]+)\(([^)]+)\)/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const kr = m[1], hint = m[2].trim();
+        let meaning = hint;
+        if (herbObj) {
+          const lat = herbObj.latin || "";
+          const sci = herbObj.scientific || "";
+          const fam = herbObj.family || "";
+          if (lat.toLowerCase().includes(hint.toLowerCase())) meaning = "라틴명 (" + lat + ")";
+          else if (sci.toLowerCase().includes(hint.toLowerCase())) meaning = "학명 (" + sci + ")";
+          else if (fam.toLowerCase().includes(hint.toLowerCase())) meaning = "과명 (" + fam + ")";
+        }
+        chips.push({ token: kr + "(" + hint + ")", meaning });
+      }
+      if (manualMapping) {
+        chips.push({ token: "메모", meaning: manualMapping });
+      }
+      return chips;
     }
 
     async function addMnemonic(herbName, inputId, mapInputId, nickInputId) {
@@ -576,6 +602,22 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
     function renderSidebar() {
       const sb = document.getElementById("sidebar");
       if (currentMode === "unit") {
+        if (focusedHerbId) {
+          const found = getAllHerbs().find(({ h }) => h.id === focusedHerbId);
+          if (found) {
+            const { u, h } = found;
+            const qs = filterQuestions(h.questions.map(q => ({ q, h, u })), "unit");
+            main.innerHTML = `<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 style="margin:0; font-size:18px;">🎯 ${escapeHtml(h.name)} 집중 기출 (${qs.length}/${h.questions.length}문항)</h2>
+                <div style="font-size:12px; color:var(--muted);">${escapeHtml(h.latin)} · ${escapeHtml(h.family)}</div>
+              </div>
+              <button class="btn" onclick="focusedHerbId=''; renderMain();">← 단원 보기로 돌아가기</button>
+            </div>` + renderFilterBar() + (qs.length ? qs.map(({ q }) => renderQuestionCard(q, "unit")).join("") : `<div class="card">해당 필터에 맞는 문항이 없습니다.</div>`);
+            return;
+          }
+          focusedHerbId = "";
+        }
         let html = `<input class="search-box" placeholder="생약명·라틴명·성분 검색..." value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderMain();" />`;
         html += `<div class="side-title">단원 목록 (${DATA.units.length})</div>`;
         DATA.units.forEach((u, ui) => {
@@ -709,7 +751,9 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
             <div><b>[기본]</b> ${escapeHtml(h.mnemonic)}</div>
             ${(h.mnemonicParts && h.mnemonicParts.length) ? `<div class="map-chips">${h.mnemonicParts.map(mp => `<span class="map-chip"><b>${escapeHtml(mp.token)}</b> → ${escapeHtml(mp.meaning)}</span>`).join("")}</div>` : ""}
           </div>` : ""}
-          ${allShared.map(m => `
+          ${allShared.map(m => {
+            const chips = autoMnemonicChips(m.text, h, m.mapping);
+            return `
             <div class="mnemonic-item" style="flex-direction:column; align-items:flex-start;">
               <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span><span class="badge badge-blue" style="margin-right:5px;">👤 ${escapeHtml(m.author || "익명")}</span>${escapeHtml(m.text)}</span>
@@ -719,21 +763,25 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
                   <button class="btn btn-sm" onclick="deleteMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')" title="삭제">🗑️</button>
                 </span>
               </div>
-              ${m.mapping ? `<div class="map-chips"><span class="map-chip">해설: ${escapeHtml(m.mapping)}</span></div>` : ""}
-            </div>
-          `).join("")}
+              ${chips.length ? `<div class="map-chips">${chips.map(c => `<span class="map-chip"><b>${escapeHtml(c.token)}</b> → ${escapeHtml(c.meaning)}</span>`).join("")}</div>` : ""}
+            </div>`;
+          }).join("")}
           <div class="mnemonic-form">
-            <input id="mnnick_${escapeHtml(h.id)}" value="${escapeHtml(cfg.nick)}" placeholder="작성자 이름" style="max-width:110px;" />
-            <input id="mn_${escapeHtml(h.id)}" placeholder="연상 문장 입력..." onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')" />
-            <input id="mnmap_${escapeHtml(h.id)}" placeholder="해설 매핑 (선택, 예: 소파→Sophora)" style="max-width:220px;" onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')" />
-            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')">+ 올리기</button>
+            <input id="mnnick_${escapeHtml(h.id)}" value="${escapeHtml(cfg.nick)}" placeholder="내 이름" style="max-width:95px;" />
+            <input id="mn_${escapeHtml(h.id)}" placeholder="연상 문장 입력 (예: 소파(Sophora)에 떨어진 꽃 → 괄호 쓰면 자동 해설!)" onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', '', 'mnnick_${escapeHtml(h.id)}')" />
+            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', '', 'mnnick_${escapeHtml(h.id)}')">+ 올리기</button>
           </div>
         </div>
 
-        <div style="margin-top:12px;">
-          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">📝 관련 기출 (${qs.length}/${h.questions.length})</div>
-          ${qs.length ? qs.map(({ q }) => renderQuestionCard(q, scope)).join("") : `<div style="font-size:12px; color:var(--muted);">해당 필터에 맞는 문항이 없습니다.</div>`}
+        <div style="margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" onclick="expandedHerbs['${escapeJs(h.id)}']=!expandedHerbs['${escapeJs(h.id)}']; renderMain();">
+            📝 관련 기출 ${qs.length}문항 ${expandedHerbs[h.id] ? "접기 ▲" : "펼치기 ▼"}
+          </button>
+          ${qs.length ? `<button class="btn btn-primary" onclick="focusedHerbId='${escapeJs(h.id)}'; renderMain();">🎯 이 생약만 집중 풀기 →</button>` : ""}
         </div>
+        ${expandedHerbs[h.id] ? `<div style="margin-top:10px;">
+          ${qs.length ? qs.map(({ q }) => renderQuestionCard(q, scope)).join("") : `<div style="font-size:12px; color:var(--muted);">해당 필터에 맞는 문항이 없습니다.</div>`}
+        </div>` : ""}
       </div>`;
     }
 
