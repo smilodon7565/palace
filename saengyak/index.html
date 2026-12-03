@@ -200,7 +200,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1738</small>
+      <small id="ver-label">v2026.12.03-1742</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -250,7 +250,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1738";
+    const APP_VERSION = "2026.12.03-1742";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -414,16 +414,26 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
       }
     }
 
-    async function addMnemonic(herbName, inputId, mapInputId) {
+    async function addMnemonic(herbName, inputId, mapInputId, nickInputId) {
       const inp = document.getElementById(inputId);
       const mapInp = mapInputId ? document.getElementById(mapInputId) : null;
+      const nickInp = nickInputId ? document.getElementById(nickInputId) : null;
       if (!inp) return;
       const text = inp.value.trim();
       const mapping = mapInp ? mapInp.value.trim() : "";
       if (!text) return;
-      const author = cfg.nick || "친구";
-      const localItem = { id: "loc_" + Date.now(), herb: herbName, author, text, mapping, likes: 0, createdAt: new Date().toISOString() };
 
+      let author = (nickInp ? nickInp.value.trim() : "") || cfg.nick;
+      if (!author) {
+        author = (prompt("작성자 이름(닉네임)을 입력해주세요 (한 번만 입력하면 기억됩니다):", "") || "").trim();
+      }
+      if (!author) author = "익명";
+      if (author !== cfg.nick) {
+        cfg.nick = author;
+        localStorage.setItem(MNEMONIC_CFG_KEY, JSON.stringify(cfg));
+      }
+
+      const localItem = { id: "loc_" + Date.now(), herb: herbName, author, text, mapping, likes: 0, createdAt: new Date().toISOString() };
       if (!state.localMnemonics[herbName]) state.localMnemonics[herbName] = [];
       state.localMnemonics[herbName].push(localItem);
       saveState();
@@ -439,7 +449,6 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
           });
           const j = await res.json();
           if (j && j.ok) {
-            // remove local duplicate and refresh
             state.localMnemonics[herbName] = state.localMnemonics[herbName].filter(x => x.id !== localItem.id);
             saveState();
             fetchSharedMnemonics();
@@ -447,6 +456,56 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
         } catch (e) {
           console.warn("Mnemonic post failed", e);
         }
+      }
+    }
+
+    async function editMnemonic(herbName, id) {
+      const allList = [...(sharedMnemonics[herbName] || []), ...(state.localMnemonics[herbName] || [])];
+      const target = allList.find(x => x.id === id);
+      if (!target) return;
+      const nextText = prompt("말만들기 문장 수정:", target.text);
+      if (nextText === null || !nextText.trim()) return;
+      const nextMap = prompt("해설 매핑 수정 (예: 소파→Sophora, 꽃→Flos):", target.mapping || "");
+      if (nextMap === null) return;
+
+      target.text = nextText.trim();
+      target.mapping = nextMap.trim();
+      saveState();
+      renderMain();
+
+      if (cfg.apiUrl && !String(id).startsWith("loc_")) {
+        try {
+          const res = await fetch(cfg.apiUrl, {
+            method: "POST",
+            body: JSON.stringify({ action: "edit", id, text: target.text, mapping: target.mapping })
+          });
+          const j = await res.json();
+          if (j && j.ok) fetchSharedMnemonics();
+        } catch (e) { console.warn("Mnemonic edit failed", e); }
+      }
+    }
+
+    async function deleteMnemonic(herbName, id) {
+      if (!confirm("이 말만들기를 삭제할까요?")) return;
+      if (state.localMnemonics[herbName]) {
+        state.localMnemonics[herbName] = state.localMnemonics[herbName].filter(x => x.id !== id);
+      }
+      if (sharedMnemonics[herbName]) {
+        sharedMnemonics[herbName] = sharedMnemonics[herbName].filter(x => x.id !== id);
+        localStorage.setItem("saengyak_shared_mnemonics_cache", JSON.stringify(sharedMnemonics));
+      }
+      saveState();
+      renderMain();
+
+      if (cfg.apiUrl && !String(id).startsWith("loc_")) {
+        try {
+          const res = await fetch(cfg.apiUrl, {
+            method: "POST",
+            body: JSON.stringify({ action: "delete", id })
+          });
+          const j = await res.json();
+          if (j && j.ok) fetchSharedMnemonics();
+        } catch (e) { console.warn("Mnemonic delete failed", e); }
       }
     }
 
@@ -652,17 +711,22 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
           </div>` : ""}
           ${allShared.map(m => `
             <div class="mnemonic-item" style="flex-direction:column; align-items:flex-start;">
-              <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
-                <span><b>[${escapeHtml(m.author)}]</b> ${escapeHtml(m.text)}</span>
-                <button class="btn btn-sm" onclick="likeMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')">👍 ${m.likes || 0}</button>
+              <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span><span class="badge badge-blue" style="margin-right:5px;">👤 ${escapeHtml(m.author || "익명")}</span>${escapeHtml(m.text)}</span>
+                <span style="display:inline-flex; gap:4px; align-items:center;">
+                  <button class="btn btn-sm" onclick="likeMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')">👍 ${m.likes || 0}</button>
+                  <button class="btn btn-sm" onclick="editMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')" title="수정">✏️</button>
+                  <button class="btn btn-sm" onclick="deleteMnemonic('${escapeJs(h.name)}', '${escapeJs(m.id)}')" title="삭제">🗑️</button>
+                </span>
               </div>
               ${m.mapping ? `<div class="map-chips"><span class="map-chip">해설: ${escapeHtml(m.mapping)}</span></div>` : ""}
             </div>
           `).join("")}
           <div class="mnemonic-form">
-            <input id="mn_${escapeHtml(h.id)}" placeholder="연상 문장 입력..." onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')" />
-            <input id="mnmap_${escapeHtml(h.id)}" placeholder="해설 매핑 (선택, 예: 소파→Sophora, 꽃→Flos)" style="max-width:260px;" onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')" />
-            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}')">+ 올리기</button>
+            <input id="mnnick_${escapeHtml(h.id)}" value="${escapeHtml(cfg.nick)}" placeholder="작성자 이름" style="max-width:110px;" />
+            <input id="mn_${escapeHtml(h.id)}" placeholder="연상 문장 입력..." onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')" />
+            <input id="mnmap_${escapeHtml(h.id)}" placeholder="해설 매핑 (선택, 예: 소파→Sophora)" style="max-width:220px;" onkeydown="if(event.key==='Enter') addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')" />
+            <button class="btn btn-primary btn-sm" onclick="addMnemonic('${escapeJs(h.name)}', 'mn_${escapeHtml(h.id)}', 'mnmap_${escapeHtml(h.id)}', 'mnnick_${escapeHtml(h.id)}')">+ 올리기</button>
           </div>
         </div>
 
