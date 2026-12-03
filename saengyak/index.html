@@ -223,6 +223,7 @@
     .legend { font-size:11px; color:var(--muted); margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .term { border-bottom:1.5px dotted #64748b; cursor:help; }
     #tipbox { position:fixed; z-index:999; max-width:260px; background:#0f172a; color:#fff; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:500; line-height:1.5; display:none; pointer-events:none; }
+    .xs { color:#d97706 !important; font-size:.85em; margin-right:2px; letter-spacing:-1px; white-space:nowrap; }
   </style>
 </head>
 <body>
@@ -234,7 +235,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-2017</small>
+      <small id="ver-label">v2026.12.03-2022</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -606,7 +607,12 @@ window.SAENGYAK_DATA = {
                 "④ 심장·혈관·피",
                 "혈압강하"
               ]
-            ]
+            ],
+            "star": {
+              "g": 1,
+              "u0": 1,
+              "p": 1
+            }
           }
         },
         {
@@ -1199,7 +1205,12 @@ window.SAENGYAK_DATA = {
                 "④ 심장·혈관·피",
                 "모세혈관 강화 · 지혈"
               ]
-            ]
+            ],
+            "star": {
+              "e모세혈관 강화": 2,
+              "e지혈": 2,
+              "g": 1
+            }
           }
         },
         {
@@ -1571,7 +1582,14 @@ window.SAENGYAK_DATA = {
                 "② 열·통증·염증",
                 "해열 · 항염"
               ]
-            ]
+            ],
+            "star": {
+              "u2": 1,
+              "c0,1": 1,
+              "e항염": 1,
+              "e항바이러스": 1,
+              "u0": 1
+            }
           }
         },
         {
@@ -1676,7 +1694,10 @@ window.SAENGYAK_DATA = {
               "leaf"
             ],
             "comp": [],
-            "eff": []
+            "eff": [],
+            "star": {
+              "l": 1
+            }
           }
         },
         {
@@ -2164,7 +2185,13 @@ window.SAENGYAK_DATA = {
                 "⑧ 비뇨·생식",
                 "통경"
               ]
-            ]
+            ],
+            "star": {
+              "e진통": 2,
+              "e통경": 2,
+              "c0,3": 1,
+              "p": 1
+            }
           }
         },
         {
@@ -2359,7 +2386,10 @@ window.SAENGYAK_DATA = {
                 "⑥ 호흡기",
                 "진해 · 거담"
               ]
-            ]
+            ],
+            "star": {
+              "g": 2
+            }
           }
         },
         {
@@ -2852,7 +2882,11 @@ window.SAENGYAK_DATA = {
                 "① 병원체·암",
                 "구충 (회충·요충)"
               ]
-            ]
+            ],
+            "star": {
+              "c0,2": 2,
+              "g": 2
+            }
           }
         },
         {
@@ -3070,7 +3104,10 @@ window.SAENGYAK_DATA = {
                 "③ 뇌·신경",
                 "진정"
               ]
-            ]
+            ],
+            "star": {
+              "u0": 1
+            }
           }
         },
         {
@@ -3217,7 +3254,8 @@ window.SAENGYAK_DATA = {
                 null
               ]
             ],
-            "eff": []
+            "eff": [],
+            "star": {}
           }
         },
         {
@@ -3606,7 +3644,13 @@ window.SAENGYAK_DATA = {
                 "⑤ 위·장·간담",
                 "건위"
               ]
-            ]
+            ],
+            "star": {
+              "c0,3": 2,
+              "c0,2": 2,
+              "e국소마취": 1,
+              "u1": 1
+            }
           }
         },
         {
@@ -4080,7 +4124,12 @@ window.SAENGYAK_DATA = {
                 "① 병원체·암",
                 "살충 (곤충 접촉독)"
               ]
-            ]
+            ],
+            "star": {
+              "c0,1": 2,
+              "c1,1": 2,
+              "g": 2
+            }
           }
         },
         {
@@ -4315,7 +4364,11 @@ window.SAENGYAK_DATA = {
                 "⑤ 위·장·간담",
                 "항궤양"
               ]
-            ]
+            ],
+            "star": {
+              "c1,2": 1,
+              "g": 1
+            }
           }
         },
         {
@@ -4770,7 +4823,10 @@ window.SAENGYAK_DATA = {
                 "⑧ 비뇨·생식",
                 "이뇨"
               ]
-            ]
+            ],
+            "star": {
+              "u0": 1
+            }
           }
         },
         {
@@ -5176,7 +5232,12 @@ window.SAENGYAK_DATA = {
                 "④ 심장·혈관·피",
                 "지혈"
               ]
-            ]
+            ],
+            "star": {
+              "c0,2": 1,
+              "p": 1,
+              "g": 1
+            }
           }
         },
         {
@@ -5704,7 +5765,16 @@ window.SAENGYAK_DATA = {
                 "⑧ 비뇨·생식",
                 "자궁수축"
               ]
-            ]
+            ],
+            "star": {
+              "c0,2": 2,
+              "e자궁수축": 2,
+              "e항혈전": 2,
+              "c0,3": 1,
+              "c1,3": 1,
+              "c7,3": 1,
+              "g": 2
+            }
           }
         }
       ]
@@ -5981,7 +6051,11 @@ window.SAENGYAK_DATA = {
                 "건위"
               ]
             ],
-            "icon": "🪵"
+            "icon": "🪵",
+            "star": {
+              "c0,1": 1,
+              "u0": 1
+            }
           },
           "card2": {
             "part": "심재",
@@ -6332,7 +6406,11 @@ window.SAENGYAK_DATA = {
                 "항염"
               ]
             ],
-            "icon": "🪵"
+            "icon": "🪵",
+            "star": {
+              "p": 1,
+              "e항암": 1
+            }
           },
           "card2": {
             "part": "날개 모양 코르크가 달린 줄기",
@@ -6468,7 +6546,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🪵"
+            "icon": "🪵",
+            "star": {
+              "u0": 1
+            }
           },
           "card2": {
             "part": "주피를 제거한 줄기",
@@ -7180,7 +7261,10 @@ window.SAENGYAK_DATA = {
                 "혈관확장"
               ]
             ],
-            "icon": "🪵"
+            "icon": "🪵",
+            "star": {
+              "c0,2": 2
+            }
           },
           "card2": {
             "part": "목부·심재",
@@ -7940,7 +8024,11 @@ window.SAENGYAK_DATA = {
                 "항염"
               ]
             ],
-            "icon": "🟤"
+            "icon": "🟤",
+            "star": {
+              "e항미생물": 1,
+              "u0": 1
+            }
           },
           "card2": {
             "part": "고무수지",
@@ -8610,7 +8698,10 @@ window.SAENGYAK_DATA = {
                 "거담"
               ]
             ],
-            "icon": "🟤"
+            "icon": "🟤",
+            "star": {
+              "c0,2": 1
+            }
           },
           "card2": {
             "part": "수지",
@@ -9047,7 +9138,11 @@ window.SAENGYAK_DATA = {
                 "중추흥분"
               ]
             ],
-            "icon": "❄️"
+            "icon": "❄️",
+            "star": {
+              "c0,1": 2,
+              "e중추흥분": 2
+            }
           },
           "card2": {
             "part": "수지 또는 수증기 증류 결정",
@@ -9321,7 +9416,12 @@ window.SAENGYAK_DATA = {
                 "항염 · 진통"
               ]
             ],
-            "icon": "🟤"
+            "icon": "🟤",
+            "star": {
+              "e항염": 2,
+              "e진통": 2,
+              "u2": 2
+            }
           },
           "card2": {
             "part": "고무수지",
@@ -9467,7 +9567,10 @@ window.SAENGYAK_DATA = {
                 "지사 · 항궤양"
               ]
             ],
-            "icon": "🫙"
+            "icon": "🫙",
+            "star": {
+              "g": 1
+            }
           },
           "card2": {
             "part": "잎·어린 가지의 건조 수성엑스",
@@ -9649,7 +9752,12 @@ window.SAENGYAK_DATA = {
                 "상처치유"
               ]
             ],
-            "icon": "🫙"
+            "icon": "🫙",
+            "star": {
+              "c0,1": 1,
+              "c1,1": 1,
+              "u0": 1
+            }
           },
           "card2": {
             "part": "잎 즙액을 건조",
@@ -9987,7 +10095,11 @@ window.SAENGYAK_DATA = {
                 "수렴"
               ]
             ],
-            "icon": "🟠"
+            "icon": "🟠",
+            "star": {
+              "e지사": 2,
+              "e수렴": 2
+            }
           },
           "card2": {
             "part": "벌레집",
@@ -10257,7 +10369,11 @@ window.SAENGYAK_DATA = {
                 "골격근 이완 (신경근 차단)"
               ]
             ],
-            "icon": "🫙"
+            "icon": "🫙",
+            "star": {
+              "c0,2": 2,
+              "u0": 2
+            }
           },
           "card2": {
             "part": "수피·줄기의 엑스",
@@ -10929,7 +11045,11 @@ window.SAENGYAK_DATA = {
                 "진해 (codeine·narcotine)"
               ]
             ],
-            "icon": "💧"
+            "icon": "💧",
+            "star": {
+              "c1,2": 1,
+              "e진경": 1
+            }
           },
           "card2": {
             "part": "미숙과실 과피의 유액",
@@ -11275,7 +11395,11 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "⚪"
+            "icon": "⚪",
+            "star": {
+              "p": 2,
+              "u0": 2
+            }
           },
           "card2": {
             "part": "나무 구멍의 분말(goa powder) 정제",
@@ -11592,7 +11716,10 @@ window.SAENGYAK_DATA = {
                 "건위 · 정장"
               ]
             ],
-            "icon": "🌾"
+            "icon": "🌾",
+            "star": {
+              "u0": 1
+            }
           },
           "card2": {
             "part": "발아시킨 보리 열매",
@@ -11887,7 +12014,10 @@ window.SAENGYAK_DATA = {
                 "면역증강 · 혈당강하 · 세포보호"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "p": 1
+            }
           },
           "card2": {
             "part": "자실체 + 유충",
@@ -12403,7 +12533,14 @@ window.SAENGYAK_DATA = {
                 "자궁수축"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "e자궁수축": 2,
+              "c0,2": 2,
+              "c1,2": 2,
+              "c0,3": 2,
+              "c1,3": 2
+            }
           },
           "card2": {
             "part": "균핵",
@@ -12804,7 +12941,12 @@ window.SAENGYAK_DATA = {
                 "이뇨"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "p": 2,
+              "e진정": 1,
+              "e이뇨": 1
+            }
           },
           "card2": {
             "part": "균핵",
@@ -12976,7 +13118,10 @@ window.SAENGYAK_DATA = {
                 "진정 (복령보다 큼)"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "e진정 (복령보다 큼)": 1
+            }
           },
           "card2": {
             "part": "소나무 뿌리를 품은 균핵",
@@ -13163,7 +13308,10 @@ window.SAENGYAK_DATA = {
                 "면역계 작용 · 콜레스테롤 감소 · 세포보호"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "e항암": 1
+            }
           },
           "card2": {
             "part": "자실체",
@@ -13414,7 +13562,11 @@ window.SAENGYAK_DATA = {
                 "이뇨"
               ]
             ],
-            "icon": "🍄"
+            "icon": "🍄",
+            "star": {
+              "p": 1,
+              "e이뇨": 1
+            }
           },
           "card2": {
             "part": "균핵",
@@ -13718,7 +13870,10 @@ window.SAENGYAK_DATA = {
                 "팽창성 하제"
               ]
             ],
-            "icon": "🌿"
+            "icon": "🌿",
+            "star": {
+              "p": 2
+            }
           },
           "card2": {
             "part": "홍조류 점액을 동결·건조",
@@ -13985,7 +14140,11 @@ window.SAENGYAK_DATA = {
                 "구충"
               ]
             ],
-            "icon": "🌿"
+            "icon": "🌿",
+            "star": {
+              "e구충": 2,
+              "c0,2": 2
+            }
           },
           "card2": {
             "part": "전조(해조 전체)",
@@ -14525,7 +14684,11 @@ window.SAENGYAK_DATA = {
                 "자양·강장"
               ]
             ],
-            "icon": "🐾"
+            "icon": "🐾",
+            "star": {
+              "e건위": 1,
+              "e자양·강장": 1
+            }
           },
           "card2": {
             "part": "닭 모래주머니 내막",
@@ -15273,7 +15436,12 @@ window.SAENGYAK_DATA = {
                 "발육촉진 · 강장"
               ]
             ],
-            "icon": "🦌"
+            "icon": "🦌",
+            "star": {
+              "e발육촉진": 2,
+              "e조혈": 2,
+              "e강심": 2
+            }
           },
           "card2": {
             "part": "골질화 전의 어린 뿔",
@@ -15907,7 +16075,10 @@ window.SAENGYAK_DATA = {
             ],
             "comp": [],
             "eff": [],
-            "icon": "🦌"
+            "icon": "🦌",
+            "star": {
+              "p": 1
+            }
           },
           "card2": {
             "part": "녹각교를 만들고 남은 골편",
@@ -16262,7 +16433,10 @@ window.SAENGYAK_DATA = {
                 "항암"
               ]
             ],
-            "icon": "🐛"
+            "icon": "🐛",
+            "star": {
+              "u0": 1
+            }
           },
           "card2": {
             "part": "가뢰 충체",
@@ -16520,7 +16694,10 @@ window.SAENGYAK_DATA = {
                 "진경"
               ]
             ],
-            "icon": "🐛"
+            "icon": "🐛",
+            "star": {
+              "e진경": 2
+            }
           },
           "card2": {
             "part": "백강병으로 죽은 누에",
@@ -17073,7 +17250,10 @@ window.SAENGYAK_DATA = {
                 "진경"
               ]
             ],
-            "icon": "🐚"
+            "icon": "🐚",
+            "star": {
+              "e진경": 2
+            }
           },
           "card2": {
             "part": "전복류 껍데기",
@@ -17229,7 +17409,11 @@ window.SAENGYAK_DATA = {
                 "진정 · 진경"
               ]
             ],
-            "icon": "🐛"
+            "icon": "🐛",
+            "star": {
+              "e해열": 1,
+              "e진경": 1
+            }
           },
           "card2": {
             "part": "매미 허물",
@@ -17522,7 +17706,10 @@ window.SAENGYAK_DATA = {
                 "이뇨"
               ]
             ],
-            "icon": "🐾"
+            "icon": "🐾",
+            "star": {
+              "u0": 2
+            }
           },
           "card2": {
             "part": "두꺼비 독선 분비물",
@@ -17779,7 +17966,10 @@ window.SAENGYAK_DATA = {
                 "진정"
               ]
             ],
-            "icon": "🦌"
+            "icon": "🦌",
+            "star": {
+              "e진정": 1
+            }
           },
           "card2": {
             "part": "영양의 뿔",
@@ -17919,7 +18109,10 @@ window.SAENGYAK_DATA = {
                 "항경련"
               ]
             ],
-            "icon": "🐛"
+            "icon": "🐛",
+            "star": {
+              "e항경련": 1
+            }
           },
           "card2": {
             "part": "지네 충체",
@@ -18139,7 +18332,11 @@ window.SAENGYAK_DATA = {
                 "수렴"
               ]
             ],
-            "icon": "🪨"
+            "icon": "🪨",
+            "star": {
+              "c0,2": 2,
+              "e진정": 2
+            }
           },
           "card2": {
             "part": "포유동물 뼈 화석",
@@ -18381,7 +18578,11 @@ window.SAENGYAK_DATA = {
                 "이담"
               ]
             ],
-            "icon": "🐾"
+            "icon": "🐾",
+            "star": {
+              "e이담": 1,
+              "e진경": 1
+            }
           },
           "card2": {
             "part": "소 담낭의 결석",
@@ -18628,7 +18829,12 @@ window.SAENGYAK_DATA = {
                 "이담"
               ]
             ],
-            "icon": "🐾"
+            "icon": "🐾",
+            "star": {
+              "e이담": 1,
+              "e진경": 1,
+              "e진정": 1
+            }
           },
           "card2": {
             "part": "곰 담즙 건조",
@@ -19249,7 +19455,10 @@ window.SAENGYAK_DATA = {
                 "지혈"
               ]
             ],
-            "icon": "🐾"
+            "icon": "🐾",
+            "star": {
+              "e지혈": 1
+            }
           },
           "card2": {
             "part": "가죽에서 추출·농축한 교질",
@@ -20100,7 +20309,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 2
+            }
           },
           "card2": {
             "part": "땅콩 씨 압착",
@@ -20650,7 +20862,10 @@ window.SAENGYAK_DATA = {
                 "항염 (귀)"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 1
+            }
           },
           "card2": {
             "part": "들깨 씨 압착",
@@ -21354,7 +21569,13 @@ window.SAENGYAK_DATA = {
                 "피임 (정자감소)"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 1,
+              "e피임 (정자감소)": 1,
+              "e항산화": 2,
+              "c0,3": 2
+            }
           },
           "card2": {
             "part": "목화 씨 압착",
@@ -21718,7 +21939,10 @@ window.SAENGYAK_DATA = {
                 "혈중 유리 콜레스테롤 증가"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "u1": 2
+            }
           },
           "card2": {
             "part": "야자 씨",
@@ -22177,7 +22401,11 @@ window.SAENGYAK_DATA = {
                 "항산화"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "e항산화": 2,
+              "c1,2": 2
+            }
           },
           "card2": {
             "part": "익은 과실 압착",
@@ -22664,7 +22892,11 @@ window.SAENGYAK_DATA = {
                 "항산화"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 2,
+              "e항산화": 2
+            }
           },
           "card2": {
             "part": "씨 기름",
@@ -22838,7 +23070,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 1
+            }
           },
           "card2": {
             "part": "유채 씨 기름",
@@ -23495,7 +23730,10 @@ window.SAENGYAK_DATA = {
                 "사하"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "u1": 2
+            }
           },
           "card2": {
             "part": "아주까리 씨",
@@ -24059,7 +24297,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🧈"
+            "icon": "🧈",
+            "star": {
+              "w0": 2
+            }
           },
           "card2": {
             "part": "과피·과육의 지방 (표백)",
@@ -25002,7 +25243,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🕯️"
+            "icon": "🕯️",
+            "star": {
+              "l": 2
+            }
           },
           "card2": {
             "part": "양털의 지방 모양 물질 정제",
@@ -25673,7 +25917,11 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,3": 1,
+              "c0,2": 1
+            }
           },
           "card2": {
             "part": "잎·가지·줄기껍질의 수증기 증류 정유",
@@ -25811,7 +26059,10 @@ window.SAENGYAK_DATA = {
                 "진통 · 항염"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "u0": 1
+            }
           },
           "card2": {
             "part": "신선한 잎의 정유",
@@ -25998,7 +26249,10 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 1
+            }
           },
           "card2": {
             "part": "지상부 증류 후 menthol 일부 제거",
@@ -26100,7 +26354,10 @@ window.SAENGYAK_DATA = {
             ],
             "comp": [],
             "eff": [],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "g": 1
+            }
           },
           "card2": {
             "part": "식용 Citrus 과피의 정유",
@@ -26417,7 +26674,12 @@ window.SAENGYAK_DATA = {
                 "국소자극"
               ]
             ],
-            "icon": "❄️"
+            "icon": "❄️",
+            "star": {
+              "e중추흥분": 2,
+              "e국소자극": 2,
+              "e방부": 2
+            }
           },
           "card2": {
             "part": "목부 정유에서 석출한 결정",
@@ -26896,7 +27158,11 @@ window.SAENGYAK_DATA = {
                 "혈당강하"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,3": 2,
+              "c0,2": 2
+            }
           },
           "card2": {
             "part": "꽃봉오리 수증기 증류 정유",
@@ -27523,7 +27789,12 @@ window.SAENGYAK_DATA = {
                 "구충 · 살충"
               ]
             ],
-            "icon": "🛢️"
+            "icon": "🛢️",
+            "star": {
+              "c0,2": 2,
+              "e구충": 2,
+              "c0,3": 2
+            }
           },
           "card2": {
             "part": "전초의 정유",
@@ -27669,7 +27940,10 @@ window.SAENGYAK_DATA = {
                 "점막 염증완화"
               ]
             ],
-            "icon": "🍯"
+            "icon": "🍯",
+            "star": {
+              "g": 1
+            }
           },
           "card2": {
             "part": "줄기·가지의 분비 고무",
@@ -28122,7 +28396,11 @@ window.SAENGYAK_DATA = {
               ]
             ],
             "eff": [],
-            "icon": "🍯"
+            "icon": "🍯",
+            "star": {
+              "c0,2": 2,
+              "g": 1
+            }
           },
           "card2": {
             "part": "줄기의 분비물",
@@ -28510,7 +28788,10 @@ window.SAENGYAK_DATA = {
                 "해열"
               ]
             ],
-            "icon": "🪨"
+            "icon": "🪨",
+            "star": {
+              "e해열": 1
+            }
           },
           "card2": {
             "part": "천연 함수황산칼슘",
@@ -29856,7 +30137,7 @@ window.SAENGYAK_DATA = {
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-2017";
+    const APP_VERSION = "2026.12.03-2022";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -30367,16 +30648,19 @@ window.SAENGYAK_DATA = {
     const GLOSS = {"항균": "세균을 죽이거나 증식을 막음", "항진균": "곰팡이(진균)를 억제", "항바이러스": "바이러스 증식을 억제", "항미생물": "세균·곰팡이 같은 미생물 전반을 억제", "항암": "암세포의 증식을 억제", "구충": "몸속 기생충을 마비시키거나 내보냄", "회충·요충": "장에 사는 기생충의 종류", "살충": "곤충을 죽임", "접촉독": "먹지 않고 몸에 닿기만 해도 작용하는 독", "해열": "열을 내림", "발한": "땀을 내게 함", "진통": "통증을 줄임", "항염": "염증(붓고 붉고 아픈 반응)을 가라앉힘", "항알레르기": "알레르기 반응을 억제", "진정": "흥분한 신경을 가라앉힘", "진경": "경련이나 근육의 갑작스러운 수축을 풀어줌", "뇌세포보호": "뇌세포가 손상되는 것을 줄임", "국소마취": "바른 부위의 감각만 잠시 없앰", "모세혈관 강화": "가장 가는 혈관이 쉽게 새거나 터지지 않게 함", "지혈": "피를 멎게 함", "혈압강하": "혈압을 낮춤", "혈관확장": "혈관을 넓힘", "항혈전": "혈관 속에 핏덩이(혈전)가 생기는 것을 막음", "혈소판응집 억제": "혈소판이 서로 뭉치는 것을 막음", "건위": "위의 기능을 도와 소화를 좋게 함", "항궤양": "위·장 점막이 헐는 것을 막거나 낫게 함", "진해": "기침을 가라앉힘", "거담": "가래를 묽게 해 뱉기 쉽게 함", "항산화": "산화로 인한 손상을 줄임", "이뇨": "소변이 잘 나오게 함", "통경": "월경이 잘 나오게 함", "자궁수축": "자궁 근육을 수축시킴", "옹종": "곪아서 부어오른 종기", "창독": "종기·상처의 독기(염증)", "청열해독": "(한방) 열을 식히고 독을 풀어줌", "청열사화": "(한방) 속의 강한 열을 식힘", "활혈거어": "(한방) 피를 잘 돌게 하고 뭉친 피를 없앰", "화담지해평천": "(한방) 가래를 삭이고 기침·숨가쁨을 가라앉힘", "소염배농": "염증을 가라앉히고 고름을 빼냄", "구풍": "(한방) 풍사를 몰아냄 또는 장내 가스 배출. 필기만으로는 불분명, 교재 확인", "정혈": "(한방) 피를 맑게 함", "혈관보강": "약해진 혈관 벽을 튼튼하게 함", "토혈": "피를 토함", "혈변": "대변에 피가 섞임", "자궁출혈": "월경이 아닌 자궁의 출혈", "갑상선염": "목 앞 갑상선의 염증", "임파선염": "림프절의 염증", "축농증": "코 주위 빈 공간에 고름이 차는 병", "황시증": "사물이 노랗게 보이는 증상", "경련독": "경련을 일으키는 독성", "동맥경화": "동맥 벽이 두껍고 딱딱해지는 것", "고콜레스테롤혈증": "혈중 콜레스테롤이 높은 상태", "착색료": "색을 내는 첨가물", "Shinoda": "flavonoid 확인 반응 (Mg + HCl → 적색)"};
     const GLOSS_RE = new RegExp(Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join("|"), "g");
     function tip(s) { return escapeHtml(s).replace(GLOSS_RE, m => `<span class="term" tabindex="0" data-tip="${escapeHtml(GLOSS[m])}">${m}</span>`); }
+    function st(h, k) { const n = h.card3.star && h.card3.star[k]; return n ? `<span class="xs" title="기출">${"★".repeat(n)}</span>` : ""; }
     function renderCard3(h) {
       const v = h.card3, c = h.card2, e = escapeHtml, na = '<span class="none">필기에 없음</span>';
       const row = (k, body, cls, quiz) => `<div class="k ${cls}">${k}</div><div class="v ${cls} ${quiz?'q':''}" ${quiz?'onclick="this.classList.add(\'open\')"':''}><div>${body}</div></div>`;
-      const id = `<div class="idl"><span>과명</span><b>${e(h.family)}</b><span>생약명(라틴)</span><div>${e(h.latin)}</div><span>학명(식물)</span><i>${e(h.scientific)}</i></div>`;
+      const id = `<div class="idl"><span>과명</span><b>${st(h,'g')}${e(h.family)}</b><span>생약명(라틴)</span><div>${st(h,'l')}${e(h.latin)}</div><span>학명(식물)</span><i>${e(h.scientific)}</i></div>`;
       const [pn, pl, ph, pk] = v.part;
-      const part = `<div class="partbox">${v.icon?`<span style="font-size:36px">${v.icon}</span>`:partSvg(pk)}<div><b>${e(pn)}</b> <span class="hint">${e(pl)}</span><div class="hint">보충 설명: ${e(ph)}</div></div></div>`;
-      const comp = !v.comp.length ? na : `<table class="cmp"><tr><th>계열 (구조)</th><th>성분</th><th>성질</th></tr>${v.comp.filter(x=>x[2]).map(([g,k,n,p])=>`<tr><td>${k?`<span class="sw g-${g}">${e(k)}</span>`:na}</td><td><b>${e(n)}</b></td><td>${p?e(p):'<span class="none">–</span>'}</td></tr>`).join("")}${v.comp.some(x=>!x[2])?`<tr><td colspan="3">${v.comp.filter(x=>!x[2]).map(([g,k])=>`<span class="sw g-${g}">${e(k)}</span>`).join(" ")} <span class="none">성분명은 필기에 없음</span></td></tr>`:""}</table>`;
-      const eff = !v.eff.length ? na : `<div class="effg">${v.eff.map(([g,t])=>`<span>${e(g)}</span><b>${tip(t)}</b>`).join("")}</div>`;
+      const part = `<div class="partbox">${v.icon?`<span style="font-size:36px">${v.icon}</span>`:partSvg(pk)}<div>${st(h,'p')}<b>${e(pn)}</b> <span class="hint">${e(pl)}</span><div class="hint">보충 설명: ${e(ph)}</div></div></div>`;
+      const sw = (r) => { const x = v.comp[r]; return `${st(h,'c'+r+',1')}<span class="sw g-${x[0]}">${e(x[1])}</span>`; };
+      const named = v.comp.map((x,r)=>[x,r]).filter(([x])=>x[2]), rest = v.comp.map((x,r)=>[x,r]).filter(([x])=>!x[2]);
+      const comp = !v.comp.length ? na : `<table class="cmp"><tr><th>계열 (구조)</th><th>성분</th><th>성질</th></tr>${named.map(([[g,k,n,p],r])=>`<tr><td>${k?sw(r):na}</td><td>${st(h,'c'+r+',2')}<b>${e(n)}</b></td><td>${p?st(h,'c'+r+',3')+e(p):'<span class="none">–</span>'}</td></tr>`).join("")}${rest.length?`<tr><td colspan="3">${rest.map(([x,r])=>sw(r)).join(" ")} <span class="none">성분명은 필기에 없음</span></td></tr>`:""}</table>`;
+      const eff = !v.eff.length ? na : `<div class="effg">${v.eff.map(([g,t])=>`<span>${e(g)}</span><b>${t.split(" · ").map(x=>st(h,'e'+x)+tip(x)).join(" · ")}</b>`).join("")}</div>`;
       return `<div class="c2-tools"><button class="btn btn-sm" onclick="const k=this.closest('.card'); k.classList.toggle('c2-hide'); k.querySelectorAll('.v.open').forEach(x=>x.classList.remove('open'));">🙈 가리고 떠올리기</button></div>
-      <div class="c2">${row("정체",id,"",true)}${row("부위",part,"",true)}${row("성분",comp,"",true)}${row("약리",eff,"",true)}${row("용도",(c.use.length ? c.use.map(tip).join(" · ") : na),"",true)}${c.warn.length?row("⚠️ 주의",c.warn.map(tip).join("<br>"),"warn",true):""}${row("⭐ 기출",c.exam.map(x=>"• "+e(x)).join("<br>"),"exam",false)}</div>
+      <div class="c2">${row("정체",id,"",true)}${row("부위",part,"",true)}${row("성분",comp,"",true)}${row("약리",eff,"",true)}${row("용도",(c.use.length ? c.use.map((x,i)=>st(h,"u"+i)+tip(x)).join(" · ") : na),"",true)}${c.warn.length?row("⚠️ 주의",c.warn.map((x,i)=>st(h,"w"+i)+tip(x)).join("<br>"),"warn",true):""}${row("⭐ 기출",c.exam.map(x=>"• "+e(x)).join("<br>"),"exam",false)}</div>
       ${c.more.length?`<details class="c2-more"><summary>더보기 (${c.more.length})</summary>${c.more.map(x=>"<div>• "+e(x)+"</div>").join("")}</details>`:""}`;
     }
     function renderCard2(h) {
@@ -30959,7 +31243,7 @@ window.SAENGYAK_DATA = {
     fetchSharedMnemonics();
     checkVersion();
   </script>
-<script>(function(){const u=window.SAENGYAK_DATA.units[0];renderSidebar();renderMain();const m=document.querySelector('main');const put=()=>{if(!document.getElementById('legend-once')){const L=document.createElement('div');L.id='legend-once';L.className='card';L.innerHTML="<div class=\"legend\">성분색: <span class=\"sw g-terp\">terpenoid 계통<\/span><span class=\"sw g-flav\">flavonoid 계통<\/span><span class=\"sw g-phen\">lignan·phenyl<\/span><span class=\"sw g-alk\">질소 함유<\/span><span class=\"sw g-etc\">기타·미상<\/span><\/div>";m.prepend(L);}};new MutationObserver(put).observe(m,{childList:true});put();})();</script>
+<script>(function(){const u=window.SAENGYAK_DATA.units[0];renderSidebar();renderMain();const m=document.querySelector('main');const put=()=>{if(!document.getElementById('legend-once')){const L=document.createElement('div');L.id='legend-once';setTimeout(()=>L.insertAdjacentHTML('beforeend','<div style="margin-top:6px;font-size:12px"><span class="xs">★</span> 기출 1~2개 연도 · <span class="xs">★★</span> 3개 연도 이상 (별이 없어도 안 나온다는 뜻은 아님)</div>'));L.className='card';L.innerHTML="<div class=\"legend\">성분색: <span class=\"sw g-terp\">terpenoid 계통<\/span><span class=\"sw g-flav\">flavonoid 계통<\/span><span class=\"sw g-phen\">lignan·phenyl<\/span><span class=\"sw g-alk\">질소 함유<\/span><span class=\"sw g-etc\">기타·미상<\/span><\/div>";m.prepend(L);}};new MutationObserver(put).observe(m,{childList:true});put();})();</script>
 <script>(function(){const box=document.createElement('div');box.id='tipbox';document.body.appendChild(box);
 const show=t=>{box.innerHTML='';box.textContent=t.dataset.tip;box.style.display='block';const r=t.getBoundingClientRect();
 box.style.left=Math.max(8,Math.min(r.left,innerWidth-box.offsetWidth-8))+'px';box.style.top=(r.bottom+box.offsetHeight+8>innerHeight?r.top-box.offsetHeight-6:r.bottom+6)+'px';};
@@ -31034,8 +31318,8 @@ addEventListener('scroll',hide,true);})();</script>
     const names = gS ? cur.subs[gS].names : cur.names;
     const hit = flower().filter(x => names.has(x.h.name));
     const none = '<span class="none" style="color:#94a3b8">필기에 없음</span>';
-    const comp = h => h.card3.comp.length ? h.card3.comp.map(([g, k, n]) => `<div>${k ? mark(k, `<span class="sw g-${g}">${e(k)}</span>`) : ""} ${n ? e(n) : ""}</div>`).join("") : none;
-    const eff = h => h.card3.eff.length ? h.card3.eff.map(([g, t]) => `<div><span style="color:var(--muted);font-size:11px">${e(g.slice(0, 1))}</span> ${t.split(" · ").map(x => mark(x, tip(x))).join(" · ")}</div>`).join("") : none;
+    const comp = h => h.card3.comp.length ? h.card3.comp.map(([g, k, n], r) => `<div>${k ? st(h,"c"+r+",1") + mark(k, `<span class="sw g-${g}">${e(k)}</span>`) : ""} ${n ? st(h,"c"+r+",2") + e(n) : ""}</div>`).join("") : none;
+    const eff = h => h.card3.eff.length ? h.card3.eff.map(([g, t]) => `<div><span style="color:var(--muted);font-size:11px">${e(g.slice(0, 1))}</span> ${t.split(" · ").map(x => st(h,"e"+x) + mark(x, tip(x))).join(" · ")}</div>`).join("") : none;
     const n = hit.reduce((s, x) => s + x.h.questions.length, 0);
     let out = `<div class="card"><h2 style="margin:0 0 8px;font-size:18px;">🧩 묶음 암기 <select style="font-size:13px;margin-left:8px" onchange="gScope(this.value)"><option value="">전체 단원</option>${window.SAENGYAK_DATA.units.map(u=>`<option value="${e(u.code)}" ${u.code===scope?"selected":""}>${e(u.code)}. ${e(u.title)}</option>`).join("")}</select></h2>${pills}
       <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn ${groupQuizMode ? "" : "btn-primary"}" onclick="groupQuizMode=false;renderMain();">📋 비교표</button>
@@ -31045,8 +31329,8 @@ addEventListener('scroll',hide,true);})();</script>
     } else {
       out += `<div class="card" style="overflow-x:auto;"><div style="font-weight:800;margin-bottom:6px;">${e(title)} · ${hit.length}개</div>
         <table class="gt"><thead><tr><th>생약</th><th>부위</th><th>성분</th><th>약리</th><th>⭐ 기출</th></tr></thead><tbody>
-        ${hit.map(({ h }) => `<tr><td><button class="gname" onclick="gToggle('${escapeJs(h.name)}')">${e(h.name)}</button><br><small>${cat === "family" ? mark(h.family, e(h.family)) : e(h.family)}</small></td>
-          <td>${e(h.card3.part[0])}</td><td>${comp(h)}</td><td>${eff(h)}</td><td><small>${h.card2.exam.map(x => "• " + e(x)).join("<br>")}</small></td></tr>`).join("")}
+        ${hit.map(({ h }) => `<tr><td><button class="gname" onclick="gToggle('${escapeJs(h.name)}')">${e(h.name)}</button><br><small>${st(h,'g')}${cat === "family" ? mark(h.family, e(h.family)) : e(h.family)}</small></td>
+          <td>${st(h,'p')}${e(h.card3.part[0])}</td><td>${comp(h)}</td><td>${eff(h)}</td><td><small>${h.card2.exam.map(x => "• " + e(x)).join("<br>")}</small></td></tr>`).join("")}
         </tbody></table><div style="font-size:12px;color:var(--muted);margin-top:6px;">생약 이름을 누르면 단원별과 같은 카드가 아래에 펼쳐집니다.</div></div>`;
       out += hit.filter(x => open.has(x.h.name)).map(({ u, h }) => renderHerbCard(u, h, "unit")).join("");
     }
