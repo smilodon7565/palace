@@ -206,7 +206,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1759</small>
+      <small id="ver-label">v2026.12.03-1800</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -256,7 +256,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1759";
+    const APP_VERSION = "2026.12.03-1800";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -619,9 +619,12 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
         html += `<div class="side-title">단원 목록 (${DATA.units.length})</div>`;
         DATA.units.forEach((u, ui) => {
           const qc = u.herbs.reduce((s, h) => s + h.questions.length, 0);
-          html += `<div class="nav-item ${ui === selectedUnitIdx ? 'active' : ''}" onclick="selectedUnitIdx=${ui}; selectedHerbIdx=-1; renderSidebar(); renderMain();">
+          html += `<div class="nav-item ${ui === selectedUnitIdx ? 'active' : ''}" onclick="selectedUnitIdx=${ui}; selectedHerbIdx=-1; focusedHerbId=''; renderSidebar(); renderMain();">
             <span>${u.code}. ${u.title}</span>
-            <span class="badge">${u.herbs.length}·${qc}문</span>
+            <span style="display:inline-flex; gap:4px; align-items:center; flex-shrink:0;">
+              <span class="badge badge-ok">${u.herbs.length}생약</span>
+              <span class="badge badge-warn">${qc}문</span>
+            </span>
           </div>`;
         });
         sb.innerHTML = html;
