@@ -198,6 +198,31 @@
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
     .field input { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
     .search-box { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; margin-bottom: 8px; }
+
+    .c2 { display:grid; grid-template-columns:72px 1fr; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-top:8px; font-size:13px; }
+    .c2 > .k { background:#f1f5f9; padding:7px 9px; font-weight:700; font-size:11.5px; color:var(--muted); border-bottom:1px solid var(--border); }
+    .c2 > .v { padding:6px 10px; border-bottom:1px solid var(--border); word-break:keep-all; overflow-wrap:anywhere; }
+    .c2 .none { color:#94a3b8; font-size:12px; }
+    .c2 .exam { background:#fffbeb; }
+    .c2 .warn { background:#fef2f2; }
+    .c2-tools { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; }
+    .card.c2-hide .c2 > .v.q:not(.open) { cursor:pointer; background:#e2e8f0; }
+    .card.c2-hide .c2 > .v.q:not(.open) > * { visibility:hidden; }
+    .c2-more { margin-top:6px; font-size:12px; color:var(--muted); }
+
+    .sw { display:inline-block; padding:1px 7px; border-radius:6px; font-weight:700; font-size:11.5px; border:1px solid transparent; }
+    .g-terp { background:#d1fae5; color:#065f46; } .g-flav { background:#fef08a; color:#713f12; }
+    .g-phen { background:#ede9fe; color:#5b21b6; } .g-alk { background:#dbeafe; color:#1e40af; } .g-etc { background:#e5e7eb; color:#374151; }
+    .effg { display:grid; grid-template-columns:112px 1fr; gap:3px 8px; } .effg span { color:var(--muted); font-size:11.5px; }
+    table.cmp { width:100%; border-collapse:collapse; font-size:12.5px; }
+    table.cmp th { font-size:10.5px; color:var(--muted); text-align:left; padding:2px 6px 2px 0; background:none; border:0; }
+    table.cmp td { padding:3px 6px 3px 0; border:0; border-top:1px solid var(--border); vertical-align:top; }
+    .idl { display:grid; grid-template-columns:96px 1fr; gap:2px 6px; } .idl span { color:var(--muted); font-size:11.5px; }
+    .partbox { display:flex; gap:12px; align-items:center; }
+    .hint { font-size:12px; color:var(--muted); }
+    .legend { font-size:11px; color:var(--muted); margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .term { border-bottom:1.5px dotted #64748b; cursor:help; }
+    #tipbox { position:fixed; z-index:999; max-width:260px; background:#0f172a; color:#fff; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:500; line-height:1.5; display:none; pointer-events:none; }
   </style>
 </head>
 <body>
@@ -209,7 +234,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1943</small>
+      <small id="ver-label">v2026.12.03-2017</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -512,6 +537,76 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃 (두상화)",
+            "const": [
+              [
+                "Flavonoid",
+                ""
+              ],
+              [
+                "Sesquiterpenoid",
+                ""
+              ]
+            ],
+            "eff": [
+              "해열",
+              "항미생물",
+              "혈압강하"
+            ],
+            "use": [
+              "감기·발열·오한",
+              "두통",
+              "동맥경화·고콜레스테롤혈증"
+            ],
+            "warn": [],
+            "exam": [
+              "국화과 (2020·2022)",
+              "감기약 (2022)",
+              "사용부위: 꽃 (2023·2024)"
+            ],
+            "more": [
+              "해열, 해독, 진통, 소염약",
+              "금은화와 배합, 차로도 이용",
+              "화류 중 '꽃봉오리'가 아닌 '꽃'을 쓰는 대표 생약"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃 (두상화)",
+              "Flos",
+              "작은 꽃 여러 개가 모여 한 송이처럼 보이는 것",
+              "head"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Flavonoid",
+                null,
+                null
+              ],
+              [
+                "terp",
+                "Sesquiterpenoid",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항미생물"
+              ],
+              [
+                "② 열·통증·염증",
+                "해열"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈압강하"
+              ]
+            ]
           }
         },
         {
@@ -1042,6 +1137,69 @@ window.SAENGYAK_DATA = {
               "Shinoda"
             ],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃봉오리·꽃",
+            "const": [
+              [
+                "Flavonoid",
+                "rutin, quercetin"
+              ]
+            ],
+            "eff": [
+              "모세혈관 강화 ← rutin",
+              "지혈",
+              "항알러지 ← rutin·quercetin"
+            ],
+            "use": [
+              "혈관보강약",
+              "모세혈관성 지혈약"
+            ],
+            "warn": [
+              "확인시험: Shinoda (Mg + HCl → 적색)"
+            ],
+            "exam": [
+              "모세혈관 강화·지혈 → 생약·성분 (2020~2025)",
+              "학명·과명·성분·약리 서술 (2016~2019)",
+              "콩과 (2020·2022)"
+            ],
+            "more": [
+              "rutin(배당체) —가수분해→ quercetin + glucose + rhamnose",
+              "꽃봉오리 = 괴미(槐米), 성숙 열매 = 괴각, 줄기껍질 = 괴목피",
+              "quercetin: 호염구의 histamine 유리 억제"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리·꽃",
+              "Flos",
+              "아직 피지 않은 꽃봉오리와 핀 꽃",
+              "bud"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Flavonoid",
+                "rutin",
+                null
+              ],
+              [
+                "flav",
+                "Flavonoid",
+                "quercetin",
+                "rutin의 가수분해 산물"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항알레르기"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "모세혈관 강화 · 지혈"
+              ]
+            ]
           }
         },
         {
@@ -1352,6 +1510,68 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃봉오리·막 핀 꽃",
+            "const": [
+              [
+                "Iridoid",
+                "loganin, secologanin, sweroside"
+              ],
+              [
+                "Phenolic",
+                "chlorogenic acid"
+              ]
+            ],
+            "eff": [
+              "해열",
+              "항염증",
+              "항세균·항바이러스"
+            ],
+            "use": [
+              "초기 감기 발열",
+              "옹종·창독",
+              "청열해독약 (연교와 함께)"
+            ],
+            "warn": [],
+            "exam": [
+              "연교와 함께 청열해독 (2016·2019)",
+              "iridoid 계열 (2020·2022)",
+              "항염증·항바이러스 초기감기 (2020·2023)"
+            ],
+            "more": []
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리·막 핀 꽃",
+              "Flos",
+              "아직 피지 않은 꽃",
+              "bud"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Iridoid",
+                "loganin · secologanin · sweroside",
+                null
+              ],
+              [
+                "phen",
+                "Phenolic",
+                "chlorogenic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항바이러스"
+              ],
+              [
+                "② 열·통증·염증",
+                "해열 · 항염"
+              ]
+            ]
           }
         },
         {
@@ -1434,6 +1654,29 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "잎·덩굴성 줄기",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "忍冬: Lonicerae Folium et Caulis (2017)"
+            ],
+            "more": [
+              "금은화와 기원식물 같음, 사용부위만 다름"
+            ]
+          },
+          "card3": {
+            "part": [
+              "잎·덩굴성 줄기",
+              "Folium et Caulis",
+              "잎과, 감고 올라가는 줄기",
+              "leaf"
+            ],
+            "comp": [],
+            "eff": []
           }
         },
         {
@@ -1838,6 +2081,90 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card2": {
+            "part": "암술머리",
+            "const": [
+              [
+                "색소(Carotenoid)",
+                "crocin"
+              ],
+              [
+                "정유(Monoterpenoid)",
+                "safranal"
+              ],
+              [
+                "고미성분",
+                "picrocrocin"
+              ]
+            ],
+            "eff": [
+              "진통",
+              "통경",
+              "뇌세포보호",
+              "항암"
+            ],
+            "use": [
+              "치통·생리통",
+              "착색료"
+            ],
+            "warn": [
+              "임신 중 금기 (통경작용 강함)"
+            ],
+            "exam": [
+              "진통·통경 (2020~2024)",
+              "색소성분 (2017·2021)",
+              "암술머리 사용 (2020)"
+            ],
+            "more": [
+              "crocin = crocetin digentiobiose ester"
+            ]
+          },
+          "card3": {
+            "part": [
+              "암술머리",
+              "Stigma",
+              "암술 맨 끝, 꽃가루가 붙는 곳",
+              "stigma"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Carotenoid",
+                "crocin",
+                "붉은 색소"
+              ],
+              [
+                "terp",
+                "Monoterpenoid",
+                "safranal",
+                "향 (정유)"
+              ],
+              [
+                "etc",
+                null,
+                "picrocrocin",
+                "쓴맛"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "뇌세포보호"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "통경"
+              ]
+            ]
           }
         },
         {
@@ -1988,6 +2315,51 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃·꽃봉오리",
+            "const": [
+              [
+                "Sesquiterpene lactone",
+                "inuchinenolide 등"
+              ]
+            ],
+            "eff": [
+              "진해",
+              "거담"
+            ],
+            "use": [
+              "화담지해평천약"
+            ],
+            "warn": [],
+            "exam": [
+              "국화과 묶음 (2021·2023·2024)"
+            ],
+            "more": [
+              "기원: 금불초, 구아선복화"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃·꽃봉오리",
+              "Flos",
+              "꽃 전체",
+              "flower"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Sesquiterpene lactone",
+                "inuchinenolide 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑥ 호흡기",
+                "진해 · 거담"
+              ]
+            ]
           }
         },
         {
@@ -2431,6 +2803,56 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃 피기 전 소화두",
+            "const": [
+              [
+                "Sesquiterpene lactone",
+                "santonin"
+              ]
+            ],
+            "eff": [
+              "구충 (회충·요충)"
+            ],
+            "use": [
+              "santonin 제조원료",
+              "회충·요충 구제"
+            ],
+            "warn": [
+              "다량 시 경련독·황시증",
+              "확인시험: NaOMe/MeOH → 진한 홍색"
+            ],
+            "exam": [
+              "구충성분 santonin (2020~2025)",
+              "국화과 (2020~2024)"
+            ],
+            "more": [
+              "꽃이 피면 santonin 함량 감소",
+              "santonin은 회충의 신경중추를 마비시켜 배설시킴"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃 피기 전 소화두",
+              "Flos",
+              "두상화를 이루는 작은 꽃송이가 피기 전 상태",
+              "bud"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Sesquiterpene lactone",
+                "santonin",
+                "구충 성분"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "구충 (회충·요충)"
+              ]
+            ]
           }
         },
         {
@@ -2596,6 +3018,59 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃봉오리",
+            "const": [
+              [
+                "Lignan",
+                "magnosalin, magnolin 등"
+              ]
+            ],
+            "eff": [
+              "항알러지 (강함)",
+              "진정",
+              "진통"
+            ],
+            "use": [
+              "축농증·코막힘",
+              "두통·머리무거움"
+            ],
+            "warn": [],
+            "exam": [
+              "축농증 생약 (2020·2022)"
+            ],
+            "more": [
+              "축농증은 신이 + 창이자 세트",
+              "신이 = Magnoliae Flos ↔ 후박 = Magnoliae Cortex (둘 다 목련과)",
+              "기원: 망춘화, 백목련, 목련, 무당옥란"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리",
+              "Flos",
+              "아직 피지 않은 꽃",
+              "bud"
+            ],
+            "comp": [
+              [
+                "phen",
+                "Lignan",
+                "magnosalin · magnolin 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항알레르기 · 진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ]
+            ]
           }
         },
         {
@@ -2698,6 +3173,51 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card2": {
+            "part": "꽃봉오리",
+            "const": [
+              [
+                "Flavonoid",
+                "genkwanin 등"
+              ],
+              [
+                "Diterpenoid",
+                "yuanhuadine"
+              ]
+            ],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "설사·복통 가능 → 허약자·임부 금기"
+            ],
+            "exam": [
+              "항종양 모두 고르기 (2022)"
+            ],
+            "more": []
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리",
+              "Flos",
+              "아직 피지 않은 꽃",
+              "bud"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Flavonoid",
+                "genkwanin 등",
+                null
+              ],
+              [
+                "terp",
+                "Diterpenoid",
+                "yuanhuadine",
+                null
+              ]
+            ],
+            "eff": []
           }
         },
         {
@@ -3012,6 +3532,80 @@ window.SAENGYAK_DATA = {
             "tests": [],
             "cautions": [
               "비중 > 1"
+            ]
+          },
+          "card2": {
+            "part": "꽃봉오리",
+            "const": [
+              [
+                "Phenylpropanoid (정유)",
+                "eugenol 84~95%, chavicol"
+              ]
+            ],
+            "eff": [
+              "건위",
+              "항균·항진균·항바이러스",
+              "국소마취·진통 (치과)",
+              "혈소판응집 저해"
+            ],
+            "use": [
+              "방향성 건위약",
+              "충치 국소마취·구강청정"
+            ],
+            "warn": [
+              "치과 사용: 조직 손상 위험으로 현재는 드묾"
+            ],
+            "exam": [
+              "비중 > 1: eugenol (2016·2021·2023·2024)",
+              "eugenol 구조식 (2020·2024)",
+              "치과 국소마취 (2023)"
+            ],
+            "more": [
+              "항염증, 암세포독성, 살충, 항당뇨"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리",
+              "Flos",
+              "아직 피지 않은 꽃",
+              "bud"
+            ],
+            "comp": [
+              [
+                "phen",
+                "Phenylpropanoid",
+                "eugenol (84~95%)",
+                "정유, 비중 > 1"
+              ],
+              [
+                "phen",
+                "Phenylpropanoid",
+                "chavicol",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항진균 · 항바이러스"
+              ],
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "국소마취"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈소판응집 억제"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ]
             ]
           }
         },
@@ -3433,6 +4027,60 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃 (수과부에 성분 집중)",
+            "const": [
+              [
+                "Pyrethrinoid (irregular monoterpene)",
+                "pyrethrin I·II, cinerin I·II, jasmolin I·II"
+              ]
+            ],
+            "eff": [
+              "살충 (곤충 접촉독)"
+            ],
+            "use": [
+              "농업용 살충제"
+            ],
+            "warn": [],
+            "exam": [
+              "irregular monoterpene 고르기 (2020~2025)",
+              "작용기전·응용 서술 (2016·2017·2019)",
+              "국화과 (2021~2024)"
+            ],
+            "more": [
+              "만개 때 함량 최대, 핀 후 감소",
+              "ester 가수분해 시 효력 상실, 1년이면 반감",
+              "액상, 불안정"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃 (수과부에 성분 집중)",
+              "Flos",
+              "씨처럼 생긴 작은 열매가 되는 부분에 성분이 모임",
+              "head"
+            ],
+            "comp": [
+              [
+                "terp",
+                "irregular monoterpene",
+                "pyrethrin I·II",
+                "살충"
+              ],
+              [
+                "terp",
+                "irregular monoterpene",
+                "cinerin I·II · jasmolin I·II",
+                "살충"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "살충 (곤충 접촉독)"
+              ]
+            ]
           }
         },
         {
@@ -3606,6 +4254,68 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "활짝 핀 두상화",
+            "const": [
+              [
+                "정유",
+                "(−)-α-bisabolol 약 50%, matricin"
+              ]
+            ],
+            "eff": [
+              "항염증",
+              "진경",
+              "항궤양"
+            ],
+            "use": [
+              "진정제 (경련·강한 통증)",
+              "점막 염증"
+            ],
+            "warn": [],
+            "exam": [
+              "matricin → chamazulene (2025)",
+              "국화과 (2020·2022)"
+            ],
+            "more": [
+              "matricin —가열·증류→ chamazulene (청색)"
+            ]
+          },
+          "card3": {
+            "part": [
+              "활짝 핀 두상화",
+              "Flos",
+              "작은 꽃 여러 개가 모여 한 송이처럼 보이는 것",
+              "head"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "(−)-α-bisabolol (약 50%)",
+                "정유"
+              ],
+              [
+                "etc",
+                null,
+                "matricin",
+                "가열·증류 → chamazulene(청색)"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "항궤양"
+              ]
+            ]
           }
         },
         {
@@ -3996,6 +4706,71 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃이삭",
+            "const": [
+              [
+                "Triterpenoid",
+                "ursolic acid, oleanolic acid"
+              ],
+              [
+                "",
+                "rosmarinic acid"
+              ]
+            ],
+            "eff": [
+              "이뇨",
+              "혈압강하",
+              "항균·항바이러스",
+              "항암"
+            ],
+            "use": [
+              "갑상선염·임파선염",
+              "청열사화약"
+            ],
+            "warn": [],
+            "exam": [
+              "약리·응용 + 하고초고 제법·응용 서술 (2016·2017·2019·2021)",
+              "갑상선·임파선 생약 고르기 (2020·2023)"
+            ],
+            "more": []
+          },
+          "card3": {
+            "part": [
+              "꽃이삭",
+              "Spica",
+              "작은 꽃들이 긴 축에 줄줄이 달린 것",
+              "spike"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Triterpenoid",
+                "ursolic acid · oleanolic acid",
+                null
+              ],
+              [
+                "etc",
+                null,
+                "rosmarinic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항바이러스 · 항암"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈압강하"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ]
+            ]
           }
         },
         {
@@ -4317,6 +5092,91 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "꽃이삭",
+            "const": [
+              [
+                "정유(Monoterpenoid)",
+                "menthone, pulegone, pinene"
+              ],
+              [
+                "Flavonoid",
+                ""
+              ],
+              [
+                "Monoterpene glycoside",
+                ""
+              ]
+            ],
+            "eff": [
+              "발한·해열",
+              "항균",
+              "지혈",
+              "진경"
+            ],
+            "use": [
+              "감기",
+              "피부질환 (소염배농)",
+              "토혈·혈변·자궁출혈"
+            ],
+            "warn": [],
+            "exam": [
+              "menthone·pulegone (2021·2023)",
+              "꽃이삭 사용 (2025)",
+              "꿀풀과 (2020·2022)"
+            ],
+            "more": [
+              "시간이 지나면 pulegone 감소, menthone 증가",
+              "지혈에는 검게 구워서 씀",
+              "산후 중풍, 구풍약"
+            ]
+          },
+          "card3": {
+            "part": [
+              "꽃이삭",
+              "Spica",
+              "작은 꽃들이 긴 축에 줄줄이 달린 것",
+              "spike"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpenoid",
+                "menthone · pulegone · pinene",
+                "정유"
+              ],
+              [
+                "flav",
+                "Flavonoid",
+                null,
+                null
+              ],
+              [
+                "terp",
+                "Monoterpene glycoside",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균"
+              ],
+              [
+                "② 열·통증·염증",
+                "해열 · 발한"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "지혈"
+              ]
+            ]
           }
         },
         {
@@ -4734,6 +5594,117 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card2": {
+            "part": "관상화",
+            "const": [
+              [
+                "Chalcone",
+                "carthamin(홍색), safflor yellow A(황색)"
+              ],
+              [
+                "기타",
+                "Flavonoid, Polyacetylene, Cyclopentenone, Lignan, Serotonin 유도체, kinobeon A"
+              ]
+            ],
+            "eff": [
+              "자궁수축",
+              "혈관확장·혈압강하",
+              "항혈전",
+              "항산화",
+              "항염증"
+            ],
+            "use": [
+              "통경·정혈 (부인병)",
+              "착색료·식용색소",
+              "활혈거어약"
+            ],
+            "warn": [],
+            "exam": [
+              "chalcone·자궁수축·항혈전 (2016·2020·2025)",
+              "색소성분 (2017·2021)",
+              "국화과 (2021~2025)"
+            ],
+            "more": [
+              "홍화씨 linoleic acid → 콜레스테롤 저하",
+              "kinobeon A: 꽃에는 없고 조직배양 시 나타남"
+            ]
+          },
+          "card3": {
+            "part": [
+              "관상화",
+              "Flos",
+              "두상화를 이루는 대롱 모양의 작은 꽃",
+              "tube"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Chalcone",
+                "carthamin",
+                "홍색 색소"
+              ],
+              [
+                "flav",
+                "Chalcone",
+                "safflor yellow A",
+                "황색 색소"
+              ],
+              [
+                "flav",
+                "Flavonoid",
+                null,
+                null
+              ],
+              [
+                "etc",
+                "Polyacetylene",
+                null,
+                null
+              ],
+              [
+                "etc",
+                "Cyclopentenone",
+                null,
+                null
+              ],
+              [
+                "phen",
+                "Lignan",
+                null,
+                null
+              ],
+              [
+                "alk",
+                "Serotonin 유도체",
+                null,
+                null
+              ],
+              [
+                "etc",
+                null,
+                "kinobeon A",
+                "조직배양 때 나타나는 색소"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈관확장 · 혈압강하 · 항혈전"
+              ],
+              [
+                "⑦ 보강·대사",
+                "항산화"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "자궁수축"
+              ]
+            ]
           }
         }
       ]
@@ -4973,6 +5944,64 @@ window.SAENGYAK_DATA = {
             "tests": [],
             "cautions": [
               "임부 금기"
+            ]
+          },
+          "card3": {
+            "part": [
+              "심재",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Quassinoid",
+                "nigakilactone D(= quassin) · picrasin",
+                "쓴맛(고미질)"
+              ],
+              [
+                "alk",
+                "β-carboline alkaloid",
+                "picrasidine 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "심재",
+            "const": [],
+            "eff": [],
+            "use": [
+              "고미건위약",
+              "살충약",
+              "옴(민간약)"
+            ],
+            "warn": [
+              "임부 금기"
+            ],
+            "exam": [
+              "quassinoid·고미건위약 (2020·2022)",
+              "성상 보고 학명·약리 3가지 (2019)"
+            ],
+            "more": [
+              "성상: 뚜렷한 나이테·방사상 가는 줄",
+              "아메바 억제 (emetine 대용)"
             ]
           }
         },
@@ -5259,6 +6288,70 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "날개 모양 코르크가 달린 줄기",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Flavonoid",
+                null,
+                null
+              ],
+              [
+                "alk",
+                "Alkaloid",
+                null,
+                null
+              ],
+              [
+                "etc",
+                "Cardenolide",
+                null,
+                null
+              ],
+              [
+                "phen",
+                "Lignan",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "날개 모양 코르크가 달린 줄기",
+            "const": [],
+            "eff": [],
+            "use": [
+              "자궁출혈",
+              "정체복통",
+              "피부병·대하·심통",
+              "민간 암 보조요법"
+            ],
+            "warn": [
+              "신체허약자·임부 금기"
+            ],
+            "exam": [
+              "날개 코르크 생약 고르기 (2020)",
+              "항종양 모두 고르기 (2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -5358,6 +6451,43 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "주피를 제거한 줄기",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Triterpenoidal saponin",
+                "akeboside (hederagenin·oleanolic acid 배당체)",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "주피를 제거한 줄기",
+            "const": [],
+            "eff": [],
+            "use": [
+              "이뇨 (소변불리)",
+              "류마티스성 관절염·신경통",
+              "월경불통"
+            ],
+            "warn": [
+              "임산부 금기"
+            ],
+            "exam": [
+              "이뇨제 고르기 (2020)"
+            ],
+            "more": [
+              "으름덩굴의 줄기"
+            ]
           }
         },
         {
@@ -5450,6 +6580,65 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "심재",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "terp",
+                "정유 Monoterpenoid",
+                "α-santalol · β-santalol",
+                "정유"
+              ],
+              [
+                "etc",
+                null,
+                "santalin A",
+                "색소"
+              ],
+              [
+                "flav",
+                "Flavonoid",
+                null,
+                null
+              ],
+              [
+                "phen",
+                "Lignan",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암(예방) · 항균 · 항바이러스"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "심재",
+            "const": [],
+            "eff": [],
+            "use": [
+              "건위·진통약 (동통·구토)",
+              "향수 원료(백단유)"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -5528,6 +6717,62 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "심재 (적갈색)",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "santalin A·B·AC·Y",
+                "붉은 색소"
+              ],
+              [
+                "flav",
+                "Isoflavonoid",
+                null,
+                "백색 성분"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ],
+              [
+                "⑦ 보강·대사",
+                "혈당강하"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "심재 (적갈색)",
+            "const": [],
+            "eff": [],
+            "use": [
+              "창상 출혈",
+              "곽란",
+              "종통"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -5905,6 +7150,56 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "목부·심재",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Homoisoflavonoid",
+                "brazilin · protosappanin A · sappanone A · hematein",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항진균"
+              ],
+              [
+                "③ 뇌·신경",
+                "중추신경 억제"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈관확장"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "목부·심재",
+            "const": [],
+            "eff": [],
+            "use": [
+              "염료",
+              "활혈거어약"
+            ],
+            "warn": [
+              "임부·설사 환자 금기"
+            ],
+            "exam": [
+              "homoisoflavonoid = brazilin (2020·2021·2024·2025)",
+              "학명·성분·약리 서술 (2016–2019)"
+            ],
+            "more": [
+              "brazilin: 혈관내피세포 NO 생성 증가 → 혈관확장"
+            ]
           }
         },
         {
@@ -6169,6 +7464,44 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "독성 주의"
             ]
+          },
+          "card3": {
+            "part": [
+              "가시",
+              "",
+              "가지·줄기의 가시",
+              "thorn"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염 · 항알레르기"
+              ]
+            ],
+            "icon": "🌵"
+          },
+          "card2": {
+            "part": "가시",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소염·거담·활혈·배농·살충",
+              "옹종·악성종기"
+            ],
+            "warn": [],
+            "exam": [
+              "주엽나무 가시와 열매의 생약명·응용 (2016–2022)"
+            ],
+            "more": [
+              "열매 = 조협 (중풍 안면마비·인사불성)",
+              "조협: 항천식·암세포독성",
+              "조각자: 급성편도선염에 효과 보고"
+            ]
           }
         },
         {
@@ -6263,6 +7596,51 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "가시가 달린 어린 가지",
+              "",
+              "가지·줄기의 가시",
+              "thorn"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Indole alkaloid",
+                "rhynchophylline 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "진정 · 진경 · 뇌세포보호"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈압강하"
+              ]
+            ],
+            "icon": "🌵"
+          },
+          "card2": {
+            "part": "가시가 달린 어린 가지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "발열 두통·고혈압 두통",
+              "현기증",
+              "소아경련·소아야제",
+              "평간식풍약"
+            ],
+            "warn": [
+              "20분 이상 끓이지 않음 (혈압강하 성분이 열에 약함)"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -6347,6 +7725,50 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "수지가 침착된 목부",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Sesquiterpenoid",
+                "α-agarofuran 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 (결핵균)"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ]
+            ],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "수지가 침착된 목부",
+            "const": [],
+            "eff": [],
+            "use": [
+              "해독·건위약",
+              "히스테리·천식",
+              "고급 향료"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "침향과 백목향은 성분이 완전히 다름"
+            ]
           }
         }
       ]
@@ -6499,6 +7921,42 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "고무수지",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항미생물 · 구충 (기생충감염 치유)"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염"
+              ]
+            ],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "고무수지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "방부 (아구창·치은염·가글)"
+            ],
+            "warn": [
+              "임부 금기"
+            ],
+            "exam": [
+              "방부 생약: 몰약·안식향·용뇌",
+              "방부작용 생약 고르기 (2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -6870,6 +8328,33 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "독성 주의"
             ]
+          },
+          "card3": {
+            "part": [
+              "함유수지(oleoresin)에서 얻은 수지",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "함유수지(oleoresin)에서 얻은 수지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "약전송지(로진)"
+            ],
+            "warn": [
+              "소에 투여 시 신장·신경 독성",
+              "과량 복용 시 급성 위장염"
+            ],
+            "exam": [
+              "생송지 → 테레핀유 + 약전송지 제법 (2016–2022·2025)"
+            ],
+            "more": []
           }
         },
         {
@@ -6944,6 +8429,39 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "줄기 절단부의 고무수지",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항미생물 (SARS·H1N1)"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ]
+            ],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "줄기 절단부의 고무수지",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "임부·위가 약한 경우 금기"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -7060,6 +8578,55 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "수지",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [
+              [
+                "phen",
+                null,
+                "coniferyl benzoate · benzoic acid(약 20%) · vanillin",
+                "Siam"
+              ],
+              [
+                "phen",
+                null,
+                "cinnamic acid",
+                "Sumatra에 다량"
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "중추흥분"
+              ],
+              [
+                "⑥ 호흡기",
+                "거담"
+              ]
+            ],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "수지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "거담약",
+              "향료"
+            ],
+            "warn": [],
+            "exam": [
+              "benzoic acid 구조·방부 (2024)"
+            ],
+            "more": [
+              "방부 생약: 몰약·안식향·용뇌"
+            ]
           }
         },
         {
@@ -7454,6 +9021,53 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "수지 또는 수증기 증류 결정",
+              "",
+              "정유·수지에서 얻은 결정",
+              "crystal"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpenoid",
+                "(+)-borneol · isoborneol · cineole · camphor",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 방부"
+              ],
+              [
+                "③ 뇌·신경",
+                "중추흥분"
+              ]
+            ],
+            "icon": "❄️"
+          },
+          "card2": {
+            "part": "수지 또는 수증기 증류 결정",
+            "const": [],
+            "eff": [],
+            "use": [
+              "급성열병의 심장쇠약",
+              "혼미·난산",
+              "곽란·흉복통"
+            ],
+            "warn": [
+              "허약자·임부 금기"
+            ],
+            "exam": [
+              "monoterpenoid 고르기 (2021·2023–2025)",
+              "백색 결정·중추흥분 생약 (2023–2025)"
+            ],
+            "more": [
+              "borneol·norborneol 94.1% 이상"
+            ]
           }
         },
         {
@@ -7669,6 +9283,64 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "고무수지",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Triterpene",
+                "α-boswellic acid",
+                null
+              ],
+              [
+                "terp",
+                "Monoterpenoid",
+                null,
+                null
+              ],
+              [
+                "terp",
+                "Diterpenoid",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염 · 진통"
+              ]
+            ],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "고무수지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "월경통·타박상",
+              "한습 비통",
+              "고약 원료"
+            ],
+            "warn": [
+              "어혈 없거나 농이 성한 경우·월경과다·임부 금기"
+            ],
+            "exam": [
+              "항염·진통·고약 원료 생약 (2020·2021·2024·2025)"
+            ],
+            "more": [
+              "항관절염 (골관절염)"
+            ]
           }
         }
       ]
@@ -7769,6 +9441,49 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "잎·어린 가지의 건조 수성엑스",
+              "",
+              "달이거나 즙을 내어 졸인 것",
+              "extract"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Catechin",
+                "(+)-catechin · (+)-epicatechin · gambiriin",
+                "20–40%"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "지사 · 항궤양"
+              ]
+            ],
+            "icon": "🫙"
+          },
+          "card2": {
+            "part": "잎·어린 가지의 건조 수성엑스",
+            "const": [],
+            "eff": [],
+            "use": [
+              "수렴성 지사약",
+              "구강청량제(은단)"
+            ],
+            "warn": [],
+            "exam": [
+              "과 묶음 (2017)"
+            ],
+            "more": [
+              "유사생약: 페구아선약 (콩과)"
+            ]
           }
         },
         {
@@ -7895,6 +9610,65 @@ window.SAENGYAK_DATA = {
             "tests": [],
             "cautions": [
               "임부 금기"
+            ]
+          },
+          "card3": {
+            "part": [
+              "잎 즙액을 건조",
+              "",
+              "달이거나 즙을 내어 졸인 것",
+              "extract"
+            ],
+            "comp": [
+              [
+                "etc",
+                "Anthrone C-glycoside",
+                "barbaloin(= aloin)",
+                null
+              ],
+              [
+                "etc",
+                "Anthraquinone",
+                "aloe-emodin",
+                null
+              ],
+              [
+                "etc",
+                "Chromone",
+                "aloesin",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑤ 위·장·간담",
+                "사하 · 건위"
+              ],
+              [
+                "⑨ 피부·점막",
+                "상처치유"
+              ]
+            ],
+            "icon": "🫙"
+          },
+          "card2": {
+            "part": "잎 즙액을 건조",
+            "const": [],
+            "eff": [],
+            "use": [
+              "완하약",
+              "건위약",
+              "강장약"
+            ],
+            "warn": [
+              "자궁수축 → 월경과다·조산·유산",
+              "임신·월경 중, 출혈성 질병 삼가"
+            ],
+            "exam": [
+              "anthrone C-glycoside·anthraquinone 완하약 (2020)"
+            ],
+            "more": [
+              "barbaloin → 담즙에 의해 aloe-emodin → 강한 사하"
             ]
           }
         },
@@ -8179,6 +9953,58 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "벌레집",
+              "Galla",
+              "벌레 때문에 식물에 생긴 혹 모양 주머니",
+              "gall"
+            ],
+            "comp": [
+              [
+                "flav",
+                "Tannin",
+                "Gallotannin (50–70%)",
+                "분해하면 gallic acid"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "지혈"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "지사"
+              ],
+              [
+                "⑨ 피부·점막",
+                "수렴"
+              ]
+            ],
+            "icon": "🟠"
+          },
+          "card2": {
+            "part": "벌레집",
+            "const": [],
+            "eff": [],
+            "use": [
+              "진해·지혈·지한",
+              "피혁·잉크 원료"
+            ],
+            "warn": [],
+            "exam": [
+              "수렴·지사 생약 2개 (2020–2023)",
+              "대용품 (2017)"
+            ],
+            "more": [
+              "대용품: 몰식자(너도밤나무과)"
+            ]
           }
         },
         {
@@ -8409,6 +10235,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "수피·줄기의 엑스",
+              "",
+              "달이거나 즙을 내어 졸인 것",
+              "extract"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Bisbenzyltetrahydroisoquinoline alkaloid",
+                "(+)-tubocurarine · (-)-curarine",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "골격근 이완 (신경근 차단)"
+              ]
+            ],
+            "icon": "🫙"
+          },
+          "card2": {
+            "part": "수피·줄기의 엑스",
+            "const": [],
+            "eff": [],
+            "use": [
+              "말초성 근이완약"
+            ],
+            "warn": [],
+            "exam": [
+              "tubocurarine·말초성 근이완 (2020–2024)"
+            ],
+            "more": [
+              "acetylcholine에 선택적 길항",
+              "화살독: 효과가 빠르고, 경구로는 분해되어 안전"
+            ]
           }
         }
       ]
@@ -9020,6 +10885,75 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "미숙과실 과피의 유액",
+              "",
+              "상처에서 나오는 흰 즙",
+              "latex"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Phenanthrene alkaloid",
+                "morphine · codeine · thebaine",
+                null
+              ],
+              [
+                "alk",
+                "Isoquinoline alkaloid",
+                "papaverine · narcotine · narceine",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정 · 진경"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈관확장 (papaverine)"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "지사"
+              ],
+              [
+                "⑥ 호흡기",
+                "진해 (codeine·narcotine)"
+              ]
+            ],
+            "icon": "💧"
+          },
+          "card2": {
+            "part": "미숙과실 과피의 유액",
+            "const": [],
+            "eff": [],
+            "use": [
+              "진통",
+              "진정",
+              "진경",
+              "지사약"
+            ],
+            "warn": [
+              "소아 금기 (morphine에 민감)",
+              "탐닉성",
+              "급성중독: 혼수·동공축소·호흡억제"
+            ],
+            "exam": [
+              "알칼로이드 두 계열과 성분 3개씩 (2016–2022)",
+              "진경 성분 papaverine (2025)"
+            ],
+            "more": [
+              "morphine: 강한 진통, 호흡억제",
+              "narcotine = noscapine"
+            ]
           }
         },
         {
@@ -9087,6 +11021,39 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "줄기 속 규산질 덩어리",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "뇌세포보호 · 진정"
+              ],
+              [
+                "⑥ 호흡기",
+                "거담"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "줄기 속 규산질 덩어리",
+            "const": [],
+            "eff": [],
+            "use": [
+              "어린아이 담연해천·경풍"
+            ],
+            "warn": [],
+            "exam": [
+              "기출 없음"
+            ],
+            "more": []
           }
         },
         {
@@ -9291,6 +11258,42 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "독성 주의"
             ]
+          },
+          "card3": {
+            "part": [
+              "나무 구멍의 분말(goa powder) 정제",
+              "",
+              "가루",
+              "powder"
+            ],
+            "comp": [
+              [
+                "etc",
+                "Anthraquinone",
+                "chrysophanol anthrone · emodin anthrone",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "⚪"
+          },
+          "card2": {
+            "part": "나무 구멍의 분말(goa powder) 정제",
+            "const": [],
+            "eff": [],
+            "use": [
+              "무좀·건선",
+              "기생충성 피부질환 외용"
+            ],
+            "warn": [
+              "독성: 외용만"
+            ],
+            "exam": [
+              "goa powder·무좀 생약 (2020–2024)"
+            ],
+            "more": [
+              "Andira araroba"
+            ]
           }
         }
       ]
@@ -9367,6 +11370,48 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "효모 균체",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "단백질·아미노산·RNA, 비타민 B군",
+                "함질소 40–60%"
+              ]
+            ],
+            "eff": [
+              [
+                "⑤ 위·장·간담",
+                "정장"
+              ],
+              [
+                "⑦ 보강·대사",
+                "영양보급·대사촉진"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "효모 균체",
+            "const": [],
+            "eff": [],
+            "use": [
+              "식욕 증진"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "유사생약: 신곡·맥아"
+            ]
           }
         },
         {
@@ -9519,6 +11564,49 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "발아시킨 보리 열매",
+              "Semen",
+              "씨·낟알",
+              "seed"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Alkaloid",
+                "hordatin A·B",
+                null
+              ],
+              [
+                "etc",
+                null,
+                "amylase 등 효소, 비타민, 필수지방산",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑤ 위·장·간담",
+                "건위 · 정장"
+              ]
+            ],
+            "icon": "🌾"
+          },
+          "card2": {
+            "part": "발아시킨 보리 열매",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소화불량",
+              "엿 제조 (녹말 분해)"
+            ],
+            "warn": [],
+            "exam": [
+              "소화제 고르기 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -9576,6 +11664,30 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "밀가루 등을 발효",
+              "",
+              "가루",
+              "powder"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "⚪"
+          },
+          "card2": {
+            "part": "밀가루 등을 발효",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소화·건위 (맥아와 같은 용도)"
+            ],
+            "warn": [],
+            "exam": [
+              "기출 없음"
+            ],
+            "more": []
           }
         },
         {
@@ -9633,6 +11745,37 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "뿌리줄기",
+              "Rhizoma",
+              "땅속 줄기",
+              "root"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "⑦ 보강·대사",
+                "골형성 촉진"
+              ]
+            ],
+            "icon": "🫚"
+          },
+          "card2": {
+            "part": "뿌리줄기",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -9704,6 +11847,62 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "자실체 + 유충",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Nucleic acid 유도체",
+                "adenine · adenosine · cordycepin",
+                null
+              ],
+              [
+                "terp",
+                "Steroid",
+                "ergosterol 등",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈압강하 · 혈관확장"
+              ],
+              [
+                "⑦ 보강·대사",
+                "면역증강 · 혈당강하 · 세포보호"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "자실체 + 유충",
+            "const": [],
+            "eff": [],
+            "use": [
+              "자양강장",
+              "폐·신장 보익",
+              "해수·천식"
+            ],
+            "warn": [],
+            "exam": [
+              "균핵이 아니라 자실체+유충 (2022 오답 포인트)"
+            ],
+            "more": []
           }
         },
         {
@@ -10176,6 +12375,49 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "균핵",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Indole alkaloid",
+                "ergometrine",
+                "수용성·amide계, 속효성"
+              ],
+              [
+                "alk",
+                "Indole alkaloid",
+                "ergotamine",
+                "비수용성"
+              ]
+            ],
+            "eff": [
+              [
+                "⑧ 비뇨·생식",
+                "자궁수축"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "균핵",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "자궁수축 성분 2가지와 활성 비교 (2016–2022)",
+              "수용성 성분·계열 다른 것 (2020·2023·2025)"
+            ],
+            "more": [
+              "lysergic acid계가 isolysergic acid계보다 강함"
+            ]
           }
         },
         {
@@ -10518,6 +12760,65 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "균핵",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Triterpenoid",
+                "pachymic acid 등",
+                null
+              ],
+              [
+                "etc",
+                "다당체",
+                "pachyman",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암 (다당류)"
+              ],
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ],
+              [
+                "⑦ 보강·대사",
+                "자양"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "균핵",
+            "const": [],
+            "eff": [],
+            "use": [
+              "석창포·원지와 총명탕"
+            ],
+            "warn": [],
+            "exam": [
+              "균핵 3종: 맥각·복령·저령 (2020–2025)",
+              "진정+이뇨 (2025)"
+            ],
+            "more": []
           }
         },
         {
@@ -10653,6 +12954,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "소나무 뿌리를 품은 균핵",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "복령과 같음",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "진정 (복령보다 큼)"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "소나무 뿌리를 품은 균핵",
+            "const": [],
+            "eff": [],
+            "use": [
+              "경계·건망·불면",
+              "소변불리"
+            ],
+            "warn": [],
+            "exam": [
+              "진정·이뇨 생약 고르기 (2020·2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -10787,6 +13125,56 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "자실체",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Triterpenoid",
+                "ganoderic acid · lucidenic acid",
+                null
+              ],
+              [
+                "terp",
+                "Steroid",
+                null,
+                null
+              ],
+              [
+                "etc",
+                "다당류",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ],
+              [
+                "⑦ 보강·대사",
+                "면역계 작용 · 콜레스테롤 감소 · 세포보호"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "자실체",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "항종양 모두 고르기 (2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -10992,6 +13380,55 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "균핵",
+              "",
+              "균류(곰팡이·버섯)",
+              "fungus"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Sterol",
+                "ergosterol",
+                null
+              ],
+              [
+                "etc",
+                "다당체",
+                "glucan",
+                null
+              ],
+              [
+                "etc",
+                null,
+                "지방산",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ]
+            ],
+            "icon": "🍄"
+          },
+          "card2": {
+            "part": "균핵",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "균핵 3종 (2020·2024)",
+              "이뇨 생약 (2020·2022)"
+            ],
+            "more": [
+              "저령은 진정작용 없음 (복령과의 차이)"
+            ]
           }
         },
         {
@@ -11259,6 +13696,44 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "홍조류 점액을 동결·건조",
+              "",
+              "바닷말(해조류)",
+              "alga"
+            ],
+            "comp": [
+              [
+                "etc",
+                "다당류",
+                "agarose (60–80%) · agaropectin",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑤ 위·장·간담",
+                "팽창성 하제"
+              ]
+            ],
+            "icon": "🌿"
+          },
+          "card2": {
+            "part": "홍조류 점액을 동결·건조",
+            "const": [],
+            "eff": [],
+            "use": [
+              "점활제·완하약(만성변비)",
+              "연고·좌약 기제",
+              "미생물 배지"
+            ],
+            "warn": [],
+            "exam": [
+              "동결·건조하는 이유 (2016–2022): 당이 많고 수분이 있어 미생물 번식이 쉬움"
+            ],
+            "more": []
           }
         },
         {
@@ -11488,6 +13963,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "전조(해조 전체)",
+              "",
+              "바닷말(해조류)",
+              "alga"
+            ],
+            "comp": [
+              [
+                "alk",
+                null,
+                "α-kainic acid · α-allokainic acid · domoic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "구충"
+              ]
+            ],
+            "icon": "🌿"
+          },
+          "card2": {
+            "part": "전조(해조 전체)",
+            "const": [],
+            "eff": [],
+            "use": [
+              "회충구제 (전제)"
+            ],
+            "warn": [],
+            "exam": [
+              "구충 생약·성분 (2020·2022·2024·2025)",
+              "kainic acid 신경 모델 (2020)"
+            ],
+            "more": [
+              "kainic acid: 신경세포 선택적 독성 → 퇴행성 신경질환 모델"
+            ]
           }
         }
       ]
@@ -11842,6 +14356,51 @@ window.SAENGYAK_DATA = {
               "Carr-Price"
             ],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "간장·유문수의 지방유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                null,
+                "retinol (vitamin A)",
+                null
+              ],
+              [
+                "terp",
+                "Steroid 계열",
+                "cholecalciferol (vitamin D3)",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "④ 심장·혈관·피",
+                "혈소판응집 억제"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "간장·유문수의 지방유",
+            "const": [],
+            "eff": [],
+            "use": [
+              "비타민 A·D 결핍증 (구루병·각막연화증)",
+              "자양제"
+            ],
+            "warn": [],
+            "exam": [
+              "Carr-Price 반응 (2016–2024)"
+            ],
+            "more": [
+              "Carr-Price: SbCl3 → 청색 후 빠르게 퇴색"
+            ]
           }
         },
         {
@@ -11940,6 +14499,46 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "닭 모래주머니 내막",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "ventriculin · cystine · arginine · tryptophan",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ],
+              [
+                "⑦ 보강·대사",
+                "자양·강장"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "닭 모래주머니 내막",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소화제 (주로 아이)"
+            ],
+            "warn": [],
+            "exam": [
+              "건위·자양 생약 (2023)"
+            ],
+            "more": []
           }
         },
         {
@@ -12004,6 +14603,46 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "남생이 등딱지·배딱지",
+              "",
+              "껍데기·등딱지·비늘",
+              "shell"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "Ca염, 지방, 교질",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 (결핵균)"
+              ],
+              [
+                "⑦ 보강·대사",
+                "면역강화"
+              ]
+            ],
+            "icon": "🐚"
+          },
+          "card2": {
+            "part": "남생이 등딱지·배딱지",
+            "const": [],
+            "eff": [],
+            "use": [
+              "보허약"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -12103,6 +14742,36 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "꿀",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "① 병원체·암",
+                "프로폴리스: 항균·항진균·항바이러스·항암"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "꿀",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "꿀벌과 관계없는 것 (2020)"
+            ],
+            "more": [
+              "로열젤리: 일벌 인두선 분비물, 먹고 자라면 여왕벌",
+              "황납(밀랍)"
+            ]
           }
         },
         {
@@ -12207,6 +14876,40 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "말벌 벌집",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염 (소염)"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "말벌 벌집",
+            "const": [],
+            "eff": [],
+            "use": [
+              "퇴종·해독",
+              "신생아 강직·열성 경련"
+            ],
+            "warn": [],
+            "exam": [
+              "꿀벌과 관계없는 것 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -12551,6 +15254,41 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "골질화 전의 어린 뿔",
+              "Cornu",
+              "뿔",
+              "horn"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "④ 심장·혈관·피",
+                "조혈 · 강심"
+              ],
+              [
+                "⑦ 보강·대사",
+                "발육촉진 · 강장"
+              ]
+            ],
+            "icon": "🦌"
+          },
+          "card2": {
+            "part": "골질화 전의 어린 뿔",
+            "const": [],
+            "eff": [],
+            "use": [
+              "보혈·강정",
+              "쇠약·현기증·저혈압·갱년기"
+            ],
+            "warn": [],
+            "exam": [
+              "발육촉진·조혈·강심 생약 (2020–2025)",
+              "녹용·녹각·녹각교·녹각상 비교 (2016–2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -12717,6 +15455,28 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "골질화된 뿔",
+              "Cornu",
+              "뿔",
+              "horn"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🦌"
+          },
+          "card2": {
+            "part": "골질화된 뿔",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "녹용·녹각·녹각교·녹각상 비교 (2016–2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -12888,6 +15648,28 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "뿔을 끓여 농축한 아교질",
+              "",
+              "달이거나 즙을 내어 졸인 것",
+              "extract"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🫙"
+          },
+          "card2": {
+            "part": "뿔을 끓여 농축한 아교질",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "녹용·녹각·녹각교·녹각상 비교 (2016–2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -13115,6 +15897,29 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "녹각교를 만들고 남은 골편",
+              "Cornu",
+              "뿔",
+              "horn"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🦌"
+          },
+          "card2": {
+            "part": "녹각교를 만들고 남은 골편",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "비교 (2016–2022)",
+              "골편 이름 (2023·2024)"
+            ],
+            "more": []
           }
         },
         {
@@ -13296,6 +16101,40 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "굴 껍질",
+              "",
+              "껍데기·등딱지·비늘",
+              "shell"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "CaCO3",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "진정"
+              ]
+            ],
+            "icon": "🐚"
+          },
+          "card2": {
+            "part": "굴 껍질",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "모려·용골·석고 주성분·약리 비교 (2016·2017·2019)"
+            ],
+            "more": []
           }
         },
         {
@@ -13408,6 +16247,35 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "가뢰 충체",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항암"
+              ]
+            ],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "가뢰 충체",
+            "const": [],
+            "eff": [],
+            "use": [
+              "피부인적·발모"
+            ],
+            "warn": [],
+            "exam": [
+              "피부인적·발모작용 (2024·2025)"
+            ],
+            "more": []
           }
         },
         {
@@ -13633,6 +16501,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "백강병으로 죽은 누에",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ]
+            ],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "백강병으로 죽은 누에",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소아경련·편도염",
+              "두통·치통·중풍"
+            ],
+            "warn": [],
+            "exam": [
+              "진경 생약 2개 (2019–2025)"
+            ],
+            "more": [
+              "선퇴와 함께 쓰면 소아경간에 효과 빠름"
+            ]
           }
         },
         {
@@ -13729,6 +16633,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "사향선 분비물",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "흥분 · 진정 · 진경"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "강심"
+              ],
+              [
+                "⑦ 보강·대사",
+                "강장"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "사향선 분비물",
+            "const": [],
+            "eff": [],
+            "use": [
+              "배농·해독"
+            ],
+            "warn": [],
+            "exam": [
+              "사향의 향기 성분 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -13792,6 +16733,33 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "사마귀 알집을 찐 것",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "사마귀 알집을 찐 것",
+            "const": [],
+            "eff": [],
+            "use": [
+              "유정·빈뇨·다한",
+              "정력제"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "수삽약"
+            ]
           }
         },
         {
@@ -13860,6 +16828,35 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "코뿔소 뿔",
+              "Cornu",
+              "뿔",
+              "horn"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열"
+              ]
+            ],
+            "icon": "🦌"
+          },
+          "card2": {
+            "part": "코뿔소 뿔",
+            "const": [],
+            "eff": [],
+            "use": [
+              "해열·진정"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -14054,6 +17051,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "전복류 껍데기",
+              "",
+              "껍데기·등딱지·비늘",
+              "shell"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "CaCO3",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "진경"
+              ]
+            ],
+            "icon": "🐚"
+          },
+          "card2": {
+            "part": "전복류 껍데기",
+            "const": [],
+            "eff": [],
+            "use": [
+              "눈 충혈·결막염·백내장",
+              "이뇨·제산·지혈"
+            ],
+            "warn": [],
+            "exam": [
+              "진경작용 생약 (2019–2023)"
+            ],
+            "more": []
           }
         },
         {
@@ -14169,6 +17203,49 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "매미 허물",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "chitin",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정 · 진경"
+              ]
+            ],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "매미 허물",
+            "const": [],
+            "eff": [],
+            "use": [
+              "감기 해열",
+              "피부 가려움·인후염·결막염"
+            ],
+            "warn": [],
+            "exam": [
+              "해열·진경 생약 (2020·2022)"
+            ],
+            "more": [
+              "strychnine·cocaine·nicotine 경련에 길항"
+            ]
           }
         },
         {
@@ -14403,6 +17480,65 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "두꺼비 독선 분비물",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Bufadienolide 강심 steroid",
+                "bufalin · cinobufagin 등",
+                "6원환 lactone"
+              ],
+              [
+                "terp",
+                "Cardenolide",
+                "digitoxigenin",
+                "5원환"
+              ],
+              [
+                "alk",
+                "Indole alkaloid",
+                "bufotenine",
+                "환각작용"
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "국소마취"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "강심"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "두꺼비 독선 분비물",
+            "const": [],
+            "eff": [],
+            "use": [
+              "디기탈리스 휴약기의 강심·이뇨"
+            ],
+            "warn": [],
+            "exam": [
+              "디기탈리스 휴약기 생약 (2020–2024)"
+            ],
+            "more": [
+              "효력 빠르고 축적작용 작음",
+              "국소마취: cocaine보다 100배 이상"
+            ]
           }
         },
         {
@@ -14473,6 +17609,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "암컷 충체",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [
+              [
+                "etc",
+                "Anthraquinone",
+                "carminic acid (carmine red)",
+                "색소"
+              ],
+              [
+                "etc",
+                null,
+                "Fat · Wax",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "암컷 충체",
+            "const": [],
+            "eff": [],
+            "use": [
+              "식품·공업용 색소"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -14580,6 +17753,46 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "영양의 뿔",
+              "Cornu",
+              "뿔",
+              "horn"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "keratin · gelatin · calcium phosphate · vitamin A",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ]
+            ],
+            "icon": "🦌"
+          },
+          "card2": {
+            "part": "영양의 뿔",
+            "const": [],
+            "eff": [],
+            "use": [
+              "평간식풍약"
+            ],
+            "warn": [],
+            "exam": [
+              "진정 생약 짝 (2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -14674,6 +17887,53 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "지네 충체",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [
+              [
+                "alk",
+                "Quinoline alkaloid",
+                "scolopendrine",
+                null
+              ],
+              [
+                "etc",
+                null,
+                "Protein",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항진균"
+              ],
+              [
+                "③ 뇌·신경",
+                "항경련"
+              ]
+            ],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "지네 충체",
+            "const": [],
+            "eff": [],
+            "use": [
+              "파상풍·소아 경풍",
+              "교상"
+            ],
+            "warn": [],
+            "exam": [
+              "항경련 생약 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -14841,6 +18101,58 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "포유동물 뼈 화석",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "CaCO3 · 인산칼슘",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "지혈"
+              ],
+              [
+                "⑥ 호흡기",
+                "거담"
+              ],
+              [
+                "⑨ 피부·점막",
+                "수렴"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "포유동물 뼈 화석",
+            "const": [],
+            "eff": [],
+            "use": [
+              "심계항진·불면·유정 (모려와 함께)"
+            ],
+            "warn": [],
+            "exam": [
+              "모려·용골 공통성분 CaCO3·진정 (2016–2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -15029,6 +18341,64 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "소 담낭의 결석",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "etc",
+                "Bile pigment",
+                "bilirubin · biliverdin",
+                null
+              ],
+              [
+                "terp",
+                "Bile acid",
+                "cholic acid · deoxycholic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열 · 항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정 · 진경"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "조혈"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "이담"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "소 담낭의 결석",
+            "const": [],
+            "eff": [],
+            "use": [
+              "강심",
+              "열병·경간·심계항진"
+            ],
+            "warn": [],
+            "exam": [
+              "이담 생약 (2024·2025)",
+              "진경 생약 (2020)"
+            ],
+            "more": [
+              "이담: 울금·치자·인진호·우황·웅담·저담"
+            ]
           }
         },
         {
@@ -15226,6 +18596,56 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "곰 담즙 건조",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "terp",
+                "담즙산",
+                "tauro-ursodeoxycholic acid (20%)",
+                "가수분해 → taurine + UDCA"
+              ],
+              [
+                "terp",
+                "담즙산",
+                "chenodeoxycholic acid · cholic acid",
+                "소량"
+              ]
+            ],
+            "eff": [
+              [
+                "③ 뇌·신경",
+                "진정 · 진경"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "이담"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "곰 담즙 건조",
+            "const": [],
+            "eff": [],
+            "use": [
+              "고미건위",
+              "위통·설사·황달",
+              "진통·소염·해열"
+            ],
+            "warn": [
+              "북극곰 쓸개는 사용하지 않음"
+            ],
+            "exam": [
+              "이담·진경·진정 생약 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -15302,6 +18722,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "사람 태반 건조",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "폴리펩타이드·아미노산·다당류·효소·호르몬",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑦ 보강·대사",
+                "강장"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "사람 태반 건조",
+            "const": [],
+            "eff": [],
+            "use": [
+              "발기부전·불임·습관성유산",
+              "최유"
+            ],
+            "warn": [
+              "단백질 성분은 내복 효과 없음 → 주사"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -15408,6 +18867,44 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "돼지 담즙",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "terp",
+                "담즙산",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염 · 진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "돼지 담즙",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "웅담과 비교 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -15480,6 +18977,53 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "전갈 충체",
+              "",
+              "곤충 등 작은 동물",
+              "insect"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "Peptide",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "진통"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈관확장"
+              ]
+            ],
+            "icon": "🐛"
+          },
+          "card2": {
+            "part": "전갈 충체",
+            "const": [],
+            "eff": [],
+            "use": [
+              "소아경련·근육경련",
+              "관절통·반신불수"
+            ],
+            "warn": [
+              "독: 혈압상승"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -15555,6 +19099,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "개각충 분비물 정제 수지상 물질",
+              "Resina",
+              "나무에서 나온 끈끈한 진이 굳은 것",
+              "resin"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "laccaic acid A·B",
+                "색소"
+              ],
+              [
+                "etc",
+                null,
+                "resin 70–85%",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🟤"
+          },
+          "card2": {
+            "part": "개각충 분비물 정제 수지상 물질",
+            "const": [],
+            "eff": [],
+            "use": [
+              "장용(enteric) 코팅제",
+              "연고 경도조절제",
+              "sealing wax"
+            ],
+            "warn": [],
+            "exam": [
+              "기출 없음"
+            ],
+            "more": []
           }
         },
         {
@@ -15651,6 +19234,38 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "가죽에서 추출·농축한 교질",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "④ 심장·혈관·피",
+                "지혈"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "가죽에서 추출·농축한 교질",
+            "const": [],
+            "eff": [],
+            "use": [
+              "캡슐·트로키·좌약 기제·유화제",
+              "보혈약"
+            ],
+            "warn": [],
+            "exam": [
+              "지혈 생약 (2020)"
+            ],
+            "more": [
+              "젤라틴 자체 약리는 없고 주사제 혼입 시 흡수 지연"
+            ]
           }
         },
         {
@@ -15716,6 +19331,30 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "대구 부레 건조",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "대구 부레 건조",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "어교 = 표교 = 어표"
+            ]
           }
         },
         {
@@ -15780,6 +19419,50 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "지렁이",
+              "",
+              "동물에서 얻은 것",
+              "animal"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "hypoxanthine · riboflavin · lumbritin (필기 표기 bumbritin)",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열"
+              ],
+              [
+                "③ 뇌·신경",
+                "진경"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ]
+            ],
+            "icon": "🐾"
+          },
+          "card2": {
+            "part": "지렁이",
+            "const": [],
+            "eff": [],
+            "use": [
+              "해독"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -15843,6 +19526,39 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "인갑(비늘)과 껍데기",
+              "",
+              "껍데기·등딱지·비늘",
+              "shell"
+            ],
+            "comp": [],
+            "eff": [
+              [
+                "④ 심장·혈관·피",
+                "활혈"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "통경"
+              ]
+            ],
+            "icon": "🐚"
+          },
+          "card2": {
+            "part": "인갑(비늘)과 껍데기",
+            "const": [],
+            "eff": [],
+            "use": [
+              "최유"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         }
       ]
@@ -15928,6 +19644,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "쌀겨 기름",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "palmitic acid · glycolipid",
+                null
+              ],
+              [
+                "terp",
+                "Triterpenoid",
+                null,
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "쌀겨 기름",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "원자료 글자가 깨져 있어 성분 확인 필요"
+            ]
           }
         },
         {
@@ -15993,6 +19746,38 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "지방유에 수소첨가한 고체지방",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "포화지방산",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "지방유에 수소첨가한 고체지방",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "Ni 촉매 접촉환원",
+              "경유(고래기름)가 원료"
+            ]
           }
         },
         {
@@ -16298,6 +20083,40 @@ window.SAENGYAK_DATA = {
               "Halphen"
             ],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "땅콩 씨 압착",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "arachidic acid",
+                "확인 반응 대상"
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "땅콩 씨 압착",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "면실유를 포함하면 안 됨 (Halphen)"
+            ],
+            "exam": [
+              "Bernard 반응 (2016–2023·2025)"
+            ],
+            "more": [
+              "Bernard: 비누화 → arachidic acid 재결정 → 융점 73–76℃",
+              "필기에는 arachidonic으로 적힌 곳 있음, 교재 확인"
+            ]
           }
         },
         {
@@ -16584,6 +20403,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "씨 기름",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "oleic acid · linoleic acid",
+                "지방산"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염 (귀, triterpene alcohol)"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "씨 기름",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "Bieber 반응 (2016–2023·2025)"
+            ],
+            "more": [
+              "Bieber: HNO3-H2SO4-H2O → 접계면 청색"
+            ]
           }
         },
         {
@@ -16773,6 +20628,43 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "들깨 씨 압착",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "linoleic · linolenic acid",
+                "건성유"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염 (귀)"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "들깨 씨 압착",
+            "const": [],
+            "eff": [],
+            "use": [
+              "paint·장판 도포·인쇄잉크",
+              "식용·건강식품"
+            ],
+            "warn": [],
+            "exam": [
+              "α-linolenic acid·오메가-3 최다 (2024)"
+            ],
+            "more": []
           }
         },
         {
@@ -17426,6 +21318,63 @@ window.SAENGYAK_DATA = {
               "임부 금기",
               "독성 주의"
             ]
+          },
+          "card3": {
+            "part": [
+              "목화 씨 압착",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Sesquiterpene dimer",
+                "(+),(−)-gossypol",
+                "독성·항산화"
+              ],
+              [
+                "etc",
+                "특이 지방산",
+                "sterculic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항바이러스 · 항암"
+              ],
+              [
+                "⑦ 보강·대사",
+                "항산화"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "피임 (정자감소)"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "목화 씨 압착",
+            "const": [],
+            "eff": [],
+            "use": [
+              "식용 시 알칼리 정제"
+            ],
+            "warn": [
+              "저칼륨혈증·위장장애·불임기간 연장",
+              "가열하면 독성 약해짐"
+            ],
+            "exam": [
+              "gossypol 피임작용 (2025)",
+              "항산화 성분 (2016–2022)",
+              "Halphen 반응"
+            ],
+            "more": [
+              "Halphen: 홍색 (sterculic acid 확인)"
+            ]
           }
         },
         {
@@ -17500,6 +21449,46 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "아마 씨",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "linoleic acid (25–50%) · linolenic acid (20–45%)",
+                "건성유"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항바이러스 · 항암"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "피임"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "아마 씨",
+            "const": [],
+            "eff": [],
+            "use": [
+              "페인트·인쇄잉크"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -17707,6 +21696,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "야자 씨",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "lauric acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "④ 심장·혈관·피",
+                "혈중 유리 콜레스테롤 증가"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "야자 씨",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고기제·식용·비누",
+              "라우린지 원료"
+            ],
+            "warn": [],
+            "exam": [
+              "라우린지: 카카오지 대용·좌약기제 (2020·2023·2024)"
+            ],
+            "more": [
+              "라우린지: 분해·환원, 융점 30–37℃"
+            ]
           }
         },
         {
@@ -17769,6 +21797,30 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "옥수수 배아",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "옥수수 배아",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "습식법(주로)·건식법"
+            ]
           }
         },
         {
@@ -18097,6 +22149,49 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "익은 과실 압착",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Iridoid",
+                "oleuropein",
+                "가수분해 → oleuropeic acid"
+              ],
+              [
+                "phen",
+                "Phenolic",
+                "hydroxytyrosol",
+                "항산화"
+              ]
+            ],
+            "eff": [
+              [
+                "⑦ 보강·대사",
+                "항산화"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "익은 과실 압착",
+            "const": [],
+            "eff": [],
+            "use": [
+              "주사용 용제·pomade"
+            ],
+            "warn": [],
+            "exam": [
+              "항산화 성분 (2016–2022)",
+              "성상 다른 것: 지방유 (2025)"
+            ],
+            "more": []
           }
         },
         {
@@ -18547,6 +22642,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "씨 기름",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "phen",
+                "Lignan",
+                "sesamin · sesamolin · sesamol",
+                "항산화"
+              ]
+            ],
+            "eff": [
+              [
+                "⑦ 보강·대사",
+                "항산화"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "씨 기름",
+            "const": [],
+            "eff": [],
+            "use": [
+              "주사용 용제·pomade"
+            ],
+            "warn": [],
+            "exam": [
+              "항산화 성분 sesamin (2016–2022)"
+            ],
+            "more": []
           }
         },
         {
@@ -18690,6 +22821,40 @@ window.SAENGYAK_DATA = {
               "Halphen"
             ],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "유채 씨 기름",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                "지방산",
+                "erucic acid",
+                "ω-9"
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "유채 씨 기름",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "면실유가 들어 있으면 안 됨 (Halphen)"
+            ],
+            "exam": [
+              "erucic acid: 심근 지방증·선유증 (2023·2025)"
+            ],
+            "more": [
+              "카놀라유 = erucic acid를 낮춘 품종",
+              "십자화과"
+            ]
           }
         },
         {
@@ -18749,6 +22914,28 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "콩 씨",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "콩 씨",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -19282,6 +23469,52 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "임부 금기"
             ]
+          },
+          "card3": {
+            "part": [
+              "아주까리 씨",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "etc",
+                "지방산",
+                "ricinoleic acid",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항진균 (undecylenic acid)"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "사하"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "아주까리 씨",
+            "const": [],
+            "eff": [],
+            "use": [
+              "하제·엔진 윤활유",
+              "undecylenic acid 원료"
+            ],
+            "warn": [
+              "임부·설사 금기"
+            ],
+            "exam": [
+              "열분해 → oenanthol + undecylenic acid (2016–2025)"
+            ],
+            "more": [
+              "200℃ 이상 → oenanthol(향료 원료) + undecylenic acid(무좀약)",
+              "KOH → 2-octanol + sebacic acid (확인시험)"
+            ]
           }
         }
       ]
@@ -19379,6 +23612,39 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "고래 피하지방 등의 기름",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "oleic acid 등",
+                "불포화 75–90%, 상온 액체"
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "고래 피하지방 등의 기름",
+            "const": [],
+            "eff": [],
+            "use": [
+              "경화유 원료"
+            ],
+            "warn": [],
+            "exam": [
+              "성상 분류 (2024)"
+            ],
+            "more": [
+              "경납(cetaceum): 향유고래 머리의 wax"
+            ]
           }
         },
         {
@@ -19472,6 +23738,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "돼지 지방",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "β-palmito-diolein (약 50%)",
+                null
+              ],
+              [
+                "etc",
+                null,
+                "oleic · palmitic acid",
+                "구성지방산"
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "돼지 지방",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고·리니멘트 기제",
+              "유성 주사 용제",
+              "식용"
+            ],
+            "warn": [],
+            "exam": [
+              "과 묶음 (2017)"
+            ],
+            "more": []
           }
         },
         {
@@ -19737,6 +24042,41 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "과피·과육의 지방 (표백)",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "glyceride",
+                "지방"
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "과피·과육의 지방 (표백)",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고기제·포마드"
+            ],
+            "warn": [
+              "이름은 납이지만 지방"
+            ],
+            "exam": [
+              "납이 아닌 것 고르기 (2020–2025)"
+            ],
+            "more": [
+              "검양옻나무, japan wax"
+            ]
           }
         },
         {
@@ -19835,6 +24175,40 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "소 지방조직 가열용출",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "oleic · palmitic · stearic acid",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "소 지방조직 가열용출",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고·경고 기제",
+              "비누·식용"
+            ],
+            "warn": [],
+            "exam": [
+              "과 묶음 (2017)"
+            ],
+            "more": [
+              "융점 42–50℃"
+            ]
           }
         },
         {
@@ -20167,6 +24541,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "카카오 씨 지방",
+              "",
+              "상온에서 굳은 지방",
+              "fat"
+            ],
+            "comp": [
+              [
+                "etc",
+                null,
+                "oleic · palmitic · stearic · linoleic acid",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🧈"
+          },
+          "card2": {
+            "part": "카카오 씨 지방",
+            "const": [],
+            "eff": [],
+            "use": [
+              "좌제 기제",
+              "제과"
+            ],
+            "warn": [],
+            "exam": [
+              "융점이 체온과 비슷 (2020–2023)",
+              "제법·라우린지 비교 (2016–2019)"
+            ],
+            "more": [
+              "융점 31–35℃, 범위가 좁음",
+              "대용품: 라우린지"
+            ]
           }
         }
       ]
@@ -20575,6 +24985,43 @@ window.SAENGYAK_DATA = {
               "Salkowski"
             ],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "양털의 지방 모양 물질 정제",
+              "Cera",
+              "고급지방산과 고급알코올의 ester(납)",
+              "wax"
+            ],
+            "comp": [
+              [
+                "terp",
+                "납(ester)",
+                "cholesterol 등 고급알코올 + 고급지방산 ester",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🕯️"
+          },
+          "card2": {
+            "part": "양털의 지방 모양 물질 정제",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고·안연고 기초제",
+              "화장품·비누"
+            ],
+            "warn": [
+              "지방이 아니라 wax"
+            ],
+            "exam": [
+              "Salkowski 반응 (2016–2023)",
+              "기원 학명 (2020–2023)"
+            ],
+            "more": [
+              "Salkowski: 접계면 적갈색, 황산층 녹색 형광"
+            ]
           }
         },
         {
@@ -20682,6 +25129,38 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "야자 잎의 납",
+              "Cera",
+              "고급지방산과 고급알코올의 ester(납)",
+              "wax"
+            ],
+            "comp": [
+              [
+                "etc",
+                "wax",
+                "myricyl cerotate",
+                "주성분"
+              ]
+            ],
+            "eff": [],
+            "icon": "🕯️"
+          },
+          "card2": {
+            "part": "야자 잎의 납",
+            "const": [],
+            "eff": [],
+            "use": [
+              "정제 방습코팅·광택제",
+              "연고 기제"
+            ],
+            "warn": [],
+            "exam": [
+              "식물 유래 고르기 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -20767,6 +25246,40 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "벌집의 납 정제",
+              "Cera",
+              "고급지방산과 고급알코올의 ester(납)",
+              "wax"
+            ],
+            "comp": [
+              [
+                "etc",
+                "wax",
+                "myricyl palmitate 등",
+                "고급지방산+고급알코올 ester"
+              ]
+            ],
+            "eff": [],
+            "icon": "🕯️"
+          },
+          "card2": {
+            "part": "벌집의 납 정제",
+            "const": [],
+            "eff": [],
+            "use": [
+              "연고·경고·좌제",
+              "화장품·양초"
+            ],
+            "warn": [],
+            "exam": [
+              "과 묶음 (2017)"
+            ],
+            "more": [
+              "밀랍"
+            ]
           }
         },
         {
@@ -20991,6 +25504,30 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "황납 표백",
+              "Cera",
+              "고급지방산과 고급알코올의 ester(납)",
+              "wax"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🕯️"
+          },
+          "card2": {
+            "part": "황납 표백",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "필기 정리표 기준 추가"
+            ]
           }
         }
       ]
@@ -21119,6 +25656,38 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "잎·가지·줄기껍질의 수증기 증류 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "phen",
+                "Phenylpropanoid",
+                "cinnamaldehyde (약 85%)",
+                "비중 > 1"
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "잎·가지·줄기껍질의 수증기 증류 정유",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "확인시험: 질산으로 결정성 생성물"
+            ],
+            "exam": [
+              "비중 > 1 (2021·2023)",
+              "주성분 구조 (2020·2024)"
+            ],
+            "more": []
           }
         },
         {
@@ -21220,6 +25789,46 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "신선한 잎의 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "phen",
+                null,
+                "methylsalicylate (약 90%)",
+                "파스향"
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "진통 · 항염"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "신선한 잎의 정유",
+            "const": [],
+            "eff": [],
+            "use": [
+              "반사자극 외용도포제"
+            ],
+            "warn": [
+              "외용만"
+            ],
+            "exam": [
+              "국소자극 반사자극약 (2020)"
+            ],
+            "more": [
+              "잎에는 배당체 gaultherin"
+            ]
           }
         },
         {
@@ -21372,6 +25981,41 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "지상부 증류 후 menthol 일부 제거",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpenoid",
+                "menthol",
+                "뇌분"
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "지상부 증류 후 menthol 일부 제거",
+            "const": [],
+            "eff": [],
+            "use": [
+              "내복: 복부팽만·담낭 장애",
+              "외용: 근육통·신경통"
+            ],
+            "warn": [],
+            "exam": [
+              "뇌분·유분 (2025)",
+              "녹박하유 carvone (2022)"
+            ],
+            "more": [
+              "녹박하유: (−)-carvone, menthol 없음"
+            ]
           }
         },
         {
@@ -21446,6 +26090,28 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "식용 Citrus 과피의 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "식용 Citrus 과피의 정유",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "운향과 고르기 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -21519,6 +26185,52 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpenoid",
+                "cineole (70–85%) · p-cymene · pinene",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "방부 · 살충"
+              ],
+              [
+                "② 열·통증·염증",
+                "진통 · 항염"
+              ],
+              [
+                "⑥ 호흡기",
+                "거담"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "정유",
+            "const": [],
+            "eff": [],
+            "use": [
+              "거담제·가글제"
+            ],
+            "warn": [
+              "신생아·유아 얼굴(코)에 사용 금지"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -21675,6 +26387,50 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "목부 정유에서 석출한 결정",
+              "",
+              "정유·수지에서 얻은 결정",
+              "crystal"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpenoid",
+                "d-camphor",
+                "뇌분"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "방부"
+              ],
+              [
+                "③ 뇌·신경",
+                "중추흥분"
+              ],
+              [
+                "⑨ 피부·점막",
+                "국소자극"
+              ]
+            ],
+            "icon": "❄️"
+          },
+          "card2": {
+            "part": "목부 정유에서 석출한 결정",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "위 자극, 경련 가능"
+            ],
+            "exam": [
+              "중추흥분·국소자극·방부 (2020·2022·2023)"
+            ],
+            "more": []
           }
         },
         {
@@ -21742,6 +26498,32 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "녹나무 심재",
+              "Lignum",
+              "나무의 줄기 속 단단한 부분",
+              "wood"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "🪵"
+          },
+          "card2": {
+            "part": "녹나무 심재",
+            "const": [],
+            "eff": [],
+            "use": [
+              "camphor 제조 원료"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "백유(cineole)·적유(safrole)·남색유(cadinene)"
+            ]
           }
         },
         {
@@ -22072,6 +26854,65 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "비중 > 1"
             ]
+          },
+          "card3": {
+            "part": [
+              "꽃봉오리 수증기 증류 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "phen",
+                "Phenylpropanoid",
+                "eugenol (84–95%)",
+                "비중 > 1"
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 · 항진균 · 항바이러스 · 살충 · 항암"
+              ],
+              [
+                "② 열·통증·염증",
+                "진통 · 항염"
+              ],
+              [
+                "③ 뇌·신경",
+                "국소마취"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "혈소판응집 억제"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "건위"
+              ],
+              [
+                "⑦ 보강·대사",
+                "혈당강하"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "꽃봉오리 수증기 증류 정유",
+            "const": [],
+            "eff": [],
+            "use": [
+              "충치 국소마취",
+              "구강청정제·치약"
+            ],
+            "warn": [
+              "조직 손상 위험"
+            ],
+            "exam": [
+              "비중 > 1: eugenol (2016–2024)"
+            ],
+            "more": []
           }
         },
         {
@@ -22378,6 +27219,39 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "생송지의 수증기 증류 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                "Monoterpene",
+                "α-pinene · β-pinene",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "생송지의 수증기 증류 정유",
+            "const": [],
+            "eff": [],
+            "use": [
+              "피부자극약·paint 용제"
+            ],
+            "warn": [
+              "광범위 부위 사용 금지 (습진, 신장·중추 손상)"
+            ],
+            "exam": [
+              "생송지 → 테레핀유 + 로진(약전송지) 제법 (2016–2023)"
+            ],
+            "more": []
           }
         },
         {
@@ -22621,6 +27495,50 @@ window.SAENGYAK_DATA = {
             "cautions": [
               "독성 주의"
             ]
+          },
+          "card3": {
+            "part": [
+              "전초의 정유",
+              "Oleum",
+              "기름",
+              "oil"
+            ],
+            "comp": [
+              [
+                "terp",
+                null,
+                "ascaridol (40–70%)",
+                "endoperoxide"
+              ],
+              [
+                "terp",
+                null,
+                "p-cymene",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "구충 · 살충"
+              ]
+            ],
+            "icon": "🛢️"
+          },
+          "card2": {
+            "part": "전초의 정유",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [
+              "독성 강함: 오심·이명·난청, 다량 시 사망"
+            ],
+            "exam": [
+              "ascaridol 구충·endoperoxide (2016–2024)"
+            ],
+            "more": [
+              "peroxide 구조 2개: artemisinin, ascaridol"
+            ]
           }
         }
       ]
@@ -22729,6 +27647,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "줄기·가지의 분비 고무",
+              "Gummi",
+              "줄기에서 나온 점성 분비물",
+              "gum"
+            ],
+            "comp": [
+              [
+                "etc",
+                "다당류",
+                "arabic acid의 Ca·Mg·K염",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "점막 염증완화"
+              ]
+            ],
+            "icon": "🍯"
+          },
+          "card2": {
+            "part": "줄기·가지의 분비 고무",
+            "const": [],
+            "eff": [],
+            "use": [
+              "유화·현탁·결합·붕해·산포제"
+            ],
+            "warn": [],
+            "exam": [
+              "콩과 고르기 (2020)"
+            ],
+            "more": []
           }
         },
         {
@@ -22802,6 +27756,44 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "녹말",
+              "",
+              "가루",
+              "powder"
+            ],
+            "comp": [
+              [
+                "etc",
+                "다당류",
+                "amylose · amylopectin",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "점막 염증완화"
+              ]
+            ],
+            "icon": "⚪"
+          },
+          "card2": {
+            "part": "녹말",
+            "const": [],
+            "eff": [],
+            "use": [
+              "부형·결합·붕해·살포제"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "요오드시액 → 어두운 청자색"
+            ]
           }
         },
         {
@@ -22861,6 +27853,30 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "목화 종자 털 (탈지·표백)",
+              "",
+              "가루",
+              "powder"
+            ],
+            "comp": [],
+            "eff": [],
+            "icon": "⚪"
+          },
+          "card2": {
+            "part": "목화 종자 털 (탈지·표백)",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "면실유와 같은 기원식물"
+            ]
           }
         },
         {
@@ -23083,6 +28099,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "줄기의 분비물",
+              "Gummi",
+              "줄기에서 나온 점성 분비물",
+              "gum"
+            ],
+            "comp": [
+              [
+                "etc",
+                "중성 다당류",
+                "bassorin (60–70%)",
+                "물에 안 녹고 팽화"
+              ],
+              [
+                "etc",
+                "산성 다당류",
+                "tragacanthin (약 30%)",
+                "물에 녹음"
+              ]
+            ],
+            "eff": [],
+            "icon": "🍯"
+          },
+          "card2": {
+            "part": "줄기의 분비물",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "bassorin (2020–2025)",
+              "콩과 (2020)"
+            ],
+            "more": []
           }
         }
       ]
@@ -23170,6 +28222,64 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "명반석 가공 결정",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "황산알루미늄칼륨",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "④ 심장·혈관·피",
+                "지혈"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "지사 · 최토"
+              ],
+              [
+                "⑥ 호흡기",
+                "거담"
+              ],
+              [
+                "⑨ 피부·점막",
+                "수렴"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "명반석 가공 결정",
+            "const": [],
+            "eff": [],
+            "use": [
+              "점막·피부 염증",
+              "정수"
+            ],
+            "warn": [
+              "과량 시 구토",
+              "허약자·장기복용 금기 (신장)"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "고백반: 결정수 제거"
+            ]
           }
         },
         {
@@ -23378,6 +28488,45 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "천연 함수황산칼슘",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "CaSO4·2H2O",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "해열"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "천연 함수황산칼슘",
+            "const": [],
+            "eff": [],
+            "use": [
+              "진정·지갈 (구갈·천식·위통)"
+            ],
+            "warn": [],
+            "exam": [
+              "해열·진정·지갈 광물 (2020·2022)",
+              "모려·용골과 비교"
+            ],
+            "more": [
+              "소석고"
+            ]
           }
         },
         {
@@ -23452,6 +28601,51 @@ window.SAENGYAK_DATA = {
             ],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "천연 HgS (진사)",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "수은·황 (HgS)",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "① 병원체·암",
+                "항균 (피부, 외용)"
+              ],
+              [
+                "③ 뇌·신경",
+                "진정"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "천연 HgS (진사)",
+            "const": [],
+            "eff": [],
+            "use": [
+              "정신불안·불면"
+            ],
+            "warn": [
+              "과량·장기복용 시 수은중독"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "주사안신환",
+              "유사: 영사"
+            ]
           }
         },
         {
@@ -23508,6 +28702,37 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "합성 HgS",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "적색 황화제이수은 98% 이상",
+                null
+              ]
+            ],
+            "eff": [],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "합성 HgS",
+            "const": [],
+            "eff": [],
+            "use": [],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": [
+              "인조 주사"
+            ]
           }
         },
         {
@@ -23561,6 +28786,44 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "산성백토 정제 가루",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                null,
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑨ 피부·점막",
+                "흡착"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "산성백토 정제 가루",
+            "const": [],
+            "eff": [],
+            "use": [
+              "설사·대장염·이질"
+            ],
+            "warn": [
+              "효력은 확실하지 않음"
+            ],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         },
         {
@@ -23615,6 +28878,42 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "함수규산알루미늄",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "함수규산알루미늄",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "⑨ 피부·점막",
+                "흡착 · 상처보호"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "함수규산알루미늄",
+            "const": [],
+            "eff": [],
+            "use": [
+              "흡착제·산포제"
+            ],
+            "warn": [],
+            "exam": [
+              "기출 없음"
+            ],
+            "more": []
           }
         },
         {
@@ -23686,6 +28985,54 @@ window.SAENGYAK_DATA = {
             "extra": [],
             "tests": [],
             "cautions": []
+          },
+          "card3": {
+            "part": [
+              "함수규산마그네슘",
+              "",
+              "광물질",
+              "mineral"
+            ],
+            "comp": [
+              [
+                "etc",
+                "무기물",
+                "3MgO·4SiO2·H2O",
+                null
+              ]
+            ],
+            "eff": [
+              [
+                "② 열·통증·염증",
+                "항염"
+              ],
+              [
+                "⑤ 위·장·간담",
+                "지사"
+              ],
+              [
+                "⑧ 비뇨·생식",
+                "이뇨"
+              ],
+              [
+                "⑨ 피부·점막",
+                "흡착 · 수렴 · 상처보호"
+              ]
+            ],
+            "icon": "🪨"
+          },
+          "card2": {
+            "part": "함수규산마그네슘",
+            "const": [],
+            "eff": [],
+            "use": [
+              "구갈·배뇨통·급성방광염"
+            ],
+            "warn": [],
+            "exam": [
+              "선지로만 등장"
+            ],
+            "more": []
           }
         }
       ]
@@ -24509,7 +29856,7 @@ window.SAENGYAK_DATA = {
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1943";
+    const APP_VERSION = "2026.12.03-2017";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -25004,6 +30351,54 @@ window.SAENGYAK_DATA = {
       return html || `<span class="struct-val">-</span>`;
     }
 
+    function partSvg(kind) {
+      const on = "#e11d48", off = "#d1d5db";
+      let b = "";
+      if (kind === "stigma") b = `<path d="M30 52 C8 42 10 20 18 14 C22 28 28 34 30 40 C32 34 38 28 42 14 C50 20 52 42 30 52Z" fill="${off}"/><path d="M30 52V22" stroke="#9ca3af" stroke-width="2"/><path d="M30 22L22 8M30 22V5M30 22L38 8" stroke="${on}" stroke-width="4" stroke-linecap="round"/>`;
+      if (kind === "head") b = [0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<ellipse cx="30" cy="13" rx="4.5" ry="11" fill="${on}" transform="rotate(${a} 30 28)"/>`).join("") + `<circle cx="30" cy="28" r="9" fill="#9f1239"/>`;
+      if (kind === "tube") b = `<path d="M18 34 Q30 62 42 34Z" fill="${off}"/>` + [-30,-15,0,15,30].map(a=>`<g transform="rotate(${a} 30 40)"><rect x="28" y="10" width="4" height="28" rx="2" fill="${on}"/><path d="M30 12l-4-8M30 12v-9M30 12l4-8" stroke="${on}" stroke-width="1.5"/></g>`).join("");
+      const bud = (x,y,s) => `<ellipse cx="${x}" cy="${y}" rx="${7*s}" ry="${12*s}" fill="${on}"/>`;
+      if (kind === "bud") b = `<path d="M30 56V34" stroke="#9ca3af" stroke-width="3"/>` + bud(30,24,1.2) + `<path d="M22 34q8 8 16 0" fill="${off}"/>`;
+      if (kind === "flower") b = `<path d="M30 56V28" stroke="#9ca3af" stroke-width="3"/>` + [0,72,144,216,288].map(a=>`<ellipse cx="30" cy="15" rx="7" ry="11" fill="${on}" transform="rotate(${a} 30 26)"/>`).join("");
+      if (kind === "spike") b = `<path d="M30 56V10" stroke="#9ca3af" stroke-width="3"/>` + [10,18,26,34].map(y=>`<circle cx="24" cy="${y}" r="5" fill="${on}"/><circle cx="36" cy="${y+4}" r="5" fill="${on}"/>`).join("");
+      if (kind === "leaf") b = `<path d="M14 56C44 44 14 30 40 8" stroke="${on}" stroke-width="4" fill="none"/><ellipse cx="40" cy="38" rx="11" ry="6" fill="${on}" transform="rotate(-25 40 38)"/><ellipse cx="18" cy="24" rx="11" ry="6" fill="${on}" transform="rotate(30 18 24)"/>`;
+      return `<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">${b}</svg>`;
+    }
+    const GLOSS = {"항균": "세균을 죽이거나 증식을 막음", "항진균": "곰팡이(진균)를 억제", "항바이러스": "바이러스 증식을 억제", "항미생물": "세균·곰팡이 같은 미생물 전반을 억제", "항암": "암세포의 증식을 억제", "구충": "몸속 기생충을 마비시키거나 내보냄", "회충·요충": "장에 사는 기생충의 종류", "살충": "곤충을 죽임", "접촉독": "먹지 않고 몸에 닿기만 해도 작용하는 독", "해열": "열을 내림", "발한": "땀을 내게 함", "진통": "통증을 줄임", "항염": "염증(붓고 붉고 아픈 반응)을 가라앉힘", "항알레르기": "알레르기 반응을 억제", "진정": "흥분한 신경을 가라앉힘", "진경": "경련이나 근육의 갑작스러운 수축을 풀어줌", "뇌세포보호": "뇌세포가 손상되는 것을 줄임", "국소마취": "바른 부위의 감각만 잠시 없앰", "모세혈관 강화": "가장 가는 혈관이 쉽게 새거나 터지지 않게 함", "지혈": "피를 멎게 함", "혈압강하": "혈압을 낮춤", "혈관확장": "혈관을 넓힘", "항혈전": "혈관 속에 핏덩이(혈전)가 생기는 것을 막음", "혈소판응집 억제": "혈소판이 서로 뭉치는 것을 막음", "건위": "위의 기능을 도와 소화를 좋게 함", "항궤양": "위·장 점막이 헐는 것을 막거나 낫게 함", "진해": "기침을 가라앉힘", "거담": "가래를 묽게 해 뱉기 쉽게 함", "항산화": "산화로 인한 손상을 줄임", "이뇨": "소변이 잘 나오게 함", "통경": "월경이 잘 나오게 함", "자궁수축": "자궁 근육을 수축시킴", "옹종": "곪아서 부어오른 종기", "창독": "종기·상처의 독기(염증)", "청열해독": "(한방) 열을 식히고 독을 풀어줌", "청열사화": "(한방) 속의 강한 열을 식힘", "활혈거어": "(한방) 피를 잘 돌게 하고 뭉친 피를 없앰", "화담지해평천": "(한방) 가래를 삭이고 기침·숨가쁨을 가라앉힘", "소염배농": "염증을 가라앉히고 고름을 빼냄", "구풍": "(한방) 풍사를 몰아냄 또는 장내 가스 배출. 필기만으로는 불분명, 교재 확인", "정혈": "(한방) 피를 맑게 함", "혈관보강": "약해진 혈관 벽을 튼튼하게 함", "토혈": "피를 토함", "혈변": "대변에 피가 섞임", "자궁출혈": "월경이 아닌 자궁의 출혈", "갑상선염": "목 앞 갑상선의 염증", "임파선염": "림프절의 염증", "축농증": "코 주위 빈 공간에 고름이 차는 병", "황시증": "사물이 노랗게 보이는 증상", "경련독": "경련을 일으키는 독성", "동맥경화": "동맥 벽이 두껍고 딱딱해지는 것", "고콜레스테롤혈증": "혈중 콜레스테롤이 높은 상태", "착색료": "색을 내는 첨가물", "Shinoda": "flavonoid 확인 반응 (Mg + HCl → 적색)"};
+    const GLOSS_RE = new RegExp(Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join("|"), "g");
+    function tip(s) { return escapeHtml(s).replace(GLOSS_RE, m => `<span class="term" tabindex="0" data-tip="${escapeHtml(GLOSS[m])}">${m}</span>`); }
+    function renderCard3(h) {
+      const v = h.card3, c = h.card2, e = escapeHtml, na = '<span class="none">필기에 없음</span>';
+      const row = (k, body, cls, quiz) => `<div class="k ${cls}">${k}</div><div class="v ${cls} ${quiz?'q':''}" ${quiz?'onclick="this.classList.add(\'open\')"':''}><div>${body}</div></div>`;
+      const id = `<div class="idl"><span>과명</span><b>${e(h.family)}</b><span>생약명(라틴)</span><div>${e(h.latin)}</div><span>학명(식물)</span><i>${e(h.scientific)}</i></div>`;
+      const [pn, pl, ph, pk] = v.part;
+      const part = `<div class="partbox">${v.icon?`<span style="font-size:36px">${v.icon}</span>`:partSvg(pk)}<div><b>${e(pn)}</b> <span class="hint">${e(pl)}</span><div class="hint">보충 설명: ${e(ph)}</div></div></div>`;
+      const comp = !v.comp.length ? na : `<table class="cmp"><tr><th>계열 (구조)</th><th>성분</th><th>성질</th></tr>${v.comp.filter(x=>x[2]).map(([g,k,n,p])=>`<tr><td>${k?`<span class="sw g-${g}">${e(k)}</span>`:na}</td><td><b>${e(n)}</b></td><td>${p?e(p):'<span class="none">–</span>'}</td></tr>`).join("")}${v.comp.some(x=>!x[2])?`<tr><td colspan="3">${v.comp.filter(x=>!x[2]).map(([g,k])=>`<span class="sw g-${g}">${e(k)}</span>`).join(" ")} <span class="none">성분명은 필기에 없음</span></td></tr>`:""}</table>`;
+      const eff = !v.eff.length ? na : `<div class="effg">${v.eff.map(([g,t])=>`<span>${e(g)}</span><b>${tip(t)}</b>`).join("")}</div>`;
+      return `<div class="c2-tools"><button class="btn btn-sm" onclick="const k=this.closest('.card'); k.classList.toggle('c2-hide'); k.querySelectorAll('.v.open').forEach(x=>x.classList.remove('open'));">🙈 가리고 떠올리기</button></div>
+      <div class="c2">${row("정체",id,"",true)}${row("부위",part,"",true)}${row("성분",comp,"",true)}${row("약리",eff,"",true)}${row("용도",(c.use.length ? c.use.map(tip).join(" · ") : na),"",true)}${c.warn.length?row("⚠️ 주의",c.warn.map(tip).join("<br>"),"warn",true):""}${row("⭐ 기출",c.exam.map(x=>"• "+e(x)).join("<br>"),"exam",false)}</div>
+      ${c.more.length?`<details class="c2-more"><summary>더보기 (${c.more.length})</summary>${c.more.map(x=>"<div>• "+e(x)+"</div>").join("")}</details>`:""}`;
+    }
+    function renderCard2(h) {
+      if (h.card3) return renderCard3(h);
+      const c = h.card2, e = escapeHtml;
+      const none = '<span class="none">필기에 없음</span>';
+      const chips = (a, cls) => a.length ? '<div class="chip-row">' + a.map(x => `<span class="chip ${cls}">${e(x)}</span>`).join("") + '</div>' : none;
+      const row = (k, body, cls, quiz) => `<div class="k ${cls}">${k}</div><div class="v ${cls} ${quiz ? 'q' : ''}" ${quiz ? 'onclick="this.classList.add(\'open\')"' : ''}><div>${body}</div></div>`;
+      const cons = c.const.length ? c.const.map(([k, n]) => `<div class="const-line">${k ? `<span class="chip chip-cls">${e(k)}</span> ` : ""}${n ? "<b>" + e(n) + "</b>" : ""}</div>`).join("") : none;
+      return `<div class="c2-tools"><button class="btn btn-sm" onclick="const k=this.closest('.card'); k.classList.toggle('c2-hide'); k.querySelectorAll('.v.open').forEach(x=>x.classList.remove('open'));">🙈 가리고 떠올리기</button></div>
+      <div class="c2">
+        ${row("정체", `<b>${e(h.family)}</b> · ${e(h.latin)} · <i>${e(h.scientific)}</i>`, "", true)}
+        ${row("부위", e(c.part), "", true)}
+        ${row("성분", cons, "", true)}
+        ${row("약리", chips(c.eff, "chip-eff"), "", true)}
+        ${row("용도", chips(c.use, "chip-use"), "", true)}
+        ${c.warn.length ? row("⚠️ 주의", c.warn.map(e).join("<br>"), "warn", true) : ""}
+        ${c.exam.length ? row("⭐ 기출", c.exam.map(x => "• " + e(x)).join("<br>"), "exam", false) : ""}
+      </div>
+      ${c.more.length ? `<details class="c2-more"><summary>더보기 (${c.more.length})</summary>${c.more.map(x => "<div>• " + e(x) + "</div>").join("")}</details>` : ""}`;
+    }
+
     function renderHerbCard(u, h, scope) {
       const imgUrl = palaceImgPath(h);
       const palBadge = h.palace
@@ -25025,7 +30420,7 @@ window.SAENGYAK_DATA = {
               ${h.hanja ? `<span style="font-weight:500; color:var(--muted); font-size:15px;">(${escapeHtml(h.hanja)})</span>` : ""}
               ${palBadge}
             </h2>
-            <div class="struct-grid">
+            ${h.card2 ? renderCard2(h) : `<div class="struct-grid">
               <div class="struct-cell">
                 <div class="struct-label">🌿 과명</div>
                 <div class="struct-val"><b>${escapeHtml((h.structClean && h.structClean.family) || h.family || "-")}</b></div>
@@ -25060,7 +30455,7 @@ window.SAENGYAK_DATA = {
                 ${(h.structClean && h.structClean.extra && h.structClean.extra.length) ? `<div style="margin-top:4px; font-size:11.5px; color:var(--muted);">${h.structClean.extra.map(x => `<div>• ${escapeHtml(x)}</div>`).join("")}</div>` : ""}
                 ${(!(h.structClean && (h.structClean.tests.length || h.structClean.cautions.length || h.structClean.uses.length || (h.structClean.extra && h.structClean.extra.length)))) ? `<span class="struct-val">-</span>` : ""}
               </div>
-            </div>
+            </div>`}
           </div>
         </div>
 
@@ -25564,5 +30959,99 @@ window.SAENGYAK_DATA = {
     fetchSharedMnemonics();
     checkVersion();
   </script>
+<script>(function(){const u=window.SAENGYAK_DATA.units[0];renderSidebar();renderMain();const m=document.querySelector('main');const put=()=>{if(!document.getElementById('legend-once')){const L=document.createElement('div');L.id='legend-once';L.className='card';L.innerHTML="<div class=\"legend\">성분색: <span class=\"sw g-terp\">terpenoid 계통<\/span><span class=\"sw g-flav\">flavonoid 계통<\/span><span class=\"sw g-phen\">lignan·phenyl<\/span><span class=\"sw g-alk\">질소 함유<\/span><span class=\"sw g-etc\">기타·미상<\/span><\/div>";m.prepend(L);}};new MutationObserver(put).observe(m,{childList:true});put();})();</script>
+<script>(function(){const box=document.createElement('div');box.id='tipbox';document.body.appendChild(box);
+const show=t=>{box.innerHTML='';box.textContent=t.dataset.tip;box.style.display='block';const r=t.getBoundingClientRect();
+box.style.left=Math.max(8,Math.min(r.left,innerWidth-box.offsetWidth-8))+'px';box.style.top=(r.bottom+box.offsetHeight+8>innerHeight?r.top-box.offsetHeight-6:r.bottom+6)+'px';};
+const hide=()=>box.style.display='none';
+['mouseover','focusin','click'].forEach(ev=>document.addEventListener(ev,x=>{const t=x.target.closest&&x.target.closest('.term');if(t)show(t);else if(ev==='click')hide();}));
+['mouseout','focusout'].forEach(ev=>document.addEventListener(ev,x=>{if(x.target.closest&&x.target.closest('.term'))hide();}));
+addEventListener('scroll',hide,true);})();</script>
+<style>
+  .grow { display:grid; grid-template-columns:130px 1fr; gap:6px; align-items:start; margin-bottom:6px; }
+  .grow > span { font-size:11.5px; color:var(--muted); font-weight:700; padding-top:6px; }
+  .gpill { border:2px solid transparent; border-radius:999px; padding:4px 11px; font-size:12.5px; font-weight:700; cursor:pointer; margin:0 4px 4px 0; }
+  :where(.gpill) { background:#f1f5f9; color:#1e293b; }
+  .gpill.on { border-color:#0f172a; }
+  table.gt { width:100%; border-collapse:collapse; font-size:12.5px; min-width:640px; }
+  table.gt th, table.gt td { border-bottom:1px solid var(--border); padding:7px 8px; text-align:left; vertical-align:top; }
+  .gt .hit { outline:2px solid #0f172a; border-radius:5px; padding:0 3px; }
+  .gname { background:none; border:0; padding:0; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:underline; }
+</style>
+<script>(function(){
+  const base = renderMain, e = escapeHtml;
+  let scope = ''; window.gScope = v => { scope = v; renderMain(); };
+  const flower = () => window.SAENGYAK_DATA.units.filter(u => !scope || u.code === scope).flatMap(u => u.herbs.map(h => (h._u = u.title, { u, h })));
+  const GC = { terp:"terpenoid 계통", flav:"flavonoid 계통", phen:"lignan·phenyl", alk:"질소 함유", etc:"기타" };
+  const KINGDOM = h => /동물/.test(h._u) ? "동물" : /광물/.test(h._u) ? "광물" : /은화/.test(h._u) ? "균류·조류" : /납류|지방/.test(h._u) ? "유지·납 기원" : "식물";
+  // 한 생약의 (묶음줄, 용어, 색) 목록
+  function terms(h, cat) {
+    if (cat === "effects") return h.card3.eff.flatMap(([g, t]) => t.split(" · ").map(x => [g, x, ""]));
+    if (cat === "classes") return h.card3.comp.filter(c => c[1]).map(c => [GC[c[0]], c[1], c[0]]);
+    return !h.family || h.family === "-" ? [] : [[KINGDOM(h), h.family, ""]];
+  }
+  const open = new Set();
+  let gG = "", gS = "", gMore = false;
+  const reset = () => { groupQuizMode = false; open.clear(); renderMain(); };
+  window.gGroup = g => { gG = g; gS = ""; gMore = false; reset(); };
+  window.gSub = t => { gS = gS === t ? "" : t; reset(); };
+  window.gMoreT = () => { gMore = !gMore; renderMain(); };
+  window.gToggle = n => { open.has(n) ? open.delete(n) : open.add(n); renderMain(); };
+  // 비슷한 계열 이름은 버튼에서만 합친다. 표에는 원래 이름이 남는다.
+  const merge = t => /monoterp/i.test(t) ? "monoterpene 계열" : /sesquiterp/i.test(t) ? "sesquiterpene 계열" : t;
+  let lastCat = "";
+  renderMain = function () {
+    if (currentMode !== "group") return base();
+    const main = document.querySelector("main");
+    const cat = selectedGroupCat;
+    if (cat !== lastCat) { lastCat = cat; gG = ""; gS = ""; gMore = false; open.clear(); }
+    if (cat === "special") return base();
+    const G = {};
+    flower().forEach(x => terms(x.h, cat).forEach(([g, t, col]) => {
+      const o = G[g] = G[g] || { col, names: new Set(), subs: {} };
+      const k = cat === "classes" ? merge(t) : t;
+      o.names.add(x.h.name);
+      const sub = o.subs[k] = o.subs[k] || { names: new Set(), raw: new Set() };
+      sub.names.add(x.h.name); sub.raw.add(t);
+    }));
+    const order = (cat === "classes" ? Object.values(GC) : Object.keys(G).sort()).filter(g => G[g]);
+    if (!order.length) { main.innerHTML = `<div class="card">이 범위에는 해당 정보가 없습니다. <button class="btn" onclick="gScope('')">전체 단원</button></div>`; return; }
+    if (!G[gG]) { gG = order[0]; gS = ""; }
+    const cur = G[gG];
+    if (!cur.subs[gS]) gS = "";
+    const btn = (label, n, col, on, click, key) => `<button class="gpill ${col ? "g-" + col : ""} ${on ? "on" : ""}" data-k="${e(key)}" onclick="${click}">${e(label)} ${n}</button>`;
+    const top = order.map(g => btn(g, G[g].names.size, G[g].col, g === gG, "gGroup(this.dataset.k)", g)).join("");
+    const subs = Object.entries(cur.subs).sort((a, b) => b[1].names.size - a[1].names.size);
+    const chip = ([t, v]) => btn(t, v.names.size, cur.col, t === gS, "gSub(this.dataset.k)", t);
+    const multi = subs.filter(x => x[1].names.size > 1), single = subs.filter(x => x[1].names.size === 1);
+    const showSingle = gMore || single.some(x => x[0] === gS);
+    const second = multi.map(chip).join("") + (single.length ? `<button class="gpill" onclick="gMoreT()">그 밖 ${single.length}종 ${showSingle ? "▲" : "▼"}</button>` : "") + (showSingle ? `<div style="margin-top:4px">${single.map(chip).join("")}</div>` : "");
+    const pills = `<div class="grow"><span>1. 큰 갈래</span><div>${top}</div></div><div class="grow"><span>2. 세부 (선택)</span><div>${second}</div></div>`;
+    const picked = gS ? [cur.subs[gS]] : Object.values(cur.subs);
+    const sel = new Set(picked.flatMap(v => [...v.raw]));
+    const mark = (t, html) => sel.has(t) ? `<span class="hit">${html}</span>` : html;
+    const title = gS || gG;
+    const names = gS ? cur.subs[gS].names : cur.names;
+    const hit = flower().filter(x => names.has(x.h.name));
+    const none = '<span class="none" style="color:#94a3b8">필기에 없음</span>';
+    const comp = h => h.card3.comp.length ? h.card3.comp.map(([g, k, n]) => `<div>${k ? mark(k, `<span class="sw g-${g}">${e(k)}</span>`) : ""} ${n ? e(n) : ""}</div>`).join("") : none;
+    const eff = h => h.card3.eff.length ? h.card3.eff.map(([g, t]) => `<div><span style="color:var(--muted);font-size:11px">${e(g.slice(0, 1))}</span> ${t.split(" · ").map(x => mark(x, tip(x))).join(" · ")}</div>`).join("") : none;
+    const n = hit.reduce((s, x) => s + x.h.questions.length, 0);
+    let out = `<div class="card"><h2 style="margin:0 0 8px;font-size:18px;">🧩 묶음 암기 <select style="font-size:13px;margin-left:8px" onchange="gScope(this.value)"><option value="">전체 단원</option>${window.SAENGYAK_DATA.units.map(u=>`<option value="${e(u.code)}" ${u.code===scope?"selected":""}>${e(u.code)}. ${e(u.title)}</option>`).join("")}</select></h2>${pills}
+      <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn ${groupQuizMode ? "" : "btn-primary"}" onclick="groupQuizMode=false;renderMain();">📋 비교표</button>
+      <button class="btn ${groupQuizMode ? "btn-primary" : ""}" onclick="groupQuizMode=true;renderMain();">📝 이 묶음 기출 (${n}문)</button></div></div>`;
+    if (groupQuizMode) {
+      out += hit.flatMap(({ u, h }) => filterQuestions(h.questions.map(q => ({ q, h, u })), "unit")).map(({ q }) => renderQuestionCard(q, "unit")).join("");
+    } else {
+      out += `<div class="card" style="overflow-x:auto;"><div style="font-weight:800;margin-bottom:6px;">${e(title)} · ${hit.length}개</div>
+        <table class="gt"><thead><tr><th>생약</th><th>부위</th><th>성분</th><th>약리</th><th>⭐ 기출</th></tr></thead><tbody>
+        ${hit.map(({ h }) => `<tr><td><button class="gname" onclick="gToggle('${escapeJs(h.name)}')">${e(h.name)}</button><br><small>${cat === "family" ? mark(h.family, e(h.family)) : e(h.family)}</small></td>
+          <td>${e(h.card3.part[0])}</td><td>${comp(h)}</td><td>${eff(h)}</td><td><small>${h.card2.exam.map(x => "• " + e(x)).join("<br>")}</small></td></tr>`).join("")}
+        </tbody></table><div style="font-size:12px;color:var(--muted);margin-top:6px;">생약 이름을 누르면 단원별과 같은 카드가 아래에 펼쳐집니다.</div></div>`;
+      out += hit.filter(x => open.has(x.h.name)).map(({ u, h }) => renderHerbCard(u, h, "unit")).join("");
+    }
+    main.innerHTML = out;
+  };
+})();</script>
 </body>
 </html>
