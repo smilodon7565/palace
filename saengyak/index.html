@@ -94,6 +94,12 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 16px; margin-bottom: 14px;
     }
+    .card.herb-card { border:2px solid #7ba3d0; margin-bottom:44px; box-shadow:0 3px 10px rgba(27,34,48,.08); }
+    .herb-card .herb-meta h2.herb-title { margin:-16px -16px 10px; padding:11px 16px; background:#dbeafe; border-bottom:2px solid #7ba3d0; border-radius:10px 10px 0 0; }
+    .herb-card .herb-header { border-bottom:0; padding-bottom:0; }
+    .herb-foot { margin:12px -16px -16px; padding:12px 16px; background:#eef4fb; border-top:1px solid #bfd3ea; border-radius:0 0 10px 10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .herb-foot:has(+ .herb-qs) { margin-bottom:0; border-radius:0; }
+    .herb-qs { margin:0 -16px -16px; padding:4px 16px 8px; background:#eef4fb; border-radius:0 0 10px 10px; }
     .herb-header {
       display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap;
       border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px;
@@ -245,7 +251,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-2143</small>
+      <small id="ver-label">v2026.12.03-2146</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -297,7 +303,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.03-2143";
+    const APP_VERSION = "2026.12.03-2146";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -860,11 +866,10 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
       const qs = filterQuestions(h.questions.map(q => ({ q, h, u })), scope);
 
-      return `<div class="card">
+      return `<div class="card herb-card">
         <div class="herb-header">
-          </div>
           <div class="herb-meta" style="flex:1; min-width:220px;">
-            <h2>
+            <h2 class="herb-title">
               ${h.num}. ${escapeHtml(h.name)}
               ${h.hanja ? `<span style="font-weight:500; color:var(--muted); font-size:15px;">(${escapeHtml(h.hanja)})</span>` : ""}
               ${palBadge}
@@ -909,7 +914,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
         </div>
 
         <div class="mnemonic-box">
-          <div style="font-weight:700; margin-bottom:4px;">💡 말만들기 (문장 + 어디에 해당하는지 해설)</div>
+          <div style="font-weight:700; margin-bottom:4px;">💡 ${escapeHtml(h.name)} 말만들기 (문장 + 어디에 해당하는지 해설)</div>
           ${h.mnemonic ? `<div class="mnemonic-item" style="flex-direction:column; align-items:flex-start;">
             <div><b>[기본]</b> ${escapeHtml(cleanMnemonicText(h.mnemonic))}</div>
             ${(h.mnemonicParts && h.mnemonicParts.length) ? `<div class="map-chips">${h.mnemonicParts.map(mp => `<span class="map-chip"><b>${escapeHtml(cleanChipToken(mp.token))}</b> → ${escapeHtml(mp.meaning)}</span>`).join("")}</div>` : ""}
@@ -936,13 +941,13 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
           </div>
         </div>
 
-        <div style="margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div class="herb-foot">
           <button class="btn" onclick="expandedHerbs['${escapeJs(h.id)}']=!expandedHerbs['${escapeJs(h.id)}']; renderMain();">
-            📝 관련 기출 ${qs.length}문항 ${expandedHerbs[h.id] ? "접기 ▲" : "펼치기 ▼"}
+            📝 ${escapeHtml(h.name)} 관련 기출 ${qs.length}문항 ${expandedHerbs[h.id] ? "접기 ▲" : "펼치기 ▼"}
           </button>
-          ${qs.length ? `<button class="btn btn-primary" onclick="focusedHerbId='${escapeJs(h.id)}'; renderMain();">🎯 이 생약만 집중 풀기 →</button>` : ""}
+          ${qs.length ? `<button class="btn btn-primary" onclick="focusedHerbId='${escapeJs(h.id)}'; renderMain();">🎯 ${escapeHtml(h.name)}만 집중 풀기 →</button>` : ""}
         </div>
-        ${expandedHerbs[h.id] ? `<div style="margin-top:10px;">
+        ${expandedHerbs[h.id] ? `<div class="herb-qs">
           ${qs.length ? qs.map(({ q }) => renderQuestionCard(q, scope)).join("") : `<div style="font-size:12px; color:var(--muted);">해당 필터에 맞는 문항이 없습니다.</div>`}
         </div>` : ""}
       </div>`;
