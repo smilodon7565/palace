@@ -200,7 +200,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1727</small>
+      <small id="ver-label">v2026.12.03-1728</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -250,7 +250,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1727";
+    const APP_VERSION = "2026.12.03-1728";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = ""; // 보스가 Apps Script URL 확정 시 여기에 넣으면 전원 자동 연동
@@ -615,14 +615,32 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
               ${h.hanja ? `<span style="font-weight:500; color:var(--muted); font-size:15px;">(${escapeHtml(h.hanja)})</span>` : ""}
               ${palBadge}
             </h2>
-            <div class="herb-sub">
-              <b>라틴명:</b> ${escapeHtml(h.latin || "-")} &nbsp;|&nbsp;
-              <b>학명:</b> <i>${escapeHtml(h.scientific || "-")}</i> &nbsp;|&nbsp;
-              <b>과명:</b> ${escapeHtml(h.family || "-")}
+            <div class="struct-grid">
+              <div class="struct-cell">
+                <div class="struct-label">🌿 과명</div>
+                <div class="struct-val">${escapeHtml((h.struct && h.struct.family) || h.family || "-")}</div>
+              </div>
+              <div class="struct-cell">
+                <div class="struct-label">🏷️ 라틴명 · 학명</div>
+                <div class="struct-val"><b>${escapeHtml((h.struct && h.struct.latin) || h.latin || "-")}</b><br><i>${escapeHtml((h.struct && h.struct.scientific) || h.scientific || "-")}</i></div>
+              </div>
+              <div class="struct-cell">
+                <div class="struct-label">✂️ 사용부위 · 기원</div>
+                <div class="struct-val">${escapeHtml((h.struct && h.struct.part) || "-")}</div>
+              </div>
+              <div class="struct-cell">
+                <div class="struct-label">🧪 핵심 성분 · 계열</div>
+                <div class="struct-val">${escapeHtml((h.struct && h.struct.constituents) || "-")}</div>
+              </div>
+              <div class="struct-cell">
+                <div class="struct-label">💊 대표 약리 · 효능</div>
+                <div class="struct-val">${escapeHtml((h.struct && h.struct.effects) || "-")}</div>
+              </div>
+              <div class="struct-cell">
+                <div class="struct-label">📌 응용 · 확인시험 · 주의</div>
+                <div class="struct-val">${escapeHtml([h.struct && h.struct.uses, h.struct && h.struct.extra].filter(x => x && x !== "-").join(" / ") || "-")}</div>
+              </div>
             </div>
-            <ul class="herb-bullets">
-              ${h.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
-            </ul>
           </div>
         </div>
 
