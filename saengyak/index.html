@@ -206,7 +206,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.03-1802</small>
+      <small id="ver-label">v2026.12.03-1803</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -256,7 +256,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
 
   </script>
   <script>
-    const APP_VERSION = "2026.12.03-1802";
+    const APP_VERSION = "2026.12.03-1803";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -689,6 +689,48 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
       </div>`;
     }
 
+    function renderGroupedChips(items, chipCls) {
+      if (!items || !items.length) return `<span class="struct-val">-</span>`;
+      const groups = [];
+      const groupMap = {};
+      const singles = [];
+
+      items.forEach(raw => {
+        const txt = String(raw || "").trim();
+        if (!txt) return;
+        // Match "key: desc" or "key은/는 desc" (key up to 28 chars, Latin/Korean)
+        const m = txt.match(/^([A-Za-z0-9가-힣\-\(\)\s]{2,26}?)(?:\s*[:：]\s*|은\s+|는\s+)(.+)$/);
+        if (m) {
+          const k = m[1].trim();
+          const v = m[2].trim();
+          if (!groupMap[k]) {
+            groupMap[k] = { key: k, vals: [] };
+            groups.push(groupMap[k]);
+          }
+          groupMap[k].vals.push(v);
+        } else {
+          singles.push(txt);
+        }
+      });
+
+      let html = "";
+      if (singles.length) {
+        html += `<div class="chip-row">${singles.map(x => `<span class="chip ${chipCls}">${escapeHtml(x)}</span>`).join("")}</div>`;
+      }
+      if (groups.length) {
+        html += `<div style="margin-top:${singles.length ? '5px' : '0'}; display:flex; flex-direction:column; gap:5px;">` +
+          groups.map(g => `
+            <div style="background:#fff; border:1px solid var(--border); border-radius:7px; padding:5px 8px;">
+              <div><span class="chip ${chipCls}">${escapeHtml(g.key)}</span></div>
+              <ul style="margin:3px 0 0; padding-left:16px; font-size:12px; color:var(--text);">
+                ${g.vals.map(v => `<li>${escapeHtml(v)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("") + `</div>`;
+      }
+      return html || `<span class="struct-val">-</span>`;
+    }
+
     function renderHerbCard(u, h, scope) {
       const imgUrl = palaceImgPath(h);
       const palBadge = h.palace
@@ -739,11 +781,7 @@ window.SAENGYAK_DATA = {"units": [{"code": "8", "title": "화류", "herbs": [{"i
               </div>
               <div class="struct-cell">
                 <div class="struct-label">💊 대표 약리 · 효능</div>
-                <div class="chip-row">
-                  ${(h.structClean && h.structClean.effects && h.structClean.effects.length)
-                    ? h.structClean.effects.map(e => `<span class="chip chip-eff">${escapeHtml(e)}</span>`).join("")
-                    : `<span class="struct-val">-</span>`}
-                </div>
+                ${renderGroupedChips(h.structClean && h.structClean.effects, "chip-eff")}
               </div>
               <div class="struct-cell">
                 <div class="struct-label">📌 응용 · 시험 · 주의</div>
