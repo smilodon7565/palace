@@ -50,129 +50,77 @@
     max-width: 1120px;
     margin: 0 auto;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    font-size: 16px;
-  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; }
   .dday {
-    background: var(--pink-soft);
-    color: var(--pink);
-    border: 1px solid #fbcfe8;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
+    background: var(--pink-soft); color: var(--pink); border: 1px solid #fbcfe8;
+    font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
   }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .btn {
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--ink);
-    border-radius: 9px;
-    padding: 6px 11px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
   .btn:hover { background: #f3f4f8; }
   .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   .btn-primary:hover { background: #4a3ed8; }
   .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #d8dcff; }
-  .btn-sm { padding: 4px 9px; font-size: 12px; }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
 
   .tabs {
-    display: flex;
-    gap: 6px;
-    max-width: 1120px;
-    margin: 10px auto 0;
-    overflow-x: auto;
-    padding-bottom: 2px;
+    display: flex; gap: 6px; max-width: 1120px; margin: 10px auto 0;
+    overflow-x: auto; padding-bottom: 2px;
   }
   .tab-btn {
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--muted);
-    padding: 7px 13px;
-    border-radius: 10px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    padding: 7px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
   }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .tab-badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.22);
-    padding: 1px 6px;
-    border-radius: 999px;
-    font-size: 11px;
-    margin-left: 4px;
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 1px 6px; border-radius: 999px; font-size: 11px; margin-left: 4px;
   }
-  .tab-btn:not(.active) .tab-badge {
-    background: var(--bg);
-    color: var(--ink);
-  }
+  .tab-btn:not(.active) .tab-badge { background: var(--bg); color: var(--ink); }
 
-  .container {
-    max-width: 1120px;
-    margin: 14px auto;
-    padding: 0 14px;
-  }
-  .hero-strip {
-    background: linear-gradient(135deg, #eef0ff, #fdf2f8);
-    border: 1px solid #e4e4f7;
+  .container { max-width: 1120px; margin: 14px auto; padding: 0 14px; }
+  .roadmap-card {
+    background: linear-gradient(135deg, #eef0ff 0%, #fdf2f8 100%);
+    border: 1px solid #e0dff8;
     border-radius: var(--radius);
-    padding: 12px 14px;
+    padding: 14px 16px;
     margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
   }
-  .hero-stats { font-size: 13px; color: var(--ink); }
-  .hero-stats b { color: var(--primary); }
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .step-box {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid #e4e6f4;
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .step-box b { font-size: 13.5px; color: var(--primary); }
+  .step-box p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(20,30,50,0.03);
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(20,30,50,0.03);
   }
   .card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
   }
   .badge {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--muted);
-    border: 1px solid var(--line);
+    display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+    border-radius: 6px; background: var(--bg); color: var(--muted); border: 1px solid var(--line);
   }
   .badge-hot { background: var(--pink-soft); color: var(--pink); border-color: #fbcfe8; }
   .badge-star { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
@@ -181,87 +129,39 @@
   .badge-warn { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
 
   .eq-box {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px;
-    margin: 8px 0;
-    overflow-x: auto;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; margin: 8px 0; overflow-x: auto;
   }
   ul.clean { margin: 6px 0 0; padding-left: 18px; }
-  ul.clean li { margin-bottom: 4px; font-size: 14px; }
+  ul.clean li { margin-bottom: 4px; font-size: 13.8px; }
 
-  table.cmp {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin-top: 8px;
-  }
-  table.cmp th, table.cmp td {
-    border: 1px solid var(--line);
-    padding: 7px 9px;
-    text-align: left;
-  }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
   table.cmp th { background: #f3f5fa; font-weight: 700; }
 
-  .collapsible-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    padding: 8px 12px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    font-weight: 700;
-    font-size: 13.5px;
-  }
-  .filter-bar {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
   .chip {
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--muted);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  .split-layout {
-    display: grid;
-    grid-template-columns: 270px 1fr;
-    gap: 14px;
-    align-items: start;
+  .collapsible-head {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; padding: 8px 12px; background: #fff; border: 1px solid var(--line);
+    border-radius: 10px; margin-bottom: 10px; font-weight: 700; font-size: 13.5px;
   }
+
+  .split-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: start; }
   .q-list {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 10px;
-    max-height: 70vh;
-    overflow-y: auto;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px; max-height: 72vh; overflow-y: auto;
   }
   .q-item {
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    border: 1px solid transparent;
-    margin-bottom: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    border: 1px solid transparent; margin-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
   }
   .q-item:hover { background: #f5f7fc; }
   .q-item.active { background: var(--primary-soft); border-color: #c7d2fe; font-weight: 700; }
@@ -271,116 +171,54 @@
   .status-dot.fail { background: var(--red); }
 
   .img-box {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-    padding: 8px;
-    margin: 10px 0;
-    text-align: center;
-    cursor: zoom-in;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 8px; margin: 10px 0; text-align: center; cursor: zoom-in;
   }
   .img-box img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
   .img-cap { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
-  .reveal-box {
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-top: 10px;
-    border: 1px solid var(--line);
+  .svg-box {
+    border: 1px solid var(--line); border-radius: 10px; background: #fcfdff;
+    padding: 10px; margin: 10px 0; overflow-x: auto; text-align: center;
   }
+
+  .reveal-box { border-radius: 12px; padding: 12px 14px; margin-top: 10px; border: 1px solid var(--line); }
   .reveal-hint { background: var(--amber-soft); border-color: #fde68a; }
   .reveal-ans { background: var(--green-soft); border-color: #a7f3d0; }
   .reveal-trap { background: var(--red-soft); border-color: #fecaca; }
 
-  .check-list-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 0;
-    font-size: 13.5px;
-    cursor: pointer;
-  }
-  .grade-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .check-list-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; cursor: pointer; }
+  .grade-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   .grade-btn {
-    padding: 10px 8px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
+    padding: 10px 8px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
   }
   .grade-btn.g-pass { border-color: #99f6e4; background: var(--green-soft); color: var(--green); }
   .grade-btn.g-partial { border-color: #fde68a; background: var(--amber-soft); color: var(--amber); }
   .grade-btn.g-fail { border-color: #fecaca; background: var(--red-soft); color: var(--red); }
 
   .sticky-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 45;
-    background: rgba(255,255,255,0.96);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--line);
-    padding: 9px 14px;
-    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line); padding: 9px 14px; display: none;
   }
   .sticky-footer.show { display: block; }
-  .sticky-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .sticky-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-  /* Order Drill */
   .order-pool { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 10px 0; }
-  .order-card {
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    padding: 10px;
-    background: #fff;
-    cursor: pointer;
-    text-align: left;
-  }
+  .order-card { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; background: #fff; cursor: pointer; text-align: left; }
   .order-card.selected { border-color: var(--primary); background: var(--primary-soft); }
-  .order-num {
-    display: inline-block;
-    width: 22px; height: 22px; line-height: 22px; text-align: center;
-    border-radius: 50%; background: var(--primary); color: #fff;
-    font-size: 12px; font-weight: 800; margin-right: 6px;
-  }
+  .order-num { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; font-weight: 800; margin-right: 6px; }
 
-  /* Zoom Modal */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 100;
-    background: rgba(15,23,42,0.82);
-    display: none; align-items: center; justify-content: center;
-    padding: 14px;
-  }
+  .modal-bg { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.82); display: none; align-items: center; justify-content: center; padding: 14px; }
   .modal-bg.open { display: flex; }
-  .modal-img-wrap {
-    max-width: 96vw; max-height: 92vh; overflow: auto;
-    background: #fff; border-radius: 12px; padding: 10px; position: relative;
-  }
+  .modal-img-wrap { max-width: 96vw; max-height: 92vh; overflow: auto; background: #fff; border-radius: 12px; padding: 10px; position: relative; }
   .modal-img-wrap img { max-width: 100%; height: auto; display: block; }
-  .modal-close {
-    position: sticky; top: 0; float: right;
-    background: #1e293b; color: #fff; border: none;
-    border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer;
-  }
+  .modal-close { position: sticky; top: 0; float: right; background: #1e293b; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
 
   .mobile-only { display: none; }
   @media (max-width: 900px) {
+    .roadmap-steps { grid-template-columns: 1fr; }
     .split-layout { grid-template-columns: 1fr; }
     .q-list.collapsed { display: none; }
     .mobile-only { display: flex; }
@@ -404,22 +242,14 @@
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" data-tab="study" onclick="setTab('study')">📖 공부 자료</button>
-    <button class="tab-btn" data-tab="drill" onclick="setTab('drill')">⚡ 빠른 확인</button>
-    <button class="tab-btn" data-tab="recall" onclick="setTab('recall')">✍️ 백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
-    <button class="tab-btn" data-tab="review" onclick="setTab('review')">🔁 압축 복습 <span class="tab-badge" id="review-cnt">0</span></button>
+    <button class="tab-btn active" data-tab="study" onclick="setTab('study')">📖 1. 공부 자료</button>
+    <button class="tab-btn" data-tab="drill" onclick="setTab('drill')">⚡ 2. 빠른 확인</button>
+    <button class="tab-btn" data-tab="recall" onclick="setTab('recall')">✍️ 3. 백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="review" onclick="setTab('review')">🔁 4. 압축 복습 <span class="tab-badge" id="review-cnt">0</span></button>
   </div>
 </header>
 
 <div class="container">
-  <div class="hero-strip">
-    <div class="hero-stats" id="hero-stats">불러오는 중...</div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button class="btn btn-primary btn-sm" onclick="startEssentialRecall()">✍️ 바로 백지 인출</button>
-      <button class="btn btn-soft btn-sm" onclick="setTab('review')">🔁 틀린 문제 복습</button>
-      <button class="btn btn-sm" onclick="startMockExam()">⏱️ 모의시험</button>
-    </div>
-  </div>
   <div id="main-content"></div>
 </div>
 
@@ -427,7 +257,6 @@
   <div class="sticky-inner" id="sticky-inner"></div>
 </div>
 
-<!-- Zoom Modal -->
 <div class="modal-bg" id="zoom-modal" onclick="if(event.target===this) closeZoom()">
   <div class="modal-img-wrap">
     <button class="modal-close" onclick="closeZoom()">✕ 닫기</button>
@@ -435,22 +264,23 @@
   </div>
 </div>
 
-<script src="organic_data.js"></script>
+<script src="organic_data.js?v=2"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
+const IMG_VER = "?v=2";
 
 let state = loadState();
 let currentTab = "study";
-let currentFilter = "all"; // all | tier1 | tier2 | tier3 | hot | star
+let studyUnitFilter = "ch22"; // 첫 화면은 22장부터 집중 (전체 보기 가능)
+let studyMechOpen = {}; // 공부 자료 탭에서 메커니즘 펼침 상태
+let currentFilter = "all";
 let currentQId = ORGANIC_DATA.questions[0].id;
-let revealStage = 0; // 0: 문제만, 1: 힌트, 2: 전체 해설
+let revealStage = 0;
 let hintUsedCurrent = false;
 let checkedItemsCurrent = {};
-let listCollapsed = true; // 아이패드/모바일 기본 접기
-let filterCollapsed = true;
+let listCollapsed = true;
 
-// Mock exam state
 let mockActive = false;
 let mockQueue = [];
 let mockIdx = 0;
@@ -458,35 +288,25 @@ let mockStartTime = 0;
 let mockTimerInterval = null;
 let mockResults = {};
 
-// Drill state
-let orderSelection = {}; // drillId -> array of item ids
+let orderSelection = {};
 let shuffledItemsCache = {};
 let ecUserAns = {};
 let flashIdx = 0;
 let flashFlipped = false;
 
-function defaultState() {
-  return {
-    completed: {},
-    solvedExam: {},
-    qSrs: {}, // { [qid]: { level, nextReview, wrongCount, lastWrong, status, hintUsed, missedChecks } }
-    logs: [],
-    checklist: {},
-    syncMeta: { revision: 0, logCount: 0 }
-  };
+function imgUrl(path) {
+  return path ? path + IMG_VER : null;
 }
 
+function defaultState() {
+  return { completed: {}, solvedExam: {}, qSrs: {}, logs: [], checklist: {}, syncMeta: { revision: 0, logCount: 0 } };
+}
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    const parsed = JSON.parse(raw);
-    return { ...defaultState(), ...parsed };
-  } catch (e) {
-    return defaultState();
-  }
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch (e) { return defaultState(); }
 }
-
 function saveState(replaceServer = false) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   syncStudyData(replaceServer);
@@ -498,39 +318,23 @@ async function syncStudyData(replaceServer = false) {
     const totalLogs = state.logs.length;
     const syncedCount = state.syncMeta?.logCount || 0;
     const isFull = replaceServer || syncedCount === 0 || syncedCount > totalLogs;
-    const payload = {
-      subject: ORGANIC_DATA.meta.subject,
-      app: "유기약화학2_학습앱",
-      storageKey: STORAGE_KEY,
-      summary: buildSummary(),
-      replace: replaceServer,
-      revision: state.syncMeta?.revision || 0,
-      logOffset: isFull ? 0 : syncedCount,
-      logs: isFull ? state.logs : state.logs.slice(syncedCount),
-      state: {
-        completed: state.completed,
-        solvedExam: state.solvedExam,
-        qSrs: state.qSrs,
-        checklist: state.checklist
-      }
-    };
     const res = await fetch(SYNC_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        subject: ORGANIC_DATA.meta.subject, app: "유기약화학2_학습앱", storageKey: STORAGE_KEY,
+        summary: buildSummary(), replace: replaceServer, revision: state.syncMeta?.revision || 0,
+        logOffset: isFull ? 0 : syncedCount, logs: isFull ? state.logs : state.logs.slice(syncedCount),
+        state: { completed: state.completed, solvedExam: state.solvedExam, qSrs: state.qSrs, checklist: state.checklist }
+      })
     });
     if (res.ok) {
       const data = await res.json();
       state.syncMeta = { revision: data.revision || 1, logCount: totalLogs };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      badge.textContent = "로컬+서버 동기화";
-      badge.style.color = "var(--green)";
-    } else {
-      badge.textContent = "로컬 저장";
-    }
-  } catch (e) {
-    badge.textContent = "로컬 저장 (오프라인)";
-  }
+      badge.textContent = "로컬+서버 동기화"; badge.style.color = "var(--green)";
+    } else { badge.textContent = "로컬 저장"; }
+  } catch (e) { badge.textContent = "로컬 저장"; }
 }
 
 function buildSummary() {
@@ -543,78 +347,43 @@ function buildSummary() {
 }
 
 function exportStudyData() {
-  const wrap = {
-    app: "유기약화학2_학습앱",
-    storageKey: STORAGE_KEY,
-    exportedAt: new Date().toISOString(),
-    summary: buildSummary(),
-    state: state
-  };
-  const blob = new Blob([JSON.stringify(wrap, null, 2)], { type: "application/json" });
+  const wrap = { app: "유기약화학2_학습앱", storageKey: STORAGE_KEY, exportedAt: new Date().toISOString(), summary: buildSummary(), state };
   const a = document.createElement("a");
-  const today = new Date().toISOString().slice(0, 10);
-  a.href = URL.createObjectURL(blob);
-  a.download = `유기약화학2_학습데이터_${today}.json`;
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(wrap, null, 2)], { type: "application/json" }));
+  a.download = `유기약화학2_학습데이터_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
 }
-
 function importStudyData(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
+  const file = ev.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      const loaded = parsed.state ? parsed.state : parsed;
-      state = { ...defaultState(), ...loaded };
-      saveState(true);
-      render();
-      alert("학습 데이터를 성공적으로 불러왔습니다!");
-    } catch (err) {
-      alert("JSON 파일 형식이 올바르지 않습니다.");
-    }
+      state = { ...defaultState(), ...(parsed.state || parsed) };
+      saveState(true); render(); alert("학습 데이터를 불러왔습니다!");
+    } catch { alert("올바른 JSON 파일이 아닙니다."); }
   };
-  reader.readAsText(file);
-  ev.target.value = "";
+  reader.readAsText(file); ev.target.value = "";
 }
 
-function updateDdayAndStats() {
-  const now = new Date();
-  const exam = new Date(ORGANIC_DATA.meta.examDate);
-  const diffDays = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
-  document.getElementById("dday-badge").textContent = diffDays > 0 ? `D-${diffDays} (12/8)` : (diffDays === 0 ? "D-DAY (12/8)" : "시험 종료");
-
-  const totalQ = ORGANIC_DATA.questions.length;
-  const passCnt = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]?.status === "pass").length;
-  const dueList = getDueQuestions();
-  document.getElementById("recall-prog").textContent = `${passCnt}/${totalQ}`;
-  document.getElementById("review-cnt").textContent = dueList.length;
-
-  const t1Total = ORGANIC_DATA.questions.filter(q => q.tier === 1).length;
-  const t1Pass = ORGANIC_DATA.questions.filter(q => q.tier === 1 && state.qSrs[q.id]?.status === "pass").length;
-  document.getElementById("hero-stats").innerHTML =
-    `1층 필수 기출(2023·2025): <b>${t1Pass}/${t1Total}</b> 완료 · 전체 <b>${passCnt}/${totalQ}</b> · 오늘 복습 대상 <b>${dueList.length}개</b>`;
-}
-
-function isFinalNightMode() {
-  // 2026-12-07 19:00 이후에는 전 문항 복습 모드 활성화
-  const now = new Date();
-  const eve = new Date("2026-12-07T19:00:00+09:00");
-  return now >= eve;
-}
-
+function isFinalNightMode() { return new Date() >= new Date("2026-12-07T19:00:00+09:00"); }
 function getDueQuestions() {
-  const now = Date.now();
-  const finalNight = isFinalNightMode();
+  const now = Date.now(), night = isFinalNightMode();
   return ORGANIC_DATA.questions.filter(q => {
     const s = state.qSrs[q.id];
-    if (finalNight) return !s || s.status !== "pass" || (s.nextReview && s.nextReview <= now);
+    if (night) return !s || s.status !== "pass" || (s.nextReview && s.nextReview <= now);
     if (!s) return false;
-    if (s.status === "fail" || s.status === "partial" || s.hintUsed) {
-      return !s.nextReview || s.nextReview <= now;
-    }
-    return false;
+    return (s.status === "fail" || s.status === "partial" || s.hintUsed) && (!s.nextReview || s.nextReview <= now);
   });
+}
+
+function updateHeaderStats() {
+  const diffDays = Math.ceil((new Date(ORGANIC_DATA.meta.examDate) - new Date()) / 86400000);
+  document.getElementById("dday-badge").textContent = diffDays > 0 ? `D-${diffDays} (12/8)` : (diffDays === 0 ? "D-DAY (12/8)" : "시험 종료");
+  const totalQ = ORGANIC_DATA.questions.length;
+  const passCnt = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]?.status === "pass").length;
+  document.getElementById("recall-prog").textContent = `${passCnt}/${totalQ}`;
+  document.getElementById("review-cnt").textContent = getDueQuestions().length;
 }
 
 function setTab(tab) {
@@ -622,48 +391,142 @@ function setTab(tab) {
   if (tab !== "recall") stopMockTimer();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   render();
+  window.scrollTo({ top: 0 });
 }
 
 function startEssentialRecall() {
   currentFilter = "tier1";
-  const firstPending = ORGANIC_DATA.questions.find(q => q.tier === 1 && state.qSrs[q.id]?.status !== "pass") || ORGANIC_DATA.questions[0];
-  currentQId = firstPending.id;
-  revealStage = 0;
-  hintUsedCurrent = false;
-  checkedItemsCurrent = {};
-  mockActive = false;
+  const pending = ORGANIC_DATA.questions.find(q => q.tier === 1 && state.qSrs[q.id]?.status !== "pass") || ORGANIC_DATA.questions[0];
+  currentQId = pending.id; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
 }
-
 function jumpToQuestion(qid) {
-  currentFilter = "all";
-  currentQId = qid;
-  revealStage = 0;
-  hintUsedCurrent = false;
-  checkedItemsCurrent = {};
-  mockActive = false;
+  currentFilter = "all"; currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
 }
 
 function render() {
-  updateDdayAndStats();
+  updateHeaderStats();
   const main = document.getElementById("main-content");
   const footer = document.getElementById("sticky-footer");
   footer.classList.remove("show");
-
   if (currentTab === "study") renderStudy(main);
   else if (currentTab === "drill") renderDrill(main);
   else if (currentTab === "recall") renderRecall(main, footer);
   else if (currentTab === "review") renderReview(main);
 }
 
-// ================= TAB 1: 공부 자료 =================
+// 개념 도식 SVG (25·26장, 30장 등 PDF 크롭이 없는 핵심 개념 시각화)
+function getConceptSvg(unitId) {
+  if (unitId === "ch25_26") {
+    return `<div class="svg-box">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">📐 시험 빈출 핵심 도식: 글리코사이드 결합 & Fischer D/L 규약</div>
+      <svg viewBox="0 0 680 185" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="328" height="176" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="16" y="25" font-size="12" font-weight="bold" fill="#5b4fe9">Maltose (α-1,4′ · 소화 가능) vs Cellobiose (β-1,4′ · 불가)</text>
+        <polygon points="35,70 65,55 95,70 95,100 65,115 35,100" fill="none" stroke="#1e2433" stroke-width="1.8"/>
+        <text x="60" y="51" font-size="10" fill="#1e2433">O</text>
+        <path d="M95,100 L118,125 L142,100" fill="none" stroke="#d9468f" stroke-width="2.2"/>
+        <text x="103" y="138" font-size="11" font-weight="bold" fill="#d9468f">α (아래로)</text>
+        <polygon points="142,70 172,55 202,70 202,100 172,115 142,100" fill="none" stroke="#1e2433" stroke-width="1.8"/>
+        <text x="167" y="51" font-size="10" fill="#1e2433">O</text>
+        <text x="220" y="88" font-size="11" fill="#0d9488" font-weight="bold">α-glucosidase(O)</text>
+        <text x="220" y="128" font-size="11" fill="#dc2626" font-weight="bold">β-glucosidase(X)</text>
+        <text x="16" y="165" font-size="11" fill="#647087">※ 오른쪽 C1이 자유 헤미아세탈 → 환원당 (Sucrose만 비환원당)</text>
+
+        <rect x="344" y="4" width="332" height="176" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="356" y="25" font-size="12" font-weight="bold" fill="#5b4fe9">표준 Fischer 투영도 D/L 명명법</text>
+        <line x1="415" y1="45" x2="415" y2="145" stroke="#1e2433" stroke-width="1.8"/>
+        <line x1="385" y1="85" x2="445" y2="85" stroke="#1e2433" stroke-width="1.8"/>
+        <line x1="385" y1="120" x2="445" y2="120" stroke="#1e2433" stroke-width="1.8"/>
+        <text x="403" y="41" font-size="11" font-weight="bold" fill="#1e2433">CHO</text>
+        <text x="448" y="124" font-size="11" font-weight="bold" fill="#d9468f">OH (우=D)</text>
+        <text x="400" y="160" font-size="11" fill="#1e2433">CH₂OH</text>
+        <text x="366" y="173" font-size="10.5" fill="#647087">탄수화물 (맨 아래 키랄 C)</text>
+
+        <line x1="575" y1="45" x2="575" y2="145" stroke="#1e2433" stroke-width="1.8"/>
+        <line x1="540" y1="95" x2="610" y2="95" stroke="#1e2433" stroke-width="1.8"/>
+        <text x="557" y="41" font-size="11" font-weight="bold" fill="#1e2433">COOH</text>
+        <text x="515" y="99" font-size="11" font-weight="bold" fill="#0d9488">H₂N(좌=L)</text>
+        <text x="614" y="99" font-size="11" fill="#1e2433">H</text>
+        <text x="569" y="160" font-size="11" font-weight="bold" fill="#1e2433">R</text>
+        <text x="538" y="173" font-size="10.5" fill="#647087">아미노산 (R기 아래 고정)</text>
+      </svg>
+    </div>`;
+  }
+  if (unitId === "ch30") {
+    return `<div class="svg-box">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🌀 30장 전자고리화 HOMO/LUMO 위상 & 회전 규칙</div>
+      <svg viewBox="0 0 680 145" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="328" height="136" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="16" y="24" font-size="12" font-weight="bold" fill="#5b4fe9">4n (4π 뷰타다이엔계)</text>
+        <ellipse cx="65" cy="70" rx="10" ry="22" fill="#5b4fe9" opacity="0.25" stroke="#5b4fe9"/>
+        <ellipse cx="65" cy="95" rx="10" ry="22" fill="#fff" stroke="#5b4fe9"/>
+        <ellipse cx="145" cy="70" rx="10" ry="22" fill="#fff" stroke="#d9468f"/>
+        <ellipse cx="145" cy="95" rx="10" ry="22" fill="#d9468f" opacity="0.25" stroke="#d9468f"/>
+        <text x="170" y="65" font-size="11.5" font-weight="bold" fill="#1e2433">열(Δ): HOMO(ψ₂) 양 끝 반대</text>
+        <text x="170" y="83" font-size="11.5" fill="#d9468f" font-weight="bold">→ 콘로테이션 (같은 방향 회전)</text>
+        <text x="170" y="112" font-size="11.5" fill="#0d9488" font-weight="bold">빛(hν): 디스로테이션 (반대 회전)</text>
+
+        <rect x="344" y="4" width="332" height="136" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="356" y="24" font-size="12" font-weight="bold" fill="#5b4fe9">4n+2 (6π 헥사트라이엔계)</text>
+        <ellipse cx="400" cy="70" rx="10" ry="22" fill="#5b4fe9" opacity="0.25" stroke="#5b4fe9"/>
+        <ellipse cx="400" cy="95" rx="10" ry="22" fill="#fff" stroke="#5b4fe9"/>
+        <ellipse cx="480" cy="70" rx="10" ry="22" fill="#5b4fe9" opacity="0.25" stroke="#5b4fe9"/>
+        <ellipse cx="480" cy="95" rx="10" ry="22" fill="#fff" stroke="#5b4fe9"/>
+        <text x="505" y="65" font-size="11.5" font-weight="bold" fill="#1e2433">열(Δ): HOMO(ψ₃) 양 끝 같음</text>
+        <text x="505" y="83" font-size="11.5" fill="#0d9488" font-weight="bold">→ 디스로테이션 (반대 회전)</text>
+        <text x="505" y="112" font-size="11.5" fill="#d9468f" font-weight="bold">빛(hν): 콘로테이션 (같은 회전)</text>
+      </svg>
+    </div>`;
+  }
+  return "";
+}
+
+// ================= TAB 1: 공부 자료 (시각자료 + 3단계 가이드) =================
 function renderStudy(el) {
-  let html = `<div class="card" style="background:#f8f9ff;">
-    <b>📌 35쪽 해설집 뼈대 기반 공부 가이드</b> — 먼저 원리와 반응식을 눈으로 익힌 뒤, 각 카드의 <b>[백지 인출 →]</b> 버튼으로 바로 손으로 그려보세요.
+  const t1Total = ORGANIC_DATA.questions.filter(q => q.tier === 1).length;
+  const t1Pass = ORGANIC_DATA.questions.filter(q => q.tier === 1 && state.qSrs[q.id]?.status === "pass").length;
+
+  let html = `<div class="roadmap-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <strong style="font-size:15.5px;">🎯 유기약화학2 기말 대비 (12/8) — 오늘 공부하는 순서</strong>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">1층 필수 기출 진도: <b>${t1Pass}/${t1Total}</b> 완료 · 복습 대기 <b>${getDueQuestions().length}개</b></div>
+      </div>
+      <button class="btn btn-sm" onclick="startMockExam()">⏱️ 실전 모의시험 (10문항)</button>
+    </div>
+    <div class="roadmap-steps">
+      <div class="step-box">
+        <div><b>① 그림으로 개념 훑기 (지금 화면)</b><p>아래 단원별 반응 그림과 굽은 화살표 메커니즘을 먼저 눈으로 익히세요.</p></div>
+        <button class="btn btn-soft btn-sm" onclick="studyUnitFilter='ch22';render()">22장부터 보기 ↓</button>
+      </div>
+      <div class="step-box">
+        <div><b>② 백지 인출 (핵심 훈련)</b><p>2년 연속 기출(산도·알돌·락톤·Cope·아마이드·Curtius)부터 노트에 직접 그리세요.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="startEssentialRecall()">✍️ 백지 인출 시작 →</button>
+      </div>
+      <div class="step-box">
+        <div><b>③ 산도·전자고리화 & 복습</b><p>1번 고정 산도 배열·30장 입체화학을 드릴로 다지고 틀린 문제만 재인출하세요.</p></div>
+        <button class="btn btn-sm" onclick="setTab('drill')">⚡ 빠른 확인 드릴 →</button>
+      </div>
+    </div>
   </div>`;
 
-  ORGANIC_DATA.units.forEach(u => {
+  // 단원 선택 칩
+  html += `<div class="filter-bar">
+    ${[
+      ['ch22', '22장 α-치환'],
+      ['ch23', '23장 카보닐 축합'],
+      ['ch21_24', '21·24장 아민'],
+      ['ch30', '30장 페리고리'],
+      ['ch25_26', '25·26장 당·아미노산'],
+      ['all', '전체 단원 한눈에']
+    ].map(([k, lbl]) => `<button class="chip ${studyUnitFilter===k?'active':''}" onclick="studyUnitFilter='${k}';render()">${lbl}</button>`).join("")}
+  </div>`;
+
+  const visibleUnits = ORGANIC_DATA.units.filter(u => studyUnitFilter === "all" || u.id === studyUnitFilter);
+
+  visibleUnits.forEach(u => {
     const done = !!state.completed[u.id];
     html += `<div class="card">
       <div class="card-header">
@@ -674,18 +537,34 @@ function renderStudy(el) {
         <button class="btn btn-sm ${done ? 'btn-primary' : ''}" onclick="toggleUnitDone('${u.id}')">
           ${done ? '✅ 학습 완료' : '☐ 완료 체크'}
         </button>
-      </div>`;
+      </div>
+      ${getConceptSvg(u.id)}`;
 
-    u.coreReactions.forEach(r => {
-      html += `<div style="border-top:1px solid var(--line);padding:12px 0;">
+    u.coreReactions.forEach((r, idx) => {
+      const linkedQ = ORGANIC_DATA.questions.find(q => q.id === r.jumpId);
+      const mechKey = `${u.id}_${idx}`;
+      const isMechOpen = !!studyMechOpen[mechKey];
+
+      html += `<div style="border-top:1px solid var(--line);padding:14px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <strong style="font-size:15px;">${r.name}</strong>
             <span class="badge badge-hot" style="margin-left:6px;">${r.badge}</span>
           </div>
-          <button class="btn btn-soft btn-sm" onclick="jumpToQuestion('${r.jumpId}')">✍️ 백지 인출 →</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${linkedQ?.mechImg ? `<button class="btn btn-sm" onclick="studyMechOpen['${mechKey}']=!studyMechOpen['${mechKey}'];render()">${isMechOpen ? '▲ 메커니즘 접기' : '⚗️ 메커니즘 그림 보기'}</button>` : ''}
+            <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${r.jumpId}')">✍️ 백지 인출 →</button>
+          </div>
         </div>
         <div class="eq-box">${r.equation}</div>
+        ${linkedQ?.qImg ? `<div class="img-box" onclick="openZoom('${imgUrl(linkedQ.qImg)}')">
+          <img src="${imgUrl(linkedQ.qImg)}" alt="${r.name} 반응식" />
+          <div class="img-cap">🔍 반응 구조식 (터치 시 확대)</div>
+        </div>` : ''}
+        ${isMechOpen && linkedQ?.mechImg ? `<div class="img-box" style="border-color:#c7d2fe;background:#f8f9ff;" onclick="openZoom('${imgUrl(linkedQ.mechImg)}')">
+          <img src="${imgUrl(linkedQ.mechImg)}" alt="${r.name} 메커니즘" />
+          <div class="img-cap">⚗️ 굽은 화살표 메커니즘 (터치 시 확대)</div>
+        </div>` : ''}
         <ul class="clean">${r.principle.map(p => `<li>${p}</li>`).join("")}</ul>
       </div>`;
     });
@@ -695,7 +574,7 @@ function renderStudy(el) {
         <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">🧩 ${u.compareTable.title}</div>
         <table class="cmp">
           <thead><tr>${u.compareTable.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
-          <tbody>${u.compareTable.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+          <tbody>${u.compareTable.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tbody>`).join("")}</tbody>
         </table>
       </div>`;
     }
@@ -707,8 +586,7 @@ function renderStudy(el) {
 function toggleUnitDone(uid) {
   if (state.completed[uid]) delete state.completed[uid];
   else state.completed[uid] = true;
-  saveState();
-  render();
+  saveState(); render();
 }
 
 // ================= TAB 2: 빠른 확인 드릴 =================
@@ -726,8 +604,6 @@ function getShuffledItems(drill) {
 
 function renderDrill(el) {
   let html = "";
-
-  // 1. 산도/염기도 순서 배열 (탭 방식)
   ORGANIC_DATA.drills.ranking.forEach(d => {
     const items = getShuffledItems(d);
     const sel = orderSelection[d.id] || [];
@@ -737,17 +613,12 @@ function renderDrill(el) {
       const ranks = sel.map(id => items.find(x => x.id === id).rank);
       const ok = ranks.every((r, idx) => r === idx + 1);
       resultHtml = `<div class="reveal-box ${ok ? 'reveal-ans' : 'reveal-trap'}">
-        <b>${ok ? '✅ 정답입니다!' : '❌ 순서가 다릅니다.'}</b><br/>
-        <span style="font-size:13px;">${d.explanation}</span>
+        <b>${ok ? '✅ 정답입니다!' : '❌ 순서가 다릅니다.'}</b><br/><span style="font-size:13px;">${d.explanation}</span>
       </div>`;
     }
-
     html += `<div class="card">
       <div class="card-header">
-        <div>
-          <h3 style="margin:0;font-size:16px;">${d.title}</h3>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px;">${d.prompt}</div>
-        </div>
+        <div><h3 style="margin:0;font-size:16px;">${d.title}</h3><div style="font-size:13px;color:var(--muted);margin-top:3px;">${d.prompt}</div></div>
         <button class="btn btn-sm" onclick="resetOrderDrill('${d.id}')">🔀 다시 섞기</button>
       </div>
       <div class="order-pool">
@@ -758,12 +629,10 @@ function renderDrill(el) {
             <div style="font-size:12px;color:var(--muted);margin-top:3px;">${it.sub}</div>
           </button>`;
         }).join("")}
-      </div>
-      ${resultHtml}
+      </div>${resultHtml}
     </div>`;
   });
 
-  // 2. 30장 전자고리화 판정기
   html += `<div class="card"><h3 style="margin:0 0 8px;font-size:16px;">🌀 30장 전자고리화 입체화학 판정 드릴</h3>`;
   ORGANIC_DATA.drills.electrocyclic.forEach(ec => {
     const ans = ecUserAns[ec.id];
@@ -774,20 +643,15 @@ function renderDrill(el) {
         <button class="btn btn-sm ${ans === '디스로테이션 (Disrotatory)' ? 'btn-primary' : ''}" onclick="answerEc('${ec.id}','디스로테이션 (Disrotatory)')">디스로테이션 (Disrotatory)</button>
       </div>
       ${ans ? `<div class="reveal-box ${ans === ec.rot ? 'reveal-ans' : 'reveal-trap'}" style="margin-top:8px;">
-        <b>${ans === ec.rot ? '✅ 정답' : '❌ 오답'} → ${ec.rot} · 생성물: ${ec.product}</b><br/>
-        <span style="font-size:13px;">${ec.reason}</span>
+        <b>${ans === ec.rot ? '✅ 정답' : '❌ 오답'} → ${ec.rot} · 생성물: ${ec.product}</b><br/><span style="font-size:13px;">${ec.reason}</span>
       </div>` : ''}
     </div>`;
   });
   html += `</div>`;
 
-  // 3. 시약·생성물 스피드 플래시
   const fItem = ORGANIC_DATA.drills.flash[flashIdx];
   html += `<div class="card">
-    <div class="card-header">
-      <h3 style="margin:0;font-size:16px;">⚡ 시약·생성물 스피드 플래시 (${flashIdx + 1} / ${ORGANIC_DATA.drills.flash.length})</h3>
-      <span class="badge">${fItem.tag}</span>
-    </div>
+    <div class="card-header"><h3 style="margin:0;font-size:16px;">⚡ 시약·생성물 스피드 플래시 (${flashIdx + 1} / ${ORGANIC_DATA.drills.flash.length})</h3><span class="badge">${fItem.tag}</span></div>
     <div style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;">
       <div style="font-size:16px;font-weight:800;">${fItem.q}</div>
       ${flashFlipped ? `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--green);font-weight:700;font-size:15px;">${fItem.a}</div>` : `<div style="margin-top:10px;color:var(--muted);font-size:12.5px;">먼저 시약/생성물을 떠올려 보세요</div>`}
@@ -799,7 +663,6 @@ function renderDrill(el) {
     </div>
   </div>`;
 
-  // 4. 아미노산 pI 계산
   html += `<div class="card"><h3 style="margin:0 0 8px;font-size:16px;">🧮 26장 아미노산 등전점(pI) 확인</h3>`;
   ORGANIC_DATA.drills.piQuiz.forEach(p => {
     const shown = ecUserAns[p.id];
@@ -810,31 +673,19 @@ function renderDrill(el) {
     </div>`;
   });
   html += `</div>`;
-
   el.innerHTML = html;
 }
 
 function tapOrderItem(did, itemId, totalLen) {
   const arr = orderSelection[did] ? [...orderSelection[did]] : [];
   const idx = arr.indexOf(itemId);
-  if (idx >= 0) arr.splice(idx, 1);
-  else if (arr.length < totalLen) arr.push(itemId);
-  orderSelection[did] = arr;
-  render();
+  if (idx >= 0) arr.splice(idx, 1); else if (arr.length < totalLen) arr.push(itemId);
+  orderSelection[did] = arr; render();
 }
-function resetOrderDrill(did) {
-  delete orderSelection[did];
-  delete shuffledItemsCache[did];
-  render();
-}
+function resetOrderDrill(did) { delete orderSelection[did]; delete shuffledItemsCache[did]; render(); }
 function answerEc(id, val) { ecUserAns[id] = val; render(); }
 function flipFlash() { flashFlipped = !flashFlipped; render(); }
-function moveFlash(d) {
-  const n = ORGANIC_DATA.drills.flash.length;
-  flashIdx = (flashIdx + d + n) % n;
-  flashFlipped = false;
-  render();
-}
+function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.length) % ORGANIC_DATA.drills.flash.length; flashFlipped = false; render(); }
 
 // ================= TAB 3: 백지 인출 & 모의시험 =================
 function getFilteredQuestions() {
@@ -850,84 +701,51 @@ function getFilteredQuestions() {
 }
 
 function startMockExam() {
-  // 1층 필수 기출에서 핵심 10문항 무작위 추출
   const pool = [...ORGANIC_DATA.questions.filter(q => q.tier === 1)];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   mockQueue = pool.slice(0, 10).map(q => q.id);
-  mockIdx = 0;
-  mockResults = {};
-  mockActive = true;
-  currentQId = mockQueue[0];
-  revealStage = 0;
-  hintUsedCurrent = false;
-  checkedItemsCurrent = {};
-  mockStartTime = Date.now();
+  mockIdx = 0; mockResults = {}; mockActive = true; currentQId = mockQueue[0];
+  revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockStartTime = Date.now();
   stopMockTimer();
   mockTimerInterval = setInterval(() => {
     const el = document.getElementById("mock-timer");
     if (el) {
       const sec = Math.floor((Date.now() - mockStartTime) / 1000);
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      el.textContent = `⏱️ ${m}:${s}`;
+      el.textContent = `⏱️ ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
     }
   }, 1000);
   setTab("recall");
 }
-
-function stopMockTimer() {
-  if (mockTimerInterval) { clearInterval(mockTimerInterval); mockTimerInterval = null; }
-}
+function stopMockTimer() { if (mockTimerInterval) { clearInterval(mockTimerInterval); mockTimerInterval = null; } }
 
 function renderRecall(el, footer) {
-  if (mockActive) {
-    renderMockMode(el, footer);
-    return;
-  }
+  if (mockActive) { renderMockMode(el, footer); return; }
   const list = getFilteredQuestions();
-  if (!list.some(q => q.id === currentQId) && list.length > 0) {
-    currentQId = list[0].id;
-    revealStage = 0;
-  }
+  if (!list.some(q => q.id === currentQId) && list.length > 0) { currentQId = list[0].id; revealStage = 0; }
   const q = list.find(x => x.id === currentQId) || ORGANIC_DATA.questions[0];
 
-  let html = `
-    <div class="collapsible-head" onclick="filterCollapsed=!filterCollapsed;render()">
-      <span>🔍 출제 필터 (${currentFilter === 'all' ? '전체' : currentFilter}) · ${list.length}문항</span>
-      <span>${filterCollapsed ? '▼ 펼치기' : '▲ 접기'}</span>
-    </div>`;
-  if (!filterCollapsed) {
-    html += `<div class="filter-bar">
-      ${[
-        ['all', '전체'],
-        ['tier1', '1층: 2023·2025 필수'],
-        ['tier2', '2층: 2024 타교수 보충'],
-        ['tier3', '3층: 예상 10선'],
-        ['hot', '🔥 2년 연속'],
-        ['star', '⭐ 교재 예시']
-      ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
-    </div>`;
-  }
-
-  html += `<div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
-      <span>📋 문항 목록 (${q.promptTitle.split('·')[0].trim()})</span>
-      <span>${listCollapsed ? '▼ 열기' : '▲ 닫기'}</span>
+  let html = `<div class="filter-bar">
+    ${[
+      ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
+      ['tier3', '3층: 예상 10선'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
+    ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
+  </div>
+  <div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
+    <span>📋 문항 목록 (${q.promptTitle.split('·')[0].trim()} · ${list.length}문항)</span>
+    <span>${listCollapsed ? '▼ 열기' : '▲ 닫기'}</span>
+  </div>
+  <div class="split-layout">
+    <div class="q-list ${listCollapsed ? 'collapsed' : ''}">
+      ${list.map(item => {
+        const st = state.qSrs[item.id]?.status || "";
+        return `<div class="q-item ${item.id===q.id?'active':''}" onclick="selectQuestion('${item.id}')">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.promptTitle}</span>
+          <span class="status-dot ${st}"></span>
+        </div>`;
+      }).join("")}
     </div>
-    <div class="split-layout">
-      <div class="q-list ${listCollapsed ? 'collapsed' : ''}">
-        ${list.map(item => {
-          const st = state.qSrs[item.id]?.status || "";
-          return `<div class="q-item ${item.id===q.id?'active':''}" onclick="selectQuestion('${item.id}')">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.promptTitle}</span>
-            <span class="status-dot ${st}"></span>
-          </div>`;
-        }).join("")}
-      </div>
-      <div>${renderQuestionCard(q)}</div>
-    </div>`;
+    <div>${renderQuestionCard(q)}</div>
+  </div>`;
 
   el.innerHTML = html;
   renderStickyFooter(footer, q, list);
@@ -937,8 +755,7 @@ function renderMockMode(el, footer) {
   const q = ORGANIC_DATA.questions.find(x => x.id === currentQId);
   const doneCnt = Object.keys(mockResults).length;
   const sec = Math.floor((Date.now() - mockStartTime) / 1000);
-  const m = String(Math.floor(sec / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
+  const m = String(Math.floor(sec/60)).padStart(2,"0"), s = String(sec%60).padStart(2,"0");
 
   let html = `<div class="card" style="background:#fff7ed;border-color:#fed7aa;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
     <div><b>⏱️ 실전 모의시험 (${mockIdx + 1} / ${mockQueue.length})</b> · 완료 ${doneCnt}개</div>
@@ -950,11 +767,8 @@ function renderMockMode(el, footer) {
 
   if (doneCnt === mockQueue.length) {
     const passN = Object.values(mockResults).filter(v => v === "pass").length;
-    html += `<div class="card">
-      <h3>🎉 모의시험 완료!</h3>
-      <p>소요 시간: <b>${m}분 ${s}초</b> · 완벽히 그림: <b>${passN} / ${mockQueue.length}</b></p>
-      <button class="btn btn-primary" onclick="mockActive=false;stopMockTimer();setTab('review')">틀린 문제 복습으로 이동 →</button>
-    </div>`;
+    html += `<div class="card"><h3>🎉 모의시험 완료!</h3><p>소요 시간: <b>${m}분 ${s}초</b> · 완벽히 그림: <b>${passN} / ${mockQueue.length}</b></p>
+      <button class="btn btn-primary" onclick="mockActive=false;stopMockTimer();setTab('review')">틀린 문제 복습으로 이동 →</button></div>`;
   } else {
     html += renderQuestionCard(q);
     renderStickyFooter(footer, q, mockQueue.map(id => ORGANIC_DATA.questions.find(x => x.id === id)));
@@ -965,24 +779,20 @@ function renderMockMode(el, footer) {
 function renderQuestionCard(q) {
   const s = state.qSrs[q.id];
   const tierBadge = q.tier === 1 ? `<span class="badge badge-hot">${q.years.join('·')} 기출</span>`
-    : q.tier === 2 ? `<span class="badge badge-t2">2024 타교수 보충</span>`
-    : `<span class="badge badge-t3">예상 10선</span>`;
-  const provBadge = `<span class="badge">${q.provenance}</span>`;
+    : q.tier === 2 ? `<span class="badge badge-t2">2024 타교수 보충</span>` : `<span class="badge badge-t3">예상 10선</span>`;
 
   let html = `<div class="card">
-    <div class="card-header">
-      <div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;">
-          ${tierBadge} <span class="badge">${q.chapter}</span> ${provBadge}
-          ${s ? `<span class="badge">최근: ${s.status === 'pass' ? '✅ 완벽' : s.status === 'partial' ? '🟡 헷갈림' : '❌ 못 그림'}${s.hintUsed ? ' (힌트)' : ''}</span>` : ''}
-        </div>
-        <h3 style="margin:0;font-size:17px;">${q.promptTitle}</h3>
+    <div class="card-header"><div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;">
+        ${tierBadge} <span class="badge">${q.chapter}</span> <span class="badge">${q.provenance}</span>
+        ${s ? `<span class="badge">최근: ${s.status==='pass'?'✅ 완벽':s.status==='partial'?'🟡 헷갈림':'❌ 못 그림'}${s.hintUsed?' (힌트)':''}</span>` : ''}
       </div>
-    </div>
+      <h3 style="margin:0;font-size:17px;">${q.promptTitle}</h3>
+    </div></div>
     <div style="font-size:15px;font-weight:600;margin:8px 0;">${q.qText}</div>
-    ${q.qImg ? `<div class="img-box" onclick="openZoom('${q.qImg}')">
-      <img src="${q.qImg}" alt="문제 구조" />
-      <div class="img-cap">🔍 터치하면 확대됩니다 (노트에 먼저 그려보세요)</div>
+    ${q.qImg ? `<div class="img-box" onclick="openZoom('${imgUrl(q.qImg)}')">
+      <img src="${imgUrl(q.qImg)}" alt="문제 구조" />
+      <div class="img-cap">🔍 터치하면 확대됩니다 (먼저 노트에 그려보세요)</div>
     </div>` : ''}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
       ${revealStage < 1 ? `<button class="btn btn-soft" onclick="openHint()">💡 힌트 보기</button>` : ''}
@@ -990,47 +800,35 @@ function renderQuestionCard(q) {
     </div>`;
 
   if (revealStage >= 1) {
-    html += `<div class="reveal-box reveal-hint">
-      <b>💡 힌트</b><br/><span style="font-size:13.5px;">${q.hint}</span>
-    </div>`;
+    html += `<div class="reveal-box reveal-hint"><b>💡 힌트</b><br/><span style="font-size:13.5px;">${q.hint}</span></div>`;
   }
-
   if (revealStage >= 2) {
     html += `<div class="reveal-box reveal-ans">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-        <b>✔ 정답 및 핵심 요약</b>
-        <span class="badge">${q.textbookRef}</span>
+        <b>✔ 정답 및 핵심 요약</b><span class="badge">${q.textbookRef}</span>
       </div>
       <div style="margin-top:6px;font-weight:700;font-size:14.5px;">${q.answerSummary}</div>
       <ul class="clean">${q.keySteps.map(st => `<li>${st}</li>`).join("")}</ul>
-      ${q.mechImg ? `<div class="img-box" onclick="openZoom('${q.mechImg}')" style="margin-top:10px;">
-        <img src="${q.mechImg}" alt="메커니즘" />
+      ${q.mechImg ? `<div class="img-box" onclick="openZoom('${imgUrl(q.mechImg)}')" style="margin-top:10px;">
+        <img src="${imgUrl(q.mechImg)}" alt="메커니즘" />
         <div class="img-cap">🔍 메커니즘 확대 보기</div>
       </div>` : ''}
     </div>`;
-
     if (q.traps) {
-      html += `<div class="reveal-box reveal-trap">
-        <b>⚠️ 함정 & 주의사항</b><br/><span style="font-size:13.5px;">${q.traps}</span>
-      </div>`;
+      html += `<div class="reveal-box reveal-trap"><b>⚠️ 함정 & 주의사항</b><br/><span style="font-size:13.5px;">${q.traps}</span></div>`;
     }
-
     html += `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">📋 자가 채점 체크리스트 (빠진 항목 체크)</div>
-      ${q.checkItems.map((ck, idx) => `
-        <label class="check-list-item">
-          <input type="checkbox" ${checkedItemsCurrent[idx] ? 'checked' : ''} onchange="checkedItemsCurrent[${idx}]=this.checked" />
-          <span>${ck}</span>
-        </label>
-      `).join("")}
+      ${q.checkItems.map((ck, idx) => `<label class="check-list-item">
+        <input type="checkbox" ${checkedItemsCurrent[idx]?'checked':''} onchange="checkedItemsCurrent[${idx}]=this.checked" />
+        <span>${ck}</span></label>`).join("")}
       <div class="grade-row">
-        <button class="grade-btn g-pass" onclick="gradeQuestion('${q.id}', 'pass')">✅ 완벽히 그림</button>
-        <button class="grade-btn g-partial" onclick="gradeQuestion('${q.id}', 'partial')">🟡 헷갈림·부분 누락</button>
-        <button class="grade-btn g-fail" onclick="gradeQuestion('${q.id}', 'fail')">❌ 못 그림 (오늘 복습)</button>
+        <button class="grade-btn g-pass" onclick="gradeQuestion('${q.id}','pass')">✅ 완벽히 그림</button>
+        <button class="grade-btn g-partial" onclick="gradeQuestion('${q.id}','partial')">🟡 헷갈림·부분 누락</button>
+        <button class="grade-btn g-fail" onclick="gradeQuestion('${q.id}','fail')">❌ 못 그림 (오늘 복습)</button>
       </div>
     </div>`;
   }
-
   html += `</div>`;
   return html;
 }
@@ -1040,152 +838,83 @@ function renderStickyFooter(footer, q, list) {
   const idx = list.findIndex(x => x.id === q.id);
   const prevQ = idx > 0 ? list[idx - 1] : null;
   const nextQ = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
-
-  let actionBtn = "";
-  if (revealStage === 0) {
-    actionBtn = `<button class="btn btn-soft btn-sm" onclick="openHint()">💡 힌트</button>
-      <button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 해설 보기</button>`;
-  } else if (revealStage === 1) {
-    actionBtn = `<button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 전체 해설 보기</button>`;
-  } else {
-    actionBtn = `<button class="btn btn-sm" style="background:var(--green-soft);color:var(--green);" onclick="gradeQuestion('${q.id}','pass')">✅ 완벽</button>
-      <button class="btn btn-sm" style="background:var(--red-soft);color:var(--red);" onclick="gradeQuestion('${q.id}','fail')">❌ 못 그림</button>`;
-  }
+  let actionBtn = revealStage === 0
+    ? `<button class="btn btn-soft btn-sm" onclick="openHint()">💡 힌트</button><button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 해설 보기</button>`
+    : revealStage === 1
+    ? `<button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 전체 해설 보기</button>`
+    : `<button class="btn btn-sm" style="background:var(--green-soft);color:var(--green);" onclick="gradeQuestion('${q.id}','pass')">✅ 완벽</button><button class="btn btn-sm" style="background:var(--red-soft);color:var(--red);" onclick="gradeQuestion('${q.id}','fail')">❌ 못 그림</button>`;
 
   document.getElementById("sticky-inner").innerHTML = `
-    <div>
-      ${prevQ && !mockActive ? `<button class="btn btn-sm" onclick="selectQuestion('${prevQ.id}')">← 이전</button>` : ''}
-    </div>
-    <div style="display:flex;gap:6px;align-items:center;">
-      ${actionBtn}
-      ${nextQ && !mockActive ? `<button class="btn btn-sm" onclick="selectQuestion('${nextQ.id}')">다음 →</button>` : ''}
-    </div>
-  `;
+    <div>${prevQ && !mockActive ? `<button class="btn btn-sm" onclick="selectQuestion('${prevQ.id}')">← 이전</button>` : ''}</div>
+    <div style="display:flex;gap:6px;align-items:center;">${actionBtn}${nextQ && !mockActive ? `<button class="btn btn-sm" onclick="selectQuestion('${nextQ.id}')">다음 →</button>` : ''}</div>`;
 }
 
 function setFilter(f) { currentFilter = f; render(); }
-function selectQuestion(qid) {
-  currentQId = qid;
-  revealStage = 0;
-  hintUsedCurrent = false;
-  checkedItemsCurrent = {};
-  listCollapsed = true;
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+function selectQuestion(qid) { currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; listCollapsed = true; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function openHint() { revealStage = Math.max(revealStage, 1); hintUsedCurrent = true; render(); }
 function openAnswer() { revealStage = 2; render(); }
 
 function gradeQuestion(qid, status) {
   const q = ORGANIC_DATA.questions.find(x => x.id === qid);
   const prev = state.qSrs[qid] || { level: 0, wrongCount: 0 };
-  const now = Date.now();
-  // D-4 압축 복습 간격: fail = 즉시(0시간), partial/hint = 12시간 뒤, pass = 24시간 뒤
-  let nextHours = 24;
-  let effectiveStatus = status;
-  if (status === "fail") { nextHours = 0; }
+  let nextHours = 24, effectiveStatus = status;
+  if (status === "fail") nextHours = 0;
   else if (status === "partial" || hintUsedCurrent) { nextHours = 12; if (status === "pass" && hintUsedCurrent) effectiveStatus = "partial"; }
 
-  const missedChecks = q.checkItems.filter((_, idx) => !checkedItemsCurrent[idx]);
   state.qSrs[qid] = {
     level: effectiveStatus === "pass" ? (prev.level || 0) + 1 : 0,
-    nextReview: now + nextHours * 3600 * 1000,
+    nextReview: Date.now() + nextHours * 3600000,
     wrongCount: effectiveStatus === "pass" ? (prev.wrongCount || 0) : (prev.wrongCount || 0) + 1,
     lastWrong: effectiveStatus === "pass" ? prev.lastWrong : new Date().toISOString(),
-    status: effectiveStatus,
-    hintUsed: hintUsedCurrent,
-    missedChecks
+    status: effectiveStatus, hintUsed: hintUsedCurrent,
+    missedChecks: q.checkItems.filter((_, idx) => !checkedItemsCurrent[idx])
   };
   if (effectiveStatus === "pass") state.solvedExam[qid] = true;
-
-  state.logs.push({
-    ts: new Date().toISOString(),
-    type: "exam",
-    topicId: q.chapter,
-    topicTitle: q.promptTitle,
-    quizIdx: 0,
-    qid: qid,
-    selected: effectiveStatus,
-    isCorrect: effectiveStatus === "pass",
-    isIdk: effectiveStatus === "fail",
-    hintUsed: hintUsedCurrent
-  });
+  state.logs.push({ ts: new Date().toISOString(), type: "exam", topicId: q.chapter, topicTitle: q.promptTitle, quizIdx: 0, qid, selected: effectiveStatus, isCorrect: effectiveStatus === "pass", isIdk: effectiveStatus === "fail", hintUsed: hintUsedCurrent });
   saveState();
 
   if (mockActive) {
     mockResults[qid] = effectiveStatus;
-    if (mockIdx < mockQueue.length - 1) {
-      mockIdx++;
-      currentQId = mockQueue[mockIdx];
-      revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {};
-    }
-    render();
-    return;
+    if (mockIdx < mockQueue.length - 1) { mockIdx++; currentQId = mockQueue[mockIdx]; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; }
+    render(); return;
   }
-
   const list = getFilteredQuestions();
   const idx = list.findIndex(x => x.id === qid);
-  if (idx >= 0 && idx < list.length - 1) {
-    selectQuestion(list[idx + 1].id);
-  } else {
-    render();
-  }
+  if (idx >= 0 && idx < list.length - 1) selectQuestion(list[idx + 1].id);
+  else render();
 }
 
 // ================= TAB 4: 압축 복습 & 체크리스트 =================
 function renderReview(el) {
-  const due = getDueQuestions();
-  const night = isFinalNightMode();
+  const due = getDueQuestions(), night = isFinalNightMode();
   let html = `<div class="card" style="background:${night ? '#fef2f2' : '#f8f9ff'};">
     <h3 style="margin:0 0 4px;font-size:16px;">🔁 D-4 시험일 맞춤 압축 복습 ${night ? '(🌙 12/7 전날 밤 전체 총복습 활성화!)' : ''}</h3>
-    <div style="font-size:13px;color:var(--muted);">
-      규칙: <b>❌ 못 그림</b> = 즉시 복습 · <b>🟡 헷갈림/힌트 사용</b> = 12시간 뒤 · <b>12/7 밤</b> = 전 문항 총복습
-    </div>
+    <div style="font-size:13px;color:var(--muted);">규칙: <b>❌ 못 그림</b> = 즉시 복습 · <b>🟡 헷갈림/힌트 사용</b> = 12시간 뒤 · <b>12/7 밤</b> = 전 문항 총복습</div>
   </div>`;
-
   if (due.length === 0) {
-    html += `<div class="card">🎉 현재 복습 대기 중인 오답·힌트 문항이 없습니다! (새로운 기출을 더 풀어보거나 체크리스트를 확인하세요.)</div>`;
+    html += `<div class="card">🎉 현재 복습 대기 중인 오답·힌트 문항이 없습니다!</div>`;
   } else {
     html += `<div class="card"><h4 style="margin:0 0 10px;">복습 대상 (${due.length}개)</h4>`;
     due.forEach(q => {
       const s = state.qSrs[q.id];
       html += `<div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div>
-          <span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s ? '미풀이' : s.status==='fail' ? '못 그림' : '헷갈림/힌트'}</span>
+        <div><span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s?'미풀이':s.status==='fail'?'못 그림':'헷갈림/힌트'}</span>
           <strong style="margin-left:6px;font-size:14px;">${q.promptTitle}</strong>
-          ${s?.missedChecks?.length ? `<div style="font-size:12px;color:var(--red);margin-top:2px;">놓친 체크: ${s.missedChecks.join(', ')}</div>` : ''}
-        </div>
+          ${s?.missedChecks?.length ? `<div style="font-size:12px;color:var(--red);margin-top:2px;">놓친 체크: ${s.missedChecks.join(', ')}</div>` : ''}</div>
         <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${q.id}')">다시 그리기 →</button>
       </div>`;
     });
     html += `</div>`;
   }
-
-  html += `<div class="card">
-    <h3 style="margin:0 0 8px;font-size:16px;">✅ 시험 직전 체크리스트 (해설집 p.35)</h3>
-    ${ORGANIC_DATA.checklist.map((txt, idx) => `
-      <label class="check-list-item">
-        <input type="checkbox" ${state.checklist[idx] ? 'checked' : ''} onchange="toggleChecklist(${idx}, this.checked)" />
-        <span>${txt}</span>
-      </label>
-    `).join("")}
+  html += `<div class="card"><h3 style="margin:0 0 8px;font-size:16px;">✅ 시험 직전 체크리스트 (해설집 p.35)</h3>
+    ${ORGANIC_DATA.checklist.map((txt, idx) => `<label class="check-list-item"><input type="checkbox" ${state.checklist[idx]?'checked':''} onchange="toggleChecklist(${idx},this.checked)" /><span>${txt}</span></label>`).join("")}
   </div>`;
-
   el.innerHTML = html;
 }
 
-function toggleChecklist(idx, val) {
-  state.checklist[idx] = val;
-  saveState();
-}
-
-function openZoom(src) {
-  document.getElementById("zoom-img").src = src;
-  document.getElementById("zoom-modal").classList.add("open");
-}
-function closeZoom() {
-  document.getElementById("zoom-modal").classList.remove("open");
-}
+function toggleChecklist(idx, val) { state.checklist[idx] = val; saveState(); }
+function openZoom(src) { document.getElementById("zoom-img").src = src; document.getElementById("zoom-modal").classList.add("open"); }
+function closeZoom() { document.getElementById("zoom-modal").classList.remove("open"); }
 
 render();
 </script>
