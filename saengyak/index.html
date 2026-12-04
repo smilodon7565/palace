@@ -57,6 +57,27 @@
       display: grid; grid-template-columns: 270px 1fr; gap: 16px;
       max-width: 1320px; margin: 16px auto; padding: 0 14px;
     }
+    .layout.comic-layout { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
+    .comic-layout aside, .comic-layout .mobile-side-toggle, .comic-layout #legend-once { display: none; }
+    .comic-index h2, .comic-review-card h3 { margin: 0; }
+    .comic-index, .comic-review-card { padding: clamp(10px, 3vw, 20px); }
+    .comic-index nav, .comic-review-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .comic-index nav { margin-top: 10px; }
+    .comic-index button, .comic-review-nav button { min-height: 40px; }
+    .comic-index label { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .comic-index select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .comic-review-card h3 { margin-bottom: 10px; }
+    .comic-review-image { display: block; color: var(--primary); text-align: center; }
+    .comic-review-image img {
+      display: block; width: 100%; height: auto; aspect-ratio: auto 1 / 1;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .comic-review-image span { display: inline-block; padding: 6px; font-size: 13px; }
+    .comic-review-card details {
+      margin: 8px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    }
+    .comic-review-card summary { cursor: pointer; font-weight: 600; }
+    .comic-review-card details p { margin: 8px 0; font-size: 14px; }
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
     }
@@ -288,10 +309,11 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.04-1459</small>
+      <small id="ver-label">v2026.12.04-1505</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
+      <button class="tab-btn" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
       <button class="tab-btn" data-mode="year" onclick="setMode('year')">📅 연도별</button>
       <button class="tab-btn" data-mode="group" onclick="setMode('group')">🧩 묶음 암기</button>
       <button class="tab-btn" data-mode="jq58" onclick="setMode('jq58')">🎯 객관식 58제</button>
@@ -31009,7 +31031,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.04-1459";
+    const APP_VERSION = "2026.12.04-1505";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -31023,7 +31045,7 @@ window.SAENGYAK_DATA = {
     let cfg = loadCfg();
     let sharedMnemonics = loadSharedCache(); // { [herbName]: [ {id, author, text, likes, createdAt} ] }
 
-    let currentMode = "unit"; // unit | year | group | jq58 | review
+    let currentMode = "unit"; // unit | comics | year | group | jq58 | review
     let selectedUnitIdx = 0;
     let openHerbId = "";
     let selectedYear = 2025;
@@ -31035,6 +31057,7 @@ window.SAENGYAK_DATA = {
     let multiSelections = {}; // { [qid]: Set/array of selected indices }
     let reviewScope = "unit"; // unit | year
     let searchQuery = "";
+    let comicUnit = "";
     let unitQuiz = ""; // 단원 기출 모아 풀기 중인 단원 코드
     let focusedHerbId = ""; // "" = normal unit list, else show only that herb's questions
     let expandedHerbs = {}; // { [herbId]: true }
@@ -31181,7 +31204,7 @@ window.SAENGYAK_DATA = {
           Object.keys(map).forEach(k => map[k].sort((a, b) => (b.likes || 0) - (a.likes || 0)));
           sharedMnemonics = map;
           localStorage.setItem("saengyak_shared_mnemonics_cache", JSON.stringify(map));
-          renderMain();
+          if (currentMode !== "comics") renderMain();
         }
       } catch (e) {
         console.warn("Mnemonic fetch failed", e);
@@ -31371,16 +31394,20 @@ window.SAENGYAK_DATA = {
 
     // ---- Rendering ----
     function setMode(m) {
+      const switchingComicView = m === "comics" || currentMode === "comics";
       currentMode = m;
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.mode === m);
       });
       renderSidebar();
       renderMain();
+      if (switchingComicView) window.scrollTo(0, 0);
     }
 
     function renderSidebar() {
       const sb = document.getElementById("sidebar");
+      sb.closest(".layout").classList.toggle("comic-layout", currentMode === "comics");
+      if (currentMode === "comics") return;
       if (currentMode === "unit") {
         let html = `<input class="search-box" placeholder="생약명·라틴명·성분 검색..." value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; openHerbId=''; renderMain();" />`;
         html += `<div class="side-title">단원 목록 (${DATA.units.length})</div>`;
@@ -32184,10 +32211,68 @@ window.SAENGYAK_DATA = {
       }).join("")}</div>`;
     }
 
+    function jumpToComic(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      const headerHeight = document.querySelector("body > header").getBoundingClientRect().height;
+      window.scrollBy(0, target.getBoundingClientRect().top - headerHeight - 12);
+    }
+
+    function selectComicUnit(code) {
+      comicUnit = code;
+      renderMain();
+      document.getElementById("comic-unit-filter")?.focus({ preventScroll: true });
+    }
+
+    function renderComicReview() {
+      const comics = getAllHerbs().filter(({ h }) => h.comicImg);
+      if (!comics.length) return `<div class="card"><h2>만화 복습</h2><p>등록된 생약 만화가 없습니다.</p></div>`;
+      const units = [...new Set(comics.map(({ u }) => u))];
+      const visible = comics.filter(({ u }) => !comicUnit || String(u.code) === comicUnit);
+      return `<div class="card comic-index">
+        <h2 id="comic-index" tabindex="-1">만화 복습 <small>${visible.length}개</small></h2>
+        ${units.length > 1 ? `<label>단원 <select id="comic-unit-filter" onchange="selectComicUnit(this.value)">
+          <option value="">전체</option>
+          ${units.map(u => `<option value="${escapeHtml(u.code)}" ${String(u.code) === comicUnit ? "selected" : ""}>${escapeHtml(u.title)}</option>`).join("")}
+        </select></label>` : ""}
+        <nav aria-label="생약 만화 바로가기">
+          ${visible.map(({ h }) => `<button type="button" class="btn" onclick="jumpToComic('comic-${escapeJs(h.id)}')">${escapeHtml(h.name)}</button>`).join("")}
+        </nav>
+      </div>
+      ${visible.map(({ h }, i) => {
+        const previous = visible[i - 1]?.h;
+        const next = visible[i + 1]?.h;
+        return `<article class="card comic-review-card" aria-labelledby="comic-${escapeHtml(h.id)}">
+          <h3 id="comic-${escapeHtml(h.id)}" tabindex="-1">${escapeHtml(h.name)}</h3>
+          <a class="comic-review-image" href="${escapeHtml(h.comicImg)}" target="_blank" rel="noopener"
+            aria-label="${escapeHtml(h.name)} 만화 원본 이미지 크게 보기">
+            <img src="${escapeHtml(h.comicImg)}" alt="${escapeHtml(h.name)} 말만들기 만화" loading="${i ? "lazy" : "eager"}" decoding="async" />
+            <span>원본 이미지 크게 보기 ↗</span>
+          </a>
+          ${h.mnemonic || h.mnemonicParts?.length ? `<details>
+            <summary>말만들기 해설</summary>
+            ${h.mnemonic ? `<p>${escapeHtml(cleanMnemonicText(h.mnemonic))}</p>` : ""}
+            ${h.mnemonicParts?.length ? `<div class="map-chips">${h.mnemonicParts.map(mp =>
+              `<span class="map-chip"><b>${escapeHtml(cleanChipToken(mp.token))}</b> → ${escapeHtml(mp.meaning)}</span>`
+            ).join("")}</div>` : ""}
+          </details>` : ""}
+          <nav class="comic-review-nav" aria-label="${escapeHtml(h.name)} 만화에서 이동">
+            ${previous ? `<button type="button" class="btn" onclick="jumpToComic('comic-${escapeJs(previous.id)}')">← ${escapeHtml(previous.name)}</button>` : ""}
+            <button type="button" class="btn" onclick="jumpToComic('comic-index')">목록</button>
+            ${next ? `<button type="button" class="btn" onclick="jumpToComic('comic-${escapeJs(next.id)}')">${escapeHtml(next.name)} →</button>` : ""}
+          </nav>
+        </article>`;
+      }).join("")}`;
+    }
+
     function renderMain() {
       const main = document.getElementById("main");
 
-      if (currentMode === "unit") {
+      if (currentMode === "comics") {
+        main.innerHTML = renderComicReview();
+      }
+      else if (currentMode === "unit") {
         if (focusedHerbId) {
           const found = getAllHerbs().find(({ h }) => h.id === focusedHerbId);
           if (found) {
