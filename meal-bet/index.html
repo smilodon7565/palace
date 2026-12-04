@@ -6,29 +6,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기말고사 밥내기</title>
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--fg:#1d1d1f;--sub:#6b6b70;--line:#e4e2dd;--hi:#fff1c2}
-@media(prefers-color-scheme:dark){:root{--bg:#151517;--card:#212124;--fg:#f2f2f3;--sub:#a0a0a6;--line:#343438;--hi:#4a3f14}}
+:root{--bg:#f4f2ee;--card:#fff;--fg:#1c1b1f;--sub:#77747d;--line:#ebe8e2;--accent:#e8590c;--soft:#fff0e6}
+@media(prefers-color-scheme:dark){:root{--bg:#131316;--card:#1e1e23;--fg:#f1f0f3;--sub:#98959f;--line:#2e2d34;--accent:#ff8a4c;--soft:#3a251a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 14px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}
-.sub{color:var(--sub);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-.row{display:flex;gap:10px;align-items:center;padding:5px 0}
-.row b{width:3em}.row .r{margin-left:auto;font-variant-numeric:tabular-nums}
-.lead{background:var(--hi)}
-.head{display:flex;justify-content:space-between;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:520px;margin:0 auto;padding:14px 12px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-size:19px;margin:0}
+.sub{color:var(--sub);font-size:12px}
+#status{margin:10px 0;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:700;text-align:center}
+#total{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.p{background:var(--card);border:2px solid transparent;border-radius:14px;padding:9px 2px;text-align:center}
+.p.lead{border-color:var(--accent)}
+.p strong{display:block;font-size:22px;line-height:1.2;margin-top:2px}
+.p.lead strong{color:var(--accent)}
+.box{background:var(--card);border-radius:14px;padding:2px 8px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line);height:48px}
+thead th{height:auto;font-size:13px}
+tr:last-child>*{border-bottom:0}
+th:first-child{width:28%;text-align:left;font-size:13px}
+td b{display:block;font-size:15px}
+td small{color:var(--sub);font-size:11px}
+td.win{background:var(--soft)}
+td.win small{color:var(--accent);font-weight:700}
+.none{color:var(--sub);opacity:.4}
+footer{margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
 <main>
-<h1>🍚 기말고사 밥내기</h1>
-<div class="sub">과목별 1등 4점 · 2등 3점 · 3등 2점 · 4등 1점<br>공동 등수는 점수를 합해 똑같이 나눔<br>7과목 합계가 가장 높은 사람이 밥 사기</div>
-<h2>종합 순위</h2>
-<div id="status" class="sub"></div>
+<header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span></header>
+<div id="status"></div>
 <div id="total"></div>
-<h2>과목별</h2>
-<div id="subjects"></div>
+<div class="box"><table id="subjects"></table></div>
+<footer class="sub">1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>7과목 합계 1위가 밥 사기</footer>
 </main>
 <script>
 // ===== 성적 입력: 여기만 고친다. 아직 모르면 null =====
@@ -56,24 +68,28 @@ function totals(scores){
   Object.values(scores).forEach(s=>{const r=rankSubject(s); if(!r)return; done++; PEOPLE.forEach(p=>sum[p]+=r[p].point);});
   return {sum,done};
 }
-const row=(left,name,right,cls="")=>`<div class="row ${cls}"><span>${left}</span><b>${name}</b><span class="r">${right}</span></div>`;
-
 const {sum,done}=totals(SCORES), count=Object.keys(SCORES).length;
-const order=[...PEOPLE].sort((a,b)=>sum[b]-sum[a]), best=sum[order[0]];
-const leaders=order.filter(p=>sum[p]===best);
-document.getElementById("status").textContent =
-  done===0 ? `아직 확정된 과목이 없어요 (0/${count})` :
-  done<count ? `${done}/${count} 과목 반영 · 현재 선두: ${leaders.join(", ")}` :
-  `최종 결과 · 밥 사는 사람: ${leaders.join(", ")}${leaders.length>1?" (동점)":""}`;
-document.getElementById("total").innerHTML='<div class="card">'+order.map(p=>
-  row(done?`${1+order.filter(q=>sum[q]>sum[p]).length}위`:"-",p,`${sum[p]}점`,done&&sum[p]===best?"lead":"")).join("")+'</div>';
-document.getElementById("subjects").innerHTML=Object.entries(SCORES).map(([name,s])=>{
-  const r=rankSubject(s);
-  const list=r?[...PEOPLE].sort((a,b)=>r[a].rank-r[b].rank):PEOPLE;
-  const entered=PEOPLE.filter(p=>typeof s[p]==="number").length;
-  return `<div class="card"><div class="head"><span>${name}</span><span class="sub">${r?"확정":`입력 ${entered}/4`}</span></div>`+
-    list.map(p=>row(r?`${r[p].rank}등`:"-",p,(typeof s[p]==="number"?`${s[p]}`:"미입력")+(r?` · +${r[p].point}점`:""))).join("")+'</div>';
+const best=Math.max(...PEOPLE.map(p=>sum[p]));
+const leaders=PEOPLE.filter(p=>sum[p]===best);
+const SHORT={"의약품분석학":"의분학","해부생리학":"해부생리","바이오데이터사이언스":"바이오데이터","약품물리화학":"물리화학"};
+const $=id=>document.getElementById(id);
+$("progress").textContent=`${done}/${count} 과목 반영`;
+$("status").textContent =
+  done===0 ? "아직 확정된 과목이 없어요" :
+  done<count ? `현재 선두 ${leaders.join(" · ")}` :
+  `🎉 밥 사는 사람: ${leaders.join(" · ")}${leaders.length>1?" (동점)":""}`;
+// 카드와 표의 사람 순서를 같게 유지
+$("total").innerHTML=PEOPLE.map(p=>{
+  const lead=done&&sum[p]===best;
+  return `<div class="p${lead?" lead":""}"><span class="sub">${done?`${1+PEOPLE.filter(q=>sum[q]>sum[p]).length}위`:"-"}</span><div>${p}</div><strong>${sum[p]}</strong></div>`;
 }).join("");
+$("subjects").innerHTML=`<thead><tr><th>과목</th>${PEOPLE.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`+
+  Object.entries(SCORES).map(([name,s])=>{
+    const r=rankSubject(s);
+    return `<tr><th>${SHORT[name]||name}</th>`+PEOPLE.map(p=>
+      typeof s[p]!=="number" ? `<td class="none">–</td>` :
+      `<td class="${r&&r[p].rank===1?"win":""}"><b>${s[p]}</b>${r?`<small>+${r[p].point}점</small>`:""}</td>`).join("")+"</tr>";
+  }).join("")+"</tbody>";
 </script>
 </body>
 </html>
