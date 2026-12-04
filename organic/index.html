@@ -412,6 +412,7 @@
   .board-bar { display:flex; height:7px; border-radius:99px; background:#e6e4dd; overflow:hidden; }
   .board-bar i { display:block; height:100%; }
   .b-ok { background:#5c9a6e; } .b-due { background:#d9b04a; } .b-no { background:#c0685a; }
+  .board.closed > :not(.fold-head) { display:none; }
 </style>
 </head>
 <body>
@@ -462,11 +463,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=17"></script>
+<script src="organic_data.js?v=18"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=17";
+const IMG_VER = "?v=18";
 
 let state = loadState();
 let currentTab = "study";
@@ -838,7 +839,7 @@ function refreshProg() { document.querySelectorAll("[data-prog]").forEach(e => e
 function goUnit(uid) { if (uid === "terms") { setTab("terms"); return; } studyUnitFilter = uid; setTab("study"); }
 function renderProgressBoard() {
   const rows = [["terms", "🔤 용어·생김새", ORGANIC_DATA.terms.map(g => g.k)], ...ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => [u.id, u.title, unitKeys(u.id)])];
-  return `<div class="card"><b style="font-size:15px;">📊 어디까지 했나 (확인문제)</b>${rows.map(([id, title, keys]) => { return `<div class="board-row" onclick="goUnit('${id}')"><div class="board-title">${title}</div><div class="board-bar" data-bar="${keys.join(",")}">${barInner(keys)}</div>${progChip(keys)}</div>`; }).join("")}<div style="font-size:12px;color:var(--muted);margin-top:6px;">초록 맞음 · 노랑 복습할 때 · 빨강 틀림 · 회색 안 풂. 줄을 누르면 이동합니다.</div></div>`;
+  return `<div class="card board${closedCls("board")}" id="board"><div class="fold-head" onclick="toggleFold('board')"><b style="font-size:15px;">📊 어디까지 했나 (확인문제)</b><button class="fold-btn" aria-label="현황판 접기·펼치기"></button></div>${rows.map(([id, title, keys]) => { return `<div class="board-row" onclick="goUnit('${id}')"><div class="board-title">${title}</div><div class="board-bar" data-bar="${keys.join(",")}">${barInner(keys)}</div>${progChip(keys)}</div>`; }).join("")}<div style="font-size:12px;color:var(--muted);margin-top:6px;">초록 맞음 · 노랑 복습할 때 · 빨강 틀림 · 회색 안 풂. 줄을 누르면 이동합니다.</div></div>`;
 }
 function chkQuestionHtml(id) {
   const it = chkAll().find(x => x.id === id);
