@@ -337,6 +337,10 @@
   .toc a i { font-style:normal; color:var(--u); min-width:18px; font-weight:800; }
   .to-toc { margin-top:8px; margin-left:6px; }
   .unit .toc + div[style*="border-left"] { background:var(--us) !important; border-left-color:var(--u) !important; }
+  /* 항상 떠 있는 목차 돌아가기 버튼 */
+  .float-nav { position:fixed; right:12px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:60; display:none; flex-direction:column; gap:8px; align-items:flex-end; }
+  .float-nav button { border:0; border-radius:999px; padding:12px 18px; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,30,40,.25); background:#4a5272; color:#fff; }
+  .float-nav button.sub { background:#fcfbf8; color:#4a5272; border:1px solid #c9c5b8; }
 </style>
 </head>
 <body>
@@ -1191,6 +1195,27 @@ function openZoom(src) { document.getElementById("zoom-img").src = src; document
 function closeZoom() { document.getElementById("zoom-modal").classList.remove("open"); }
 
 render();
+</script>
+<div class="float-nav" id="floatNav"><button class="sub" id="floatBack" onclick="goBackSpot()">↩ 보던 곳으로</button><button onclick="goCurrentToc()">↑ 목차</button></div>
+<script>
+let backSpot = null;
+function currentToc() {
+  const line = document.querySelector("header").offsetHeight + 40;
+  let found = null;
+  document.querySelectorAll(".unit").forEach(u => { const t = u.querySelector(".toc"); if (t && u.getBoundingClientRect().top < line) found = t; });
+  return found;
+}
+function updateFloatNav() {
+  const nav = document.getElementById("floatNav"), t = currentToc();
+  const below = t && t.getBoundingClientRect().bottom < document.querySelector("header").offsetHeight;
+  nav.style.display = below || (backSpot !== null && document.querySelector(".toc")) ? "flex" : "none";
+  nav.lastElementChild.style.display = below ? "" : "none";
+  document.getElementById("floatBack").style.display = backSpot !== null ? "" : "none";
+}
+function goCurrentToc() { const t = currentToc(); if (!t) return; backSpot = window.scrollY; goAnchor(t.id); updateFloatNav(); }
+function goBackSpot() { window.scrollTo({ top: backSpot }); backSpot = null; updateFloatNav(); }
+window.addEventListener("scroll", updateFloatNav, { passive: true });
+document.addEventListener("click", e => { if (e.target.closest(".toc a, .chip, .tab-btn")) backSpot = null; setTimeout(updateFloatNav, 50); });
 </script>
 </body>
 </html>
