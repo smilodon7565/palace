@@ -57,6 +57,16 @@ const ORGANIC_DATA = {
             "다이브로모알케인 Br(CH₂)₅Br로 2회 알킬화하면 6원 고리 카복실산(cyclohexanecarboxylic acid) 형성."
           ],
           jumpId: "q2025_7"
+        },
+        {
+          name: "나이트릴 직접 α-알킬화",
+          badge: "2025 기출 ⭐",
+          equation: "phenylacetonitrile + 1. LDA, THF → 2. CH₃I → 2-phenylpropanenitrile (라세미 혼합물)",
+          principle: [
+            "–CN의 α-H는 C≡N과 벤젠 고리 양쪽으로 음전하가 비편재화되어 산성이 큼.",
+            "평면 탄소 음이온을 CH₃I가 위·아래 같은 확률로 SN2 공격 → 새 키랄 중심이 라세미 혼합물(물결선 결합)."
+          ],
+          jumpId: "q2025_30"
         }
       ],
       compareTable: {
@@ -104,6 +114,16 @@ const ORGANIC_DATA = {
             "Robinson 고리화 = ① Michael 첨가(1,5-다이케톤) + ② 분자 내 알돌·탈수(6원환 엔온)."
           ],
           jumpId: "q2023_6_4"
+        },
+        {
+          name: "혼합 알돌 (Claisen–Schmidt) & Knoevenagel형 축합",
+          badge: "2025 기출 · 예상",
+          equation: "benzaldehyde(2당량) + acetone → dibenzalacetone | cyclopentanone + ethyl acetoacetate → 짝지은 엔온에스터",
+          principle: [
+            "benzaldehyde는 α-H가 없어 에놀레이트를 못 만들고 친전자체로만 작용 → 혼합 알돌이 단일 생성물을 줌.",
+            "Knoevenagel형: NaOEt가 더 산성인 β-케토에스터(pKa≈11)를 선택 탈양성자화해 케톤에 알돌 첨가 후 E1cB 탈수."
+          ],
+          jumpId: "q2025_13"
         }
       ],
       compareTable: {
@@ -152,6 +172,16 @@ const ORGANIC_DATA = {
             "아민 염기도(짝산 pKa): 아마이드 < p-nitroaniline < aniline < p-toluidine < 알킬아민(cyclohexylamine)."
           ],
           jumpId: "q2025_20"
+        },
+        {
+          name: "Hofmann 자리옮김 & [보충] Sandmeyer·헤테로고리",
+          badge: "예상 4 · 2024 보충",
+          equation: "benzamide + Br₂, NaOH → aniline (isocyanate 경유) | ArNH₂ + NaNO₂/HCl → ArN₂⁺ + CuX → Ar–X + N₂↑",
+          principle: [
+            "Hofmann 자리옮김(이탈기 Br⁻)은 Curtius(이탈기 N₂)와 동일하게 isocyanate를 거쳐 탄소 1개 적은 1차 아민 생성.",
+            "Sandmeyer: 아릴 다이아조늄염(0~5 °C)에 CuCl/CuBr/CuCN 처리. 헤테로고리(imidazole, quinoline, indole) 구조 암기."
+          ],
+          jumpId: "qexp_4"
         }
       ],
       compareTable: {
@@ -190,6 +220,16 @@ const ORGANIC_DATA = {
             "양 끝 p 오비탈의 같은 위상끼리 겹치도록 회전하며, 치환기 위치(cis/trans)는 회전 방향과 출발 알켄 기하(E/Z)로 결정."
           ],
           jumpId: "qexp_6"
+        },
+        {
+          name: "고리화 첨가 반응 ([4+2] vs [2+2] HOMO–LUMO)",
+          badge: "2024 타교수 보충",
+          equation: "4n+2 ([4+2] Diels-Alder, 6π): 열(Δ) 허용 | 4n ([2+2], 4π): 빛(hν) 허용",
+          principle: [
+            "한 반응물의 HOMO와 다른 반응물의 LUMO가 양 끝에서 같은 위상(suprafacial)으로 겹쳐야 협동 고리화 허용.",
+            "[4+2]는 바닥상태 HOMO–LUMO가 같은 위상(열 허용), [2+2]는 들뜬 상태 HOMO(=LUMO)와 바닥상태 LUMO가 겹침(빛 허용)."
+          ],
+          jumpId: "q2024_7"
         }
       ],
       compareTable: {
@@ -226,6 +266,16 @@ const ORGANIC_DATA = {
             "산성 아미노산(Asp, Glu)은 두 산성 pKa 평균, 염기성 아미노산(Lys, Arg, His)은 두 염기성 pKa 평균. pH < pI이면 (+)전하 → (−)극 이동."
           ],
           jumpId: "q2023_4"
+        },
+        {
+          name: "주요 아미노산 5종 구조·이름 판별",
+          badge: "2024 타교수 보충",
+          equation: "Ser(–CH₂OH) · Tyr(–CH₂PhOH) · Lys(–(CH₂)₄NH₂) · Cys(–CH₂SH) · Gly(–H)",
+          principle: [
+            "곁사슬(R기) 작용기로 즉시 구분: –OH(Ser), 페놀(Tyr), 4탄소 아민(Lys), 티올(Cys), 수소(Gly, 비키랄).",
+            "주의: L-Cysteine은 곁사슬 S의 원자번호 때문에 D/L은 L이지만 R/S는 (R)임."
+          ],
+          jumpId: "q2024_8"
         }
       ]
     }
@@ -853,9 +903,9 @@ const ORGANIC_DATA = {
       provenance: "원본 확인",
       textbookRef: "30-2~30-4 전자고리화 (p.1119~1123)",
       qImg: "img/q_2024_6.png",
-      qText: "주어진 cis-3,4-dimethylcyclobutene의 열(Δ) 반응과 빛(hν) 반응 생성물을 그리고, 메커니즘을 오비탈과 HOMO, LUMO를 이용해 설명하시오.",
+      qText: "주어진 trans-3,4-dimethylcyclobutene의 열(Δ) 반응과 빛(hν) 반응 생성물을 그리고, 메커니즘을 오비탈과 HOMO, LUMO를 이용해 설명하시오.",
       hint: "4π(4n) 계이므로 열에서는 콘로테이션(바닥상태 HOMO ψ₂), 빛에서는 디스로테이션(들뜬상태 HOMO=ψ₃)으로 개환됩니다.",
-      answerSummary: "열(Δ) → 콘로테이션 → (2E,4Z)-2,4-hexadiene  |  빛(hν) → 디스로테이션 → (2E,4E)- 또는 (2Z,4Z)-2,4-hexadiene (동일 방향 회전 여부에 따라 Z,Z 또는 E,E)",
+      answerSummary: "열(Δ) → 콘로테이션 → (2E,4E)-2,4-hexadiene (또는 (2Z,4Z))  |  빛(hν) → 디스로테이션 → (2E,4Z)-2,4-hexadiene",
       keySteps: [
         "4π 계 바닥상태 HOMO(ψ₂): 양 끝 p 오비탈 위상이 반대 → 같은 위상끼리 겹치려면 콘로테이션(열 Δ).",
         "광반응 들뜬 상태 HOMO(=바닥상태 LUMO, ψ₃): 양 끝 위상이 같음 → 디스로테이션(빛 hν)."
@@ -899,18 +949,18 @@ const ORGANIC_DATA = {
       textbookRef: "26-1 아미노산의 구조와 이름 (표 26-1)",
       qImg: "img/q_2024_8.png",
       qText: "그림에 주어진 5개 아미노산의 이름을 순서대로 적으시오.",
-      hint: "곁사슬(R기)을 확인하세요: –CH₂OH, –CH₂(p-OH-Ph), –(CH₂)₄NH₂, –CH₂SH, –CH₂Ph.",
-      answerSummary: "왼쪽부터 순서대로: ① Serine (Ser)  ② Tyrosine (Tyr)  ③ Lysine (Lys)  ④ Cysteine (Cys)  ⑤ Phenylalanine (Phe)",
+      hint: "곁사슬(R기)을 확인하세요: –CH₂OH, –CH₂(p-OH-Ph), –(CH₂)₄NH₂, –CH₂SH, –H.",
+      answerSummary: "왼쪽부터 순서대로: ① Serine (Ser)  ② Tyrosine (Tyr)  ③ Lysine (Lys)  ④ Cysteine (Cys)  ⑤ Glycine (Gly)",
       keySteps: [
         "–CH₂OH → Serine",
         "–CH₂–C₆H₄–OH → Tyrosine",
         "–(CH₂)₄NH₂ → Lysine",
         "–CH₂SH → Cysteine",
-        "–CH₂Ph → Phenylalanine"
+        "–H → Glycine (유일한 비키랄 아미노산)"
       ],
       mechImg: null,
-      traps: "Cysteine(–CH₂SH)은 곁사슬 S의 원자번호 때문에 L-형이지만 입체배치가 (R)임.",
-      checkItems: ["Ser (–CH₂OH) / Tyr (페놀)", "Lys (4탄소 아민)", "Cys (티올) / Phe (벤질)"]
+      traps: "Cysteine(–CH₂SH)은 곁사슬 S의 원자번호 때문에 L-형이지만 입체배치가 (R)임. Glycine은 α-탄소에 H가 2개여서 비키랄임.",
+      checkItems: ["Ser (–CH₂OH) / Tyr (페놀)", "Lys (4탄소 아민)", "Cys (티올) / Gly (–H)"]
     },
     {
       id: "q2024_5_5",
@@ -1093,6 +1143,28 @@ const ORGANIC_DATA = {
       mechImg: null,
       traps: "Tab 2의 전자고리화 판정기에서 4n과 4n+2를 함께 반복 연습하세요.",
       checkItems: ["6π(4n+2) 구분", "열=디스(cis) / 빛=콘(trans)", "HOMO/LUMO 대칭 근거"]
+    },
+    {
+      id: "qexp_7",
+      tier: 3,
+      years: ["예상"],
+      chapter: "24장",
+      type: "order",
+      promptTitle: "예상 7 · 아민·아마이드 염기도 증가 순서",
+      badges: ["예상 10선", "24-3·24-4"],
+      provenance: "AI 풀이",
+      textbookRef: "24-3·24-4 아민의 염기도 (p.883, p.886)",
+      qImg: null,
+      qText: "염기도가 증가하는 순서(약→강)로 나열하고 이유를 적으시오: aniline, p-nitroaniline, p-methylaniline(p-toluidine), cyclohexylamine, acetamide",
+      hint: "N 비공유전자쌍의 비편재화(공명) 정도와 고리 치환기(EWG vs EDG)를 비교하세요.",
+      answerSummary: "acetamide < p-nitroaniline < aniline < p-toluidine < cyclohexylamine",
+      keySteps: [
+        "아마이드: N 비공유전자쌍이 C=O로 공명 → 거의 염기성 없음.",
+        "아릴아민: N 전자쌍이 벤젠 고리로 비편재화(알킬아민보다 약 10⁶배 약함). EWG(–NO₂)는 더 약하게, EDG(–CH₃)는 더 강하게."
+      ],
+      mechImg: null,
+      traps: "비교 기준은 짝산(암모늄 이온)의 pKa: 클수록 강한 염기 (cyclohexylamine ≈ 10.6, aniline ≈ 4.6).",
+      checkItems: ["아마이드 최소 염기성", "아릴아민 EWG < 무치환 < EDG", "알킬아민 최대 염기성"]
     },
     {
       id: "qexp_8",
