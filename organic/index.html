@@ -341,6 +341,25 @@
   .float-nav { position:fixed; right:12px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:60; display:none; flex-direction:column; gap:8px; align-items:flex-end; }
   .float-nav button { border:0; border-radius:999px; padding:12px 18px; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,30,40,.25); background:#4a5272; color:#fff; }
   .float-nav button.sub { background:#fcfbf8; color:#4a5272; border:1px solid #c9c5b8; }
+  /* 기본 확인문제 */
+  .chk { background:#edf3ee; border-left:4px solid #5c8a6a; border-radius:10px; padding:10px 12px; margin-top:10px; }
+  .chk-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-weight:800; font-size:13.5px; color:#3d6b4c; }
+  .chk-q { background:#fcfbf8; border:1px solid #d9ded6; border-radius:10px; padding:10px; margin-top:8px; }
+  .chk-q > p { margin:6px 0 8px; font-weight:700; font-size:14px; }
+  .chk-opt { display:block; width:100%; text-align:left; border:1px solid #d6d2c6; background:#fff; color:#333846; border-radius:8px; padding:9px 11px; margin-top:6px; font-size:13.5px; cursor:pointer; }
+  .chk-opt[disabled] { cursor:default; opacity:1; }
+  .chk-opt.ok { background:#dcefe0; border-color:#4f8f62; font-weight:700; }
+  .chk-opt.no { background:#f7e0dc; border-color:#b8665a; }
+  .chk-opt.idk { color:#777d8c; border-style:dashed; }
+  .st { display:inline-block; font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 9px; }
+  .st-new { background:#e6e4dd; color:#5f6470; }
+  .st-ok { background:#d5ebda; color:#2f6a42; }
+  .st-no { background:#f4d9d4; color:#97402f; }
+  .st-due { background:#f6e6bd; color:#7c5a10; }
+  .dot { display:inline-block; width:30px; height:30px; line-height:30px; text-align:center; border-radius:8px; font-size:12.5px; font-weight:800; margin-left:5px; cursor:pointer; border:0; }
+  .dot.sel { outline:3px solid #4a5272; }
+  .chk-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid #ebe8df; font-size:13.5px; font-weight:600; flex-wrap:wrap; }
+  .chk-sum { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
 </style>
 </head>
 <body>
@@ -364,6 +383,7 @@
     <button class="tab-btn" data-tab="recall" onclick="setTab('recall')">✍️ 3. 백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
     <button class="tab-btn" data-tab="review" onclick="setTab('review')">🔁 4. 압축 복습 <span class="tab-badge" id="review-cnt">0</span></button>
     <button class="tab-btn" data-tab="practice" onclick="setTab('practice')">📚 5. 교재 연습 <span class="tab-badge" id="prac-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="check" onclick="setTab('check')">✅ 6. 확인문제 <span class="tab-badge" id="chk-prog">0/0</span></button>
   </div>
 </header>
 
@@ -382,11 +402,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=10"></script>
+<script src="organic_data.js?v=11"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=10";
+const IMG_VER = "?v=11";
 
 let state = loadState();
 let currentTab = "study";
@@ -503,6 +523,7 @@ function updateHeaderStats() {
   const passCnt = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]?.status === "pass").length;
   document.getElementById("recall-prog").textContent = `${passCnt}/${totalQ}`;
   document.getElementById("review-cnt").textContent = getDueQuestions().length;
+  updateChkBadge();
   const prac = ORGANIC_DATA.practice || [];
   document.getElementById("prac-prog").textContent = `${prac.filter(p => state.qSrs["p_" + p.id]?.status === "pass").length}/${prac.length}`;
 }
@@ -536,6 +557,7 @@ function render() {
   else if (currentTab === "recall") renderRecall(main, footer);
   else if (currentTab === "review") renderReview(main);
   else if (currentTab === "practice") renderPractice(main);
+  else if (currentTab === "check") renderCheckTab(main);
 }
 
 // 개념 도식 SVG (25·26장, 30장 등 PDF 크롭이 없는 핵심 개념 시각화)
@@ -576,6 +598,7 @@ function renderStudy(el) {
         <strong style="font-size:15.5px;">🎯 유기약화학2 기말 대비 (12/8) — 오늘 공부하는 순서</strong>
         <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">1층 필수 기출 진도: <b>${t1Pass}/${t1Total}</b> 완료 · 복습 대기 <b>${getDueQuestions().length}개</b></div>
       </div>
+      <button class="btn btn-primary btn-sm" onclick="setTab('check')">✅ 확인문제 · 복습 ${chkAll().filter(i => chkStatus(i.id) === "due").length}개</button>
       <button class="btn btn-sm" onclick="startMockExam()">⏱️ 실전 모의시험 (10문항)</button>
     </div>
     <div class="roadmap-steps">
@@ -658,13 +681,120 @@ function colorMark(s) {
 function renderToc(u) {
   const items = (ORGANIC_DATA.cards[u.id] || []).map((c, i) => [`rx-${u.id}_${i}`, i + 1, c.n]);
   if (u.compareTable) items.push([`cmp-${u.id}`, "🧩", "비교표"]);
-  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t}</span></a>`).join("")}</div></nav>`;
+  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t}</span>${typeof n === "number" ? chkTocMark(`${u.id}_${n - 1}`) : ""}</a>`).join("")}</div></nav>`;
 }
 function goAnchor(id) {
   const t = document.getElementById(id);
   if (!t) return;
   const head = document.querySelector("header").offsetHeight;
   window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - head - 8 });
+}
+// ── 개념별 기본 확인문제 (간격 반복) ──
+const chkAns = {}, chkOrder = {}, chkCur = {};
+let chkFilter = "map", chkQueue = [], chkPos = 0;
+const CHK_LABEL = { new: "안 풂", ok: "맞음", no: "틀림 · 다시", due: "복습할 때" };
+const CHK_DAYS = [1, 2, 3, 7];
+function chkAll() { return Object.entries(ORGANIC_DATA.check).flatMap(([key, list]) => list.map((it, i) => ({ ...it, key, i, id: `chk_${key}_${i}` }))); }
+function chkStatus(id) {
+  const s = state.qSrs[id];
+  if (!s) return "new";
+  if (s.status !== "pass") return "no";
+  return s.nextReview <= Date.now() ? "due" : "ok";
+}
+function chkWhen(id) {
+  const s = state.qSrs[id];
+  if (!s) return "";
+  const h = (s.nextReview - Date.now()) / 3600000;
+  return h <= 0 ? "지금 복습" : h < 1 ? "곧 다시" : h < 24 ? `${Math.ceil(h)}시간 뒤 복습` : `${Math.round(h / 24)}일 뒤 복습`;
+}
+function chkCardName(key) { const cut = key.lastIndexOf("_"); return ORGANIC_DATA.cards[key.slice(0, cut)][+key.slice(cut + 1)].n; }
+function updateChkBadge() {
+  const all = chkAll();
+  document.getElementById("chk-prog").textContent = `${all.filter(i => state.qSrs[i.id]).length}/${all.length}`;
+}
+function chkTocMark(key) {
+  const ids = (ORGANIC_DATA.check[key] || []).map((_, i) => `chk_${key}_${i}`);
+  if (!ids.length) return "";
+  const st = ids.map(chkStatus), solved = st.filter(x => x !== "new").length;
+  const cls = st.includes("no") ? "no" : st.includes("due") ? "due" : solved === ids.length ? "ok" : "new";
+  return `<span class="st st-${cls}" data-toc="${key}" style="margin-left:auto;white-space:nowrap;">${solved}/${ids.length}${cls === "no" ? " 틀림" : cls === "due" ? " 복습" : cls === "ok" ? " ✓" : ""}</span>`;
+}
+function chkQuestionHtml(id) {
+  const it = chkAll().find(x => x.id === id);
+  if (!chkOrder[id]) chkOrder[id] = [it.a, ...it.x].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const picked = chkAns[id], done = picked !== undefined, st = chkStatus(id);
+  return `<div class="chk-q" id="q-${id}"><span class="st st-${st}">${CHK_LABEL[st]}</span> <span style="font-size:11.5px;color:var(--muted);">${chkWhen(id)}</span>
+    <p>${it.q}</p>
+    ${chkOrder[id].map((o, n) => `<button class="chk-opt ${done && o === it.a ? "ok" : done && n === picked ? "no" : ""}" ${done ? "disabled" : ""} onclick="answerChk('${id}',${n})">${done && o === it.a ? "⭕ " : done && n === picked ? "❌ " : ""}${o}</button>`).join("")}
+    ${done ? `<div class="draw-note">👉 ${it.why}</div><button class="btn btn-sm" style="margin-top:8px;" onclick="retryChk('${id}')">↻ 다시 풀기</button>`
+      : `<button class="chk-opt idk" onclick="answerChk('${id}',-1)">모르겠어요 (정답 보기)</button>`}
+  </div>`;
+}
+function renderChkBox(key) {
+  if (!ORGANIC_DATA.check[key]) return "";
+  return `<div class="chk" id="chk-${key}">${chkBoxInner(key)}</div>`;
+}
+function chkBoxInner(key) {
+  const ids = ORGANIC_DATA.check[key].map((_, i) => `chk_${key}_${i}`);
+  const cur = chkCur[key] ?? Math.max(0, ids.findIndex(id => chkStatus(id) !== "ok"));
+  return `<div class="chk-head"><span>✅ 기본 확인 ${ids.length}문제</span><span>${ids.map((id, i) => `<button class="dot st-${chkStatus(id)} ${i === cur ? "sel" : ""}" title="${CHK_LABEL[chkStatus(id)]}" onclick="pickChk('${key}',${i})">${i + 1}</button>`).join("")}</span></div>
+    ${chkQuestionHtml(ids[cur])}`;
+}
+function redrawChk(key) {
+  if (currentTab === "check") { render(); return; }
+  document.getElementById("chk-" + key).innerHTML = chkBoxInner(key);
+  const mark = document.querySelector(`[data-toc="${key}"]`);
+  if (mark) mark.outerHTML = chkTocMark(key);
+}
+function pickChk(key, i) { chkCur[key] = i; delete chkAns[`chk_${key}_${i}`]; redrawChk(key); }
+function retryChk(id) { delete chkAns[id]; delete chkOrder[id]; redrawChk(chkAll().find(x => x.id === id).key); }
+function answerChk(id, n) {
+  const it = chkAll().find(x => x.id === id), prev = state.qSrs[id] || {};
+  const idk = n < 0, ok = !idk && chkOrder[id][n] === it.a, now = Date.now();
+  chkAns[id] = n;
+  const early = ok && prev.status === "pass" && prev.nextReview > now;
+  const level = ok ? (early ? prev.level : (prev.level || 0) + 1) : 0;
+  state.qSrs[id] = { level, status: ok ? "pass" : "fail", lastReview: now,
+    nextReview: ok ? (early ? prev.nextReview : now + CHK_DAYS[Math.min(level, CHK_DAYS.length) - 1] * 86400000) : now + 600000,
+    wrongCount: (prev.wrongCount || 0) + (ok ? 0 : 1), lastWrong: ok ? prev.lastWrong || null : new Date().toISOString() };
+  state.logs.push({ ts: new Date().toISOString(), type: "check", topicId: it.key, topicTitle: chkCardName(it.key), quizIdx: it.i, qid: id, selected: idk ? "모름" : chkOrder[id][n], isCorrect: ok, isIdk: idk });
+  chkCur[it.key] = it.i;
+  saveState();
+  updateHeaderStats();
+  redrawChk(it.key);
+}
+function startChk(mode) {
+  const want = { due: s => s === "due" || s === "no", new: s => s === "new" }[mode];
+  chkQueue = chkAll().filter(i => want(chkStatus(i.id))).map(i => i.id);
+  chkQueue.forEach(id => { delete chkAns[id]; delete chkOrder[id]; });
+  chkFilter = mode; chkPos = 0; render(); window.scrollTo({ top: 0 });
+}
+function moveChk(d) { chkPos += d; render(); window.scrollTo({ top: 0 }); }
+function goChkCard(key) {
+  studyUnitFilter = key.slice(0, key.lastIndexOf("_"));
+  setTab("study"); goAnchor("chk-" + key);
+}
+function renderCheckTab(el) {
+  const all = chkAll(), count = s => all.filter(i => chkStatus(i.id) === s).length;
+  let html = `<div class="card"><h3 style="margin:0;font-size:17px;">✅ 개념별 확인문제</h3>
+    <div class="chk-sum">${["new", "ok", "no", "due"].map(s => `<span class="st st-${s}">${CHK_LABEL[s]} ${count(s)}</span>`).join("")}</div>
+    <div class="chk-sum"><button class="btn btn-primary" onclick="startChk('due')">🔁 복습하기 (${count("no") + count("due")})</button>
+    <button class="btn" onclick="startChk('new')">🆕 안 푼 것 풀기 (${count("new")})</button>
+    ${chkFilter !== "map" ? `<button class="btn" onclick="chkFilter='map';render()">📋 전체 현황</button>` : ""}</div>
+    <div style="font-size:12.5px;color:var(--muted);">맞히면 1일 → 2일 → 3일 → 7일 뒤에, 틀리거나 모르면 10분 뒤에 다시 나옵니다.</div></div>`;
+  if (chkFilter === "map") {
+    html += ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => `<div class="card unit u-${u.id}"><div class="card-header"><h3 style="margin:0;font-size:16px;">${u.title}</h3></div>
+      ${ORGANIC_DATA.cards[u.id].map((c, i) => { const key = `${u.id}_${i}`; return `<div class="chk-row"><span>${i + 1}. ${c.n}</span><span>${(ORGANIC_DATA.check[key] || []).map((_, n) => { const s = chkStatus(`chk_${key}_${n}`); return `<button class="dot st-${s}" title="${CHK_LABEL[s]}" onclick="chkCur['${key}']=${n};goChkCard('${key}')">${{ new: n + 1, ok: "⭕", no: "❌", due: "🔁" }[s]}</button>`; }).join("")}</span></div>`; }).join("")}</div>`).join("");
+  } else if (!chkQueue.length) {
+    html += `<div class="card">${chkFilter === "due" ? "지금 복습할 문제가 없습니다." : "안 푼 문제가 없습니다."}</div>`;
+  } else {
+    chkPos = Math.max(0, Math.min(chkPos, chkQueue.length - 1));
+    const id = chkQueue[chkPos], it = all.find(x => x.id === id);
+    html += `<div class="card"><div class="chk-head"><span>${chkPos + 1} / ${chkQueue.length} · ${chkCardName(it.key)}</span><button class="btn btn-sm" onclick="goChkCard('${it.key}')">📖 개념 보기</button></div>
+      ${chkQuestionHtml(id)}
+      <div class="step-nav" style="margin-top:10px;"><button class="btn" ${chkPos === 0 ? "disabled" : ""} onclick="moveChk(-1)">← 이전</button><button class="btn btn-primary" ${chkPos === chkQueue.length - 1 ? "disabled" : ""} onclick="moveChk(1)">다음 →</button></div></div>`;
+  }
+  el.innerHTML = html;
 }
 function renderReactionCard(c, key) {
   const open = !!studyMechOpen[key];
@@ -679,6 +809,7 @@ function renderReactionCard(c, key) {
     <div class="rx-why"><span class="rx-tag">💡 왜 그럴까</span><ul class="clean">${c.w.map(x => `<li>${colorMark(x)}</li>`).join("")}</ul></div>
     <div class="rx-trap"><span class="rx-tag">⚠️ 함정</span>${colorMark(c.x)}</div>
     ${renderConfuse(key)}
+    ${renderChkBox(key)}
     ${(ORGANIC_DATA.cardPractice[key] || []).length ? `<button class="btn btn-sm" style="margin-top:8px;margin-right:6px;" onclick="openCardPractice('${key}', '${c.n}')">📚 이 반응 연습 ${ORGANIC_DATA.cardPractice[key].length}문제</button>` : ''}
     ${hasMech ? `<button class="btn btn-sm" style="margin-top:8px;" onclick="studyMechOpen['${key}']=!studyMechOpen['${key}'];render()">${open ? '▲ 메커니즘 접기' : (ORGANIC_DATA.steps[c.q] ? '👣 메커니즘 단계별 보기' : '⚗️ 메커니즘 그림 보기')}</button>` : ''}
     <button class="btn btn-sm to-toc" onclick="goAnchor('toc-${key.slice(0, key.lastIndexOf('_'))}')">↑ 목차로</button>
