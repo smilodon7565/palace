@@ -15,6 +15,7 @@ const ORGANIC_DATA = {
       id: "ch22",
       title: "22장 · 카보닐 α-치환 반응",
       subtitle: "pKa 산도, α-할로젠화·할로폼, LDA 알킬화, 말론산·아세토아세트산 합성",
+      easyIntro: "카보닐(C=O) 바로 옆자리인 α-탄소의 수소(α-H)를 염기로 떼어낸 뒤, 그 자리에 브로민(Br)이나 새로운 탄소 사슬(R)을 끼워 넣는 'α자리 레고 조립' 단원입니다.",
       textbookPages: "p.809~839 (표 22-1 pKa p.816~817)",
       coreReactions: [
         {
@@ -83,6 +84,7 @@ const ORGANIC_DATA = {
       id: "ch23",
       title: "23장 · 카보닐 축합 반응",
       subtitle: "분자 내 알돌(5·6원환), Knoevenagel, Claisen·Dieckmann, Michael·Stork·Robinson",
+      easyIntro: "한쪽 카보닐의 α-탄소가 다른 카보닐의 탄소(C=O의 C)를 공격해 두 조각을 이어 붙이거나(알돌·Claisen), 긴 사슬이 스스로 고리를 닫아 5·6원환을 만드는 단원입니다.",
       textbookPages: "p.840~875 (분자 내 알돌 p.849, Claisen p.850, Dieckmann p.854, Stork p.858, Robinson p.860)",
       coreReactions: [
         {
@@ -141,6 +143,7 @@ const ORGANIC_DATA = {
       id: "ch21_24",
       title: "21·24장 · 산 유도체 & 아민",
       subtitle: "아마이드 합성/환원, NH₃ 없는 아민 합성(Gabriel·Azide·Curtius), 환원성 아민화, Hofmann 제거, 염기도",
+      easyIntro: "카복실산(–COOH)을 아마이드(–CONH–)로 바꾸거나, 질소(N)를 도입해 아민(–NH₂)을 만드는 단원입니다. 특히 시험에서는 'NH₃ 없이' 부반응 없이 1차 아민만 깔끔히 만드는 법을 자주 묻습니다.",
       textbookPages: "21장 p.759~771 · 24장 p.883~898",
       coreReactions: [
         {
@@ -199,6 +202,7 @@ const ORGANIC_DATA = {
       id: "ch30",
       title: "30장 · 페리고리 반응",
       subtitle: "Cope·Claisen [3,3] 자리옮김, 전자고리화(4n/4n+2, 열/빛) 입체화학",
+      easyIntro: "산·염기나 이온 중간체 없이, 열(Δ)이나 빛(hν)만 주면 전자가 고리 모양으로 한 바퀴 돌며 동시에 결합이 끊기고 생기는 '협동 반응' 단원입니다.",
       textbookPages: "p.1119~1132 (표 30-4 p.1132, Cope/Claisen p.1130)",
       coreReactions: [
         {
@@ -245,6 +249,7 @@ const ORGANIC_DATA = {
       id: "ch25_26",
       title: "25·26장 · 탄수화물 & 아미노산",
       subtitle: "Fischer D/L 명명법, α/β 글리코사이드, 환원당·변광회전, 등전점(pI) 계산",
+      easyIntro: "당(탄수화물)과 단백질 재료(아미노산)의 3차원 생김새를 평면에 그려 D/L·α/β로 읽고, 아미노산의 알짜 전하가 0이 되는 pH(등전점 pI)를 계산하는 단원입니다.",
       textbookPages: "25장 p.937~956 · 26장 p.975~977",
       coreReactions: [
         {

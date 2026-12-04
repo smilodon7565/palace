@@ -264,15 +264,15 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=3"></script>
+<script src="organic_data.js?v=4"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=3";
+const IMG_VER = "?v=4";
 
 let state = loadState();
 let currentTab = "study";
-let studyUnitFilter = "ch22"; // 첫 화면은 22장부터 집중 (전체 보기 가능)
+let studyUnitFilter = "basics"; // 기초가 없는 사람도 바로 이해하도록 기초 워밍업부터 시작
 let studyMechOpen = {}; // 공부 자료 탭에서 메커니즘 펼침 상태
 let currentFilter = "all";
 let currentQId = ORGANIC_DATA.questions[0].id;
@@ -498,8 +498,11 @@ function renderStudy(el) {
     </div>
     <div class="roadmap-steps">
       <div class="step-box">
-        <div><b>① 그림으로 개념 훑기 (지금 화면)</b><p>아래 단원별 반응 그림과 굽은 화살표 메커니즘을 먼저 눈으로 익히세요.</p></div>
-        <button class="btn btn-soft btn-sm" onclick="studyUnitFilter='ch22';render()">22장부터 보기 ↓</button>
+        <div><b>① 기초 · 단원 그림 훑기</b><p>카보닐·α탄소가 헷갈리면 <b>0. 기초</b>부터, 알면 <b>22장~30장</b> 반응 그림을 먼저 보세요.</p></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" onclick="studyUnitFilter='basics';render()">🌱 기초부터</button>
+          <button class="btn btn-sm" onclick="studyUnitFilter='ch22';render()">22장부터 →</button>
+        </div>
       </div>
       <div class="step-box">
         <div><b>② 백지 인출 (핵심 훈련)</b><p>2년 연속 기출(산도·알돌·락톤·Cope·아마이드·Curtius)부터 노트에 직접 그리세요.</p></div>
@@ -515,6 +518,7 @@ function renderStudy(el) {
   // 단원 선택 칩
   html += `<div class="filter-bar">
     ${[
+      ['basics', '🌱 0. 기초 워밍업'],
       ['ch22', '22장 α-치환'],
       ['ch23', '23장 카보닐 축합'],
       ['ch21_24', '21·24장 아민'],
@@ -524,7 +528,13 @@ function renderStudy(el) {
     ].map(([k, lbl]) => `<button class="chip ${studyUnitFilter===k?'active':''}" onclick="studyUnitFilter='${k}';render()">${lbl}</button>`).join("")}
   </div>`;
 
-  const visibleUnits = ORGANIC_DATA.units.filter(u => studyUnitFilter === "all" || u.id === studyUnitFilter);
+  if (studyUnitFilter === "basics" || studyUnitFilter === "all") {
+    html += renderBasicsCard();
+  }
+
+  const visibleUnits = studyUnitFilter === "basics"
+    ? []
+    : ORGANIC_DATA.units.filter(u => studyUnitFilter === "all" || u.id === studyUnitFilter);
 
   visibleUnits.forEach(u => {
     const done = !!state.completed[u.id];
@@ -538,6 +548,9 @@ function renderStudy(el) {
           ${done ? '✅ 학습 완료' : '☐ 완료 체크'}
         </button>
       </div>
+      ${u.easyIntro ? `<div style="background:#f8f9ff;border-left:4px solid var(--primary);padding:9px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin-bottom:10px;">
+        <b>💡 쉽게 이해하기:</b> ${u.easyIntro}
+      </div>` : ''}
       ${getConceptSvg(u.id)}`;
 
     u.coreReactions.forEach((r, idx) => {
@@ -581,6 +594,71 @@ function renderStudy(el) {
     html += `</div>`;
   });
   el.innerHTML = html;
+}
+
+function renderBasicsCard() {
+  return `<div class="card">
+    <div class="card-header">
+      <div>
+        <h3 style="margin:0;font-size:17px;">🌱 0. 기초 워밍업 — 카보닐·α탄소·화살표 3분 정리</h3>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">이 4가지만 알면 22~24장 반응 메커니즘이 전부 같은 패턴으로 읽힙니다.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="studyUnitFilter='ch22';render();window.scrollTo({top:0})">이제 22장 보기 →</button>
+    </div>
+
+    <div class="svg-box">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">📐 그림으로 보는 카보닐(C=O) · α(알파)자리 · 에놀레이트</div>
+      <svg viewBox="0 0 680 185" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="328" height="176" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="16" y="24" font-size="12" font-weight="bold" fill="#5b4fe9">1. 카보닐(C=O)과 α(알파)·β(베타) 자리</text>
+        <text x="65" y="54" font-size="14" font-weight="bold" fill="#d9468f">O (δ−)</text>
+        <line x1="76" y1="60" x2="76" y2="85" stroke="#1e2433" stroke-width="2"/>
+        <line x1="82" y1="60" x2="82" y2="85" stroke="#1e2433" stroke-width="2"/>
+        <text x="65" y="102" font-size="14" font-weight="bold" fill="#5b4fe9">C (δ+)</text>
+        <line x1="88" y1="98" x2="135" y2="98" stroke="#1e2433" stroke-width="2"/>
+        <text x="138" y="102" font-size="13" font-weight="bold" fill="#0d9488">α-C</text>
+        <line x1="150" y1="78" x2="150" y2="88" stroke="#0d9488" stroke-width="2"/>
+        <text x="136" y="72" font-size="12" font-weight="bold" fill="#0d9488">α-H (산성!)</text>
+        <line x1="168" y1="98" x2="215" y2="98" stroke="#1e2433" stroke-width="2"/>
+        <text x="218" y="102" font-size="13" font-weight="bold" fill="#647087">β-C</text>
+        <text x="16" y="135" font-size="11.5" fill="#1e2433">• <b>카보닐(C=O)</b>: O가 전자를 당겨 C는 전자 부족(<b>δ+, 친전자체</b>).</text>
+        <text x="16" y="153" font-size="11.5" fill="#1e2433">• <b>α-탄소</b>: C=O 바로 옆 탄소! 여기에 붙은 <b>α-H</b>는 염기에 쉽게 떨어짐.</text>
+        <text x="16" y="170" font-size="11.5" fill="#647087">• <b>β-탄소</b>: α 옆(두 칸 옆) 탄소. Michael 반응에서 공격받는 자리.</text>
+
+        <rect x="344" y="4" width="332" height="176" rx="10" fill="#fff" stroke="#e2e6f0"/>
+        <text x="356" y="24" font-size="12" font-weight="bold" fill="#5b4fe9">2. 염기가 α-H를 떼면 → 에놀레이트(친핵체) 탄생!</text>
+        <text x="362" y="75" font-size="13" font-weight="bold" fill="#d9468f">B:⁻ (염기)</text>
+        <path d="M405,60 Q435,38 455,60" fill="none" stroke="#d9468f" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="456" y="75" font-size="13" font-weight="bold" fill="#1e2433">H — α-C — C=O</text>
+        <text x="485" y="105" font-size="13" font-weight="bold" fill="#0d9488">↓  [음전하(−)가 O로 퍼져 안정!]</text>
+        <text x="380" y="130" font-size="13" font-weight="bold" fill="#5b4fe9">에놀레이트:  [ ⁻CH₂–C(=O)  ↔  CH₂=C(O⁻) ]</text>
+        <text x="356" y="155" font-size="11.5" fill="#1e2433">• <b>굽은 화살표</b>: 항상 <b>전자(−) 출발 → 전자 부족(+) 도착</b> 방향!</text>
+        <text x="356" y="171" font-size="11.5" fill="#647087">• 전자 주는 쪽 = <b>친핵체(Nu:)</b>, 전자 받는 쪽 = <b>친전자체(E⁺)</b></text>
+      </svg>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px;">
+      <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px;">
+        <b style="color:var(--primary);font-size:13.5px;">🔑 자주 쓰는 용어 10초 사전</b>
+        <ul class="clean" style="font-size:13px;">
+          <li><b>pKa</b>: 숫자가 <b>작을수록 강한 산</b> (H가 잘 떨어짐). 예: 다이케톤(9) &lt; 에스터(25).</li>
+          <li><b>EDG / EWG</b>: EDG는 전자를 밀어주는 기(–CH₃), EWG는 전자를 당기는 기(–NO₂, –Br).</li>
+          <li><b>SN2 / E2 / E1cB</b>: SN2는 한 번에 뒤에서 치환, E2는 한 번에 H·이탈기 제거(이중결합), E1cB는 염기가 H 떼고 OH⁻를 밀어내는 탈수.</li>
+          <li><b>이탈기(Leaving group)</b>: 반응 중 떨어져 나가는 조각 (Cl⁻, Br⁻, N₂는 잘 떨어지고, OH⁻, NH₂⁻는 안 떨어져서 활성화 필요).</li>
+        </ul>
+      </div>
+      <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px;">
+        <b style="color:var(--pink);font-size:13.5px;">🧪 시험 단골 시약 5대장</b>
+        <ul class="clean" style="font-size:13px;">
+          <li><b>LDA (THF, −78 °C)</b>: 덩치가 커서 C=O는 못 건드리고 <b>α-H만 100% 쏙 빼는</b> 초강염기.</li>
+          <li><b>NaOH / NaOEt</b>: 흔한 염기. α-H 떼서 알돌·Claisen·탈수 진행.</li>
+          <li><b>SOCl₂ / PBr₃</b>: 안 떨어지는 –OH를 잘 떨어지는 <b>–Cl / –Br</b>로 바꿔줌.</li>
+          <li><b>LiAlH₄</b>: 힘센 환원제 (카복실산·아마이드·아자이드까지 싹 환원).</li>
+          <li><b>NaBH(OAc)₃ / NaBH₃CN</b>: 얌전한 선택적 환원제 (환원성 아민화에서 <b>이미늄 이온만</b> 골라 환원).</li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
 }
 
 function toggleUnitDone(uid) {
