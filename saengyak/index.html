@@ -65,8 +65,14 @@
     .comic-index, .comic-review-card { padding: clamp(10px, 3vw, 20px); }
     .comic-review-nav { display: flex; flex-wrap: wrap; gap: 6px; }
     .comic-review-nav button { min-height: 40px; }
-    .comic-index label { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; }
-    .comic-index select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .comic-group { margin-bottom: 12px; }
+    .comic-group h3 { margin: 0 0 6px; }
+    .comic-group-toggle {
+      display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px;
+      padding: 10px 14px; border: 1px solid #a8bfdc; border-radius: 10px; background: #eff6ff;
+      color: #244d78; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .comic-group-toggle[aria-expanded="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
     .comic-review-card h3 { margin-bottom: 10px; }
     .comic-review-card .comic-review-toggle { background: var(--primary-soft); border-radius: 8px; }
     .comic-review-card .comic-review-toggle:hover { background: #dbeafe; }
@@ -313,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.04-2117</small>
+      <small id="ver-label">v2026.12.04-2131</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -10168,7 +10174,8 @@ window.SAENGYAK_DATA = {
             "- 응용: 진통, 소염약 – 월경통, 타박상, 한습에 의한 비통 / 고약의 원료",
             "- 금기: 어혈이 없거나 농이 이미 성한 경우, 월경과다, 임부"
           ],
-          "mnemonic": "유향은 보스(Boswellia)가 들고 온 향이다.",
+          "mnemonic": "무릎이 아픈 보스가 버스에서 내려 우물 옆 카트에 기대. 올리브가 달린 나무에서 젖빛 진이 늘어나고, 바나나를 든 보스가 파란 광중합기로 알갱이를 굳혀. 알파 모양 레몬과 삼지창을 들고, 옆에는 날이 하나인 창과 두 개인 창을 세워 둬. 부은 무릎에 검은 고약을 붙이자 붓기가 가라앉고 통증 번개가 잦아들어. 보스는 아랫배에 온찜질하고 팔의 멍에 고약을 바르며, 비 맞아 쑤시는 어깨를 두드려. 저울을 든 방패병과 함께 보라색 혹과 기침하는 균을 물리쳐. 임산부와 달력을 든 사람, 고름이 찬 상처를 가진 사람에게는 손을 들어 거절해.",
+          "comicImg": "comics/유향_만화_4컷.jpg",
           "palace": {
             "room": "wood",
             "name": "유향"
@@ -10320,10 +10327,26 @@ window.SAENGYAK_DATA = {
             "extra": "금기: 어혈이 없거나 농이 이미 성한 경우, 월경과다, 임부"
           },
           "mnemonicParts": [
-            {
-              "token": "보스(Boswellia)",
-              "meaning": "학명 (Boswellia carterii)"
-            }
+            { "token": "무릎이 아픈 보스가 구하러 간 젖빛 진", "meaning": "유향 (乳香)" },
+            { "token": "보스가 우물(well) 옆에서 기대는 카트(cart)", "meaning": "Boswellia carterii" },
+            { "token": "감람나무의 올리브와 보스가 든 바나나", "meaning": "Olibanum" },
+            { "token": "보스가 내린 버스와 올리브가 달린 감람나무", "meaning": "Burseraceae 감람나무과" },
+            { "token": "파란 광중합기 빛을 받는 젖빛 진 알갱이", "meaning": "사용부위: 고무수지" },
+            { "token": "보스가 든 알파 모양 레몬", "meaning": "α-boswellic acid" },
+            { "token": "보스가 든 세 갈래 삼지창", "meaning": "Triterpene" },
+            { "token": "날이 하나인 창", "meaning": "Monoterpenoid" },
+            { "token": "날이 두 개인 창", "meaning": "Diterpenoid" },
+            { "token": "보스가 무릎에 붙이는 큰 검은 고약", "meaning": "고약 원료" },
+            { "token": "붉게 부었다가 가라앉는 무릎", "meaning": "항염" },
+            { "token": "고약을 붙이자 잦아드는 무릎의 통증 번개", "meaning": "진통" },
+            { "token": "확대해 보이는 무릎 관절", "meaning": "항관절염 (골관절염)" },
+            { "token": "온찜질하는 아랫배", "meaning": "월경통" },
+            { "token": "고약을 바르는 팔의 보라색 멍", "meaning": "타박상" },
+            { "token": "비에 젖어 쑤시는 어깨를 두드리는 손", "meaning": "한습에 의한 비통" },
+            { "token": "보스와 방패병이 물리치는 보라색 혹", "meaning": "항암" },
+            { "token": "양팔저울을 든 방패병", "meaning": "면역조절" },
+            { "token": "기침하며 물러나는 균 캐릭터", "meaning": "결핵치료" },
+            { "token": "임산부·달력을 든 사람·고름 찬 상처를 가진 사람 앞에서 들어 올린 손", "meaning": "어혈 없음 · 농이 성함 · 월경과다 · 임부 금기†" }
           ],
           "structClean": {
             "family": "Burseraceae 감람나무과",
@@ -31349,7 +31372,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.04-2117";
+    const APP_VERSION = "2026.12.04-2131";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -32539,11 +32562,11 @@ window.SAENGYAK_DATA = {
       window.scrollBy(0, target.getBoundingClientRect().top - headerHeight - 12);
     }
 
-    function selectComicUnit(code) {
-      comicUnit = code;
+    function toggleComicUnit(code) {
+      comicUnit = comicUnit === code ? "" : code;
       openComicId = "";
       renderMain();
-      document.getElementById("comic-unit-filter")?.focus({ preventScroll: true });
+      jumpToComic(`comic-unit-${code}`);
     }
 
     function toggleComicReview(id) {
@@ -32556,15 +32579,25 @@ window.SAENGYAK_DATA = {
       const comics = getAllHerbs().filter(({ h }) => h.comicImg);
       if (!comics.length) return `<div class="card"><h2>만화 복습</h2><p>등록된 생약 만화가 없습니다.</p></div>`;
       const units = [...new Set(comics.map(({ u }) => u))];
-      const visible = comics.filter(({ u }) => !comicUnit || String(u.code) === comicUnit);
       return `<div class="card comic-index">
-        <h2 id="comic-index" tabindex="-1">만화 복습 <small>${visible.length}개</small></h2>
-        ${units.length > 1 ? `<label>단원 <select id="comic-unit-filter" onchange="selectComicUnit(this.value)">
-          <option value="">전체</option>
-          ${units.map(u => `<option value="${escapeHtml(u.code)}" ${String(u.code) === comicUnit ? "selected" : ""}>${escapeHtml(u.title)}</option>`).join("")}
-        </select></label>` : ""}
+        <h2 id="comic-index" tabindex="-1">만화 복습 <small>${comics.length}개</small></h2>
       </div>
-      <div class="herb-list comic-list" role="group" aria-label="생약 만화 목록">
+      ${units.map(u => {
+        const code = String(u.code);
+        const visible = comics.filter(c => c.u === u);
+        const open = code === comicUnit;
+        return `<section class="comic-group">
+          <h3><button type="button" class="comic-group-toggle" id="comic-unit-${escapeHtml(code)}"
+            aria-expanded="${open}" onclick="toggleComicUnit('${escapeJs(code)}')">
+            <span>${escapeHtml(u.title)} <small>${visible.length}개</small></span><span aria-hidden="true">${open ? "▴" : "▾"}</span>
+          </button></h3>
+          ${open ? renderComicList(visible) : ""}
+        </section>`;
+      }).join("")}`;
+    }
+
+    function renderComicList(visible) {
+      return `<div class="herb-list comic-list" role="group" aria-label="생약 만화 목록">
       ${visible.map(({ h }, i) => {
         const id = escapeHtml(h.id);
         if (h.id !== openComicId) return `<div class="herb-list-item">
