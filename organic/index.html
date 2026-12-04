@@ -385,6 +385,13 @@
   .ex-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin:0 0 10px; }
   body.only-g .rx-card:not(.is-g), body.only-s .rx-card:not(.is-s), body.only-n .rx-card:not(.is-n) { display:none; }
   body.only-g .toc a.is-s, body.only-g .toc a.is-n, body.only-s .toc a.is-g, body.only-s .toc a.is-n, body.only-n .toc a.is-g, body.only-n .toc a.is-s { display:none; }
+  .term-rule { background:#eef2f5; border-left:4px solid #6c8bab; border-radius:8px; padding:10px 12px; margin-top:8px; font-size:14px; line-height:1.9; }
+  .term-group.closed > :not(.fold-head) { display:none; }
+  .term-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr)); gap:8px; }
+  .term { border:1px solid #d6d2c6; border-radius:10px; padding:10px; background:#fff; font-size:13.5px; line-height:1.65; }
+  .q-svg { text-align:center; margin:6px 0; font-weight:400; }
+  .term-see { margin-top:5px; color:#476784; }
+  .term-trap { margin-top:5px; background:#f6efdc; border-radius:6px; padding:5px 8px; }
 </style>
 </head>
 <body>
@@ -403,6 +410,7 @@
     </div>
   </div>
   <div class="tabs">
+    <button class="tab-btn" data-tab="terms" onclick="setTab('terms')">🔤 0. 용어·생김새</button>
     <button class="tab-btn active" data-tab="study" onclick="setTab('study')">📖 1. 공부 자료</button>
     <button class="tab-btn" data-tab="drill" onclick="setTab('drill')">⚡ 2. 빠른 확인</button>
     <button class="tab-btn" data-tab="recall" onclick="setTab('recall')">✍️ 3. 백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
@@ -427,11 +435,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=13"></script>
+<script src="organic_data.js?v=14"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=13";
+const IMG_VER = "?v=14";
 
 let state = loadState();
 let currentTab = "study";
@@ -577,7 +585,8 @@ function render() {
   const main = document.getElementById("main-content");
   const footer = document.getElementById("sticky-footer");
   footer.classList.remove("show");
-  if (currentTab === "study") renderStudy(main);
+  if (currentTab === "terms") renderTerms(main);
+  else if (currentTab === "study") renderStudy(main);
   else if (currentTab === "drill") renderDrill(main);
   else if (currentTab === "recall") renderRecall(main, footer);
   else if (currentTab === "review") renderReview(main);
@@ -758,7 +767,8 @@ function chkWhen(id) {
   const h = (s.nextReview - Date.now()) / 3600000;
   return h <= 0 ? "지금 복습" : h < 1 ? "곧 다시" : h < 24 ? `${Math.ceil(h)}시간 뒤 복습` : `${Math.round(h / 24)}일 뒤 복습`;
 }
-function chkCardName(key) { const cut = key.lastIndexOf("_"); return ORGANIC_DATA.cards[key.slice(0, cut)][+key.slice(cut + 1)].n; }
+function termGroup(key) { return ORGANIC_DATA.terms.find(g => g.k === key); }
+function chkCardName(key) { if (termGroup(key)) return termGroup(key).title; const cut = key.lastIndexOf("_"); return ORGANIC_DATA.cards[key.slice(0, cut)][+key.slice(cut + 1)].n; }
 function updateChkBadge() {
   const all = chkAll();
   document.getElementById("chk-prog").textContent = `${all.filter(i => state.qSrs[i.id]).length}/${all.length}`;
@@ -822,6 +832,7 @@ function startChk(mode) {
 }
 function moveChk(d) { chkPos += d; render(); window.scrollTo({ top: 0 }); }
 function goChkCard(key) {
+  if (termGroup(key)) { setTab("terms"); setFold("tg-" + key, false); setFold("chk-" + key, false); goAnchor("chk-" + key); return; }
   if (exFilter && exFilter !== exOf(key)) setExFilter("");
   studyUnitFilter = key.slice(0, key.lastIndexOf("_"));
   setTab("study"); setFold("rx-" + key, false); goAnchor("chk-" + key);
@@ -835,6 +846,7 @@ function renderCheckTab(el) {
     ${chkFilter !== "map" ? `<button class="btn" onclick="chkFilter='map';render()">📋 전체 현황</button>` : ""}</div>
     <div style="font-size:12.5px;color:var(--muted);">맞히면 1일 → 2일 → 3일 → 7일 뒤에, 틀리거나 모르면 10분 뒤에 다시 나옵니다.</div></div>`;
   if (chkFilter === "map") {
+    html += `<div class="card"><h3 style="margin:0;font-size:16px;">🔤 용어·생김새</h3>${ORGANIC_DATA.terms.map(g => `<div class="chk-row"><span>${g.title}</span><span>${ORGANIC_DATA.check[g.k].map((_, n) => { const s = chkStatus(`chk_${g.k}_${n}`); return `<button class="dot st-${s}" title="${CHK_LABEL[s]}" onclick="chkCur['${g.k}']=${n};goChkCard('${g.k}')">${{ new: n + 1, ok: "⭕", no: "❌", due: "🔁" }[s]}</button>`; }).join("")}</span></div>`).join("")}</div>`;
     html += ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => `<div class="card unit u-${u.id}"><div class="card-header"><h3 style="margin:0;font-size:16px;">${u.title}</h3></div>
       ${ORGANIC_DATA.cards[u.id].map((c, i) => { const key = `${u.id}_${i}`; return `<div class="chk-row"><span>${i + 1}. ${c.n} ${exChip(key)}</span><span>${(ORGANIC_DATA.check[key] || []).map((_, n) => { const s = chkStatus(`chk_${key}_${n}`); return `<button class="dot st-${s}" title="${CHK_LABEL[s]}" onclick="chkCur['${key}']=${n};goChkCard('${key}')">${{ new: n + 1, ok: "⭕", no: "❌", due: "🔁" }[s]}</button>`; }).join("")}</span></div>`; }).join("")}</div>`).join("");
   } else if (!chkQueue.length) {
@@ -847,6 +859,15 @@ function renderCheckTab(el) {
       <div class="step-nav" style="margin-top:10px;"><button class="btn" ${chkPos === 0 ? "disabled" : ""} onclick="moveChk(-1)">← 이전</button><button class="btn btn-primary" ${chkPos === chkQueue.length - 1 ? "disabled" : ""} onclick="moveChk(1)">다음 →</button></div></div>`;
   }
   el.innerHTML = html;
+}
+function renderTerms(el) {
+  el.innerHTML = `<div class="card"><h3 style="margin:0 0 6px;font-size:17px;">🔤 용어와 생김새 먼저 잡기</h3>
+    <div class="term-rule"><b>구조를 보면 이 순서로</b><br>① <b>C=O</b>가 있나? → ② 있으면 <b>옆에 붙은 것</b>: H 알데하이드 · 탄소 케톤 · OH 카복실산 · OR 에스터 · N 아마이드 · Cl 산 염화물<br>③ 없으면: OH 알코올/페놀 · O 양옆 탄소 에터 · N 아민<br>④ 이름 조각: <b>en</b> = C=C · <b>ol</b> = OH · <b>ate</b> = 음이온(에놀레이트) 또는 에스터(ethyl acetate) · <b>amine</b> = N</div>
+    <div class="term-rule"><b>제일 헷갈리는 3형제</b><br><b>케톤</b> C=O (중성) → H가 옮겨가면 <b>엔올</b> C=C–OH (중성) · 염기가 α-H를 떼면 <b>에놀레이트</b> C=C–O⁻ (음이온, 센 친핵체)</div></div>` +
+    ORGANIC_DATA.terms.map(g => `<div class="card term-group${closedCls("tg-" + g.k)}" id="tg-${g.k}"><div class="fold-head" onclick="toggleFold('tg-${g.k}')"><b style="font-size:15.5px;">${g.title}</b><button class="fold-btn" aria-label="접기·펼치기"></button></div>
+      <p style="font-size:13.5px;line-height:1.7;">${g.intro}</p>
+      <div class="term-grid">${g.items.map(t => `<div class="term"><b>${t.n}</b>${t.s ? `<div class="q-svg">${t.s}</div>` : ""}<div>${t.m}</div><div class="term-see">👀 ${t.see}</div>${t.trap ? `<div class="term-trap">⚠️ ${t.trap}</div>` : ""}</div>`).join("")}</div>
+      ${renderChkBox(g.k)}</div>`).join("");
 }
 function renderReactionCard(c, key) {
   const open = !!studyMechOpen[key];
