@@ -392,6 +392,18 @@
   .q-svg { text-align:center; margin:6px 0; font-weight:400; }
   .term-see { margin-top:5px; color:#476784; }
   .term-trap { margin-top:5px; background:#f6efdc; border-radius:6px; padding:5px 8px; }
+  /* 상단 메뉴: 큰 묶음 3개 + 하위 항목 */
+  header .groups { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:#ebe8df; border-radius:12px; padding:4px; margin:8px 0 6px; }
+  header .group-btn { border:0; background:transparent; border-radius:9px; padding:9px 4px; font-size:14px; font-weight:800; color:#6b7080; cursor:pointer; white-space:nowrap; }
+  header .group-btn.active { background:#4a5272; color:#fff; }
+  header .tabs { display:flex; gap:4px; overflow:visible; flex-wrap:wrap; margin:0; padding:0; }
+  header .tabs .tab-btn { flex:1 1 0; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; box-shadow:none; color:#777d8c; padding:7px 2px; font-size:13.5px; white-space:nowrap; }
+  header .tabs .tab-btn.active { background:transparent; color:#333846; border-bottom-color:#4a5272; }
+  header .tab-badge { background:transparent; color:#9a9ea9; padding:0; font-size:11px; }
+  .more { position:relative; display:inline-block; }
+  .more summary { list-style:none; cursor:pointer; }
+  .more summary::-webkit-details-marker { display:none; }
+  .more-box { position:absolute; right:0; top:calc(100% + 4px); display:flex; flex-direction:column; gap:6px; background:#fff; border:1px solid #d6d2c6; border-radius:10px; padding:8px; z-index:70; white-space:nowrap; box-shadow:0 6px 18px rgba(30,30,40,.18); }
 </style>
 </head>
 <body>
@@ -404,19 +416,26 @@
     </div>
     <div class="header-actions">
       <span class="badge" id="sync-badge">로컬 저장</span>
+      <details class="more"><summary class="btn btn-sm" aria-label="백업 메뉴">⋯</summary><div class="more-box">
       <button class="btn btn-sm" onclick="exportStudyData()">📤 내보내기</button>
       <button class="btn btn-sm" onclick="document.getElementById('import-input').click()">📥 불러오기</button>
       <input type="file" id="import-input" accept=".json,application/json" style="display:none" onchange="importStudyData(event)" />
+      </div></details>
     </div>
   </div>
+  <nav class="groups">
+    <button class="group-btn active" data-g="learn" onclick="setTab('study')">📖 배우기</button>
+    <button class="group-btn" data-g="solve" onclick="setTab('check')">✅ 문제 풀기</button>
+    <button class="group-btn" data-g="exam" onclick="setTab('recall')">✍️ 시험 대비</button>
+  </nav>
   <div class="tabs">
-    <button class="tab-btn" data-tab="terms" onclick="setTab('terms')">🔤 0. 용어·생김새</button>
-    <button class="tab-btn active" data-tab="study" onclick="setTab('study')">📖 1. 공부 자료</button>
-    <button class="tab-btn" data-tab="drill" onclick="setTab('drill')">⚡ 2. 빠른 확인</button>
-    <button class="tab-btn" data-tab="recall" onclick="setTab('recall')">✍️ 3. 백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
-    <button class="tab-btn" data-tab="review" onclick="setTab('review')">🔁 4. 압축 복습 <span class="tab-badge" id="review-cnt">0</span></button>
-    <button class="tab-btn" data-tab="practice" onclick="setTab('practice')">📚 5. 교재 연습 <span class="tab-badge" id="prac-prog">0/0</span></button>
-    <button class="tab-btn" data-tab="check" onclick="setTab('check')">✅ 6. 확인문제 <span class="tab-badge" id="chk-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="terms" data-group="learn" onclick="setTab('terms')">용어·생김새</button>
+    <button class="tab-btn active" data-tab="study" data-group="learn" onclick="setTab('study')">공부 자료</button>
+    <button class="tab-btn" data-tab="check" data-group="solve" onclick="setTab('check')">확인문제 <span class="tab-badge" id="chk-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="drill" data-group="solve" onclick="setTab('drill')">빠른 확인</button>
+    <button class="tab-btn" data-tab="practice" data-group="solve" onclick="setTab('practice')">교재 연습 <span class="tab-badge" id="prac-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="recall" data-group="exam" onclick="setTab('recall')">백지 인출 <span class="tab-badge" id="recall-prog">0/0</span></button>
+    <button class="tab-btn" data-tab="review" data-group="exam" onclick="setTab('review')">압축 복습 <span class="tab-badge" id="review-cnt">0</span></button>
   </div>
 </header>
 
@@ -435,11 +454,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=14"></script>
+<script src="organic_data.js?v=15"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=14";
+const IMG_VER = "?v=15";
 
 let state = loadState();
 let currentTab = "study";
@@ -561,10 +580,16 @@ function updateHeaderStats() {
   document.getElementById("prac-prog").textContent = `${prac.filter(p => state.qSrs["p_" + p.id]?.status === "pass").length}/${prac.length}`;
 }
 
+function showGroup() {
+  const group = document.querySelector(`.tab-btn[data-tab="${currentTab}"]`)?.dataset.group;
+  document.querySelectorAll(".tab-btn").forEach(b => b.style.display = b.dataset.group === group ? "" : "none");
+  document.querySelectorAll(".group-btn").forEach(b => b.classList.toggle("active", b.dataset.g === group));
+}
 function setTab(tab) {
   currentTab = tab;
   if (tab !== "recall") stopMockTimer();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  showGroup();
   render();
   window.scrollTo({ top: 0 });
 }
@@ -581,6 +606,7 @@ function jumpToQuestion(qid) {
 }
 
 function render() {
+  showGroup();
   updateHeaderStats();
   const main = document.getElementById("main-content");
   const footer = document.getElementById("sticky-footer");
@@ -1420,7 +1446,7 @@ function updateFloatNav() {
 function goCurrentToc() { const t = currentToc(); if (!t) return; backSpot = window.scrollY; goAnchor(t.id); updateFloatNav(); }
 function goBackSpot() { window.scrollTo({ top: backSpot }); backSpot = null; updateFloatNav(); }
 window.addEventListener("scroll", updateFloatNav, { passive: true });
-document.addEventListener("click", e => { if (e.target.closest(".toc a, .chip, .tab-btn")) backSpot = null; setTimeout(updateFloatNav, 50); });
+document.addEventListener("click", e => { if (e.target.closest(".toc a, .chip, .tab-btn, .group-btn")) backSpot = null; setTimeout(updateFloatNav, 50); });
 </script>
 </body>
 </html>
