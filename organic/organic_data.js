@@ -849,14 +849,14 @@ const ORGANIC_DATA = {
       qImg: "img/q_2025_20.png",
       qText: "benzaldehyde로부터 N,N-dimethylbenzylamine을 한 단계로 합성하는 시약과 메커니즘을 그리시오.",
       hint: "2차 아민 (CH₃)₂NH와 선택적 환원제 NaBH(OAc)₃ 또는 NaBH₃CN(H⁺)을 사용하세요.",
-      answerSummary: "(CH₃)₂NH, NaBH(OAc)₃ (또는 NaBH₃CN, H⁺)",
+      answerSummary: "(CH₃)₂NH (약산 촉매), NaBH(OAc)₃ (또는 NaBH₃CN, H₂/Ni)",
       keySteps: [
         "benzaldehyde + (CH₃)₂NH → carbinolamine",
         "양성자화 후 탈수(−H₂O) → 이미늄 이온(iminium ion)",
         "NaBH(OAc)₃ / NaBH₃CN의 H⁻가 이미늄 탄소를 선택적으로 환원 → 3차 아민"
       ],
       mechImg: "img/m_2025_20.png",
-      traps: "NaBH₄는 알데하이드를 바로 알코올로 환원시켜버리므로 이미늄 선택 환원제(NaBH(OAc)₃ 또는 NaBH₃CN)를 써야 함.",
+      traps: "족보 정정본은 H₂/Ni(또는 NaBH₄, NaBH₃CN)로 풀이. NaBH₄는 알데하이드도 환원하므로, 쓴다면 이미늄이 생긴 뒤 넣는 것으로 표시. 한 번에 섞는 조건이면 NaBH(OAc)₃·NaBH₃CN이 안전.",
       checkItems: ["carbinolamine → 이미늄 이온", "선택 환원제(NaBH(OAc)₃/NaBH₃CN)", "하이드라이드 공격 화살표"]
     },
     {
