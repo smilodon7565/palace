@@ -1,0 +1,1180 @@
+// 유기약화학2(유기화학) 기말 대비 학습 데이터 (v1)
+// 뼈대: 2023·2025 족보 문제+해설집(35쪽 최신판) + 원본 대조 + 2024 타교수 보충
+
+const ORGANIC_DATA = {
+  meta: {
+    subject: "유기약화학2",
+    examDate: "2026-12-08T10:00:00+09:00",
+    professor: "이종국 교수님 (2023·2025 기준)",
+    textbook: "McMurry 유기화학 (22, 23, 24, 25, 26, 30장 · 21장 선수)"
+  },
+
+  // Tab 1: 경량 공부 자료 (35쪽 해설집 뼈대 + 묶음 비교표)
+  units: [
+    {
+      id: "ch22",
+      title: "22장 · 카보닐 α-치환 반응",
+      subtitle: "pKa 산도, α-할로젠화·할로폼, LDA 알킬화, 말론산·아세토아세트산 합성",
+      textbookPages: "p.809~839 (표 22-1 pKa p.816~817)",
+      coreReactions: [
+        {
+          name: "1,3-다이카보닐 α-H 산도 순서",
+          badge: "2년 연속 1번",
+          equation: "다이케톤(pKa≈9) > β-케토에스터(≈11) > 말론산 에스터(≈13) > α-알킬 다이에스터",
+          principle: [
+            "두 C=O 사이 CH₂의 음전하가 양쪽 카보닐 O로 비편재화되어 산도가 매우 큼.",
+            "에스터의 –OR은 공명으로 C=O에 전자를 밀어주므로 케톤보다 음전하 안정화 능력이 떨어짐.",
+            "중심 α-탄소에 메틸기(EDG)가 치환되면 탄소 음이온을 불안정화시켜 산도가 더 감소함."
+          ],
+          jumpId: "q2023_1"
+        },
+        {
+          name: "산 촉매 vs 염기 촉진 α-할로젠화 (할로폼)",
+          badge: "2023 기출",
+          equation: "산: 케톤 + Br₂/CH₃COOH → 모노브로민화 (+ pyridine/Δ → 엔온) | 염기: 메틸케톤 + Br₂/NaOH → H₃O⁺ → 카복실산 + CHBr₃",
+          principle: [
+            "산 촉매는 엔올 경유(속도 = k[케톤][H⁺]), 1회 브로민화 후 멈춤. pyridine(약한 염기) 가열 시 E2로 엔온 생성.",
+            "염기 조건에서는 Br 치환 시 남은 α-H가 더 산성이 되어 3회 연속 치환(–CBr₃) 후 이탈해 할로폼 반응 진행."
+          ],
+          jumpId: "q2023_6_1"
+        },
+        {
+          name: "LDA를 이용한 직접 α-알킬화 (락톤·나이트릴)",
+          badge: "2년 연속 ⭐",
+          equation: "락톤/나이트릴 + 1. LDA(1당량), THF, -78 °C → 2. R–X (1차/Me) → α-알킬화",
+          principle: [
+            "LDA(짝산 pKa≈36)는 부피가 크고 친핵성이 거의 없어 C=O 공격 없이 α-H만 정량 제거.",
+            "NaOEt 같은 약한 염기를 쓰면 락톤의 C=O를 공격해 에스터 교환/개환 부반응 발생. 알킬화는 SN2이므로 1차·메틸·벤질 할라이드만 사용."
+          ],
+          jumpId: "q2023_6_5"
+        },
+        {
+          name: "말론산 / 아세토아세트산 에스터 합성 & 탈카복실화",
+          badge: "2025 기출 · 예상",
+          equation: "말론산 에스터 + 1. NaOR, RX (또는 Br(CH₂)ₙBr) → 2. H₃O⁺, Δ → 카복실산 | 아세토아세트산 에스터 → 메틸 케톤",
+          principle: [
+            "β-다이카복실산이나 β-케토산은 가열 시 6원 고리 전이상태를 거쳐 CO₂가 빠지고 엔올 → 호변이성질화로 산/케톤 생성.",
+            "다이브로모알케인 Br(CH₂)₅Br로 2회 알킬화하면 6원 고리 카복실산(cyclohexanecarboxylic acid) 형성."
+          ],
+          jumpId: "q2025_7"
+        }
+      ],
+      compareTable: {
+        title: "22장 핵심 비교: 직접 알킬화 vs 말론산·아세토아세트산 합성",
+        headers: ["방법", "염기", "생성물 골격", "핵심 포인트"],
+        rows: [
+          ["직접 알킬화 (락톤·나이트릴)", "LDA (1당량, -78°C)", "α-치환 락톤 / 나이트릴", "SN2 조건 (메틸/1차 RX만), 라세미 혼합물"],
+          ["말론산 에스터 합성", "NaOEt (또는 NaOMe)", "R–CH₂COOH (카복실산)", "Br(CH₂)ₙBr 2회 알킬화 → 고리형 산"],
+          ["아세토아세트산 에스터 합성", "NaOEt / EtOH", "R–CH₂COCH₃ (메틸 케톤)", "역합성 시 CH₃COCH₂–R에서 R 찾기"]
+        ]
+      }
+    },
+    {
+      id: "ch23",
+      title: "23장 · 카보닐 축합 반응",
+      subtitle: "분자 내 알돌(5·6원환), Knoevenagel, Claisen·Dieckmann, Michael·Stork·Robinson",
+      textbookPages: "p.840~875 (분자 내 알돌 p.849, Claisen p.850, Dieckmann p.854, Stork p.858, Robinson p.860)",
+      coreReactions: [
+        {
+          name: "분자 내 알돌 축합 (1,4- vs 1,5-다이케톤)",
+          badge: "2년 연속 ⭐",
+          equation: "2,5-hexanedione + NaOH/EtOH → 3-methyl-2-cyclopentenone (5원환) | 2,6-heptanedione → 3-methyl-2-cyclohexenone (6원환)",
+          principle: [
+            "안정한 5·6원환을 만드는 쪽의 말단 α-H가 탈양성자화됨 (3·4원환은 고리 strain으로 불가).",
+            "알돌 첨가 후 탈수는 E1cB 메커니즘(에놀레이트 → OH⁻ 이탈)으로 진행해 짝지은 엔온 생성."
+          ],
+          jumpId: "q2023_6_3"
+        },
+        {
+          name: "Claisen 축합 & Dieckmann 고리화",
+          badge: "2025 기출 · 예상",
+          equation: "에스터 2분자(또는 1,6/1,7-다이에스터) + 1. NaOEt(1당량 이상) → 2. H₃O⁺ → β-케토 에스터",
+          principle: [
+            "사면체 중간체에서 –OR이 이탈(친핵성 아실 치환). 생성된 β-케토 에스터(pKa≈11)가 EtO⁻에 의해 비가역 탈양성자화되는 것이 반응 추진력 → 염기 1당량 이상 필수.",
+            "Dieckmann: 1,6-다이에스터 → 5원환, 1,7-다이에스터(heptanedioate) → 6원환 β-케토 에스터."
+          ],
+          jumpId: "q2025_9"
+        },
+        {
+          name: "Michael 첨가 · Stork 엔아민 · Robinson 고리화",
+          badge: "2023 기출 · 예상 1순위",
+          equation: "케톤 + pyrrolidine → 엔아민 + MVK → H₃O⁺ → 1,5-다이케톤 (+ NaOH, Δ → Δ¹⁽⁹⁾-2-octalone)",
+          principle: [
+            "Stork 엔아민: 중성 조건이라 다루기 쉽고, N 비공유 전자쌍이 밀려 α-탄소가 친핵체로 작동해 α,β-불포화 카보닐의 β-탄소에 1,4-공액 첨가.",
+            "Robinson 고리화 = ① Michael 첨가(1,5-다이케톤) + ② 분자 내 알돌·탈수(6원환 엔온)."
+          ],
+          jumpId: "q2023_6_4"
+        }
+      ],
+      compareTable: {
+        title: "23장 축합 반응 한눈에 구분",
+        headers: ["반응", "친핵체", "친전자체", "주요 생성물"],
+        rows: [
+          ["분자 내 알돌", "말단 α-에놀레이트", "분자 내 케톤 C=O", "5·6원환 α,β-불포화 케톤 (E1cB 탈수)"],
+          ["Knoevenagel (예상/2025-13)", "1,3-다이카보닐 (pKa≈11)", "알데하이드/케톤", "두 C=O와 짝지은 α,β-불포화 화합물"],
+          ["Dieckmann", "에스터 α-에놀레이트", "분자 내 에스터 C=O", "5·6원환 β-케토 에스터 (–OR 이탈)"],
+          ["Stork / Michael", "엔아민 / 안정화 에놀레이트", "MVK 등 α,β-불포화 케톤 β-C", "1,5-다이케톤 (+ 분자 내 알돌 시 Robinson)"]
+        ]
+      }
+    },
+    {
+      id: "ch21_24",
+      title: "21·24장 · 산 유도체 & 아민",
+      subtitle: "아마이드 합성/환원, NH₃ 없는 아민 합성(Gabriel·Azide·Curtius), 환원성 아민화, Hofmann 제거, 염기도",
+      textbookPages: "21장 p.759~771 · 24장 p.883~898",
+      coreReactions: [
+        {
+          name: "산 염화물/카복실산 → 아마이드 (및 아민 환원)",
+          badge: "2년 연속",
+          equation: "RCOOH + SOCl₂ → RCOCl + R'₂NH (2당량 또는 pyridine) → 아마이드 (+ LiAlH₄ → 2차/3차 아민)",
+          principle: [
+            "산 + 아민을 그냥 섞으면 염만 생성되므로 SOCl₂로 –OH를 좋은 이탈기(chlorosulfite)로 활성화해야 함.",
+            "부산물 HCl을 중화하기 위해 아민 2당량 또는 pyridine 필요. 2023-6(6) 원본은 LiAlH₄ 환원(이민 이온 경유)으로 아민까지 진행."
+          ],
+          jumpId: "q2023_6_6a"
+        },
+        {
+          name: "NH₃ 없이 1차 아민 합성 (Gabriel · Azide · Curtius)",
+          badge: "2년 연속 ⭐",
+          equation: "알킬(ROH→RBr): Gabriel(phthalimide) / Azide(NaN₃→LiAlH₄) | 아릴/카복실산(RCOOH): Curtius(SOCl₂ → NaN₃ → Δ → H₂O)",
+          principle: [
+            "NH₃ 직접 알킬화는 1~4차 혼합물이 생기는 과다 알킬화 문제 발생.",
+            "Gabriel·Azide는 SN2 기반이므로 아릴(벤젠 고리)에는 불가 → 벤조산→아닐린 전환에는 Curtius 자리옮김(또는 아마이드→Hofmann) 사용."
+          ],
+          jumpId: "q2023_6_9"
+        },
+        {
+          name: "환원성 아민화 & Hofmann 제거 & 염기도 순서",
+          badge: "2023·2025 기출",
+          equation: "알데하이드/케톤 + R₂NH + NaBH(OAc)₃(또는 NaBH₃CN) → 아민 | RNH₂ + 과량 CH₃I → Ag₂O, H₂O, Δ → 덜 치환된 알켄",
+          principle: [
+            "환원성 아민화: carbinolamine → 이미늄 이온 → NaBH₃CN이 알데하이드보다 이미늄을 선택 환원.",
+            "아민 염기도(짝산 pKa): 아마이드 < p-nitroaniline < aniline < p-toluidine < 알킬아민(cyclohexylamine)."
+          ],
+          jumpId: "q2025_20"
+        }
+      ],
+      compareTable: {
+        title: "핵심 비교: 'NH₃ 없이' 아민 만들기 4종",
+        headers: ["방법", "출발물", "핵심 시약", "탄소 수 변화 / 적용 범위"],
+        rows: [
+          ["Gabriel 합성", "R–X (1차/벤질)", "potassium phthalimide → NaOH/H₂O 또는 N₂H₄", "탄소 수 유지 (아릴 X)"],
+          ["Azide 합성", "R–X (1차/2차/벤질)", "NaN₃ → LiAlH₄, H₂O", "탄소 수 유지 (아릴 X)"],
+          ["Curtius 자리옮김", "R–COOH / R–COCl", "SOCl₂ → NaN₃ → Δ(−N₂) → H₂O(−CO₂)", "탄소 1개 감소 (아릴 가능)"],
+          ["Hofmann 자리옮김", "1차 아마이드 (RCONH₂)", "Br₂, NaOH, H₂O", "탄소 1개 감소 (아릴 가능)"]
+        ]
+      }
+    },
+    {
+      id: "ch30",
+      title: "30장 · 페리고리 반응",
+      subtitle: "Cope·Claisen [3,3] 자리옮김, 전자고리화(4n/4n+2, 열/빛) 입체화학",
+      textbookPages: "p.1119~1132 (표 30-4 p.1132, Cope/Claisen p.1130)",
+      coreReactions: [
+        {
+          name: "Cope & Claisen [3,3] 시그마결합 자리옮김",
+          badge: "2년 연속 ⭐",
+          equation: "1,5-heptadiene (Δ) → 3-methyl-1,5-hexadiene | allyl phenyl ether (250 °C) → o-allylphenol",
+          principle: [
+            "협동 [3,3] 반응(6원 고리 의자형 전이상태, 중간체 없음, 굽은 화살표 3개 순환).",
+            "Claisen 자리옮김은 O가 하나 들어간 Cope로, cyclohexadienone 중간체 형성 후 호변이성질화로 방향족성 회복."
+          ],
+          jumpId: "q2023_6_8"
+        },
+        {
+          name: "전자고리화 반응 입체화학 & HOMO/LUMO",
+          badge: "예상 + 2024 보충",
+          equation: "4n(뷰타다이엔계): 열=콘로테이션, 빛=디스로테이션 | 4n+2(헥사트라이엔계): 열=디스로테이션, 빛=콘로테이션",
+          principle: [
+            "열 반응은 바닥상태 HOMO 대칭, 광반응은 들뜬 상태 HOMO(=바닥상태 LUMO) 대칭으로 결정.",
+            "양 끝 p 오비탈의 같은 위상끼리 겹치도록 회전하며, 치환기 위치(cis/trans)는 회전 방향과 출발 알켄 기하(E/Z)로 결정."
+          ],
+          jumpId: "qexp_6"
+        }
+      ],
+      compareTable: {
+        title: "30장 전자고리화 우드워드-호프만 규칙",
+        headers: ["π 전자 수", "열 (Δ, 바닥상태 HOMO)", "빛 (hν, 들뜬상태 HOMO=LUMO)"],
+        rows: [
+          ["4n (4전자, 1,3-뷰타다이엔계)", "콘로테이션 (Conrotatory)", "디스로테이션 (Disrotatory)"],
+          ["4n+2 (6전자, 1,3,5-헥사트라이엔계)", "디스로테이션 (Disrotatory)", "콘로테이션 (Conrotatory)"]
+        ]
+      }
+    },
+    {
+      id: "ch25_26",
+      title: "25·26장 · 탄수화물 & 아미노산",
+      subtitle: "Fischer D/L 명명법, α/β 글리코사이드, 환원당·변광회전, 등전점(pI) 계산",
+      textbookPages: "25장 p.937~956 · 26장 p.975~977",
+      coreReactions: [
+        {
+          name: "Maltose vs Cellobiose & 환원당·변광회전",
+          badge: "2023 기출 · 예상",
+          equation: "Maltose(α-1,4′ 결합, 소화 가능) vs Cellobiose(β-1,4′ 결합, 소화 불가) | 비환원당 = Sucrose",
+          principle: [
+            "사람은 α-glucosidase(아밀레이스)는 있으나 β-glucosidase(셀룰레이스)가 없어 cellobiose·셀룰로스를 분해 못함.",
+            "자유 헤미아세탈이 있으면 환원당 & 변광회전(mutarotation) 가능. Sucrose는 두 아노머 탄소(C1–C2)가 결합해 비환원당."
+          ],
+          jumpId: "q2023_3"
+        },
+        {
+          name: "탄수화물·아미노산 Fischer D/L 명명법 & 등전점(pI)",
+          badge: "2023 기출 · 예상",
+          equation: "D/L: 맨 아래 키랄 OH(당) / α-NH₂(아미노산)가 오른쪽=D, 왼쪽=L | pI = 쯔비터이온 양쪽 pKa 평균",
+          principle: [
+            "탄수화물은 C1 카보닐 위, 아미노산은 COOH 위·R 아래가 표준 Fischer 규약. D/L은 (R)/(S) 및 선광 방향(+/−)과 무관.",
+            "산성 아미노산(Asp, Glu)은 두 산성 pKa 평균, 염기성 아미노산(Lys, Arg, His)은 두 염기성 pKa 평균. pH < pI이면 (+)전하 → (−)극 이동."
+          ],
+          jumpId: "q2023_4"
+        }
+      ]
+    }
+  ],
+
+  // Tab 2: 빠른 확인 드릴 (산도/염기도 배열 + 전자고리화 판정 + 시약 플래시 + pI)
+  drills: {
+    ranking: [
+      {
+        id: "rank_acid_2023",
+        title: "1번 고정 유형: β-다이카보닐 산도 증가 순서 배열",
+        prompt: "아래 4개 화합물을 산도가 **증가하는 순서** (가장 약한 산 → 가장 강한 산)로 탭하여 배열하세요.",
+        items: [
+          { id: "c", label: "α-메틸 말론산 다이에스터", sub: "CH₃O-CO-CH(CH₃)-CO-OCH₃", rank: 1 },
+          { id: "d", label: "말론산 다이에스터", sub: "CH₃O-CO-CH₂-CO-OCH₃", rank: 2 },
+          { id: "b", label: "β-케토에스터", sub: "CH₃O-CO-CH₂-CO-CH₃", rank: 3 },
+          { id: "a", label: "1,3-다이케톤 (2,4-pentanedione)", sub: "CH₃-CO-CH₂-CO-CH₃", rank: 4 }
+        ],
+        explanation: "pKa: α-메틸 다이에스터(>13) > 말론산 에스터(≈13) > 케토에스터(≈11) > 다이케톤(≈9). 케톤 C=O가 에스터보다 음전하 안정화에 유리하고, α-CH₃(EDG)는 음이온을 불안정화합니다. (2023·2025 기호만 바뀌어 연속 출제)"
+      },
+      {
+        id: "rank_base_exp7",
+        title: "아민 염기도 증가 순서 배열 (예상 7)",
+        prompt: "아래 5개 화합물을 염기도가 **증가하는 순서** (가장 약한 염기 → 가장 강한 염기)로 탭하여 배열하세요.",
+        items: [
+          { id: "am", label: "acetamide", sub: "CH₃CONH₂ (아마이드)", rank: 1 },
+          { id: "no2", label: "p-nitroaniline", sub: "고리에 EWG(–NO₂)", rank: 2 },
+          { id: "an", label: "aniline", sub: "Ph–NH₂ (짝산 pKa ≈ 4.6)", rank: 3 },
+          { id: "me", label: "p-toluidine (p-methylaniline)", sub: "고리에 EDG(–CH₃)", rank: 4 },
+          { id: "cy", label: "cyclohexylamine", sub: "알킬아민 (짝산 pKa ≈ 10.6)", rank: 5 }
+        ],
+        explanation: "아마이드(N 비공유전자쌍이 C=O 공명) < EWG 치환 아릴아민 < 아릴아민 < EDG 치환 아릴아민 < 알킬아민 순으로 염기도가 증가합니다."
+      },
+      {
+        id: "rank_base_2024",
+        title: "아민·헤테로고리 염기도 배열 (2024 타교수 보충)",
+        prompt: "염기도가 **증가하는 순서** (약 → 강)로 배열하세요.",
+        items: [
+          { id: "an", label: "Aniline", sub: "N 전자쌍 고리 공명", rank: 1 },
+          { id: "py", label: "Pyridine", sub: "sp² 혼성 고립전자쌍 (pKa ≈ 5.2)", rank: 2 },
+          { id: "nh3", label: "NH₃", sub: "암모니아 (pKa ≈ 9.2)", rank: 3 },
+          { id: "et", label: "CH₃CH₂NH₂", sub: "1차 알킬아민 (pKa ≈ 10.7)", rank: 4 },
+          { id: "pyr", label: "Pyrrolidine", sub: "고리형 2차 알킬아민 (pKa ≈ 11.3)", rank: 5 }
+        ],
+        explanation: "Aniline(sp²/공명, ≈4.6) < Pyridine(sp² 비공명, ≈5.2) < NH₃(≈9.2) < 1차 알킬아민(≈10.7) < 2차 고리 알킬아민 Pyrrolidine(≈11.3)."
+      }
+    ],
+    electrocyclic: [
+      {
+        id: "ec_6e_heat",
+        title: "(2E,4Z,6E)-2,4,6-octatriene + 열(Δ)",
+        electrons: "6π (4n+2)",
+        condition: "열 (Δ)",
+        rot: "디스로테이션 (Disrotatory)",
+        product: "cis-5,6-dimethyl-1,3-cyclohexadiene",
+        reason: "4n+2계 열 반응 → 바닥상태 HOMO(ψ₃, 양 끝 같은 위상) → 디스로테이션으로 겹침 → 두 메틸기가 같은 방향(cis)."
+      },
+      {
+        id: "ec_6e_hv",
+        title: "(2E,4Z,6E)-2,4,6-octatriene + 빛(hν)",
+        electrons: "6π (4n+2)",
+        condition: "빛 (hν)",
+        rot: "콘로테이션 (Conrotatory)",
+        product: "trans-5,6-dimethyl-1,3-cyclohexadiene",
+        reason: "4n+2계 광반응 → 들뜬 상태 HOMO(=ψ₄, 양 끝 반대 위상) → 콘로테이션 → 두 메틸기가 반대 방향(trans)."
+      },
+      {
+        id: "ec_4e_heat",
+        title: "cis-3,4-dimethylcyclobutene 개환 (열 Δ) 또는 (2E,4Z)-hexadiene (열 Δ)",
+        electrons: "4π (4n)",
+        condition: "열 (Δ)",
+        rot: "콘로테이션 (Conrotatory)",
+        product: "trans-3,4-dimethyl (개환 시 E,Z-이성질체)",
+        reason: "4n계 열 반응 → 바닥상태 HOMO(ψ₂, 양 끝 반대 위상) → 콘로테이션. (2024-6번 출제 유형)"
+      },
+      {
+        id: "ec_4e_hv",
+        title: "(2E,4Z)-2,4-hexadiene 또는 4π 고리 + 빛(hν)",
+        electrons: "4π (4n)",
+        condition: "빛 (hν)",
+        rot: "디스로테이션 (Disrotatory)",
+        product: "cis-3,4-dimethylcyclobutene",
+        reason: "4n계 광반응 → 들뜬 상태 HOMO(=ψ₃, 양 끝 같은 위상) → 디스로테이션. (2024-6번 출제 유형)"
+      }
+    ],
+    flash: [
+      { q: "cyclohexanone → 2-cyclohexenone", a: "1. Br₂, CH₃COOH  2. pyridine, 가열", tag: "22-3 α-브로민화+E2" },
+      { q: "4-methylacetophenone → 4-methylbenzoic acid", a: "1. Br₂ (또는 I₂), NaOH, H₂O  2. H₃O⁺", tag: "22-6 할로폼" },
+      { q: "2,5-hexanedione + NaOH, EtOH", a: "3-methyl-2-cyclopentenone (5원환)", tag: "23-6 분자 내 알돌" },
+      { q: "2,6-heptanedione + NaOH, EtOH", a: "3-methyl-2-cyclohexenone (6원환)", tag: "23-6 분자 내 알돌" },
+      { q: "cyclohexanone → 2-(3-oxobutyl)cyclohexanone", a: "1. pyrrolidine, H⁺(−H₂O)  2. MVK  3. H₃O⁺", tag: "23-11 Stork 엔아민" },
+      { q: "γ-butyrolactone / δ-valerolactone → α-methyl lactone", a: "1. LDA (1당량), THF, −78 °C  2. CH₃I", tag: "22-7 직접 알킬화" },
+      { q: "phenylacetonitrile → 2-phenylpropanenitrile", a: "1. LDA, THF  2. CH₃I (라세미 혼합물)", tag: "22-7 나이트릴 알킬화" },
+      { q: "dimethyl malonate → cyclohexanecarboxylic acid", a: "1. NaOCH₃(2당량), Br(CH₂)₅Br  2. H₃O⁺, Δ", tag: "22-7 말론산 고리화" },
+      { q: "diethyl heptanedioate → 2-benzylcyclohexanone", a: "1. NaOEt, EtOH(Dieckmann)  2. NaOEt, PhCH₂Br  3. H₃O⁺, Δ", tag: "23-9 Dieckmann" },
+      { q: "benzoic acid → N,N-dimethylbenzamide", a: "1. SOCl₂  2. (CH₃)₂NH (2당량) 또는 pyridine", tag: "21-3·21-4 아마이드" },
+      { q: "benzoyl chloride → N-methylbenzylamine (아민까지)", a: "1. CH₃NH₂ (2당량)  2. LiAlH₄  3. H₂O", tag: "2023-6(6) 원본" },
+      { q: "benzyl alcohol → benzylamine (NH₃ 없이)", a: "1. PBr₃  2. K-phthalimide  3. NaOH/H₂O (또는 NaN₃ → LiAlH₄)", tag: "24-6 Gabriel/Azide" },
+      { q: "benzoic acid → aniline (NH₃ 없이)", a: "1. SOCl₂  2. NaN₃  3. Δ(−N₂)  4. H₂O(−CO₂)", tag: "24-6 Curtius" },
+      { q: "benzamide → aniline", a: "Br₂, NaOH, H₂O", tag: "24-6 Hofmann 자리옮김" },
+      { q: "benzaldehyde → N,N-dimethylbenzylamine", a: "(CH₃)₂NH, NaBH(OAc)₃ (또는 NaBH₃CN, H⁺)", tag: "24-6 환원성 아민화" },
+      { q: "cyclohexylamine → cyclohexene", a: "1. CH₃I (과량)  2. Ag₂O, H₂O  3. 가열", tag: "24-7 Hofmann 제거" },
+      { q: "1,5-heptadiene + 가열 (Cope)", a: "3-methyl-1,5-hexadiene ([3,3] 자리옮김)", tag: "30-8 Cope" },
+      { q: "allyl phenyl ether + 250 °C (Claisen)", a: "o-allylphenol (2-allylphenol)", tag: "30-8 Claisen" }
+    ],
+    piQuiz: [
+      { id: "pi_ala", name: "Alanine (중성)", pkas: "pKa₁ = 2.34, pKa₂ = 9.69", ans: "6.01", formula: "(2.34 + 9.69) / 2 = 6.015 ≈ 6.01" },
+      { id: "pi_asp", name: "Aspartic acid (산성)", pkas: "pKa₁ = 1.88, pKa₂ = 9.60, 곁사슬 = 3.65", ans: "2.77", formula: "두 산성 pKa 평균: (1.88 + 3.65) / 2 = 2.765 ≈ 2.77" },
+      { id: "pi_lys", name: "Lysine (염기성)", pkas: "pKa₁ = 2.18, pKa₂ = 8.95, 곁사슬 = 10.53", ans: "9.74", formula: "두 염기성 pKa 평균: (8.95 + 10.53) / 2 = 9.74" }
+    ]
+  },
+
+  // Tab 3 & 4: 백지 메커니즘·서술 인출 문항 (스포일러 완전 차단 설계)
+  questions: [
+    // === 1층: 2023 · 2025 이종국 교수님 기출 ===
+    {
+      id: "q2023_1",
+      tier: 1,
+      years: ["2023", "2025"],
+      chapter: "22장",
+      type: "order",
+      promptTitle: "2023-1 · 2025-1 · 산도가 증가하는 순서로 나열하시오",
+      badges: ["🔥 2년 연속", "1번 고정"],
+      provenance: "원본 확인",
+      textbookRef: "22-5 α-수소 산도 (p.816~817, 표 22-1)",
+      qImg: "img/q_2023_1.png",
+      qText: "주어진 4개 β-다이카보닐 화합물을 산도가 증가하는 순서(약→강)로 나열하고 이유를 적으시오. (2025년은 (c)와 (d) 위치만 바뀜)",
+      hint: "두 C=O 사이 CH₂의 음전하 안정화 능력(케톤 vs 에스터)과 α-탄소 알킬기(EDG) 효과를 비교하세요.",
+      answerSummary: "2023 기준: (c) < (d) < (b) < (a)  |  2025 기준: (d) < (c) < (b) < (a)  [알킬 치환 다이에스터 < 다이에스터 < 케토에스터 < 다이케톤]",
+      keySteps: [
+        "1,3-다이케톤(pKa≈9) > β-케토에스터(≈11) > 말론산 에스터(≈13) > α-메틸 말론산 에스터.",
+        "에스터의 –OR 공명이 카보닐의 전자 끄는 힘을 약화시켜 케톤보다 음전하 안정화 능력이 작음."
+      ],
+      mechImg: null,
+      traps: "⚠️ 2023 손글씨 족보는 감소 순서((a)>(b)>(d)>(c))로 적었고, '-OCH₃ 있으면 pKa↑'라고 오기함. 실제 감소 원인은 α-CH₃의 EDG 효과이며, 질문은 '증가하는 순서'이므로 부등호 방향 주의!",
+      checkItems: ["다이케톤 > 케토에스터 > 다이에스터 순", "α-CH₃(EDG) 불안정화 근거", "부등호 방향(증가 순: <)"]
+    },
+    {
+      id: "q2023_3",
+      tier: 1,
+      years: ["2023"],
+      chapter: "25·26장",
+      type: "essay",
+      promptTitle: "2023-3 · 이당류 효소 분해 차이 서술",
+      badges: ["25장 서술"],
+      provenance: "원본 확인",
+      textbookRef: "25-8 이당류 (p.954~955) · 25-9 다당류 (p.956)",
+      qImg: null,
+      qText: "사람이 maltose는 분해하지만 cellobiose는 분해하지 못하는 이유를 글리코사이드 결합과 효소 관점에서 서술하시오.",
+      hint: "두 포도당 사이의 아노머 결합(α vs β)과 사람의 소화 효소를 연결하세요.",
+      answerSummary: "maltose는 α-1,4′-글리코사이드 결합, cellobiose는 β-1,4′-글리코사이드 결합이다. 사람은 α-결합을 끊는 효소(α-glucosidase, 아밀레이스)는 있으나 β-1,4′ 결합을 끊는 효소(β-glucosidase, 셀룰레이스)가 없어 cellobiose를 분해하지 못한다.",
+      keySteps: [
+        "maltose: α-1,4′-글리코사이드 결합 (axial, 녹말 단위)",
+        "cellobiose: β-1,4′-글리코사이드 결합 (equatorial, 셀룰로스 단위)",
+        "인체 효소 특이성: α-glucosidase 보유 / β-glucosidase(셀룰레이스) 없음"
+      ],
+      mechImg: null,
+      traps: "참고: 둘 다 오른쪽 glucose가 자유 헤미아세탈이므로 환원당이며 변광회전(mutarotation)을 함. (비환원당은 sucrose)",
+      checkItems: ["α-1,4′ vs β-1,4′ 결합 명시", "α-glucosidase(아밀레이스) 유무", "β-glucosidase(셀룰레이스) 부재"]
+    },
+    {
+      id: "q2023_4",
+      tier: 1,
+      years: ["2023"],
+      chapter: "25·26장",
+      type: "essay",
+      promptTitle: "2023-4 · 탄수화물·아미노산 D/L 명명법 서술",
+      badges: ["25·26장 서술"],
+      provenance: "원본 확인",
+      textbookRef: "25-3 (p.937) · 26-1 (p.975)",
+      qImg: null,
+      qText: "Amino acid와 carbohydrate의 D/L 명명법을 Fischer 투영도 기준으로 간단히 서술하시오.",
+      hint: "Fischer 투영도에서 위/아래에 무엇을 배치하고, 어느 작용기의 좌우 위치를 보는지 적으세요.",
+      answerSummary: "탄수화물: C1(카보닐)을 맨 위에 두고 가장 아래 키랄 탄소의 –OH가 오른쪽이면 D, 왼쪽이면 L. 아미노산: COOH를 위, R기를 아래에 두고 α-탄소의 –NH₂(NH₃⁺)가 오른쪽이면 D, 왼쪽이면 L.",
+      keySteps: [
+        "탄수화물: 카보닐(C1) 위, 가장 먼(맨 아래) 키랄 탄소 OH 오른쪽=D / 왼쪽=L",
+        "아미노산: COOH 위, R기 아래, α-NH₂ 오른쪽=D / 왼쪽=L",
+        "기준: glyceraldehyde. D/L은 R/S 및 선광도(+/−)와 무관 (예: L-cysteine은 R)."
+      ],
+      mechImg: null,
+      traps: "⚠️ 2023 손글씨 족보는 아미노산 아래쪽에 H를 두고 'L형=>R기 왼쪽'으로 적어 표준 Fischer 규약과 어긋남! 반드시 COOH 위 / R 아래 / NH₂ 좌(L)·우(D)로 적을 것.",
+      checkItems: ["탄수화물: C1 위 + 맨 아래 키랄 OH 좌우", "아미노산: COOH 위·R 아래 + NH₂ 좌우", "D=오른쪽, L=왼쪽"]
+    },
+    {
+      id: "q2023_6_1",
+      tier: 1,
+      years: ["2023"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2023-6(1) · 케톤 → α,β-불포화 케톤 변환",
+      badges: ["22-3"],
+      provenance: "원본 확인",
+      textbookRef: "22-3 α-할로젠화 및 탈할로젠화수소 (p.812~814)",
+      qImg: "img/q_2023_6_1.png",
+      qText: "cyclohexanone으로부터 2-cyclohexenone을 합성하는 시약과 전체 반응 메커니즘을 그리시오.",
+      hint: "1단계: 산 촉매 α-브로민화 (Br₂, CH₃COOH) → 2단계: 약한 염기 가열 E2 제거 (pyridine, Δ)",
+      answerSummary: "1. Br₂, CH₃COOH  2. pyridine, 가열",
+      keySteps: [
+        "카보닐 양성자화 → 엔올 형성 (속도 결정 단계, 속도=k[케톤][H⁺])",
+        "엔올 C=C가 Br₂ 친핵 공격 → 2-bromocyclohexanone (산 조건에서는 1회만 치환)",
+        "pyridine이 β-H를 제거해 E2 → 2-cyclohexenone"
+      ],
+      mechImg: "img/m_2023_6_1.png",
+      traps: "산 조건에서 엔올 경유 시 모노할로젠화에서 멈춤. 강염기/고온이 아니라 pyridine을 쓰는 이유는 SN2 치환 없이 E2만 유도하기 위함.",
+      checkItems: ["시약 순서(Br₂/AcOH → pyridine/Δ)", "엔올 형성 및 C=C 공격 화살표", "E2 제거 화살표"]
+    },
+    {
+      id: "q2023_6_2",
+      tier: 1,
+      years: ["2023"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2023-6(2) · 메틸 케톤 → 카복실산 변환",
+      badges: ["22-6", "⚠️ 족보 오류 교정"],
+      provenance: "원본 확인",
+      textbookRef: "22-6 할로폼 반응 (p.819~820)",
+      qImg: "img/q_2023_6_2.png",
+      qText: "4-methylacetophenone을 4-methylbenzoic acid로 전환하는 시약과 메커니즘을 그리시오.",
+      hint: "염기 촉진 할로폼 반응: 1. Br₂ (또는 I₂), NaOH, H₂O → 2. H₃O⁺",
+      answerSummary: "1. Br₂ (또는 I₂, Cl₂), NaOH, H₂O  2. H₃O⁺",
+      keySteps: [
+        "OH⁻로 엔올레이트 형성 → Br₂ 치환 (Br의 유발 효과로 남은 α-H 산성 증가 → 3회 연속 치환, –CBr₃)",
+        "OH⁻가 카보닐에 친핵성 첨가 → 사면체 중간체 → :CBr₃⁻ 이탈 (유발 효과로 안정화된 이탈기)",
+        "양성자 이동(ArCOO⁻ + CHBr₃) 후 H₃O⁺ 산 처리로 카복실산 완성"
+      ],
+      mechImg: "img/m_2023_6_2.png",
+      traps: "⚠️ 2023 손글씨 족보는 앞부분을 HBr 산 촉매로 잘못 그렸음! 산 촉매는 1번만 치환되므로 할로폼 반응은 반드시 염기(OH⁻) 엔올레이트 경로로 그려야 함. 마지막 H₃O⁺ 처리 필수.",
+      checkItems: ["염기 조건(OH⁻) 엔올레이트 3회 브로민화", "사면체 중간체 → :CBr₃⁻ 이탈", "양성자 이동 + H₃O⁺ 마무리"]
+    },
+    {
+      id: "q2023_6_3",
+      tier: 1,
+      years: ["2023"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "2023-6(3) · 1,4-다이케톤 + NaOH/EtOH 반응",
+      badges: ["🔥 2년 연속 유형", "⭐ 교재 예시"],
+      provenance: "원본 확인",
+      textbookRef: "23-6 분자 내 알돌 반응 (p.849~850, 그림 23-3)",
+      qImg: "img/q_2023_6_3.png",
+      qText: "2,5-hexanedione을 NaOH, EtOH로 처리할 때의 생성물과 전체 메커니즘을 그리시오.",
+      hint: "5원환이 만들어지는 말단 메틸기(C1/C6)의 α-H를 제거해 분자 내 알돌 축합 + E1cB 탈수를 진행하세요.",
+      answerSummary: "3-methyl-2-cyclopentenone (5원환 α,β-불포화 케톤)",
+      keySteps: [
+        "말단 C1(CH₃) α-H 제거 → 에놀레이트 (C3 에놀레이트는 3원환 strain으로 불가)",
+        "분자 내 C5 카보닐 공격 → 5원환 알콕사이드 → 양성자화(β-hydroxy ketone)",
+        "α-H 제거 후 E1cB 탈수(에놀레이트 → OH⁻ 이탈) → 짝지은 엔온"
+      ],
+      mechImg: "img/m_2023_6_3.png",
+      traps: "탈수 단계에서 H⁺ 없이 OH⁻가 한 번에 빠지지 않고, 반드시 α-H 제거로 에놀레이트가 생긴 뒤 OH⁻가 이탈하는 E1cB로 그려야 함.",
+      checkItems: ["C1 에놀레이트 선택 (5원환)", "고리화 후 β-hydroxy ketone", "E1cB 탈수(에놀레이트 → OH⁻ 이탈)"]
+    },
+    {
+      id: "q2023_6_4",
+      tier: 1,
+      years: ["2023"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "2023-6(4) · 고리 케톤 α-위치에 3-oxobutyl기 도입",
+      badges: ["23-10·23-11"],
+      provenance: "원본 확인",
+      textbookRef: "23-11 Stork 엔아민 반응 (p.858) · 23-10 Michael 반응 (p.856)",
+      qImg: "img/q_2023_6_4.png",
+      qText: "cyclohexanone으로부터 2-(3-oxobutyl)cyclohexanone을 합성하는 시약과 메커니즘을 그리시오.",
+      hint: "권장: pyrrolidine(H⁺, −H₂O)으로 엔아민을 만든 뒤 methyl vinyl ketone(MVK)과 반응 후 H₃O⁺ 가수분해.",
+      answerSummary: "방법 ①(권장): 1. pyrrolidine, H⁺(−H₂O)  2. methyl vinyl ketone(MVK)  3. H₃O⁺ (Stork 엔아민) | 방법 ②: NaOEt, EtOH, MVK → H₃O⁺",
+      keySteps: [
+        "cyclohexanone + pyrrolidine → 엔아민 형성 (N 비공유전자쌍이 C=C로 밀려 α-C 친핵성)",
+        "엔아민이 MVK의 β-탄소에 1,4-공액 첨가 → 이미늄+에놀레이트 중간체",
+        "양성자 이동 후 H₃O⁺로 이미늄 가수분해 → 1,5-다이케톤 복원"
+      ],
+      mechImg: "img/m_2023_6_4.png",
+      traps: "생성물(1,5-다이케톤)에 NaOH를 추가로 가열하면 Robinson 고리화(예상 3)로 이어짐.",
+      checkItems: ["엔아민 형성 (pyrrolidine)", "MVK β-탄소 1,4-첨가 화살표", "이미늄 가수분해(H₃O⁺)"]
+    },
+    {
+      id: "q2023_6_5",
+      tier: 1,
+      years: ["2023"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2023-6(5) · 5원환 락톤 α-알킬화",
+      badges: ["🔥 2년 연속", "⭐ 교재 예시"],
+      provenance: "원본 확인",
+      textbookRef: "22-7 직접 알킬화 (p.825: butyrolactone + LDA 예시)",
+      qImg: "img/q_2023_6_5.png",
+      qText: "γ-butyrolactone의 α-위치에 알킬기를 도입하는 시약과 메커니즘을 그리시오.",
+      hint: "강하고 부피 큰 비친핵성 염기(LDA, THF, -78 °C) 후 1차 할로젠화 알킬(R–X)을 처리하세요.",
+      answerSummary: "1. LDA, THF, −78 °C  2. R–X (예: CH₃I 또는 1-bromobutane)",
+      keySteps: [
+        "LDA가 α-H를 정량적으로 제거 → 리튬 에놀레이트 형성",
+        "에놀레이트 α-탄소가 R–X(SN2) 공격 → α-alkyl lactone"
+      ],
+      mechImg: "img/m_2023_6_5.png",
+      traps: "2023 원본 문제 그림의 치환기는 지그재그 사슬(부틸기 형태)이고 풀이는 CH₃I로 적혀 있음. 시험지 생성물 탄소 수에 맞춰 R–X를 적을 것. NaOEt는 락톤 개환 부반응으로 불가.",
+      checkItems: ["LDA, THF, −78 °C 조건", "에놀레이트 형성 화살표", "SN2 알킬화 화살표"]
+    },
+    {
+      id: "q2023_6_6a",
+      tier: 1,
+      years: ["2023"],
+      chapter: "21·24장",
+      type: "mechanism",
+      promptTitle: "2023-6(6)-A · 산 염화물 → 아마이드 (해설집 판본)",
+      badges: ["🔥 2년 연속", "판본 분리 A"],
+      provenance: "원본 확인",
+      textbookRef: "21-2 친핵성 아실 치환 (p.759) · 21-4 아민 분해 (p.771)",
+      qImg: "img/q_2023_6_6a.png",
+      qText: "benzoyl chloride로부터 N-methylbenzamide(아마이드)를 합성하는 시약과 메커니즘을 그리시오.",
+      hint: "1차 아민(CH₃NH₂)을 쓰되, 생성되는 HCl을 중화할 염기 조건을 빠뜨리지 마세요.",
+      answerSummary: "CH₃NH₂ (2당량) 또는 CH₃NH₂ + pyridine",
+      keySteps: [
+        "CH₃NH₂가 C=O 탄소에 친핵성 첨가 → 사면체 중간체",
+        "C=O 재형성하며 Cl⁻ 이탈",
+        "두 번째 아민(또는 pyridine)이 양성자 제거 → N-methylbenzamide"
+      ],
+      mechImg: "img/m_2023_6_6a.png",
+      traps: "HCl이 발생하므로 아민 1당량만 쓰면 아민이 암모늄염이 되어 반응이 멈춤. 반드시 2당량(또는 pyridine) 표기!",
+      checkItems: ["아민 2당량 또는 pyridine", "사면체 중간체 형성", "C=O 재형성+Cl⁻ 이탈+중화"]
+    },
+    {
+      id: "q2023_6_6b",
+      tier: 1,
+      years: ["2023"],
+      chapter: "21·24장",
+      type: "mechanism",
+      promptTitle: "2023-6(6)-B · 산 염화물 → 2차 아민 (2023 원본 그림 판본)",
+      badges: ["원본 대조 분리 B"],
+      provenance: "원본 확인",
+      textbookRef: "21-4 아민 분해 + 21-7/24장 아마이드 LiAlH₄ 환원",
+      qImg: "img/q_2023_6_6b.png",
+      qText: "[2023 원본 족보 그림 기준] benzoyl chloride로부터 N-methylbenzylamine(C=O 없는 2차 아민)을 합성하는 2단계 경로와 메커니즘을 그리시오.",
+      hint: "① CH₃NH₂(2당량)로 아마이드를 먼저 만든 뒤, ② LiAlH₄로 카보닐을 CH₂로 환원(후 H₂O 처리)하세요.",
+      answerSummary: "1. CH₃NH₂ (2당량)  2. LiAlH₄, ether 후 H₂O",
+      keySteps: [
+        "1단계(아실 치환): benzoyl chloride + CH₃NH₂(2당량) → N-methylbenzamide",
+        "2단계(아마이드 환원): LiAlH₄의 H⁻ 공격 및 O–AlH₃ 복합체 형성 → 이민 이온(iminium ion) 경유 → 두 번째 H⁻ 공격 → N-methylbenzylamine"
+      ],
+      mechImg: "img/m_2023_6_6b.png",
+      traps: "2023 원본 족보 그림은 아민(C=O 없음)이고, 35쪽 해설집은 아마이드(C=O 있음)로 수정해 풀었음. 시험에서 목표 구조에 C=O가 있는지 없는지 반드시 먼저 확인할 것!",
+      checkItems: ["1단계 아마이드 합성", "2단계 LiAlH₄ 환원", "이민 이온 중간체 경유"]
+    },
+    {
+      id: "q2023_6_7",
+      tier: 1,
+      years: ["2023"],
+      chapter: "21·24장",
+      type: "mechanism",
+      promptTitle: "2023-6(7) · 1차 아민 → 알켄 변환",
+      badges: ["24-7"],
+      provenance: "원본 확인",
+      textbookRef: "24-7 Hofmann 제거 반응 (p.897~898)",
+      qImg: "img/q_2023_6_7.png",
+      qText: "cyclohexylamine으로부터 cyclohexene을 얻는 시약과 메커니즘을 그리시오.",
+      hint: "–NH₂는 나쁜 이탈기이므로 과량 CH₃I로 4차 암모늄염을 만든 뒤 Ag₂O, H₂O, 가열 조건을 사용하세요.",
+      answerSummary: "1. CH₃I (과량)  2. Ag₂O, H₂O  3. 가열",
+      keySteps: [
+        "과량 CH₃I와 3회 SN2 반응 → 4차 암모늄 아이오다이드(–N⁺(CH₃)₃ I⁻)",
+        "Ag₂O, H₂O 처리 → I⁻가 AgI로 침전되고 OH⁻ 공급",
+        "가열 시 OH⁻가 β-H를 떼어내며 E2 제거 → cyclohexene + N(CH₃)₃"
+      ],
+      mechImg: "img/m_2023_6_7.png",
+      traps: "비대칭 아민에서는 덜 치환된 알켄이 주생성물(Hofmann 규칙, Zaitsev와 반대).",
+      checkItems: ["과량 CH₃I 철저 메틸화", "Ag₂O, H₂O (OH⁻ 교환)", "가열 E2 제거 화살표"]
+    },
+    {
+      id: "q2023_6_8",
+      tier: 1,
+      years: ["2023", "2025"],
+      chapter: "30장",
+      type: "mechanism",
+      promptTitle: "2023-6(8) · 2025-19 · 1,5-다이엔 가열 자리옮김",
+      badges: ["🔥 2년 연속 동일", "⭐ 교재 예시"],
+      provenance: "원본 확인",
+      textbookRef: "30-7·30-8 Cope 자리옮김 (p.1128~1130)",
+      qImg: "img/q_2023_6_8.png",
+      qText: "1,5-heptadiene을 가열할 때 일어나는 자리옮김 반응의 생성물과 메커니즘(화살표)을 그리시오.",
+      hint: "C3–C4 σ결합이 끊기고 C1–C6에 새 σ결합이 생기는 협동 [3,3] 반응입니다.",
+      answerSummary: "3-methyl-1,5-hexadiene (6원 고리 전이상태, 굽은 화살표 3개 순환)",
+      keySteps: [
+        "번호 매기기: CH₂=CH(1,2)–CH₂(3)–CH₂(4)–CH=CH(5,6)–CH₃",
+        "협동 [3,3] 시그마결합 자리옮김: 3–4 σ결합 절단, 1–6 σ결합 형성, π결합 2개 이동 (의자형 TS, 중간체 없음)"
+      ],
+      mechImg: "img/m_2023_6_8.png",
+      traps: "열역학적 평형은 더 치환된 출발물(1,5-heptadiene) 쪽이 유리하지만, 시험은 자리옮김 생성물을 물었으므로 3-methyl-1,5-hexadiene을 그려야 함.",
+      checkItems: ["3-4 절단 / 1-6 결합 생성물", "화살표 3개 고리 순환", "중간체 없음 (협동 반응)"]
+    },
+    {
+      id: "q2023_6_9",
+      tier: 1,
+      years: ["2023", "2025"],
+      chapter: "21·24장",
+      type: "mechanism",
+      promptTitle: "2023-6(9) · 2025-35(추정) · 카복실산 → 탄소 1개 적은 1차 아민 (NH₃ 없이)",
+      badges: ["🔥 2년 연속", "2025-35 복원 추정"],
+      provenance: "복원 추정",
+      textbookRef: "24-6 Curtius 자리옮김 (p.893~896) · 21-3 SOCl₂ (p.763)",
+      qImg: "img/q_2023_6_9.png",
+      qText: "benzoic acid로부터 NH₃를 쓰지 않고 aniline을 합성하는 시약과 메커니즘을 그리시오. (2025-35는 출발물 '?' 복원 실패)",
+      hint: "SOCl₂로 산 염화물을 만든 뒤 NaN₃, 가열(−N₂), H₂O(−CO₂)로 진행하는 자리옮김 반응입니다.",
+      answerSummary: "1. SOCl₂  2. NaN₃  3. 가열 (−N₂)  4. H₂O (−CO₂)",
+      keySteps: [
+        "benzoic acid + SOCl₂ → benzoyl chloride + NaN₃ → acyl azide",
+        "가열 시 N₂ 이탈과 동시에 페닐기가 C→N으로 이동(입체배치 유지) → phenyl isocyanate(Ph–N=C=O)",
+        "H₂O 첨가 → carbamic acid → 자발적 탈카복실화(−CO₂) → aniline"
+      ],
+      mechImg: "img/m_2023_6_9.png",
+      traps: "'NH₃ 없이' 조건이 있으면 아마이드 경유 Hofmann 자리옮김이 아니라 Curtius로 답해야 함. (2025-35 출발물이 만약 nitrobenzene이었다면 H₂/Pt 또는 Fe/SnCl₂ + H₃O⁺)",
+      checkItems: ["SOCl₂ → NaN₃ 경로", "N₂ 이탈 + 페닐 이동 → isocyanate", "H₂O 첨가 → carbamic acid → −CO₂"]
+    },
+    {
+      id: "q2025_6",
+      tier: 1,
+      years: ["2025"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2025-6 · 6원환 락톤 + LDA(1당량), MeI",
+      badges: ["🔥 2년 연속 유형"],
+      provenance: "원본 확인",
+      textbookRef: "22-7 직접 알킬화 (p.825~826)",
+      qImg: "img/q_2025_6.png",
+      qText: "δ-valerolactone을 1. LDA(1당량) 2. MeI로 처리할 때 생성물과 메커니즘을 그리시오.",
+      hint: "2023-6(5)와 동일 메커니즘(고리 크기 5→6원환).",
+      answerSummary: "3-methyltetrahydropyran-2-one (α-methyl-δ-valerolactone)",
+      keySteps: [
+        "LDA(THF, −78 °C)가 α-H를 정량 제거 → 에놀레이트",
+        "CH₃I에 SN2 공격 → α-methyl-δ-valerolactone"
+      ],
+      mechImg: "img/m_2025_6.png",
+      traps: "LDA 1당량만 쓰는 이유는 1회 알킬화를 위해서이고, NaOEt를 쓰면 락톤 개환 부반응이 일어남.",
+      checkItems: ["α-H 제거 → 에놀레이트", "CH₃I SN2 화살표", "α-메틸 6원환 락톤 생성물"]
+    },
+    {
+      id: "q2025_7",
+      tier: 1,
+      years: ["2025"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2025-7 · 다이에스터 → 6원환 알데하이드(또는 카복실산)",
+      badges: ["22-7", "복원 오기 주의"],
+      provenance: "복원 추정",
+      textbookRef: "22-7 말론산 에스터 합성 (p.820~822) · 21-3 LiAlH₄ · PCC",
+      qImg: "img/q_2025_7.png",
+      qText: "dimethyl malonate로부터 cyclohexanecarbaldehyde를 합성하는 다단계 시약과 메커니즘을 그리시오.",
+      hint: "Br(CH₂)₅Br로 2회 알킬화 → H₃O⁺, 가열(탈카복실화)로 6원환 카복실산을 만든 뒤, 알코올 환원 → PCC 산화를 거치세요.",
+      answerSummary: "1. NaOCH₃ (2당량), Br(CH₂)₅Br  2. H₃O⁺, 가열  3. LiAlH₄ 후 H₃O⁺  4. PCC, CH₂Cl₂",
+      keySteps: [
+        "NaOCH₃ + Br(CH₂)₅Br로 2회 SN2 알킬화 → 6원환 다이에스터",
+        "H₃O⁺, 가열: 에스터 가수분해 → 1,1-다이카복실산 → 6원 고리 TS 탈카복실화(−CO₂) → cyclohexanecarboxylic acid",
+        "LiAlH₄ 환원(1차 알코올) → PCC(CH₂Cl₂)로 알데하이드 산화 (대안: 산→산염화물→LiAlH(O-t-Bu)₃)"
+      ],
+      mechImg: "img/m_2025_7.png",
+      traps: "⚠️ 복원본 생성물이 –CHO로 그려졌으나 맥머리 22-7 전형적 생성물은 –COOH(복원 시 O 누락 오기 가능성)임. –CHO가 맞다면 3·4단계 환원-산화를 꼭 붙여야 함.",
+      checkItems: ["Br(CH₂)₅Br 2회 알킬화", "6원 고리 TS 탈카복실화", "LiAlH₄ → PCC (또는 DIBAH 대안)"]
+    },
+    {
+      id: "q2025_9",
+      tier: 1,
+      years: ["2025"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "2025-9 · 1,7-다이에스터 → 2-치환 6원환 케톤",
+      badges: ["23-9 Dieckmann"],
+      provenance: "원본 확인",
+      textbookRef: "23-9 Dieckmann 고리화 (p.854) · 22-7 탈카복실화",
+      qImg: "img/q_2025_9.png",
+      qText: "diethyl heptanedioate로부터 2-benzylcyclohexanone을 합성하는 시약과 전체 메커니즘을 그리시오.",
+      hint: "① Dieckmann 고리화(NaOEt)로 6원환 β-케토 에스터 → ② NaOEt, PhCH₂Br 알킬화 → ③ H₃O⁺, 가열(탈카복실화).",
+      answerSummary: "1. NaOEt, EtOH  2. NaOEt, PhCH₂Br  3. H₃O⁺, 가열",
+      keySteps: [
+        "Dieckmann 고리화: 에놀레이트 → 분자 내 C=O 첨가 → 사면체 중간체 → EtO⁻ 이탈 → 6원환 β-케토 에스터",
+        "두 C=O 사이 α-H 제거(추진력) 후 PhCH₂Br과 SN2 알킬화",
+        "H₃O⁺, 가열: 에스터 가수분해 + 탈카복실화 → 2-benzylcyclohexanone"
+      ],
+      mechImg: "img/m_2025_9.png",
+      traps: "1,7-다이에스터 → 6원환, 1,6-다이에스터 → 5원환. 알킬화 시 benzyl bromide의 C=O 인접 α-탄소에 붙는지 위치 확인.",
+      checkItems: ["Dieckmann 6원환 사면체 중간체", "β-케토 에스터 벤질화(SN2)", "가수분해·탈카복실화"]
+    },
+    {
+      id: "q2025_13",
+      tier: 1,
+      years: ["2025"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "2025-13 · 케톤 + β-케토에스터, NaOEt/EtOH",
+      badges: ["⭐ 연습문제 유사", "복원 추정"],
+      provenance: "복원 추정",
+      textbookRef: "23-1·23-3 알돌·탈수 · 연습문제 23-32, 23-38 (p.869, 871)",
+      qImg: "img/q_2025_13.png",
+      qText: "cyclopentanone + ethyl acetoacetate를 NaOEt, EtOH에서 반응시킬 때 생성물과 메커니즘을 그리시오.",
+      hint: "pKa가 더 작은 ethyl acetoacetate(≈11)가 에놀레이트(친핵체)가 되어 cyclopentanone을 공격한 뒤 E1cB 탈수됩니다.",
+      answerSummary: "ethyl 2-cyclopentylidene-3-oxobutanoate (Knoevenagel형 축합)",
+      keySteps: [
+        "NaOEt가 ethyl acetoacetate(pKa≈11)를 선택적으로 탈양성자화",
+        "에놀레이트가 cyclopentanone(친전자체) 공격 → 알돌 생성물",
+        "E1cB 탈수 → 두 카보닐과 짝지은 C=C 형성"
+      ],
+      mechImg: "img/m_2025_13.png",
+      traps: "⚠️ 복원본에 생성물/추가 조건이 누락되어 Knoevenagel 축합으로 해석함. 만약 실제 문제에 RX나 산 처리가 있었다면 아세토아세트산 합성 쪽으로 풀어야 함.",
+      checkItems: ["ethyl acetoacetate 에놀레이트 선택", "친핵성 첨가 알돌", "E1cB 탈수 짝지은 C=C"]
+    },
+    {
+      id: "q2025_15",
+      tier: 1,
+      years: ["2025"],
+      chapter: "21·24장",
+      type: "mechanism",
+      promptTitle: "2025-15 · 카복실산 → 3차 아마이드",
+      badges: ["🔥 2년 연속 유형"],
+      provenance: "원본 확인",
+      textbookRef: "21-3 SOCl₂ (p.763~764) · 21-4 아민 분해 (p.771)",
+      qImg: "img/q_2025_15.png",
+      qText: "benzoic acid로부터 N,N-dimethylbenzamide를 합성하는 시약과 메커니즘을 그리시오.",
+      hint: "산 + 아민을 바로 섞으면 염만 생기므로, 먼저 SOCl₂로 산 염화물을 만드세요.",
+      answerSummary: "1. SOCl₂  2. (CH₃)₂NH (2당량) 또는 (CH₃)₂NH + pyridine",
+      keySteps: [
+        "benzoic acid + SOCl₂ → acyl chlorosulfite → benzoyl chloride (+ SO₂, HCl)",
+        "(CH₃)₂NH 친핵성 첨가 → 사면체 중간체 → Cl⁻ 이탈 → 2번째 아민으로 중화"
+      ],
+      mechImg: "img/m_2025_15.png",
+      traps: "1단계 SOCl₂ 메커니즘(acyl chlorosulfite 형성 및 Cl⁻ 공격)까지 꼼꼼히 그릴 수 있어야 함.",
+      checkItems: ["SOCl₂ 산 염화물 전환 메커니즘", "(CH₃)₂NH 첨가·제거", "2당량(중화) 표기"]
+    },
+    {
+      id: "q2025_16",
+      tier: 1,
+      years: ["2025"],
+      chapter: "24장",
+      type: "mechanism",
+      promptTitle: "2025-16 · 벤질 알코올 → 1차 아민 (NH₃ 없이)",
+      badges: ["24-6"],
+      provenance: "원본 확인",
+      textbookRef: "24-6 Gabriel 아민 합성 · Azide 합성 (p.890~891)",
+      qImg: "img/q_2025_16.png",
+      qText: "benzyl alcohol로부터 NH₃를 쓰지 않고 benzylamine을 합성하는 시약과 메커니즘을 그리시오.",
+      hint: "먼저 PBr₃로 benzyl bromide를 만든 뒤, Gabriel 합성(potassium phthalimide) 또는 Azide(NaN₃ → LiAlH₄)를 쓰세요.",
+      answerSummary: "1. PBr₃  2. potassium phthalimide  3. NaOH, H₂O (또는 H₂NNH₂)  [대안: 1. PBr₃ 2. NaN₃ 3. LiAlH₄ 후 H₂O]",
+      keySteps: [
+        "benzyl alcohol + PBr₃ → SN2로 benzyl bromide 생성",
+        "phthalimide 음이온(두 C=O 사이 N–H pKa≈9)이 SN2 공격 → N-benzylphthalimide",
+        "NaOH/H₂O (또는 H₂NNH₂)로 가수분해 → benzylamine"
+      ],
+      mechImg: "img/m_2025_16.png",
+      traps: "NH₃ 직접 반응은 과다 알킬화로 혼합물이 되므로 불가. –OH를 –Br로 바꾸는 PBr₃(또는 TsCl/SOCl₂) 단계를 빼먹기 쉬움!",
+      checkItems: ["PBr₃로 이탈기(Br) 도입", "phthalimide SN2", "가수분해/히드라진 분해"]
+    },
+    {
+      id: "q2025_20",
+      tier: 1,
+      years: ["2025"],
+      chapter: "24장",
+      type: "mechanism",
+      promptTitle: "2025-20 · 알데하이드 → 3차 벤질아민",
+      badges: ["24-6"],
+      provenance: "원본 확인",
+      textbookRef: "24-6 환원성 아민화 (p.891~892, 그림 24-4)",
+      qImg: "img/q_2025_20.png",
+      qText: "benzaldehyde로부터 N,N-dimethylbenzylamine을 한 단계로 합성하는 시약과 메커니즘을 그리시오.",
+      hint: "2차 아민 (CH₃)₂NH와 선택적 환원제 NaBH(OAc)₃ 또는 NaBH₃CN(H⁺)을 사용하세요.",
+      answerSummary: "(CH₃)₂NH, NaBH(OAc)₃ (또는 NaBH₃CN, H⁺)",
+      keySteps: [
+        "benzaldehyde + (CH₃)₂NH → carbinolamine",
+        "양성자화 후 탈수(−H₂O) → 이미늄 이온(iminium ion)",
+        "NaBH(OAc)₃ / NaBH₃CN의 H⁻가 이미늄 탄소를 선택적으로 환원 → 3차 아민"
+      ],
+      mechImg: "img/m_2025_20.png",
+      traps: "NaBH₄는 알데하이드를 바로 알코올로 환원시켜버리므로 이미늄 선택 환원제(NaBH(OAc)₃ 또는 NaBH₃CN)를 써야 함.",
+      checkItems: ["carbinolamine → 이미늄 이온", "선택 환원제(NaBH(OAc)₃/NaBH₃CN)", "하이드라이드 공격 화살표"]
+    },
+    {
+      id: "q2025_30",
+      tier: 1,
+      years: ["2025"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "2025-30 · 나이트릴 α-알킬화",
+      badges: ["⭐ 교재 예시", "치환기 모호"],
+      provenance: "복원 추정",
+      textbookRef: "22-7 나이트릴 직접 알킬화 (p.826)",
+      qImg: "img/q_2025_30.png",
+      qText: "phenylacetonitrile을 α-알킬화하여 2-phenylpropanenitrile(물결선 결합)을 만드는 시약과 메커니즘을 그리시오.",
+      hint: "LDA, THF로 벤질/α-수소를 제거한 뒤 CH₃I(또는 대응 R–X)로 SN2 알킬화하세요.",
+      answerSummary: "1. LDA, THF  2. CH₃I (라세미 혼합물)",
+      keySteps: [
+        "LDA가 –CN과 벤젠 고리로 공명 안정화된 α-H 제거 → 평면 α-음이온",
+        "CH₃I가 평면 음이온 위·아래에서 동일 확률로 SN2 공격 → 라세미 혼합물(물결선)"
+      ],
+      mechImg: "img/m_2025_30.png",
+      traps: "복원 그림에 따라 알킬 사슬 탄소 수(메틸 vs 부틸)가 모호할 수 있으니 시험지 생성물의 탄소 수를 세어 R–X를 적을 것. 물결선은 라세미체를 뜻함.",
+      checkItems: ["LDA, THF 탈양성자화", "공명 안정화 α-음이온", "SN2 + 라세미체 설명"]
+    },
+    {
+      id: "q2025_32",
+      tier: 1,
+      years: ["2025"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "2025-32 · 1,5-다이케톤 + NaOH/EtOH 반응",
+      badges: ["🔥 2년 연속 유형", "⭐ 교재 예시"],
+      provenance: "원본 확인",
+      textbookRef: "23-6 분자 내 알돌 반응 (p.849)",
+      qImg: "img/q_2025_32.png",
+      qText: "2,6-heptanedione을 NaOH, EtOH로 처리할 때 생성물과 메커니즘을 그리시오.",
+      hint: "2023-6(3)의 6원환 버전입니다. 4원환 대신 6원환이 되는 말단 CH₃의 에놀레이트가 공격합니다.",
+      answerSummary: "3-methyl-2-cyclohexenone",
+      keySteps: [
+        "C1(CH₃) 에놀레이트 형성 (C3 에놀레이트는 4원환이라 불리)",
+        "C6 카보닐 분자 내 공격 → 6원환 알콕사이드 → β-hydroxy ketone",
+        "E1cB 탈수(에놀레이트 → OH⁻ 이탈) → 3-methyl-2-cyclohexenone"
+      ],
+      mechImg: "img/m_2025_32.png",
+      traps: "2023-6(3)(5원환)과 짝으로 외워두기. 반드시 E1cB 중간체 거쳐 탈수할 것.",
+      checkItems: ["C1 에놀레이트(6원환)", "β-hydroxy ketone 중간체", "E1cB 탈수 화살표"]
+    },
+
+    // === 2층: 2024 손승환 교수님 보충 유형 ===
+    {
+      id: "q2024_6",
+      tier: 2,
+      years: ["2024(손승환)"],
+      chapter: "30장",
+      type: "mechanism",
+      promptTitle: "2024-6 [보충] · 4π 전자고리화 열/빛 생성물 + HOMO/LUMO 설명",
+      badges: ["2024 타교수 보충", "HOMO/LUMO"],
+      provenance: "원본 확인",
+      textbookRef: "30-2~30-4 전자고리화 (p.1119~1123)",
+      qImg: "img/q_2024_6.png",
+      qText: "주어진 cis-3,4-dimethylcyclobutene의 열(Δ) 반응과 빛(hν) 반응 생성물을 그리고, 메커니즘을 오비탈과 HOMO, LUMO를 이용해 설명하시오.",
+      hint: "4π(4n) 계이므로 열에서는 콘로테이션(바닥상태 HOMO ψ₂), 빛에서는 디스로테이션(들뜬상태 HOMO=ψ₃)으로 개환됩니다.",
+      answerSummary: "열(Δ) → 콘로테이션 → (2E,4Z)-2,4-hexadiene  |  빛(hν) → 디스로테이션 → (2E,4E)- 또는 (2Z,4Z)-2,4-hexadiene (동일 방향 회전 여부에 따라 Z,Z 또는 E,E)",
+      keySteps: [
+        "4π 계 바닥상태 HOMO(ψ₂): 양 끝 p 오비탈 위상이 반대 → 같은 위상끼리 겹치려면 콘로테이션(열 Δ).",
+        "광반응 들뜬 상태 HOMO(=바닥상태 LUMO, ψ₃): 양 끝 위상이 같음 → 디스로테이션(빛 hν)."
+      ],
+      mechImg: null,
+      traps: "4n과 4n+2가 서로 반대임에 주의! HOMO/LUMO 오비탈 마디(node) 수를 그려서 양 끝 위상을 확인하는 연습 필수.",
+      checkItems: ["4n 열=콘로테이션 / 빛=디스로테이션", "HOMO(ψ₂) vs 들뜬HOMO(=LUMO, ψ₃) 위상", "치환기 E/Z 입체화학"]
+    },
+    {
+      id: "q2024_7",
+      tier: 2,
+      years: ["2024(손승환)"],
+      chapter: "30장",
+      type: "essay",
+      promptTitle: "2024-7 [보충] · 고리화 첨가 반응 서술",
+      badges: ["2024 타교수 보충"],
+      provenance: "원본 확인",
+      textbookRef: "30-5~30-6 고리화 첨가 반응 (p.1124~1127)",
+      qImg: null,
+      qText: "고리화 첨가 반응(Cycloaddition)에 대해 π전자 수(4n+2 vs 4n), 열/빛 조건, HOMO-LUMO 상호작용을 중심으로 서술하시오.",
+      hint: "[4+2] Diels-Alder (6π, 열적 허용)와 [2+2] (4π, 광화학적 허용)를 비교하세요.",
+      answerSummary: "고리화 첨가는 두 불포화 분자가 결합해 고리를 만드는 페리고리 반응으로, 한 분자의 HOMO와 다른 분자의 LUMO가 같은 대칭(suprafacial)으로 겹쳐야 허용된다. 4n+2(예: [4+2] Diels-Alder, 6π)는 열 조건에서 허용되고, 4n(예: [2+2], 4π)은 빛 조건에서 허용된다.",
+      keySteps: [
+        "한 반응물의 HOMO와 다른 반응물의 LUMO 간 같은 위상 겹침(suprafacial)",
+        "[4+2] Diels-Alder (4n+2): 열적 허용, 협동 6원환 형성",
+        "[2+2] (4n): 열적 금지, 광화학적(hν) 허용 (들뜬 상태 HOMO=LUMO와 바닥상태 LUMO 겹침)"
+      ],
+      mechImg: null,
+      traps: "전자고리화(단분자 콘/디스)와 고리화 첨가(이분자 HOMO-LUMO [4+2]/[2+2])를 혼동하지 말 것.",
+      checkItems: ["HOMO–LUMO 상호작용(같은 위상)", "4n+2 [4+2] 열적 허용", "4n [2+2] 광화학적 허용"]
+    },
+    {
+      id: "q2024_8",
+      tier: 2,
+      years: ["2024(손승환)"],
+      chapter: "25·26장",
+      type: "essay",
+      promptTitle: "2024-8 [보충] · 아미노산 구조 보고 이름 맞추기",
+      badges: ["2024 타교수 보충"],
+      provenance: "원본 확인",
+      textbookRef: "26-1 아미노산의 구조와 이름 (표 26-1)",
+      qImg: "img/q_2024_8.png",
+      qText: "그림에 주어진 5개 아미노산의 이름을 순서대로 적으시오.",
+      hint: "곁사슬(R기)을 확인하세요: –CH₂OH, –CH₂(p-OH-Ph), –(CH₂)₄NH₂, –CH₂SH, –CH₂Ph.",
+      answerSummary: "왼쪽부터 순서대로: ① Serine (Ser)  ② Tyrosine (Tyr)  ③ Lysine (Lys)  ④ Cysteine (Cys)  ⑤ Phenylalanine (Phe)",
+      keySteps: [
+        "–CH₂OH → Serine",
+        "–CH₂–C₆H₄–OH → Tyrosine",
+        "–(CH₂)₄NH₂ → Lysine",
+        "–CH₂SH → Cysteine",
+        "–CH₂Ph → Phenylalanine"
+      ],
+      mechImg: null,
+      traps: "Cysteine(–CH₂SH)은 곁사슬 S의 원자번호 때문에 L-형이지만 입체배치가 (R)임.",
+      checkItems: ["Ser (–CH₂OH) / Tyr (페놀)", "Lys (4탄소 아민)", "Cys (티올) / Phe (벤질)"]
+    },
+    {
+      id: "q2024_5_5",
+      tier: 2,
+      years: ["2024(손승환)"],
+      chapter: "24장",
+      type: "essay",
+      promptTitle: "2024-5(5) [보충] · Sandmeyer 반응 설명",
+      badges: ["2024 타교수 보충"],
+      provenance: "원본 확인",
+      textbookRef: "24-8 아릴아민의 반응: 다이아조늄염과 Sandmeyer 반응",
+      qImg: null,
+      qText: "Sandmeyer 반응에 대해 출발물, 시약, 중간체, 생성물을 포함해 설명하시오.",
+      hint: "아릴아민(ArNH₂) → NaNO₂, HCl/H₂SO₄(0~5 °C) → 아릴 다이아조늄염(ArN₂⁺) → CuX.",
+      answerSummary: "1차 아릴아민(ArNH₂)을 NaNO₂, 강산(0~5 °C)으로 처리해 아릴 다이아조늄염(Ar–N₂⁺ X⁻)을 만든 뒤, Cu(I) 염(CuCl, CuBr, CuCN)과 반응시켜 N₂ 기체가 빠지면서 아릴 고리에 –Cl, –Br, –CN을 도입하는 반응.",
+      keySteps: [
+        "디아조화: ArNH₂ + NaNO₂ + HCl (0~5 °C) → Ar–N₂⁺ Cl⁻",
+        "CuCl / CuBr / CuCN 처리 → Ar–Cl / Ar–Br / Ar–CN + N₂↑"
+      ],
+      mechImg: null,
+      traps: "참고: Ar–I는 KI, Ar–F는 HBF₄(Schiemann), Ar–OH는 H₂O 가열, Ar–H는 H₃PO₂ 사용.",
+      checkItems: ["아릴 다이아조늄염(ArN₂⁺) 생성", "CuX (CuCl, CuBr, CuCN)", "N₂ 이탈 후 치환"]
+    },
+    {
+      id: "q2024_1",
+      tier: 2,
+      years: ["2024(손승환)"],
+      chapter: "24장",
+      type: "essay",
+      promptTitle: "2024-1 [보충] · 헤테로고리 및 아민 구조 그리기",
+      badges: ["2024 타교수 보충"],
+      provenance: "원본 확인",
+      textbookRef: "24-1·24-9 아민 명명법 및 헤테로고리 아민",
+      qImg: null,
+      qText: "다음 화합물의 구조를 그리시오: (a) 1,4-butanediamine  (b) imidazole  (c) quinoline  (d) indole  (e) 4-amino-2-butanone",
+      hint: "5원환 N 2개(imidazole), 벤젠+피리딘(quinoline), 벤젠+피롤(indole) 구조를 떠올리세요.",
+      answerSummary: "(a) H₂N–(CH₂)₄–NH₂  (b) 1,3-위치에 N이 2개 있는 방향족 5원환  (c) 벤젠+피리딘 접합 이고리(N은 1번 위치)  (d) 벤젠+피롤 접합 이고리(NH는 1번 위치)  (e) H₂N–CH₂–CH₂–CO–CH₃",
+      keySteps: [
+        "imidazole: 5원환, 1번 NH + 3번 =N– (두 N 사이 CH)",
+        "quinoline: 6+6 나프탈렌 골격에서 1번 위치가 N",
+        "indole: 6+5 고리에서 5원환 쪽 N(NH)이 벤젠과 인접"
+      ],
+      mechImg: null,
+      traps: "Pyrrole(5원환 N 1개), Pyridine(6원환 N 1개), Pyrimidine(6원환 1,3-N)도 함께 구별할 것.",
+      checkItems: ["imidazole (5원환 1,3-N)", "quinoline (6+6) vs indole (6+5)", "IUPAC 아민 명명(a, e)"]
+    },
+
+    // === 3층: 예상 문제 10선 (35쪽 해설집 Part 3) ===
+    {
+      id: "qexp_1",
+      tier: 3,
+      years: ["예상"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "예상 1 · 에스터 2분자 + NaOEt/EtOH 반응",
+      badges: ["예상 10선", "23-7 Claisen"],
+      provenance: "AI 풀이",
+      textbookRef: "23-7 Claisen 축합 (p.850~851)",
+      qImg: null,
+      qText: "ethyl acetate 2분자를 NaOEt/EtOH로 처리하고 H₃O⁺로 마무리할 때 생성물·메커니즘을 쓰고, NaOEt가 1당량 이상 필요한 이유를 서술하시오.",
+      hint: "사면체 중간체에서 –OEt가 이탈한 뒤 생성물 β-케토 에스터(pKa≈11)가 탈양성자화됩니다.",
+      answerSummary: "ethyl acetoacetate. 생성된 β-케토 에스터(pKa≈11)가 EtO⁻에 의해 비가역적으로 탈양성자화되는 것이 평형 추진력이므로 염기가 1당량 이상 필요.",
+      keySteps: [
+        "에놀레이트 형성 → 2번째 ethyl acetate C=O 공격 → 사면체 중간체",
+        "EtO⁻ 이탈 → ethyl acetoacetate",
+        "EtO⁻로 두 C=O 사이 α-H 비가역 탈양성자화 → H₃O⁺ 산 처리로 복원"
+      ],
+      mechImg: "img/m_exp_1.png",
+      traps: "α-H가 1개뿐인 에스터는 마지막 탈양성자화가 안 되어 Claisen 축합이 잘 일어나지 않음.",
+      checkItems: ["사면체 중간체 → –OEt 이탈", "마지막 비가역 탈양성자화(1당량 이유)", "H₃O⁺ 마무리"]
+    },
+    {
+      id: "qexp_2",
+      tier: 3,
+      years: ["예상"],
+      chapter: "22장",
+      type: "mechanism",
+      promptTitle: "예상 2 · β-케토 에스터 → 2-hexanone 역합성",
+      badges: ["예상 10선", "22-7"],
+      provenance: "AI 풀이",
+      textbookRef: "22-7 아세토아세트산 에스터 합성 (p.823~824)",
+      qImg: null,
+      qText: "ethyl acetoacetate로부터 2-hexanone을 합성하는 과정을 쓰시오.",
+      hint: "CH₃CO–CH₂–R 에서 R기(propyl)를 찾아 R–Br로 알킬화한 뒤 가수분해·탈카복실화하세요.",
+      answerSummary: "1. NaOEt, EtOH  2. CH₃CH₂CH₂Br  3. H₃O⁺, 가열 (가수분해 + 탈카복실화)",
+      keySteps: [
+        "2-hexanone = CH₃CO–CH₂–(CH₂CH₂CH₃) → 1-bromopropane 도입",
+        "H₃O⁺, 가열 시 6원 고리 TS로 CO₂ 이탈"
+      ],
+      mechImg: "img/m_exp_2.png",
+      traps: "탄소 수 실수 주의: 2-hexanone(6탄소) = 아세톤 골격(3탄소) + R(3탄소, propyl).",
+      checkItems: ["R = propyl 도출", "NaOEt + PrBr 알킬화", "H₃O⁺, 가열 탈카복실화"]
+    },
+    {
+      id: "qexp_3",
+      tier: 3,
+      years: ["예상"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "예상 3 · 고리 케톤 + MVK + NaOH, 가열",
+      badges: ["예상 10선", "출제 1순위"],
+      provenance: "AI 풀이",
+      textbookRef: "23-12 Robinson 고리화 (p.860)",
+      qImg: null,
+      qText: "cyclohexanone과 methyl vinyl ketone(MVK)을 NaOH 존재 하에 가열할 때 생기는 이고리 엔온을 그리고, 두 단계 반응의 이름을 쓰시오.",
+      hint: "2023-6(4) Michael 첨가 + 2025-32 분자 내 알돌이 결합된 반응입니다.",
+      answerSummary: "① Michael 첨가(→ 1,5-다이케톤)  ② 분자 내 알돌 + 탈수 → Δ¹⁽⁹⁾-2-octalone",
+      keySteps: [
+        "1단계 Michael 첨가: cyclohexanone 에놀레이트가 MVK β-C 공격 → 2-(3-oxobutyl)cyclohexanone",
+        "2단계 분자 내 알돌 + E1cB 탈수 → 6+6 이고리 α,β-불포화 케톤"
+      ],
+      mechImg: "img/m_exp_3.png",
+      traps: "두 단계 반응 이름(Michael 첨가 → 분자 내 알돌 축합)을 모두 명시할 것.",
+      checkItems: ["1단계 Michael 첨가(1,5-다이케톤)", "2단계 분자 내 알돌+탈수", "Δ¹⁽⁹⁾-2-octalone 이중결합 위치"]
+    },
+    {
+      id: "qexp_4",
+      tier: 3,
+      years: ["예상"],
+      chapter: "24장",
+      type: "mechanism",
+      promptTitle: "예상 4 · 1차 아마이드 + Br₂/NaOH 메커니즘 & Curtius 비교",
+      badges: ["예상 10선", "24-6 Hofmann"],
+      provenance: "AI 풀이",
+      textbookRef: "24-6 Hofmann 및 Curtius 자리옮김 (p.893~896)",
+      qImg: null,
+      qText: "benzamide를 Br₂, NaOH 수용액으로 처리해 aniline을 얻는 메커니즘을 쓰고, Curtius 자리옮김과의 공통점·차이점을 쓰시오.",
+      hint: "N-bromoamide → 탈양성자화 → 페닐기 이동 + Br⁻ 이탈 → isocyanate → CO₂ 이탈.",
+      answerSummary: "공통점: isocyanate 중간체 경유, R기 입체배치 유지하며 C→N 이동, 탄소 1개 줄어든 1차 아민 생성.  차이점: Hofmann은 1차 아마이드+Br₂/NaOH(이탈기 Br⁻), Curtius는 acyl azide 가열(이탈기 N₂).",
+      keySteps: [
+        "OH⁻로 N–H 제거 → Br₂ 공격 → N-bromoamide",
+        "2번째 N–H 제거 → 페닐기 이동과 동시에 Br⁻ 이탈 → isocyanate(Ph–N=C=O)",
+        "H₂O/OH⁻ 첨가 → carbamic acid → 탈카복실화(−CO₂) → aniline"
+      ],
+      mechImg: "img/m_exp_4.png",
+      traps: "Hofmann 제거(4차 암모늄염 → 알켄)와 Hofmann 자리옮김(아마이드 → 1차 아민)을 절대 혼동하지 말 것.",
+      checkItems: ["N-bromoamide 중간체", "페닐 이동 + Br⁻ 이탈 → isocyanate", "Curtius와 공통점·차이점"]
+    },
+    {
+      id: "qexp_5",
+      tier: 3,
+      years: ["예상"],
+      chapter: "30장",
+      type: "mechanism",
+      promptTitle: "예상 5 · allyl phenyl ether 250 °C 가열",
+      badges: ["예상 10선", "30-8 Claisen"],
+      provenance: "AI 풀이",
+      textbookRef: "30-8 Claisen 자리옮김 (p.1130~1131)",
+      qImg: null,
+      qText: "allyl phenyl ether를 250 °C로 가열했을 때의 생성물과 메커니즘을 쓰시오.",
+      hint: "O가 포함된 [3,3] 시그마결합 자리옮김 후 방향족성을 회복하는 호변이성질화가 일어납니다.",
+      answerSummary: "o-allylphenol (2-allylphenol). [3,3] 자리옮김으로 cyclohexadienone 중간체 → 호변이성질화로 방향족성 회복.",
+      keySteps: [
+        "6원 고리 전이상태, 굽은 화살표 3개 순환 → 6-allyl-2,4-cyclohexadienone",
+        "케토-엔올 호변이성질화로 방향족 고리 회복 → 2-allylphenol"
+      ],
+      mechImg: "img/m_exp_5.png",
+      traps: "자리옮김 직후 생성물(cyclohexadienone)에서 멈추지 말고 반드시 호변이성질화로 페놀까지 그려야 함.",
+      checkItems: ["[3,3] 화살표 3개", "cyclohexadienone 중간체", "호변이성질화 → o-allylphenol"]
+    },
+    {
+      id: "qexp_6",
+      tier: 3,
+      years: ["예상"],
+      chapter: "30장",
+      type: "mechanism",
+      promptTitle: "예상 6 · 6π 트라이엔 열/빛 고리화 입체화학",
+      badges: ["예상 10선", "30-9 입체화학"],
+      provenance: "AI 풀이",
+      textbookRef: "30-2~30-4 · 표 30-4 (p.1119~1132)",
+      qImg: null,
+      qText: "(2E,4Z,6E)-2,4,6-octatriene을 (a) 가열, (b) 빛을 쪼였을 때 생기는 5,6-dimethyl-1,3-cyclohexadiene의 입체화학(cis/trans)과 근거를 쓰시오.",
+      hint: "6전자(4n+2) 계: 열 = 디스로테이션, 빛 = 콘로테이션.",
+      answerSummary: "(a) 가열 → 디스로테이션 → cis-5,6-dimethyl  |  (b) 빛(hν) → 콘로테이션 → trans-5,6-dimethyl",
+      keySteps: [
+        "2E, 6E 양 끝 메틸기가 바깥쪽(out)을 향한 구조",
+        "열(바닥 HOMO ψ₃): 양 끝 위상 같음 → 디스로테이션 → 둘 다 위로/아래로 → cis",
+        "빛(들뜬 HOMO=ψ₄): 양 끝 위상 반대 → 콘로테이션 → 하나 위, 하나 아래 → trans"
+      ],
+      mechImg: null,
+      traps: "Tab 2의 전자고리화 판정기에서 4n과 4n+2를 함께 반복 연습하세요.",
+      checkItems: ["6π(4n+2) 구분", "열=디스(cis) / 빛=콘(trans)", "HOMO/LUMO 대칭 근거"]
+    },
+    {
+      id: "qexp_8",
+      tier: 3,
+      years: ["예상"],
+      chapter: "23장",
+      type: "mechanism",
+      promptTitle: "예상 8 · benzaldehyde(2당량) + acetone(1당량), NaOH/EtOH",
+      badges: ["예상 10선", "23-5 혼합 알돌"],
+      provenance: "AI 풀이",
+      textbookRef: "23-5 혼합 알돌 반응 (p.848)",
+      qImg: null,
+      qText: "benzaldehyde 2당량과 acetone 1당량을 NaOH/EtOH에서 반응시킬 때 생성물을 쓰고, benzaldehyde끼리 반응하지 않는 이유를 설명하시오.",
+      hint: "benzaldehyde에는 α-수소가 없습니다.",
+      answerSummary: "dibenzalacetone. benzaldehyde는 α-H가 없어 에놀레이트를 만들 수 없고 친전자체로만 작용하므로 혼합 알돌이 깨끗하게 단일 생성물을 준다.",
+      keySteps: [
+        "acetone 양쪽 메틸기에서 2회 알돌 축합 + 탈수 → dibenzalacetone",
+        "benzaldehyde는 α-H 부재 → 자가 축합 불가"
+      ],
+      mechImg: "img/m_exp_8.png",
+      traps: "2당량 조건이므로 양쪽 모두 축합된 dibenzalacetone을 그려야 함.",
+      checkItems: ["dibenzalacetone 구조", "α-H 부재(친전자체 전용)", "자가 축합 불가 설명"]
+    },
+    {
+      id: "qexp_9",
+      tier: 3,
+      years: ["예상"],
+      chapter: "25·26장",
+      type: "essay",
+      promptTitle: "예상 9 · 비환원당 판별 & 변광회전(mutarotation) 정의",
+      badges: ["예상 10선", "25장 서술"],
+      provenance: "AI 풀이",
+      textbookRef: "25-5·25-6·25-8 (p.941~955)",
+      qImg: null,
+      qText: "(1) maltose, lactose, cellobiose, sucrose 중 비환원당을 고르고 이유를 쓰시오. (2) 변광회전(mutarotation)이란?",
+      hint: "아노머 탄소가 자유 헤미아세탈인지, 아니면 두 아노머 탄소가 서로 묶여 아세탈이 되었는지 확인하세요.",
+      answerSummary: "(1) sucrose: glucose C1과 fructose C2(두 아노머 탄소)가 서로 결합해 자유 헤미아세탈이 없음 → 열린사슬 알데하이드가 안 생겨 Tollens/Benedict 음성. (2) 순수한 α- 또는 β-D-glucopyranose를 물에 녹이면 열린사슬 알데하이드를 거쳐 서로 바뀌어, 비선광도가 평형값(+52.6°, α:β ≈ 37:63)으로 변하는 현상.",
+      keySteps: [
+        "비환원당 = sucrose (자유 헤미아세탈 없음 → 열린사슬 X)",
+        "변광회전 = α ⇌ 열린사슬 ⇌ β 평형에 따른 비선광도 변화(+52.6°)"
+      ],
+      mechImg: null,
+      traps: "maltose, lactose, cellobiose는 모두 환원당임.",
+      checkItems: ["sucrose 선택 + 아노머 C1-C2 결합", "자유 헤미아세탈 부재", "변광회전 정의(열린사슬 경유 평형)"]
+    },
+    {
+      id: "qexp_10",
+      tier: 3,
+      years: ["예상"],
+      chapter: "25·26장",
+      type: "calc",
+      promptTitle: "예상 10 · 아미노산 등전점(pI) 계산",
+      badges: ["예상 10선", "26-2 계산"],
+      provenance: "AI 풀이",
+      textbookRef: "26-2 등전점 (p.976~977)",
+      qImg: null,
+      qText: "다음 아미노산의 등전점(pI)을 구하시오: (a) alanine (pKa₁ 2.34, pKa₂ 9.69)  (b) aspartic acid (pKa₁ 1.88, pKa₂ 9.60, 곁사슬 3.65)  (c) lysine (pKa₁ 2.18, pKa₂ 8.95, 곁사슬 10.53)",
+      hint: "알짜 전하 0인 형태(쯔비터이온)를 사이에 둔 두 pKa의 평균을 구하세요.",
+      answerSummary: "(a) 6.01  |  (b) 2.77 (두 산성 pKa 평균)  |  (c) 9.74 (두 염기성 pKa 평균)",
+      keySteps: [
+        "(a) 중성: (2.34 + 9.69) / 2 = 6.015 ≈ 6.01",
+        "(b) 산성: (1.88 + 3.65) / 2 = 2.765 ≈ 2.77",
+        "(c) 염기성: (8.95 + 10.53) / 2 = 9.74"
+      ],
+      mechImg: null,
+      traps: "전기영동 문제 응용: pH < pI이면 (+)전하를 띠어 (−)극으로 이동, pH > pI이면 (−)전하를 띠어 (+)극으로 이동.",
+      checkItems: ["중성/산성/염기성 pKa 선택", "산술 평균 계산 정확성", "전기영동 이동 방향(pH vs pI)"]
+    }
+  ],
+
+  // Tab 4: 시험 직전 체크리스트 (35쪽 해설집 p.35)
+  checklist: [
+    "다이카보닐 산도 순서 (케톤 > 에스터, α-알킬은 산도↓)",
+    "분자 내 알돌 5·6원환 + E1cB 탈수 화살표",
+    "LDA 알킬화 (락톤·나이트릴) → SN2 조건",
+    "말론산/아세토아세트산 에스터 합성 + 탈카복실화 6원 TS",
+    "Claisen·Dieckmann (1,7-다이에스터 → 6원환)",
+    "Michael / Stork / Robinson 고리화",
+    "아민 합성: Gabriel, Azide, 환원성 아민화, Hofmann·Curtius ('NH₃ 없이' → Curtius/Gabriel)",
+    "Hofmann 제거 (덜 치환된 알켄)",
+    "Cope·Claisen [3,3] 화살표 3개",
+    "전자고리화 콘/디스 표 & HOMO/LUMO 근거",
+    "D/L (Fischer 규약), α/β 글리코사이드, 환원당, 등전점(pI) 계산"
+  ]
+};
