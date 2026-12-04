@@ -202,6 +202,10 @@
   .mol-op { font-size:15px; font-weight:700; color:#475569; }
   .draw-arrow { text-align:center; font-size:20px; padding:0 4px; } .draw-arrow span { display:block; font-size:12px; font-weight:700; max-width:190px; }
   .draw-note { font-size:13px; background:#f8fafc; border-radius:8px; padding:6px 9px; margin-top:8px; }
+  .confuse { margin-top:8px; }
+  .confuse details { border:1px solid var(--line); border-radius:8px; padding:7px 10px; margin-top:5px; font-size:13.5px; background:#fff; }
+  .confuse summary { cursor:pointer; font-weight:700; }
+  .confuse details div { margin-top:6px; line-height:1.65; }
   .svg-box {
     border: 1px solid var(--line); border-radius: 10px; background: #fcfdff;
     padding: 10px; margin: 10px 0; overflow-x: auto; text-align: center;
@@ -290,11 +294,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=9"></script>
+<script src="organic_data.js?v=10"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=9";
+const IMG_VER = "?v=10";
 
 let state = loadState();
 let currentTab = "study";
@@ -574,6 +578,8 @@ function renderReactionCard(c, key) {
       <div class="rx-row"><div class="rx-box">${f.f}</div><div class="rx-arrow"><span>${f.r}</span>➜</div><div class="rx-box rx-prod">${f.t}</div></div></div>`).join("")}</div>` : ''}
     <div class="rx-why"><b>왜?</b><ul class="clean">${c.w.map(x => `<li>${colorMark(x)}</li>`).join("")}</ul></div>
     <div class="rx-trap">⚠️ ${colorMark(c.x)}</div>
+    ${renderConfuse(key)}
+    ${(ORGANIC_DATA.cardPractice[key] || []).length ? `<button class="btn btn-sm" style="margin-top:8px;margin-right:6px;" onclick="openCardPractice('${key}', '${c.n}')">📚 이 반응 연습 ${ORGANIC_DATA.cardPractice[key].length}문제</button>` : ''}
     ${hasMech ? `<button class="btn btn-sm" style="margin-top:8px;" onclick="studyMechOpen['${key}']=!studyMechOpen['${key}'];render()">${open ? '▲ 메커니즘 접기' : (ORGANIC_DATA.steps[c.q] ? '👣 메커니즘 단계별 보기' : '⚗️ 메커니즘 그림 보기')}</button>` : ''}
     ${open && hasMech ? renderMech(q, key) : ''}
   </div>`;
@@ -583,6 +589,11 @@ function renderDraws(rows) {
   return rows.map(r => `<div class="rx-draw"><div class="rx-label">${r.h}</div>
     <div class="draw-line">${mols(r.f)}${r.t ? `<div class="draw-arrow"><span>${r.r}</span>➜</div>${mols(r.t)}` : ''}</div>
     <div class="draw-note">👉 ${r.note}</div></div>`).join("");
+}
+function renderConfuse(key) {
+  const list = ORGANIC_DATA.confuse[key];
+  if (!list) return '';
+  return `<div class="confuse"><div class="rx-label">🤔 헷갈리는 점 ${list.length}개 (질문을 보고 먼저 답해 본 뒤 누르세요)</div>${list.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</div>`;
 }
 const stepIdx = {};
 function stepInner(qid, boxId) {
@@ -1015,15 +1026,17 @@ function renderReview(el) {
 }
 
 // ================= TAB 5: 교재 연습 (기출 아님 · 모의시험/압축 복습과 분리) =================
-let pracCh = "all", pracWeakOnly = false, pracId = null, pracShown = false;
+let pracCh = "all", pracWeakOnly = false, pracId = null, pracShown = false, pracSet = null;
+function openCardPractice(key, name) { pracSet = { ids: ORGANIC_DATA.cardPractice[key], name }; pracCh = "all"; pracWeakOnly = false; pracId = null; pracShown = false; setTab("practice"); }
 function pracList() {
   return ORGANIC_DATA.practice.filter(p => {
+    if (pracSet && !pracSet.ids.includes(p.id)) return false;
     if (pracCh !== "all" && p.ch !== pracCh) return false;
     const s = state.qSrs["p_" + p.id];
     return !pracWeakOnly || (s && s.status !== "pass") || p.id === pracId;
   });
 }
-function setPracFilter(ch, weak) { pracCh = ch; pracWeakOnly = weak; pracId = null; pracShown = false; render(); }
+function setPracFilter(ch, weak) { pracSet = null; pracCh = ch; pracWeakOnly = weak; pracId = null; pracShown = false; render(); }
 function goPrac(id) { pracId = id; pracShown = false; render(); window.scrollTo({ top: 0 }); }
 function showPracAnswer() { pracShown = true; render(); }
 function gradePractice(status) {
@@ -1050,6 +1063,7 @@ function renderPractice(el) {
     <div style="font-size:13px;color:var(--muted);">친구 정리본(교재 기반)에서 기출 표시 문제와 27장을 뺀 ${ORGANIC_DATA.practice.length}문제입니다. <b>기출(3. 백지 인출)을 먼저</b> 끝내세요. 해설은 전부 검산하지는 않았고, 일부 그림은 EtO⁻의 음전하 표시가 빠져 있습니다.</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${chip("all", "전체")}${["22","23","24","25","26","30"].map(c => chip(c, c + "장")).join("")}
       <button class="chip ${pracWeakOnly ? 'active' : ''}" onclick="setPracFilter('${pracCh}', ${!pracWeakOnly})">헷갈림·못 푼 것만</button></div>
+    ${pracSet ? `<div style="margin-top:8px;font-size:13px;"><b>${pracSet.name}</b> 연습만 보는 중 · <button class="btn btn-sm" onclick="setPracFilter('all', false)">전체 보기</button> <button class="btn btn-sm" onclick="setTab('study')">공부 자료로</button></div>` : ''}
   </div>`;
   if (!p) { el.innerHTML = html + `<div class="card">해당하는 문제가 없습니다.</div>`; return; }
   const s = state.qSrs["p_" + p.id];
