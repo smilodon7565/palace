@@ -196,6 +196,12 @@
   .step-cap { font-size:14px; }
   .step-nav { display:flex; justify-content:space-between; }
   .step-nav button:disabled { opacity:.35; }
+  .rx-draw { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; margin-top:8px; }
+  .draw-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; }
+  .mol { max-width:100%; min-width:0; display:flex; justify-content:center; }
+  .mol-op { font-size:15px; font-weight:700; color:#475569; }
+  .draw-arrow { text-align:center; font-size:20px; padding:0 4px; } .draw-arrow span { display:block; font-size:12px; font-weight:700; max-width:190px; }
+  .draw-note { font-size:13px; background:#f8fafc; border-radius:8px; padding:6px 9px; margin-top:8px; }
   .svg-box {
     border: 1px solid var(--line); border-radius: 10px; background: #fcfdff;
     padding: 10px; margin: 10px 0; overflow-x: auto; text-align: center;
@@ -283,11 +289,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=7"></script>
+<script src="organic_data.js?v=8"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=7";
+const IMG_VER = "?v=8";
 
 let state = loadState();
 let currentTab = "study";
@@ -533,7 +539,7 @@ function renderStudy(el) {
       </div>` : ''}
       ${getConceptSvg(u.id)}`;
 
-    html += `<div class="legend"><span class="c-nu">파랑 = 전자 주는 쪽</span><span class="c-el">빨강 = 전자 받는 쪽</span><span class="c-al">초록 = α자리</span><span class="c-tr">노랑 = 시험 함정</span></div>`;
+    html += `<div class="legend"><span class="c-nu">파랑 = 전자 주는 쪽</span><span class="c-el">빨강 = 전자 받는 쪽</span><span class="c-al">초록 = α자리</span><span class="c-tr">노랑 = 시험 함정</span><span style="color:#7c3aed;font-weight:700;">보라 굵은 선 = 새로 생긴 결합</span><span style="color:#dc2626;">빨강 점선 = 끊기는 결합</span></div>`;
     (ORGANIC_DATA.cards[u.id] || []).forEach((c, idx) => { html += renderReactionCard(c, `${u.id}_${idx}`); });
     if (u.compareTable) {
       html += `<div style="margin-top:10px;overflow-x:auto;">
@@ -560,13 +566,19 @@ function renderReactionCard(c, key) {
     <div class="rx-head"><div><strong>${c.n}</strong> <span class="badge badge-hot">${c.b}</span></div>
       <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button></div>
     <div class="rx-key">${colorMark(c.k)}</div>
-    ${c.flows.length ? `<div class="rx-flows">${c.flows.map(f => `<div class="rx-flow"><div class="rx-label">${f.h}</div>
+    ${ORGANIC_DATA.draws[key] ? renderDraws(ORGANIC_DATA.draws[key]) : c.flows.length ? `<div class="rx-flows">${c.flows.map(f => `<div class="rx-flow"><div class="rx-label">${f.h}</div>
       <div class="rx-row"><div class="rx-box">${f.f}</div><div class="rx-arrow"><span>${f.r}</span>➜</div><div class="rx-box rx-prod">${f.t}</div></div></div>`).join("")}</div>` : ''}
     <div class="rx-why"><b>왜?</b><ul class="clean">${c.w.map(x => `<li>${colorMark(x)}</li>`).join("")}</ul></div>
     <div class="rx-trap">⚠️ ${colorMark(c.x)}</div>
     ${hasMech ? `<button class="btn btn-sm" style="margin-top:8px;" onclick="studyMechOpen['${key}']=!studyMechOpen['${key}'];render()">${open ? '▲ 메커니즘 접기' : (ORGANIC_DATA.steps[c.q] ? '👣 메커니즘 단계별 보기' : '⚗️ 메커니즘 그림 보기')}</button>` : ''}
     ${open && hasMech ? renderMech(q, key) : ''}
   </div>`;
+}
+function renderDraws(rows) {
+  const mols = list => list.map(x => x.startsWith("<svg") ? `<div class="mol">${x}</div>` : `<div class="mol-op">${x}</div>`).join("");
+  return rows.map(r => `<div class="rx-draw"><div class="rx-label">${r.h}</div>
+    <div class="draw-line">${mols(r.f)}${r.t ? `<div class="draw-arrow"><span>${r.r}</span>➜</div>${mols(r.t)}` : ''}</div>
+    <div class="draw-note">👉 ${r.note}</div></div>`).join("");
 }
 const stepIdx = {};
 function stepInner(qid, boxId) {
