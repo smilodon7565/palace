@@ -374,6 +374,10 @@
   .chk.closed .chk-head .dot { display:none; }
   .confuse > .fold-head.rx-label { margin:0; }
   .toc-tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .chk-result { margin-top:10px; border-radius:8px; padding:8px 11px; font-weight:800; font-size:13.5px; }
+  .chk-result.ok { background:#dcefe0; color:#2f6a42; }
+  .chk-result.no { background:#f7e0dc; color:#97402f; }
+  .chk-why { margin-top:8px; background:#f4f2ec; border-radius:8px; padding:10px 12px; font-size:14px; line-height:1.85; }
 </style>
 </head>
 <body>
@@ -416,11 +420,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=11"></script>
+<script src="organic_data.js?v=12"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=11";
+const IMG_VER = "?v=12";
 
 let state = loadState();
 let currentTab = "study";
@@ -750,7 +754,7 @@ function chkQuestionHtml(id) {
   return `<div class="chk-q" id="q-${id}"><span class="st st-${st}">${CHK_LABEL[st]}</span> <span style="font-size:11.5px;color:var(--muted);">${chkWhen(id)}</span>
     <p>${it.q}</p>
     ${chkOrder[id].map((o, n) => `<button class="chk-opt ${done && o === it.a ? "ok" : done && n === picked ? "no" : ""}" ${done ? "disabled" : ""} onclick="answerChk('${id}',${n})">${done && o === it.a ? "⭕ " : done && n === picked ? "❌ " : ""}${o}</button>`).join("")}
-    ${done ? `<div class="draw-note">👉 ${it.why}</div><button class="btn btn-sm" style="margin-top:8px;" onclick="retryChk('${id}')">↻ 다시 풀기</button>`
+    ${done ? `<div class="chk-result ${picked >= 0 && chkOrder[id][picked] === it.a ? "ok" : "no"}">${picked < 0 ? "🤷 ‘모르겠어요’를 눌러 정답을 확인했습니다. 그래서 틀림으로 기록되고 10분 뒤 다시 나옵니다." : chkOrder[id][picked] === it.a ? "⭕ 맞았습니다." : "❌ 틀렸습니다. 고른 답: " + chkOrder[id][picked]}</div><div class="chk-why"><b>📖 해설</b><br>${it.why}</div><button class="btn btn-sm" style="margin-top:8px;" onclick="retryChk('${id}')">↻ 다시 풀기</button>`
       : `<button class="chk-opt idk" onclick="answerChk('${id}',-1)">모르겠어요 (정답 보기)</button>`}
   </div>`;
 }
