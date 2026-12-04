@@ -59,14 +59,14 @@ function totals(scores){
 const row=(left,name,right,cls="")=>`<div class="row ${cls}"><span>${left}</span><b>${name}</b><span class="r">${right}</span></div>`;
 
 const {sum,done}=totals(SCORES), count=Object.keys(SCORES).length;
-const order=[...PEOPLE].sort((a,b)=>sum[b]-sum[a]), top=sum[order[0]];
-const leaders=order.filter(p=>sum[p]===top);
+const order=[...PEOPLE].sort((a,b)=>sum[b]-sum[a]), best=sum[order[0]];
+const leaders=order.filter(p=>sum[p]===best);
 document.getElementById("status").textContent =
   done===0 ? `아직 확정된 과목이 없어요 (0/${count})` :
   done<count ? `${done}/${count} 과목 반영 · 현재 선두: ${leaders.join(", ")}` :
   `최종 결과 · 밥 사는 사람: ${leaders.join(", ")}${leaders.length>1?" (동점)":""}`;
 document.getElementById("total").innerHTML='<div class="card">'+order.map(p=>
-  row(done?`${1+order.filter(q=>sum[q]>sum[p]).length}위`:"-",p,`${sum[p]}점`,done&&sum[p]===top?"lead":"")).join("")+'</div>';
+  row(done?`${1+order.filter(q=>sum[q]>sum[p]).length}위`:"-",p,`${sum[p]}점`,done&&sum[p]===best?"lead":"")).join("")+'</div>';
 document.getElementById("subjects").innerHTML=Object.entries(SCORES).map(([name,s])=>{
   const r=rankSubject(s);
   const list=r?[...PEOPLE].sort((a,b)=>r[a].rank-r[b].rank):PEOPLE;
