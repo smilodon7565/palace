@@ -292,38 +292,38 @@ const ORGANIC_DATA = {
       {
         id: "rank_acid_2023",
         title: "1번 고정 유형: β-다이카보닐 산도 증가 순서 배열",
-        prompt: "아래 4개 화합물을 산도가 **증가하는 순서** (가장 약한 산 → 가장 강한 산)로 탭하여 배열하세요.",
+        prompt: "아래 4개 화합물을 산도가 <b>증가하는 순서</b> (가장 약한 산 → 가장 강한 산)로 탭하여 배열하세요.",
         items: [
-          { id: "c", label: "α-메틸 말론산 다이에스터", sub: "CH₃O-CO-CH(CH₃)-CO-OCH₃", rank: 1 },
-          { id: "d", label: "말론산 다이에스터", sub: "CH₃O-CO-CH₂-CO-OCH₃", rank: 2 },
-          { id: "b", label: "β-케토에스터", sub: "CH₃O-CO-CH₂-CO-CH₃", rank: 3 },
-          { id: "a", label: "1,3-다이케톤 (2,4-pentanedione)", sub: "CH₃-CO-CH₂-CO-CH₃", rank: 4 }
+          { id: "c", label: "dimethyl 2-methylmalonate", sub: "CH₃O-CO-CH(CH₃)-CO-OCH₃", rank: 1 },
+          { id: "d", label: "dimethyl malonate", sub: "CH₃O-CO-CH₂-CO-OCH₃", rank: 2 },
+          { id: "b", label: "methyl acetoacetate", sub: "CH₃O-CO-CH₂-CO-CH₃", rank: 3 },
+          { id: "a", label: "2,4-pentanedione", sub: "CH₃-CO-CH₂-CO-CH₃", rank: 4 }
         ],
         explanation: "pKa: α-메틸 다이에스터(>13) > 말론산 에스터(≈13) > 케토에스터(≈11) > 다이케톤(≈9). 케톤 C=O가 에스터보다 음전하 안정화에 유리하고, α-CH₃(EDG)는 음이온을 불안정화합니다. (2023·2025 기호만 바뀌어 연속 출제)"
       },
       {
         id: "rank_base_exp7",
         title: "아민 염기도 증가 순서 배열 (예상 7)",
-        prompt: "아래 5개 화합물을 염기도가 **증가하는 순서** (가장 약한 염기 → 가장 강한 염기)로 탭하여 배열하세요.",
+        prompt: "아래 5개 화합물을 염기도가 <b>증가하는 순서</b> (가장 약한 염기 → 가장 강한 염기)로 탭하여 배열하세요.",
         items: [
-          { id: "am", label: "acetamide", sub: "CH₃CONH₂ (아마이드)", rank: 1 },
-          { id: "no2", label: "p-nitroaniline", sub: "고리에 EWG(–NO₂)", rank: 2 },
-          { id: "an", label: "aniline", sub: "Ph–NH₂ (짝산 pKa ≈ 4.6)", rank: 3 },
-          { id: "me", label: "p-toluidine (p-methylaniline)", sub: "고리에 EDG(–CH₃)", rank: 4 },
-          { id: "cy", label: "cyclohexylamine", sub: "알킬아민 (짝산 pKa ≈ 10.6)", rank: 5 }
+          { id: "am", label: "acetamide", sub: "CH₃CONH₂", rank: 1 },
+          { id: "no2", label: "p-nitroaniline", sub: "O₂N–C₆H₄–NH₂", rank: 2 },
+          { id: "an", label: "aniline", sub: "C₆H₅–NH₂", rank: 3 },
+          { id: "me", label: "p-toluidine", sub: "CH₃–C₆H₄–NH₂", rank: 4 },
+          { id: "cy", label: "cyclohexylamine", sub: "C₆H₁₁–NH₂", rank: 5 }
         ],
         explanation: "아마이드(N 비공유전자쌍이 C=O 공명) < EWG 치환 아릴아민 < 아릴아민 < EDG 치환 아릴아민 < 알킬아민 순으로 염기도가 증가합니다."
       },
       {
         id: "rank_base_2024",
         title: "아민·헤테로고리 염기도 배열 (2024 타교수 보충)",
-        prompt: "염기도가 **증가하는 순서** (약 → 강)로 배열하세요.",
+        prompt: "염기도가 <b>증가하는 순서</b> (약 → 강)로 배열하세요.",
         items: [
-          { id: "an", label: "Aniline", sub: "N 전자쌍 고리 공명", rank: 1 },
-          { id: "py", label: "Pyridine", sub: "sp² 혼성 고립전자쌍 (pKa ≈ 5.2)", rank: 2 },
-          { id: "nh3", label: "NH₃", sub: "암모니아 (pKa ≈ 9.2)", rank: 3 },
-          { id: "et", label: "CH₃CH₂NH₂", sub: "1차 알킬아민 (pKa ≈ 10.7)", rank: 4 },
-          { id: "pyr", label: "Pyrrolidine", sub: "고리형 2차 알킬아민 (pKa ≈ 11.3)", rank: 5 }
+          { id: "an", label: "Aniline", sub: "C₆H₅–NH₂", rank: 1 },
+          { id: "py", label: "Pyridine", sub: "C₅H₅N (6원 방향족 고리)", rank: 2 },
+          { id: "nh3", label: "NH₃", sub: "암모니아", rank: 3 },
+          { id: "et", label: "CH₃CH₂NH₂", sub: "ethylamine", rank: 4 },
+          { id: "pyr", label: "Pyrrolidine", sub: "(CH₂)₄NH (5원 포화 고리)", rank: 5 }
         ],
         explanation: "Aniline(sp²/공명, ≈4.6) < Pyridine(sp² 비공명, ≈5.2) < NH₃(≈9.2) < 1차 알킬아민(≈10.7) < 2차 고리 알킬아민 Pyrrolidine(≈11.3)."
       }
@@ -1273,4 +1273,523 @@ const ORGANIC_DATA = {
     "전자고리화 콘/디스 표 & HOMO/LUMO 근거",
     "D/L (Fischer 규약), α/β 글리코사이드, 환원당, 등전점(pI) 계산"
   ]
+};
+
+ORGANIC_DATA.cards = {
+ "ch22": [
+  {
+   "n": "α-H 산도 순서",
+   "b": "2년 연속 1번",
+   "q": "q2023_1",
+   "flows": [],
+   "k": "C=O 두 개 사이의 H일수록, 케톤 쪽일수록 잘 떨어진다.",
+   "w": [
+    "H가 떨어진 뒤 생기는 (−)를 [a:α-탄소] 양옆 C=O가 나눠 가진다",
+    "에스터의 –OR은 C=O에 전자를 밀어 (−)를 덜 받아 준다",
+    "CH₃는 전자를 밀어 (−)를 불안정하게 한다"
+   ],
+   "x": "문제는 '증가하는 순서'. 부등호 방향을 확인."
+  },
+  {
+   "n": "α-할로젠화: 산 vs 염기",
+   "b": "2023 기출",
+   "q": "q2023_6_2",
+   "flows": [
+    {
+     "h": "산 조건: 1번만",
+     "f": "cyclohexanone",
+     "r": "① Br₂, AcOH ② pyridine, Δ",
+     "t": "2-cyclohexenone"
+    },
+    {
+     "h": "염기 조건: 3번 (할로폼)",
+     "f": "Ar–CO–CH₃",
+     "r": "① Br₂, NaOH ② H₃O⁺",
+     "t": "Ar–COOH + CHBr₃"
+    }
+   ],
+   "k": "산은 한 번에서 멈추고, 염기는 세 번 간다.",
+   "w": [
+    "산: [n:엔올]이 [e:Br₂]를 공격. Br이 붙으면 다음 엔올화가 느려진다",
+    "염기: Br이 붙을수록 남은 [a:α-H]가 더 잘 떨어진다"
+   ],
+   "x": "할로폼은 마지막 H₃O⁺를 빼먹지 말 것."
+  },
+  {
+   "n": "LDA 직접 알킬화",
+   "b": "2년 연속",
+   "q": "q2023_6_5",
+   "flows": [
+    {
+     "h": "락톤",
+     "f": "γ-butyrolactone",
+     "r": "① LDA, −78 °C ② CH₃I",
+     "t": "α-methyl lactone"
+    },
+    {
+     "h": "나이트릴",
+     "f": "PhCH₂CN",
+     "r": "① LDA ② CH₃I",
+     "t": "PhCH(CH₃)CN"
+    }
+   ],
+   "k": "LDA로 α-H를 먼저 다 떼고, 그다음 R–X를 넣는다.",
+   "w": [
+    "LDA는 덩치가 커서 C=O를 공격하지 않는다",
+    "[n:에놀레이트의 α-탄소]가 [e:R–X의 탄소]를 SN2 공격"
+   ],
+   "x": "R–X는 메틸·1차만. NaOEt를 쓰면 락톤이 열린다."
+  },
+  {
+   "n": "말론산 vs 아세토아세트산 합성",
+   "b": "2025 기출",
+   "q": "q2025_7",
+   "flows": [
+    {
+     "h": "말론산 에스터 → 산",
+     "f": "CH₂(CO₂R)₂",
+     "r": "① NaOR, R–X ② H₃O⁺, Δ",
+     "t": "R–CH₂COOH"
+    },
+    {
+     "h": "아세토아세트산 에스터 → 메틸 케톤",
+     "f": "CH₃COCH₂CO₂Et",
+     "r": "① NaOEt, R–X ② H₃O⁺, Δ",
+     "t": "CH₃COCH₂–R"
+    }
+   ],
+   "k": "붙이고(알킬화), 자르고(가수분해), CO₂를 버린다.",
+   "w": [
+    "두 C=O 사이 [a:α-H]는 약한 염기로도 떨어진다",
+    "β 위치에 C=O가 있는 산은 가열하면 CO₂가 빠진다"
+   ],
+   "x": "Br(CH₂)₅Br 한 개를 두 번 쓰면 6원 고리."
+  }
+ ],
+ "ch23": [
+  {
+   "n": "분자 내 알돌: 5원환 vs 6원환",
+   "b": "2년 연속",
+   "q": "q2023_6_3",
+   "flows": [
+    {
+     "h": "1,4-다이케톤 → 5원환",
+     "f": "2,5-hexanedione",
+     "r": "NaOH, EtOH",
+     "t": "3-methyl-2-cyclopentenone"
+    },
+    {
+     "h": "1,5-다이케톤 → 6원환",
+     "f": "2,6-heptanedione",
+     "r": "NaOH, EtOH",
+     "t": "3-methyl-2-cyclohexenone"
+    }
+   ],
+   "k": "자기 몸의 다른 C=O를 물어 5·6원환을 만든다.",
+   "w": [
+    "[n:α-탄소(에놀레이트)]가 [e:C=O 탄소]를 공격",
+    "3·4원환은 고리 무리가 커서 만들지 않는다"
+   ],
+   "x": "탈수는 E1cB: α-H를 먼저 떼고 OH⁻가 나간다."
+  },
+  {
+   "n": "Claisen vs Dieckmann",
+   "b": "2025 기출",
+   "q": "q2025_9",
+   "flows": [
+    {
+     "h": "분자 2개",
+     "f": "ethyl acetate × 2",
+     "r": "① NaOEt ② H₃O⁺",
+     "t": "ethyl acetoacetate"
+    },
+    {
+     "h": "분자 1개 안에서",
+     "f": "diethyl heptanedioate",
+     "r": "① NaOEt ② H₃O⁺",
+     "t": "6원환 β-케토 에스터"
+    }
+   ],
+   "k": "에스터끼리의 알돌. 단, –OEt가 떨어져 나간다.",
+   "w": [
+    "[n:에스터 에놀레이트]가 [e:다른 에스터 C=O]를 공격",
+    "생긴 β-케토 에스터의 [a:α-H]가 떨어지는 것이 추진력"
+   ],
+   "x": "염기는 1당량 이상. 1,6 → 5원환, 1,7 → 6원환."
+  },
+  {
+   "n": "Michael · Stork · Robinson",
+   "b": "2023 기출",
+   "q": "q2023_6_4",
+   "flows": [
+    {
+     "h": "Stork (Michael)",
+     "f": "cyclohexanone",
+     "r": "① pyrrolidine ② MVK ③ H₃O⁺",
+     "t": "1,5-다이케톤"
+    },
+    {
+     "h": "Robinson (Michael + 알돌)",
+     "f": "cyclohexanone + MVK",
+     "r": "NaOH, Δ",
+     "t": "이고리 엔온"
+    }
+   ],
+   "k": "Michael은 β-탄소 공격, Robinson은 거기에 고리 닫기까지.",
+   "w": [
+    "[n:엔아민 / 에놀레이트]가 [e:MVK의 β-탄소]를 공격"
+   ],
+   "x": "C=O 탄소가 아니라 β-탄소에 붙인다."
+  },
+  {
+   "n": "혼합 알돌 vs Knoevenagel",
+   "b": "2025 기출",
+   "q": "q2025_13",
+   "flows": [
+    {
+     "h": "한쪽은 α-H 없음",
+     "f": "PhCHO × 2 + acetone",
+     "r": "NaOH",
+     "t": "dibenzalacetone"
+    },
+    {
+     "h": "한쪽이 훨씬 산성",
+     "f": "cyclopentanone + ethyl acetoacetate",
+     "r": "NaOEt",
+     "t": "C=C 축합 생성물"
+    }
+   ],
+   "k": "누가 에놀레이트가 되는지부터 정한다.",
+   "w": [
+    "[n:α-H가 있고 더 산성인 쪽]이 공격한다",
+    "[e:α-H가 없거나 덜 산성인 C=O]가 공격받는다"
+   ],
+   "x": "2025-13은 복원이 불완전해 추정이다."
+  }
+ ],
+ "ch21_24": [
+  {
+   "n": "아마이드 만들기와 환원",
+   "b": "2년 연속",
+   "q": "q2023_6_6a",
+   "flows": [
+    {
+     "h": "아마이드까지",
+     "f": "RCOOH",
+     "r": "① SOCl₂ ② R′₂NH (2당량)",
+     "t": "RCONR′₂"
+    },
+    {
+     "h": "아민까지",
+     "f": "RCONHR′",
+     "r": "① LiAlH₄ ② H₂O",
+     "t": "RCH₂NHR′"
+    }
+   ],
+   "k": "산은 먼저 산 염화물로 바꾼다.",
+   "w": [
+    "[n:아민 N]이 [e:C=O 탄소]를 공격 → Cl⁻ 이탈",
+    "산에 아민을 바로 넣으면 염만 생긴다"
+   ],
+   "x": "HCl 중화용으로 아민 2당량 또는 pyridine."
+  },
+  {
+   "n": "NH₃ 없이 1차 아민",
+   "b": "2년 연속",
+   "q": "q2023_6_9",
+   "flows": [
+    {
+     "h": "알킬 할라이드: 탄소 수 그대로",
+     "f": "R–Br",
+     "r": "① phthalimide K ② NaOH",
+     "t": "R–NH₂"
+    },
+    {
+     "h": "카복실산: 탄소 1개 감소",
+     "f": "R–COOH",
+     "r": "① SOCl₂ ② NaN₃ ③ Δ ④ H₂O",
+     "t": "R–NH₂ + CO₂"
+    }
+   ],
+   "k": "탄소 수를 먼저 세면 방법이 정해진다.",
+   "w": [
+    "Gabriel·azide는 SN2라 벤젠 고리에 직접 붙일 수 없다",
+    "Curtius는 R이 C에서 N으로 옮겨간다"
+   ],
+   "x": "벤조산 → 아닐린은 Curtius."
+  },
+  {
+   "n": "환원성 아민화 vs Hofmann 제거",
+   "b": "2023·2025",
+   "q": "q2025_20",
+   "flows": [
+    {
+     "h": "C=O → 아민",
+     "f": "PhCHO",
+     "r": "(CH₃)₂NH, NaBH(OAc)₃",
+     "t": "PhCH₂N(CH₃)₂"
+    },
+    {
+     "h": "아민 → 알켄",
+     "f": "cyclohexylamine",
+     "r": "① 과량 CH₃I ② Ag₂O, H₂O ③ Δ",
+     "t": "cyclohexene"
+    }
+   ],
+   "k": "하나는 C–N을 만들고, 하나는 C–N을 끊는다.",
+   "w": [
+    "환원성 아민화: [e:이미늄 탄소]에 [n:H⁻]",
+    "Hofmann 제거: –N⁺(CH₃)₃가 좋은 이탈기"
+   ],
+   "x": "Hofmann 제거는 덜 치환된 알켄."
+  },
+  {
+   "n": "Hofmann 자리옮김 · Sandmeyer",
+   "b": "예상·2024",
+   "q": "qexp_4",
+   "flows": [
+    {
+     "h": "Hofmann 자리옮김",
+     "f": "PhCONH₂",
+     "r": "Br₂, NaOH",
+     "t": "PhNH₂"
+    },
+    {
+     "h": "Sandmeyer",
+     "f": "ArNH₂",
+     "r": "① NaNO₂, HCl, 0–5 °C ② CuX",
+     "t": "Ar–X"
+    }
+   ],
+   "k": "아마이드는 탄소를 잃고, 아릴아민은 N을 바꿔 끼운다.",
+   "w": [
+    "Hofmann은 isocyanate를 거친다(Curtius와 같음)"
+   ],
+   "x": "Hofmann 제거와 Hofmann 자리옮김을 구분."
+  }
+ ],
+ "ch30": [
+  {
+   "n": "Cope vs Claisen [3,3]",
+   "b": "2년 연속",
+   "q": "q2023_6_8",
+   "flows": [
+    {
+     "h": "Cope: 탄소만",
+     "f": "1,5-heptadiene",
+     "r": "Δ",
+     "t": "3-methyl-1,5-hexadiene"
+    },
+    {
+     "h": "Claisen: O 포함",
+     "f": "allyl phenyl ether",
+     "r": "250 °C",
+     "t": "o-allylphenol"
+    }
+   ],
+   "k": "6개 원자가 고리로 서서 화살표 3개가 동시에 돈다.",
+   "w": [
+    "3–4 결합이 끊기고 1–6 결합이 생긴다",
+    "중간체 이온이 없다"
+   ],
+   "x": "Claisen은 마지막에 페놀로 돌아와야 끝."
+  },
+  {
+   "n": "전자고리화",
+   "b": "예상·2024",
+   "q": "qexp_6",
+   "flows": [
+    {
+     "h": "4π",
+     "f": "(2E,4Z)-hexadiene",
+     "r": "Δ → 콘 (빛이면 디스)",
+     "t": "cis (빛: trans)"
+    },
+    {
+     "h": "6π",
+     "f": "(2E,4Z,6E)-octatriene",
+     "r": "Δ → 디스 (빛이면 콘)",
+     "t": "cis (빛: trans)"
+    }
+   ],
+   "k": "전자 수(4n / 4n+2)와 조건(열 / 빛) 두 가지만 본다.",
+   "w": [
+    "HOMO 양 끝 위상이 같은 것끼리 겹치게 돈다"
+   ],
+   "x": "빛이면 열의 답을 뒤집는다."
+  }
+ ],
+ "ch25_26": [
+  {
+   "n": "이당류와 환원당",
+   "b": "2023 기출",
+   "q": "q2023_3",
+   "flows": [
+    {
+     "h": "Maltose",
+     "f": "glucose × 2",
+     "r": "α-1,4′",
+     "t": "소화됨 · 환원당"
+    },
+    {
+     "h": "Cellobiose",
+     "f": "glucose × 2",
+     "r": "β-1,4′",
+     "t": "소화 안 됨 · 환원당"
+    }
+   ],
+   "k": "결합이 α냐 β냐가 소화를 정한다.",
+   "w": [
+    "헤미아세탈이 남아 있으면 환원당",
+    "sucrose는 두 아노머 탄소가 묶여 비환원당"
+   ],
+   "x": "둘 다 환원당이라는 점을 놓치지 말 것."
+  },
+  {
+   "n": "D/L 과 등전점",
+   "b": "2023 기출",
+   "q": "q2023_4",
+   "flows": [
+    {
+     "h": "D/L",
+     "f": "당: 맨 아래 키랄 OH",
+     "r": "아미노산: α-NH₂",
+     "t": "오른쪽 D · 왼쪽 L"
+    },
+    {
+     "h": "pI",
+     "f": "중성: 두 pKa",
+     "r": "산성/염기성: 비슷한 두 pKa",
+     "t": "평균"
+    }
+   ],
+   "k": "방향은 Fischer, pI는 두 pKa의 평균.",
+   "w": [
+    "pH < pI 이면 (+) 전하"
+   ],
+   "x": "D/L은 R/S, 선광 방향과 무관."
+  },
+  {
+   "n": "아미노산 구조 5개",
+   "b": "2024 보충",
+   "q": "q2024_8",
+   "flows": [],
+   "k": "곁사슬만 보면 된다.",
+   "w": [
+    "Gly –H / Ser –CH₂OH / Cys –CH₂SH",
+    "Tyr 페놀 / Lys –(CH₂)₄NH₂"
+   ],
+   "x": "L-cysteine은 R 배열."
+  }
+ ]
+};
+ORGANIC_DATA.steps = {
+ "q2023_6_3": [
+  [
+   "img/s_2023_6_3_1.png",
+   "OH⁻가 말단 CH₃의 α-H를 뗍니다 → 에놀레이트"
+  ],
+  [
+   "img/s_2023_6_3_2.png",
+   "에놀레이트 탄소(주는 쪽)가 반대편 C=O 탄소(받는 쪽)를 공격 → 5원환"
+  ],
+  [
+   "img/s_2023_6_3_3.png",
+   "O⁻가 물에서 H를 받고, OH⁻가 다시 α-H를 뗍니다"
+  ],
+  [
+   "img/s_2023_6_3_4.png",
+   "에놀레이트가 밀면서 OH⁻가 떨어짐(E1cB) → 엔온"
+  ]
+ ],
+ "q2025_32": [
+  [
+   "img/s_2025_32_1.png",
+   "OH⁻가 말단 CH₃의 α-H를 뗍니다 → 에놀레이트"
+  ],
+  [
+   "img/s_2025_32_2.png",
+   "에놀레이트 탄소가 반대편 C=O 탄소를 공격 → 6원환"
+  ],
+  [
+   "img/s_2025_32_3.png",
+   "O⁻가 물에서 H⁺를 받음 → β-hydroxy ketone"
+  ],
+  [
+   "img/s_2025_32_4.png",
+   "OH⁻가 고리의 α-H를 뗍니다 → 에놀레이트"
+  ],
+  [
+   "img/s_2025_32_5.png",
+   "에놀레이트가 밀면서 OH⁻ 이탈(E1cB) → 엔온"
+  ]
+ ],
+ "q2023_6_5": [
+  [
+   "img/s_2023_6_5_2.png",
+   "LDA의 N⁻(염기)가 α-H를 뗍니다 → 에놀레이트"
+  ],
+  [
+   "img/s_2023_6_5_3.png",
+   "α-탄소가 CH₃I의 탄소를 공격하고 I⁻가 떨어짐(SN2)"
+  ]
+ ],
+ "q2025_6": [
+  [
+   "img/s_2025_6_1.png",
+   "LDA가 α-H를 뗍니다 → 에놀레이트"
+  ],
+  [
+   "img/s_2025_6_2.png",
+   "α-탄소가 CH₃I를 공격(SN2) → α-메틸 락톤"
+  ]
+ ],
+ "q2023_6_8": [
+  [
+   "img/s_2023_6_8_2.png",
+   "화살표 3개가 동시에 돕니다. 3–4 결합이 끊기고 1–6 결합이 생깁니다"
+  ]
+ ],
+ "q2023_6_6a": [
+  [
+   "img/s_2023_6_6a_2.png",
+   "CH₃NH₂의 N(주는 쪽)이 C=O 탄소(받는 쪽)를 공격"
+  ],
+  [
+   "img/s_2023_6_6a_3.png",
+   "O⁻가 C=O를 다시 만들며 Cl⁻를 내보냄"
+  ],
+  [
+   "img/s_2023_6_6a_4.png",
+   "두 번째 아민이 N의 H⁺를 가져감 → 아마이드"
+  ]
+ ],
+ "q2025_15": [
+  [
+   "img/s_2025_15_2.png",
+   "SOCl₂로 –OH를 활성화하고 Cl⁻가 공격 → 산 염화물 (SO₂ 방출)"
+  ],
+  [
+   "img/s_2025_15_3.png",
+   "아민이 C=O를 공격 → 사면체 중간체 → Cl⁻ 이탈"
+  ],
+  [
+   "img/s_2025_15_4.png",
+   "두 번째 아민이 H⁺를 가져감 → 아마이드"
+  ]
+ ],
+ "q2023_6_9": [
+  [
+   "img/s_2023_6_9_1.png",
+   "SOCl₂ → 산 염화물, NaN₃ → acyl azide"
+  ],
+  [
+   "img/s_2023_6_9_2.png",
+   "가열: 페닐기가 C에서 N으로 옮겨가며 N₂ 이탈 → isocyanate"
+  ],
+  [
+   "img/s_2023_6_9_3.png",
+   "물이 isocyanate 탄소를 공격 → carbamic acid → CO₂ 이탈 → 아닐린"
+  ]
+ ]
 };
