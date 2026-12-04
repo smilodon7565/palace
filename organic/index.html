@@ -692,16 +692,14 @@ function renderStudy(el) {
 function colorMark(s) {
   return s.replace(/\[(n|e|a):([^\]]+)\]/g, (m, k, v) => `<span class="${{ n: "c-nu", e: "c-el", a: "c-al" }[k]}">${v}</span>`);
 }
-const UI_KEY = "org_chem2_ui_closed";
-let uiClosed = {};
-try { uiClosed = JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) {}
-const closedCls = id => uiClosed[id] ? " closed" : "";
+// 화면을 열 때는 모두 접힘. 펼친 것은 화면을 닫기 전까지만 유지
+const uiOpen = {};
+const closedCls = id => uiOpen[id] ? "" : " closed";
 function setFold(id, closed) {
-  if (closed) uiClosed[id] = true; else delete uiClosed[id];
+  uiOpen[id] = !closed;
   document.getElementById(id)?.classList.toggle("closed", closed);
-  try { localStorage.setItem(UI_KEY, JSON.stringify(uiClosed)); } catch (e) {}
 }
-function toggleFold(id) { setFold(id, !uiClosed[id]); }
+function toggleFold(id) { setFold(id, !!uiOpen[id]); }
 function foldAllCards(unitId, closed) { (ORGANIC_DATA.cards[unitId] || []).forEach((c, i) => setFold(`rx-${unitId}_${i}`, closed)); }
 function renderToc(u) {
   const items = (ORGANIC_DATA.cards[u.id] || []).map((c, i) => [`rx-${u.id}_${i}`, i + 1, c.n]);
@@ -711,7 +709,7 @@ function renderToc(u) {
 function goAnchor(id) {
   const t = document.getElementById(id);
   if (!t) return;
-  if (uiClosed[id]) setFold(id, false);
+  if (id.startsWith("rx-") || id.startsWith("chk-")) setFold(id, false);
   const head = document.querySelector("header").offsetHeight;
   window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - head - 8 });
 }
