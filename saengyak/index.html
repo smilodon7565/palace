@@ -114,6 +114,10 @@
     .herb-list-toggle:hover {
       background: var(--primary-soft); border-color: #7ba3d0;
     }
+    .herb-list-text, .herb-list-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+    .herb-list-text { min-width: 0; }
+    .herb-list-status:empty { display: none; }
+    .herb-list-status .badge { white-space: nowrap; }
     .herb-list-toggle:focus-visible, .herb-title-toggle:focus-visible {
       outline: 2px solid var(--primary); outline-offset: -3px;
     }
@@ -284,7 +288,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.04-1427</small>
+      <small id="ver-label">v2026.12.04-1436</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -30948,7 +30952,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.04-1427";
+    const APP_VERSION = "2026.12.04-1436";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -31634,19 +31638,29 @@ window.SAENGYAK_DATA = {
     }
 
     // ---- 기본문제 복습 ----
+    function bqMatchKeys(questionKeys, recordKeys) {
+      const matches = new Map();
+      for (const key of recordKeys) {
+        // 이전 판의 유형 단위 기록은 같은 유형의 첫 문제에 연결한다.
+        const questionKey = questionKeys.includes(key) ? key : questionKeys.find(k => k.startsWith(key + "~"));
+        if (questionKey && !matches.has(questionKey)) matches.set(questionKey, key);
+      }
+      return matches;
+    }
+
+    const bqRecordKeys = () => Object.keys(state.qSrs).filter(key => key.startsWith("basic:"));
+
     function bqPickRecs(match, onlyId) {
       const out = [];
+      const recordKeys = bqRecordKeys().filter(key => match(state.qSrs[key]));
       getAllHerbs().filter(x => !onlyId || x.h.id === onlyId).forEach(({ u, h }) => {
         const pre = `basic:${h.id}_`;
-        const keys = Object.keys(state.qSrs).filter(k => k.startsWith(pre) && match(state.qSrs[k])).map(k => k.slice(pre.length));
+        const keys = recordKeys.filter(k => k.startsWith(pre)).map(k => k.slice(pre.length));
         if (!keys.length) return;
-        const qs = bqBuild(h, u);
-        const used = new Set();
-        keys.forEach(key => {
-          // 이전 판 기록(eff, comp 처럼 항목명이 없는 키)은 같은 유형의 첫 문제로 낸다
-          const q = qs.find(x => x.key === key) || qs.find(x => x.key.startsWith(key + "~"));
-          if (q && !used.has(q)) { used.add(q); out.push(Object.assign({}, q, { srsId: `${h.id}_${key}` })); }
-        });
+        const questions = bqBuild(h, u);
+        for (const [questionKey, recordKey] of bqMatchKeys(questions.map(q => q.key), keys)) {
+          out.push({ ...questions.find(q => q.key === questionKey), srsId: `${h.id}_${recordKey}` });
+        }
       });
       return out;
     }
@@ -32029,7 +32043,33 @@ window.SAENGYAK_DATA = {
       }
     }
 
+    function herbProgressBadges(id, records, now) {
+      const prefix = `basic:${id}_`;
+      const keys = records.filter(key => key.startsWith(prefix));
+      if (!keys.length) return "";
+      const questions = bqKeys(id);
+      const complete = questions.length > 0 && questions.every(key => bqRec(id, key));
+      const dueKeys = keys.filter(key => state.qSrs[key].nextReview <= now).map(key => key.slice(prefix.length));
+      const due = bqMatchKeys(questions, dueKeys).size;
+      const completedBadge = complete ? '<span class="badge badge-ok" title="기본문제를 모두 풀었어요">기본 완료</span>' : "";
+      const reviewBadge = due ? `<span class="badge badge-warn" title="복습할 기본문제 ${due}개">복습 ${due}</span>` : "";
+      return completedBadge + reviewBadge;
+    }
+
+    function refreshHerbProgress() {
+      const badges = document.querySelectorAll(".herb-list-status");
+      if (!badges.length) return;
+      const records = bqRecordKeys();
+      const now = Date.now();
+      badges.forEach(el => {
+        const html = herbProgressBadges(el.dataset.herbId, records, now);
+        if (el.innerHTML !== html) el.innerHTML = html;
+      });
+    }
+
     function renderHerbList(entries) {
+      const records = bqRecordKeys();
+      const now = Date.now();
       return `<div class="herb-list">${entries.map(({ u, h }) => {
         if (h.id === openHerbId) {
           return `<div class="herb-list-item is-open">${renderHerbCard(u, h, "unit", true)}</div>`;
@@ -32038,7 +32078,10 @@ window.SAENGYAK_DATA = {
         return `<div class="herb-list-item">
           <button type="button" class="herb-list-toggle" id="herb-toggle-${id}"
             aria-expanded="false" onclick="toggleHerbCard('${escapeJs(h.id)}')">
-            <span>${escapeHtml(h.name)}</span>
+            <span class="herb-list-text">
+              <span>${escapeHtml(h.name)}</span>
+              <span class="herb-list-status" data-herb-id="${id}">${herbProgressBadges(h.id, records, now)}</span>
+            </span>
             <span aria-hidden="true">▾</span>
           </button>
         </div>`;
@@ -32373,6 +32416,7 @@ window.SAENGYAK_DATA = {
     renderMain();
     fetchSharedMnemonics();
     checkVersion();
+    setInterval(refreshHerbProgress, 60000);
   </script>
 <script>(function(){const u=window.SAENGYAK_DATA.units[0];renderSidebar();renderMain();const m=document.querySelector('main');const put=()=>{if(!document.getElementById('legend-once')){const L=document.createElement('div');L.id='legend-once';setTimeout(()=>L.insertAdjacentHTML('beforeend','<div style="font-size:12px">† = 원본 필기 표에 없는 내용</div>'));setTimeout(()=>L.insertAdjacentHTML('beforeend','<div style="margin-top:6px;font-size:12px"><span class="xs">★</span> 기출 1~2개 연도 · <span class="xs">★★</span> 3개 연도 이상 (별이 없어도 안 나온다는 뜻은 아님)</div>'));L.className='card';L.innerHTML="<div class=\"legend\">성분색: <span class=\"sw g-terp\">terpenoid 계통<\/span><span class=\"sw g-flav\">flavonoid 계통<\/span><span class=\"sw g-phen\">lignan·phenyl<\/span><span class=\"sw g-alk\">질소 함유<\/span><span class=\"sw g-etc\">기타·미상<\/span><\/div>";m.prepend(L);}};new MutationObserver(put).observe(m,{childList:true});put();})();</script>
 <script>(function(){const box=document.createElement('div');box.id='tipbox';document.body.appendChild(box);
