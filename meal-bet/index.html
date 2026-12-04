@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기말고사 밥내기</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#1d1d1f;--sub:#6b6b70;--line:#e4e2dd;--hi:#fff1c2}
+@media(prefers-color-scheme:dark){:root{--bg:#151517;--card:#212124;--fg:#f2f2f3;--sub:#a0a0a6;--line:#343438;--hi:#4a3f14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 14px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;padding:5px 0}
+.row b{width:3em}.row .r{margin-left:auto;font-variant-numeric:tabular-nums}
+.lead{background:var(--hi)}
+.head{display:flex;justify-content:space-between;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>🍚 기말고사 밥내기</h1>
+<div class="sub">과목별 1등 4점 · 2등 3점 · 3등 2점 · 4등 1점<br>7과목 합계가 가장 높은 사람이 밥 사기</div>
+<h2>종합 순위</h2>
+<div id="status" class="sub"></div>
+<div id="total"></div>
+<h2>과목별</h2>
+<div id="subjects"></div>
+</main>
+<script>
+// ===== 성적 입력: 여기만 고친다. 아직 모르면 null =====
+const PEOPLE = ["유현","재준","원석","혜지"];
+const SCORES = {
+  "의약품분석학":      {유현:null,재준:null,원석:null,혜지:null},
+  "생약학":            {유현:null,재준:null,원석:null,혜지:null},
+  "해부생리학":        {유현:null,재준:null,원석:null,혜지:null},
+  "바이오데이터사이언스": {유현:null,재준:null,원석:null,혜지:null},
+  "생화학":            {유현:null,재준:null,원석:null,혜지:null},
+  "약품물리화학":      {유현:null,재준:null,원석:null,혜지:null},
+  "유기화학":          {유현:null,재준:null,원석:null,혜지:null}
+};
+// ====================================================
+
+// 동점이면 같은 등수·같은 점수 (1,1,3,4 → 4,4,2,1). 4명 모두 입력된 과목만 점수 반영.
+function rankSubject(s){
+  if(PEOPLE.some(p=>typeof s[p]!=="number")) return null;
+  const out={};
+  PEOPLE.forEach(p=>{const rank=1+PEOPLE.filter(q=>s[q]>s[p]).length; out[p]={rank,point:5-rank};});
+  return out;
+}
+function totals(scores){
+  const sum=Object.fromEntries(PEOPLE.map(p=>[p,0])); let done=0;
+  Object.values(scores).forEach(s=>{const r=rankSubject(s); if(!r)return; done++; PEOPLE.forEach(p=>sum[p]+=r[p].point);});
+  return {sum,done};
+}
+const row=(left,name,right,cls="")=>`<div class="row ${cls}"><span>${left}</span><b>${name}</b><span class="r">${right}</span></div>`;
+
+const {sum,done}=totals(SCORES), count=Object.keys(SCORES).length;
+const order=[...PEOPLE].sort((a,b)=>sum[b]-sum[a]), top=sum[order[0]];
+const leaders=order.filter(p=>sum[p]===top);
+document.getElementById("status").textContent =
+  done===0 ? `아직 확정된 과목이 없어요 (0/${count})` :
+  done<count ? `${done}/${count} 과목 반영 · 현재 선두: ${leaders.join(", ")}` :
+  `최종 결과 · 밥 사는 사람: ${leaders.join(", ")}${leaders.length>1?" (동점)":""}`;
+document.getElementById("total").innerHTML='<div class="card">'+order.map(p=>
+  row(done?`${1+order.filter(q=>sum[q]>sum[p]).length}위`:"-",p,`${sum[p]}점`,done&&sum[p]===top?"lead":"")).join("")+'</div>';
+document.getElementById("subjects").innerHTML=Object.entries(SCORES).map(([name,s])=>{
+  const r=rankSubject(s);
+  const list=r?[...PEOPLE].sort((a,b)=>r[a].rank-r[b].rank):PEOPLE;
+  const entered=PEOPLE.filter(p=>typeof s[p]==="number").length;
+  return `<div class="card"><div class="head"><span>${name}</span><span class="sub">${r?"확정":`입력 ${entered}/4`}</span></div>`+
+    list.map(p=>row(r?`${r[p].rank}등`:"-",p,(typeof s[p]==="number"?`${s[p]}`:"미입력")+(r?` · +${r[p].point}점`:""))).join("")+'</div>';
+}).join("");
+</script>
+</body>
+</html>
