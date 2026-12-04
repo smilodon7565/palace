@@ -404,6 +404,14 @@
   .more summary { list-style:none; cursor:pointer; }
   .more summary::-webkit-details-marker { display:none; }
   .more-box { position:absolute; right:0; top:calc(100% + 4px); display:flex; flex-direction:column; gap:6px; background:#fff; border:1px solid #d6d2c6; border-radius:10px; padding:8px; z-index:70; white-space:nowrap; box-shadow:0 6px 18px rgba(30,30,40,.18); }
+  .prog { display:inline-flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:4px; font-weight:700; }
+  .prog-next { font-size:11.5px; color:#6b7080; }
+  .st-part { background:#dce6f5; color:#2d4f85; }
+  .board-row { padding:8px 0; border-bottom:1px solid #ebe8df; cursor:pointer; }
+  .board-title { font-size:13.5px; font-weight:700; margin-bottom:4px; }
+  .board-bar { display:flex; height:7px; border-radius:99px; background:#e6e4dd; overflow:hidden; }
+  .board-bar i { display:block; height:100%; }
+  .b-ok { background:#5c9a6e; } .b-due { background:#d9b04a; } .b-no { background:#c0685a; }
 </style>
 </head>
 <body>
@@ -454,11 +462,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=15"></script>
+<script src="organic_data.js?v=16"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=15";
+const IMG_VER = "?v=16";
 
 let state = loadState();
 let currentTab = "study";
@@ -680,6 +688,8 @@ function renderStudy(el) {
     </div>
   </div>`;
 
+  html += renderProgressBoard();
+
   // 단원 선택 칩
   html += `<div class="filter-bar">
     ${[
@@ -710,6 +720,7 @@ function renderStudy(el) {
         <div>
           <h3 style="margin:0;font-size:17px;">${u.title}</h3>
           <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${u.subtitle} · <span style="color:var(--primary);">${u.textbookPages}</span></div>
+          <div>${progChip(unitKeys(u.id))}</div>
         </div>
         <button class="btn btn-sm ${done ? 'btn-primary' : ''}" onclick="toggleUnitDone('${u.id}')">
           ${done ? '✅ 학습 완료' : '☐ 완료 체크'}
@@ -806,6 +817,28 @@ function chkTocMark(key) {
   const cls = st.includes("no") ? "no" : st.includes("due") ? "due" : solved === ids.length ? "ok" : "new";
   return `<span class="st st-${cls}" data-toc="${key}" style="margin-left:auto;white-space:nowrap;">${solved}/${ids.length}${cls === "no" ? " 틀림" : cls === "due" ? " 복습" : cls === "ok" ? " ✓" : ""}</span>`;
 }
+// ── 펼치기 전에 보이는 진도·복습 표시 ──
+const unitKeys = uid => (ORGANIC_DATA.cards[uid] || []).map((_, i) => `${uid}_${i}`);
+function progOf(keys) {
+  const ids = keys.flatMap(k => (ORGANIC_DATA.check[k] || []).map((_, i) => `chk_${k}_${i}`));
+  const st = ids.map(chkStatus), count = s => st.filter(x => x === s).length;
+  const waits = ids.filter(id => chkStatus(id) === "ok").map(id => state.qSrs[id].nextReview);
+  return { total: ids.length, solved: ids.length - count("new"), ok: count("ok"), no: count("no"), due: count("due"), next: waits.length ? Math.min(...waits) : 0 };
+}
+function untilText(ts) { const h = (ts - Date.now()) / 3600000; return h < 24 ? `${Math.max(1, Math.ceil(h))}시간 뒤` : `${Math.round(h / 24)}일 뒤`; }
+function progInner(keys) {
+  const p = progOf(keys);
+  if (!p.total) return "";
+  const head = !p.solved ? `<span class="st st-new">안 풂 0/${p.total}</span>` : p.solved < p.total ? `<span class="st st-part">푸는 중 ${p.solved}/${p.total}</span>` : `<span class="st st-ok">다 풂 ${p.total}/${p.total}</span>`;
+  return head + (p.no ? `<span class="st st-no">틀림 ${p.no}</span>` : "") + (p.due ? `<span class="st st-due">🔁 지금 복습 ${p.due}</span>` : "") + (p.next ? `<span class="prog-next">⏳ 다음 복습 ${untilText(p.next)}</span>` : "");
+}
+const progChip = keys => `<span class="prog" data-prog="${keys.join(",")}">${progInner(keys)}</span>`;
+function refreshProg() { document.querySelectorAll("[data-prog]").forEach(e => e.innerHTML = progInner(e.dataset.prog.split(","))); }
+function goUnit(uid) { if (uid === "terms") { setTab("terms"); return; } studyUnitFilter = uid; setTab("study"); }
+function renderProgressBoard() {
+  const rows = [["terms", "🔤 용어·생김새", ORGANIC_DATA.terms.map(g => g.k)], ...ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => [u.id, u.title, unitKeys(u.id)])];
+  return `<div class="card"><b style="font-size:15px;">📊 어디까지 했나 (확인문제)</b>${rows.map(([id, title, keys]) => { const p = progOf(keys); return `<div class="board-row" onclick="goUnit('${id}')"><div class="board-title">${title}</div><div class="board-bar"><i class="b-ok" style="width:${p.ok / p.total * 100}%"></i><i class="b-due" style="width:${p.due / p.total * 100}%"></i><i class="b-no" style="width:${p.no / p.total * 100}%"></i></div>${progChip(keys)}</div>`; }).join("")}<div style="font-size:12px;color:var(--muted);margin-top:6px;">초록 맞음 · 노랑 복습할 때 · 빨강 틀림 · 회색 안 풂. 줄을 누르면 이동합니다.</div></div>`;
+}
 function chkQuestionHtml(id) {
   const it = chkAll().find(x => x.id === id);
   if (!chkOrder[id]) chkOrder[id] = [it.a, ...it.x].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
@@ -832,6 +865,7 @@ function redrawChk(key) {
   document.getElementById("chk-" + key).innerHTML = chkBoxInner(key);
   const mark = document.querySelector(`[data-toc="${key}"]`);
   if (mark) mark.outerHTML = chkTocMark(key);
+  refreshProg();
 }
 function pickChk(key, i) { chkCur[key] = i; delete chkAns[`chk_${key}_${i}`]; redrawChk(key); }
 function retryChk(id) { delete chkAns[id]; delete chkOrder[id]; redrawChk(chkAll().find(x => x.id === id).key); }
@@ -887,10 +921,10 @@ function renderCheckTab(el) {
   el.innerHTML = html;
 }
 function renderTerms(el) {
-  el.innerHTML = `<div class="card"><h3 style="margin:0 0 6px;font-size:17px;">🔤 용어와 생김새 먼저 잡기</h3>
+  el.innerHTML = `<div class="card"><div style="margin-bottom:6px;">${progChip(ORGANIC_DATA.terms.map(g => g.k))}</div><h3 style="margin:0 0 6px;font-size:17px;">🔤 용어와 생김새 먼저 잡기</h3>
     <div class="term-rule"><b>구조를 보면 이 순서로</b><br>① <b>C=O</b>가 있나? → ② 있으면 <b>옆에 붙은 것</b>: H 알데하이드 · 탄소 케톤 · OH 카복실산 · OR 에스터 · N 아마이드 · Cl 산 염화물<br>③ 없으면: OH 알코올/페놀 · O 양옆 탄소 에터 · N 아민<br>④ 이름 조각: <b>en</b> = C=C · <b>ol</b> = OH · <b>ate</b> = 음이온(에놀레이트) 또는 에스터(ethyl acetate) · <b>amine</b> = N</div>
     <div class="term-rule"><b>제일 헷갈리는 3형제</b><br><b>케톤</b> C=O (중성) → H가 옮겨가면 <b>엔올</b> C=C–OH (중성) · 염기가 α-H를 떼면 <b>에놀레이트</b> C=C–O⁻ (음이온, 센 친핵체)</div></div>` +
-    ORGANIC_DATA.terms.map(g => `<div class="card term-group${closedCls("tg-" + g.k)}" id="tg-${g.k}"><div class="fold-head" onclick="toggleFold('tg-${g.k}')"><b style="font-size:15.5px;">${g.title}</b><button class="fold-btn" aria-label="접기·펼치기"></button></div>
+    ORGANIC_DATA.terms.map(g => `<div class="card term-group${closedCls("tg-" + g.k)}" id="tg-${g.k}"><div class="fold-head" onclick="toggleFold('tg-${g.k}')"><div><b style="font-size:15.5px;">${g.title}</b><div>${progChip([g.k])}</div></div><button class="fold-btn" aria-label="접기·펼치기"></button></div>
       <p style="font-size:13.5px;line-height:1.7;">${g.intro}</p>
       <div class="term-grid">${g.items.map(t => `<div class="term"><b>${t.n}</b>${t.s ? `<div class="q-svg">${t.s}</div>` : ""}<div>${t.m}</div><div class="term-see">👀 ${t.see}</div>${t.trap ? `<div class="term-trap">⚠️ ${t.trap}</div>` : ""}</div>`).join("")}</div>
       ${renderChkBox(g.k)}</div>`).join("");
@@ -900,7 +934,7 @@ function renderReactionCard(c, key) {
   const q = ORGANIC_DATA.questions.find(x => x.id === c.q);
   const hasMech = q && (ORGANIC_DATA.steps[c.q] || q.mechImg);
   return `<div class="rx-card is-${exOf(key)}${closedCls("rx-" + key)}" id="rx-${key}">
-    <div class="rx-head" onclick="if(!event.target.closest('button'))toggleFold('rx-${key}')"><div><strong>${c.n}</strong> ${exChip(key)}</div>
+    <div class="rx-head" onclick="if(!event.target.closest('button'))toggleFold('rx-${key}')"><div><strong>${c.n}</strong> ${exChip(key)}<div>${progChip([key])}</div></div>
       <div style="display:flex;gap:6px;">${c.q ? `<button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button>` : ''}<button class="fold-btn" aria-label="개념 접기·펼치기" onclick="toggleFold('rx-${key}')"></button></div></div>
     <div class="ex-row">${exChip(key)}<span>${(ORGANIC_DATA.examTag[key] || [])[1] || ""}</span></div>
     <div class="rx-key"><span class="rx-tag">📌 핵심</span>${colorMark(c.k)}</div>
