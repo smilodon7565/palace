@@ -298,6 +298,44 @@
   .unit .svg-box { border:2px dashed var(--u); background:var(--us); padding:10px; }
   .unit .svg-box > div:first-child { color:var(--u); font-size:14px !important; }
   .unit > .card-header + div[style*="border-left"] { background:var(--us) !important; border-left-color:var(--u) !important; }
+
+  /* 2026-12-04 눈 편한 색 + 단원 목차 */
+  body { background:#f1efe9; color:#333846; }
+  .card { background:#fcfbf8; border-color:#e4e1d8; }
+  .u-basics { --u:#3f7f78; --us:#eaf2ef; }
+  .u-ch22 { --u:#55609c; --us:#edeef5; }
+  .u-ch23 { --u:#4a7c62; --us:#ebf2ec; }
+  .u-ch21_24 { --u:#9a6640; --us:#f5eee6; }
+  .u-ch30 { --u:#73609a; --us:#f0edf5; }
+  .u-ch25_26 { --u:#99587a; --us:#f5ecf0; }
+  .unit { border-top-width:4px; }
+  .unit > .card-header { border-bottom:1px solid #ddd9ce; }
+  .unit .rx-card { border:1px solid #d6d2c6; border-left:5px solid var(--u); background:#fcfbf8; box-shadow:none; }
+  .unit .rx-head { background:var(--us); color:var(--u); border-radius:0 12px 0 0; border-bottom:1px solid #ddd9ce; }
+  .unit .rx-head strong::before { background:var(--u); color:#fff; }
+  .unit .rx-head .badge { background:#fcfbf8; border-color:#ddd9ce; }
+  .unit .rx-head .btn-primary { background:#fcfbf8; color:var(--u); border-color:var(--u); }
+  .unit .rx-key { border-left-width:4px; }
+  .rx-tag, .unit .rx-key .rx-tag { background:transparent; color:var(--u); padding:0; }
+  .unit .rx-why { background:#eef2f5; border:0; border-left:4px solid #6c8bab; line-height:1.7; }
+  .rx-why .rx-tag { background:transparent; color:#476784; }
+  .unit .rx-trap { background:#f6efdc; border:0; border-left:4px solid #b9954a; line-height:1.7; }
+  .rx-trap .rx-tag { background:transparent; color:#80621f; margin-right:8px; }
+  .confuse { background:#f1eef4; border:0; border-left:4px solid #8b7aaa; }
+  .confuse > .rx-label { color:#64528a; }
+  .confuse details { background:#fcfbf8; border-color:#ded9e6; }
+  .rx-draw, .rx-draw > .rx-label { border-color:#ddd9ce; }
+  .rx-draw > .draw-note { background:#f4f2ec; border-top-color:#d6d2c6; }
+  .unit table.cmp th { background:var(--us); color:var(--u); border-color:#d6d2c6; }
+  .unit table.cmp tr:nth-child(even) td { background:#f6f4ef; }
+  .unit .svg-box { border:1px solid #ddd9ce; background:var(--us); }
+  .toc { border:1px solid #ddd9ce; border-radius:12px; padding:10px 12px; margin-bottom:12px; background:#fcfbf8; }
+  .toc b { color:var(--u); font-size:14px; }
+  .toc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:0 14px; margin-top:4px; }
+  .toc a { display:flex; gap:8px; align-items:baseline; padding:8px 2px; border-bottom:1px solid #ebe8df; color:#333846; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .toc a:hover { color:var(--u); text-decoration:underline; }
+  .toc a i { font-style:normal; color:var(--u); min-width:18px; font-weight:800; }
+  .to-toc { margin-top:8px; margin-left:6px; }
 </style>
 </head>
 <body>
@@ -587,6 +625,7 @@ function renderStudy(el) {
           ${done ? '✅ 학습 완료' : '☐ 완료 체크'}
         </button>
       </div>
+      ${renderToc(u)}
       ${u.easyIntro ? `<div style="background:#f8f9ff;border-left:4px solid var(--primary);padding:9px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin-bottom:10px;">
         <b>💡 쉽게 이해하기:</b> ${u.easyIntro}
       </div>` : ''}
@@ -595,7 +634,7 @@ function renderStudy(el) {
     html += `<div class="legend"><span class="c-nu">파랑 = 전자 주는 쪽</span><span class="c-el">빨강 = 전자 받는 쪽</span><span class="c-al">초록 = α자리</span><span class="c-tr">노랑 = 시험 함정</span><span style="color:#7c3aed;font-weight:700;">보라 굵은 선 = 새로 생긴 결합</span><span style="color:#dc2626;">빨강 점선 = 끊기는 결합</span></div>`;
     (ORGANIC_DATA.cards[u.id] || []).forEach((c, idx) => { html += renderReactionCard(c, `${u.id}_${idx}`); });
     if (u.compareTable) {
-      html += `<div class="cmp-wrap" style="margin-top:10px;overflow-x:auto;">
+      html += `<div class="cmp-wrap" id="cmp-${u.id}" style="margin-top:10px;overflow-x:auto;">
         <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">🧩 ${u.compareTable.title}</div>
         <table class="cmp">
           <thead><tr>${u.compareTable.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
@@ -611,11 +650,22 @@ function renderStudy(el) {
 function colorMark(s) {
   return s.replace(/\[(n|e|a):([^\]]+)\]/g, (m, k, v) => `<span class="${{ n: "c-nu", e: "c-el", a: "c-al" }[k]}">${v}</span>`);
 }
+function renderToc(u) {
+  const items = (ORGANIC_DATA.cards[u.id] || []).map((c, i) => [`rx-${u.id}_${i}`, i + 1, c.n]);
+  if (u.compareTable) items.push([`cmp-${u.id}`, "🧩", "비교표"]);
+  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t}</span></a>`).join("")}</div></nav>`;
+}
+function goAnchor(id) {
+  const t = document.getElementById(id);
+  if (!t) return;
+  const head = document.querySelector("header").offsetHeight;
+  window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - head - 8 });
+}
 function renderReactionCard(c, key) {
   const open = !!studyMechOpen[key];
   const q = ORGANIC_DATA.questions.find(x => x.id === c.q);
   const hasMech = q && (ORGANIC_DATA.steps[c.q] || q.mechImg);
-  return `<div class="rx-card">
+  return `<div class="rx-card" id="rx-${key}">
     <div class="rx-head"><div><strong>${c.n}</strong> <span class="badge badge-hot">${c.b}</span></div>
       <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button></div>
     <div class="rx-key"><span class="rx-tag">📌 핵심</span>${colorMark(c.k)}</div>
@@ -626,6 +676,7 @@ function renderReactionCard(c, key) {
     ${renderConfuse(key)}
     ${(ORGANIC_DATA.cardPractice[key] || []).length ? `<button class="btn btn-sm" style="margin-top:8px;margin-right:6px;" onclick="openCardPractice('${key}', '${c.n}')">📚 이 반응 연습 ${ORGANIC_DATA.cardPractice[key].length}문제</button>` : ''}
     ${hasMech ? `<button class="btn btn-sm" style="margin-top:8px;" onclick="studyMechOpen['${key}']=!studyMechOpen['${key}'];render()">${open ? '▲ 메커니즘 접기' : (ORGANIC_DATA.steps[c.q] ? '👣 메커니즘 단계별 보기' : '⚗️ 메커니즘 그림 보기')}</button>` : ''}
+    <button class="btn btn-sm to-toc" onclick="goAnchor('toc-${key.slice(0, key.lastIndexOf('_'))}')">↑ 목차로</button>
     ${open && hasMech ? renderMech(q, key) : ''}
   </div>`;
 }
