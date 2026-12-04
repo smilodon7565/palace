@@ -253,7 +253,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.04-1331</small>
+      <small id="ver-label">v2026.12.04-1348</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -30888,7 +30888,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.04-1331";
+    const APP_VERSION = "2026.12.04-1348";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -31468,68 +31468,123 @@ window.SAENGYAK_DATA = {
     const BQ_ELEMENT = ["flav", "terp", "phen", "alk"];
     function bqShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
     const bqNorm = s => String(s || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[\s†\-]/g, "");
-    const bqOk = s => !!s && !/†|필기에 없음|미상/.test(s);
-    const bqText = h => [h.name, h.family, h.latin, h.scientific, h.bullets.join(" "), cardText(h)].join(" ").toLowerCase().replace(/[\s\-]/g, "");
-    const bqComps = (h, i) => ((h.card3 && h.card3.comp) || []).flatMap(c => String(c[i] || "").split(" · ").map(v => ({ g: c[0], v: v.trim() }))).filter(x => bqOk(x.v) && x.v.length > 2);
-    const bqEffs = h => ((h.card3 && h.card3.eff) || []).flatMap(([g, t]) => t.split(/ · (?![^()]*\))/).map(v => ({ g, v: v.trim() }))).filter(x => bqOk(x.v));
+    const bqOk = s => !!s && !/필기에 없음|미상|선지로만/.test(s);
+    const bqClean = s => String(s || "").replace(/†/g, "").replace(/[,\s]+$/, "").trim();
+    const bqFlat = s => String(s || "").toLowerCase().replace(/[\s\-†]/g, "");
+    const bqBare = s => bqClean(s).replace(/\s*\([^()]*\)/g, "").trim();
+    const bqText = h => bqFlat([h.name, h.family, h.latin, h.scientific, h.bullets.join(" "), cardText(h)].join(" "));
+    const bqUniq = a => a.filter((x, i) => a.findIndex(y => bqNorm(y.v) === bqNorm(x.v)) === i);
+    const bqComps = (h, i) => bqUniq(((h.card3 && h.card3.comp) || []).flatMap(c => String(c[i] || "").split(" · ").map(v => ({ g: c[0], v: bqClean(v) }))).filter(x => bqOk(x.v) && x.v.length > 2));
+    const bqEffs = h => bqUniq(((h.card3 && h.card3.eff) || []).flatMap(([g, t]) => t.split(/ · (?![^()]*\))/).map(raw => {
+      const [v, from] = raw.split("←");
+      return { g, v: bqBare(v), from: bqClean(from) };
+    })).filter(x => bqOk(x.v)));
+    const bqList = (h, k) => ((h.card2 && h.card2[k]) || []).map(bqClean).filter(bqOk);
+    // 용도·주의처럼 긴 문구: 낱말이 하나라도 이 생약 카드에 있으면 오답에서 뺀다
+    const BQ_COMMON = /^(작용|치료|제제|원료|질환|증상|환자|금기|사용|기제|주의|다량|복용)$/;
+    const bqOverlap = (mine, v) => bqClean(v).split(/[\s·,()\/→+←=:]+/).some(t => t.length > 1 && !BQ_COMMON.test(t) && mine.includes(bqFlat(t).replace(/(약|제|증)$/, "") || bqFlat(t)));
 
     function bqBuild(h, u) {
       const others = getAllHerbs().filter(x => x.h.id !== h.id && x.h.name !== h.name);
       const near = bqShuffle(others.filter(x => x.u === u)), far = bqShuffle(others.filter(x => x.u !== u));
       const pool = near.concat(far).map(x => x.h);
       const qs = [];
-      // 괄호 설명과 끝 쉼표는 보기에서 뺀다 (답 단서 방지)
-      const bare = v => String(v || "").replace(/\s*\([^()]*\)/g, "").replace(/[,\s]+$/, "");
+      qs.missed = []; // 보기를 만들 수 없어 문제로 못 낸 항목
       const add = (key, prompt, answer, cands, clash) => {
-        if (key === "part" || key === "eff") { answer = bare(answer); cands = cands.map(bare); }
-        if (key === "family") { answer = answer.replace(/[,\s]+$/, ""); cands = cands.map(c => String(c || "").replace(/[,\s]+$/, "")); }
+        answer = bqClean(answer);
         const seen = [bqNorm(answer)], wrong = [];
-        for (const c of cands) {
-          const n = bqNorm(c);
-          if (!bqOk(c) || !n || seen.some(s => s === n || s.includes(n) || n.includes(s)) || (clash && clash(c))) continue;
+        for (const raw of cands) {
+          const c = bqClean(raw), n = bqNorm(c);
+          if (!bqOk(c) || !n || seen.some(x => x === n || x.includes(n) || n.includes(x)) || (clash && clash(c))) continue;
           seen.push(n); wrong.push(c);
           if (wrong.length === 3) break;
         }
-        if (wrong.length < 3) return;
+        if (wrong.length < 3) { qs.missed.push(`${prompt} → ${answer}`); return; }
         const opts = bqShuffle([answer, ...wrong]);
-        qs.push({ key, prompt, opts, a: opts.indexOf(answer) });
+        qs.push({ hid: h.id, key, prompt, opts, a: opts.indexOf(answer) });
       };
       const mine = bqText(h);
-      const inMine = v => mine.includes(String(v).toLowerCase().replace(/[\s\-]/g, ""));
+      const inMine = v => mine.includes(bqFlat(bqBare(v) || v));
+      const part = h.card3 && h.card3.part[0];
+      const flower = /꽃|두상화|관상화/;
       if (bqOk(h.family)) add("family", `${h.name}의 과명은?`, h.family, pool.map(x => x.family));
-      if (h.card3 && bqOk(h.card3.part[0])) add("part", `${h.name}의 사용부위는?`, h.card3.part[0], pool.map(x => x.card3 && x.card3.part[0]),
+      if (bqOk(part)) add("part", `${h.name}의 사용부위는?`, bqBare(part), pool.map(x => bqBare(x.card3 && x.card3.part[0])),
         // 꽃 생약끼리는 표현이 겹쳐 둘 다 맞을 수 있으므로 오답에서 뺀다
-        c => /꽃|두상화|관상화/.test(h.card3.part[0]) && /꽃|두상화|관상화/.test(c));
+        c => flower.test(part) && flower.test(c));
       if (bqOk(h.latin)) add("latin", `${h.name}의 생약명(라틴명)은?`, h.latin, pool.map(x => x.latin));
       if (bqOk(h.scientific)) add("sci", `${h.name}의 학명(기원)은?`, h.scientific, pool.map(x => x.scientific));
-      // 성분·약리: 정답과 겹칠 수 있는 같은 계통은 오답에서 뺀다
+
+      // 성분 계열·성분: 하나도 빠짐없이 한 문제씩
+      const groups = bqComps(h, 1).concat(bqComps(h, 2)).map(x => x.g);
+      const compCands = i => bqShuffle(others.flatMap(x => bqComps(x.h, i))).filter(x => !(BQ_ELEMENT.includes(x.g) && groups.includes(x.g))).map(x => x.v);
       [["cls", 1, "성분 계열"], ["comp", 2, "성분"]].forEach(([key, i, label]) => {
-        const own = bqComps(h, i);
-        if (!own.length) return;
-        const pick = bqShuffle(own)[0];
-        const groups = bqComps(h, 1).concat(bqComps(h, 2)).map(x => x.g);
-        const cands = bqShuffle(others.flatMap(x => bqComps(x.h, i))).filter(x => !(BQ_ELEMENT.includes(x.g) && groups.includes(x.g))).map(x => x.v);
-        add(key, `${h.name}의 ${label}은?`, pick.v, cands, inMine);
+        bqComps(h, i).forEach(x => add(`${key}~${x.v}`, `${h.name}에 해당하는 ${label}은?`, x.v, compCands(i), inMine));
       });
+      ((h.card3 && h.card3.comp) || []).forEach(([g, cls, name, prop]) => {
+        if (!bqOk(prop) || !(name || cls)) return;
+        add(`prop~${name || cls}`, `${h.name}의 성분 중 '${bqClean(prop)}'에 해당하는 것은?`, name || cls, compCands(name ? 2 : 1),
+          v => bqComps(h, 1).concat(bqComps(h, 2)).some(m => bqNorm(m.v) === bqNorm(v)));
+      });
+
+      // 약리: 전부
       const effs = bqEffs(h);
-      if (effs.length) {
-        const pick = bqShuffle(effs)[0];
-        const groups = effs.map(x => x.g);
-        add("eff", `${h.name}의 약리작용은?`, pick.v, bqShuffle(others.flatMap(x => bqEffs(x.h))).filter(x => !groups.includes(x.g)).map(x => x.v), inMine);
-      }
+      const effGroups = effs.map(x => x.g);
+      effs.forEach(x => {
+        add(`eff~${x.v}`, `${h.name}의 약리작용으로 맞는 것은?`, x.v,
+          bqShuffle(others.flatMap(o => bqEffs(o.h))).filter(o => !effGroups.includes(o.g)).map(o => o.v), inMine);
+        if (x.from) add(`from~${x.v}`, `${h.name}에서 '${x.v}' 작용을 내는 성분은?`, x.from, compCands(2), v => bqFlat(x.from).includes(bqFlat(v)));
+      });
+
+      // 용도·주의(확인시험 포함): 전부
+      [["use", "용도(응용)로"], ["warn", "주의·확인시험으로"]].forEach(([k, label]) => {
+        bqList(h, k).forEach(v => add(`${k}~${v}`, `${h.name}의 ${label} 맞는 것은?`, v,
+          bqShuffle(others.flatMap(o => bqList(o.h, k))), c => bqOverlap(mine, c)));
+      });
+
       const named = bqComps(h, 2);
-      if (named.length) {
-        const c = bqShuffle(named)[0].v;
-        add("rev", `${c} 성분이 들어 있는 생약은?`, h.name, pool.map(x => x.name),
-          name => others.some(x => x.h.name === name && bqText(x.h).includes(c.toLowerCase().replace(/[\s\-]/g, ""))));
-      }
+      named.forEach(x => {
+        const c = bqBare(x.v) || x.v;
+        add(`rev~${x.v}`, `다음 중 ${c} 성분이 들어 있는 생약은?`, h.name, pool.map(o => o.name),
+          name => others.some(o => o.h.name === name && bqText(o.h).includes(bqFlat(c))));
+      });
       return qs;
+    }
+
+    // ---- 기본문제 복습 ----
+    function bqDue() {
+      const now = Date.now(), out = [];
+      getAllHerbs().forEach(({ u, h }) => {
+        const pre = `basic:${h.id}_`;
+        const keys = Object.keys(state.qSrs).filter(k => k.startsWith(pre) && state.qSrs[k].nextReview <= now).map(k => k.slice(pre.length));
+        if (!keys.length) return;
+        const qs = bqBuild(h, u);
+        const used = new Set();
+        keys.forEach(key => {
+          // 이전 판 기록(eff, comp 처럼 항목명이 없는 키)은 같은 유형의 첫 문제로 낸다
+          const q = qs.find(x => x.key === key) || qs.find(x => x.key.startsWith(key + "~"));
+          if (q && !used.has(q)) { used.add(q); out.push(Object.assign({}, q, { srsId: `${h.id}_${key}` })); }
+        });
+      });
+      return out;
+    }
+    function bqReviewCard() {
+      if (reviewScope !== "unit") return "";
+      const n = bqDue().length;
+      const active = bq && bq.id === "review";
+      return `<div class="card bq-review"><b>✏️ 기본문제 복습 · ${n}문항</b>
+        ${!active && n ? `<button class="btn btn-primary" style="margin-left:8px;" onclick="bqStartReview()">풀기 →</button>` : ""}
+        <div class="bq-slot">${bqPanel("review")}</div></div>`;
+    }
+    function bqStartReview() {
+      bq = { id: "review", qs: bqShuffle(bqDue()), i: 0, picked: null, wrong: [], peek: false };
+      renderMain();
+      document.querySelector(".bq-review").scrollIntoView({ block: "start" });
     }
 
     const bqHiding = id => !!bq && bq.id === id && bq.i < bq.qs.length && !bq.peek;
 
     function bqPaint(id) {
-      const card = document.querySelector(`.herb-card[data-herb="${id}"]`);
+      const card = document.querySelector(id === "review" ? ".bq-review" : `.herb-card[data-herb="${id}"]`);
       if (!card) return;
       card.classList.toggle("bq-hide", bqHiding(id));
       card.querySelector(".bq-slot").innerHTML = bqPanel(id);
@@ -31538,8 +31593,10 @@ window.SAENGYAK_DATA = {
       const found = getAllHerbs().find(x => x.h.id === id);
       if (!found) return;
       const prevId = bq && bq.id;
-      const qs = onlyWrong && bq ? bqShuffle(bq.wrong) : bqBuild(found.h, found.u);
-      bq = { id, qs, i: 0, picked: null, wrong: [], peek: false };
+      const built = onlyWrong && bq ? null : bqBuild(found.h, found.u);
+      const qs = built ? built.slice() : bqShuffle(bq.wrong);
+      const missed = built ? built.missed : (bq.missed || []);
+      bq = { id, qs, missed, i: 0, picked: null, wrong: [], peek: false };
       if (prevId && prevId !== id) bqPaint(prevId);
       bqPaint(id);
       const slot = document.querySelector(`.herb-card[data-herb="${id}"] .bq-slot`);
@@ -31547,10 +31604,10 @@ window.SAENGYAK_DATA = {
     }
     function bqPick(oi) {
       if (!bq || bq.picked !== null) return;
-      const q = bq.qs[bq.i], h = getAllHerbs().find(x => x.h.id === bq.id);
+      const q = bq.qs[bq.i], h = getAllHerbs().find(x => x.h.id === q.hid);
       bq.picked = oi;
       if (oi !== q.a) bq.wrong.push(q);
-      recordAttempt("basic", `${bq.id}_${q.key}`, { unitCode: h.u.code, herb: h.h.name, code: q.key }, oi === q.a, oi);
+      recordAttempt("basic", q.srsId || `${q.hid}_${q.key}`, { unitCode: h.u.code, herb: h.h.name, code: q.key }, oi === q.a, oi);
       bqPaint(bq.id);
     }
     function bqNext() { bq.i++; bq.picked = null; bq.peek = false; bqPaint(bq.id); }
@@ -31573,11 +31630,13 @@ window.SAENGYAK_DATA = {
         const canNext = currentMode === "unit" && !searchQuery.trim() && !focusedHerbId && i >= 0 && u.herbs[i + 1];
         return `<div class="q-card"><b>${total - bq.wrong.length} / ${total} 정답</b>
           ${bq.wrong.length ? `<div style="font-size:12.5px; margin-top:6px;">${bq.wrong.map(q => `• ${e(q.prompt)} → <b>${e(q.opts[q.a])}</b>`).join("<br>")}</div>` : " 🎉"}
+          ${bq.missed && bq.missed.length + bqList(getAllHerbs().find(x => x.h.id === id).h, "more").length ? `<div style="font-size:12.5px; margin-top:8px; padding:8px; border:1px dashed #cbd5e1; border-radius:8px;"><b>문제에 없는 내용 — 눈으로 한 번 더</b><br>${bqList(getAllHerbs().find(x => x.h.id === id).h, "more").concat(bq.missed).map(x => "• " + e(x)).join("<br>")}</div>` : ""}
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            ${id === "review" ? `<button class="btn" onclick="bq=null; renderMain();">닫기</button>` : `
             ${bq.wrong.length ? `<button class="btn" onclick="bqStart('${escapeJs(id)}', true)">틀린 것만 다시</button>` : ""}
             <button class="btn" onclick="bqStart('${escapeJs(id)}')">새로 풀기</button>
             ${canNext ? `<button class="btn btn-primary" onclick="bqNextHerb('${escapeJs(id)}')">다음 생약: ${e(u.herbs[i + 1].name)} →</button>` : ""}
-            <button class="btn" onclick="bqClose()">닫기</button>
+            <button class="btn" onclick="bqClose()">닫기</button>`}
           </div></div>`;
       }
       const q = bq.qs[bq.i], done = bq.picked !== null;
@@ -32001,7 +32060,7 @@ window.SAENGYAK_DATA = {
             </div>
             <div class="q-exp" id="jqexp_${item.id}" style="display:none;">${escapeHtml(item.exp || ("정답: " + (item.a + 1) + "번"))}</div>
           </div>`).join("")
-        ) : `<div class="card">🎉 지금 복습할 문항이 없습니다!</div>`);
+        ) : `<div class="card">🎉 지금 복습할 기출·58제 문항이 없습니다!</div>`) + bqReviewCard();
       }
     }
 
