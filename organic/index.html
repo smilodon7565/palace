@@ -413,6 +413,7 @@
   .board-bar i { display:block; height:100%; }
   .b-ok { background:#5c9a6e; } .b-due { background:#d9b04a; } .b-no { background:#c0685a; }
   .board.closed > :not(.fold-head) { display:none; }
+  .mech-x img { width:100%; height:auto; background:#fff; }
 </style>
 </head>
 <body>
@@ -463,11 +464,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=18"></script>
+<script src="organic_data.js?v=19"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=18";
+const IMG_VER = "?v=19";
 
 let state = loadState();
 let currentTab = "study";
@@ -978,11 +979,13 @@ function moveStep(qid, boxId, delta) {
   document.getElementById(boxId).innerHTML = stepInner(qid, boxId);
 }
 function renderMech(q, key) {
+  const xid = q.id + "x";
+  const extra = ORGANIC_DATA.steps[xid] ? `<div style="font-weight:800;font-size:13.5px;margin-top:12px;">🔬 3·4단계 자세히: LiAlH₄ 환원 → PCC 산화 (알데하이드까지 갈 때)</div><div class="step-box mech-x" id="step_x_${key}">${stepInner(xid, "step_x_" + key)}</div>` : "";
   const full = q.mechImg ? `<div class="img-box" onclick="openZoom('${imgUrl(q.mechImg)}')" style="margin-top:10px;"><img src="${imgUrl(q.mechImg)}" alt="메커니즘" /><div class="img-cap">🔍 전체 메커니즘 확대 보기</div></div>` : '';
-  if (!ORGANIC_DATA.steps[q.id]) return full;
+  if (!ORGANIC_DATA.steps[q.id]) return full + extra;
   const boxId = `step_${key}`;
   return `<div class="step-box" id="${boxId}">${stepInner(q.id, boxId)}</div>
-    <details style="margin-top:8px;"><summary style="cursor:pointer;font-size:13px;">전체 그림 한 번에 보기</summary>${full}</details>`;
+    <details style="margin-top:8px;"><summary style="cursor:pointer;font-size:13px;">전체 그림 한 번에 보기</summary>${full}</details>${extra}`;
 }
 
 function renderBasicsCard() {
