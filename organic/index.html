@@ -360,6 +360,20 @@
   .dot.sel { outline:3px solid #4a5272; }
   .chk-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid #ebe8df; font-size:13.5px; font-weight:600; flex-wrap:wrap; }
   .chk-sum { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  /* 접기·펼치기 */
+  .fold-btn { border:1px solid #c9c5b8; background:#fcfbf8; color:#4a5272; border-radius:8px; padding:4px 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .fold-btn::after { content:"▲ 접기"; }
+  .closed .fold-btn::after { content:"▼ 펼치기"; }
+  .fold-head { cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .unit .rx-card .rx-head { cursor:pointer; }
+  .unit .rx-card.closed { padding-bottom:0; margin-top:10px; }
+  .unit .rx-card.closed > :not(.rx-head) { display:none; }
+  .unit .rx-card.closed > .rx-head { margin-bottom:0; border-bottom:0; }
+  .confuse.closed > :not(.fold-head) { display:none; }
+  .chk.closed > :not(.chk-head) { display:none; }
+  .chk.closed .chk-head .dot { display:none; }
+  .confuse > .fold-head.rx-label { margin:0; }
+  .toc-tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -678,14 +692,26 @@ function renderStudy(el) {
 function colorMark(s) {
   return s.replace(/\[(n|e|a):([^\]]+)\]/g, (m, k, v) => `<span class="${{ n: "c-nu", e: "c-el", a: "c-al" }[k]}">${v}</span>`);
 }
+const UI_KEY = "org_chem2_ui_closed";
+let uiClosed = {};
+try { uiClosed = JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) {}
+const closedCls = id => uiClosed[id] ? " closed" : "";
+function setFold(id, closed) {
+  if (closed) uiClosed[id] = true; else delete uiClosed[id];
+  document.getElementById(id)?.classList.toggle("closed", closed);
+  try { localStorage.setItem(UI_KEY, JSON.stringify(uiClosed)); } catch (e) {}
+}
+function toggleFold(id) { setFold(id, !uiClosed[id]); }
+function foldAllCards(unitId, closed) { (ORGANIC_DATA.cards[unitId] || []).forEach((c, i) => setFold(`rx-${unitId}_${i}`, closed)); }
 function renderToc(u) {
   const items = (ORGANIC_DATA.cards[u.id] || []).map((c, i) => [`rx-${u.id}_${i}`, i + 1, c.n]);
   if (u.compareTable) items.push([`cmp-${u.id}`, "🧩", "비교표"]);
-  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t}</span>${typeof n === "number" ? chkTocMark(`${u.id}_${n - 1}`) : ""}</a>`).join("")}</div></nav>`;
+  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t}</span>${typeof n === "number" ? chkTocMark(`${u.id}_${n - 1}`) : ""}</a>`).join("")}</div><div class="toc-tools"><button class="btn btn-sm" onclick="foldAllCards('${u.id}', true)">▲ 개념 모두 접기</button><button class="btn btn-sm" onclick="foldAllCards('${u.id}', false)">▼ 모두 펼치기</button></div></nav>`;
 }
 function goAnchor(id) {
   const t = document.getElementById(id);
   if (!t) return;
+  if (uiClosed[id]) setFold(id, false);
   const head = document.querySelector("header").offsetHeight;
   window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - head - 8 });
 }
@@ -732,12 +758,12 @@ function chkQuestionHtml(id) {
 }
 function renderChkBox(key) {
   if (!ORGANIC_DATA.check[key]) return "";
-  return `<div class="chk" id="chk-${key}">${chkBoxInner(key)}</div>`;
+  return `<div class="chk${closedCls("chk-" + key)}" id="chk-${key}">${chkBoxInner(key)}</div>`;
 }
 function chkBoxInner(key) {
   const ids = ORGANIC_DATA.check[key].map((_, i) => `chk_${key}_${i}`);
   const cur = chkCur[key] ?? Math.max(0, ids.findIndex(id => chkStatus(id) !== "ok"));
-  return `<div class="chk-head"><span>✅ 기본 확인 ${ids.length}문제</span><span>${ids.map((id, i) => `<button class="dot st-${chkStatus(id)} ${i === cur ? "sel" : ""}" title="${CHK_LABEL[chkStatus(id)]}" onclick="pickChk('${key}',${i})">${i + 1}</button>`).join("")}</span></div>
+  return `<div class="chk-head"><span style="cursor:pointer;" onclick="toggleFold('chk-${key}')">✅ 기본 확인 ${ids.length}문제</span><span><button class="fold-btn" style="float:right;margin-left:8px;" aria-label="확인문제 접기·펼치기" onclick="toggleFold('chk-${key}')"></button>${ids.map((id, i) => `<button class="dot st-${chkStatus(id)} ${i === cur ? "sel" : ""}" title="${CHK_LABEL[chkStatus(id)]}" onclick="pickChk('${key}',${i})">${i + 1}</button>`).join("")}</span></div>
     ${chkQuestionHtml(ids[cur])}`;
 }
 function redrawChk(key) {
@@ -772,7 +798,7 @@ function startChk(mode) {
 function moveChk(d) { chkPos += d; render(); window.scrollTo({ top: 0 }); }
 function goChkCard(key) {
   studyUnitFilter = key.slice(0, key.lastIndexOf("_"));
-  setTab("study"); goAnchor("chk-" + key);
+  setTab("study"); setFold("rx-" + key, false); goAnchor("chk-" + key);
 }
 function renderCheckTab(el) {
   const all = chkAll(), count = s => all.filter(i => chkStatus(i.id) === s).length;
@@ -800,9 +826,9 @@ function renderReactionCard(c, key) {
   const open = !!studyMechOpen[key];
   const q = ORGANIC_DATA.questions.find(x => x.id === c.q);
   const hasMech = q && (ORGANIC_DATA.steps[c.q] || q.mechImg);
-  return `<div class="rx-card" id="rx-${key}">
-    <div class="rx-head"><div><strong>${c.n}</strong> <span class="badge badge-hot">${c.b}</span></div>
-      <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button></div>
+  return `<div class="rx-card${closedCls("rx-" + key)}" id="rx-${key}">
+    <div class="rx-head" onclick="if(!event.target.closest('button'))toggleFold('rx-${key}')"><div><strong>${c.n}</strong> <span class="badge badge-hot">${c.b}</span></div>
+      <div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button><button class="fold-btn" aria-label="개념 접기·펼치기" onclick="toggleFold('rx-${key}')"></button></div></div>
     <div class="rx-key"><span class="rx-tag">📌 핵심</span>${colorMark(c.k)}</div>
     ${ORGANIC_DATA.draws[key] ? renderDraws(ORGANIC_DATA.draws[key]) : c.flows.length ? `<div class="rx-flows">${c.flows.map(f => `<div class="rx-flow"><div class="rx-label">${f.h}</div>
       <div class="rx-row"><div class="rx-box">${f.f}</div><div class="rx-arrow"><span>${f.r}</span>➜</div><div class="rx-box rx-prod">${f.t}</div></div></div>`).join("")}</div>` : ''}
@@ -825,7 +851,7 @@ function renderDraws(rows) {
 function renderConfuse(key) {
   const list = ORGANIC_DATA.confuse[key];
   if (!list) return '';
-  return `<div class="confuse"><div class="rx-label">🤔 헷갈리는 점 ${list.length}개 (질문을 보고 먼저 답해 본 뒤 누르세요)</div>${list.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</div>`;
+  return `<div class="confuse${closedCls("cf-" + key)}" id="cf-${key}"><div class="rx-label fold-head" onclick="toggleFold('cf-${key}')"><span>🤔 헷갈리는 점 ${list.length}개 (먼저 답해 본 뒤 누르세요)</span><button class="fold-btn" aria-label="헷갈리는 점 접기·펼치기"></button></div>${list.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</div>`;
 }
 const stepIdx = {};
 function stepInner(qid, boxId) {
