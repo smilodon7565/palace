@@ -288,7 +288,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.04-1436</small>
+      <small id="ver-label">v2026.12.04-1438</small>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
@@ -30952,7 +30952,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.04-1436";
+    const APP_VERSION = "2026.12.04-1438";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -31628,13 +31628,42 @@ window.SAENGYAK_DATA = {
       const wrong = recs.filter(r => r.lastWrong).length;
       return `✏️ ${name} 기본문제 · 풀이 ${recs.length}/${keys.length} · 틀림 ${wrong}${recs.length < keys.length ? " · 이어 풀기" : ""}`;
     }
-    function bqWaitText() {
-      const now = Date.now();
-      const wait = Object.keys(state.qSrs).filter(k => k.startsWith("basic:") && state.qSrs[k].nextReview > now).map(k => state.qSrs[k].nextReview);
-      if (!wait.length) return "";
-      const min = Math.max(1, Math.ceil((Math.min(...wait) - now) / 60000));
-      const t = min < 60 ? `${min}분` : min < 1440 ? `${Math.floor(min / 60)}시간 ${min % 60}분` : `${Math.floor(min / 1440)}일 ${Math.floor(min % 1440 / 60)}시간`;
-      return `<div style="font-size:12.5px; color:var(--muted); margin-top:4px;">대기 ${wait.length}문항 · 가장 빠른 복습까지 ${t}</div>`;
+    function bqWaitTime(ms) {
+      const min = Math.max(1, Math.ceil(ms / 60000));
+      if (min < 60) return `${min}분`;
+      if (min < 1440) return `${Math.floor(min / 60)}시간 ${min % 60}분`;
+      return `${Math.floor(min / 1440)}일 ${Math.floor(min % 1440 / 60)}시간`;
+    }
+
+    function bqStage(record) {
+      return Math.max(0, Math.min(SRS_INTERVALS_HRS.length, Math.floor(Number(record.level) || 0)));
+    }
+
+    function bqStageSummary(questions, now) {
+      if (!questions.length) return "";
+      const counts = Array(SRS_INTERVALS_HRS.length + 1).fill(0);
+      const waiting = [];
+      for (const q of questions) {
+        const record = getSrs("basic", q.srsId);
+        counts[bqStage(record)]++;
+        if (record.nextReview > now) waiting.push(record.nextReview);
+      }
+      const stages = counts.map((n, level) => n ? `<span class="badge ${level ? 'badge-blue' : 'badge-warn'}">${level ? `${level}단계` : "첫 복습"} · ${n}문항</span>` : "").join("");
+      return `<div style="margin-top:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:4px 6px;" aria-label="기본문제 단계별 문항 수">${stages}</div>
+        ${waiting.length ? `<div style="font-size:12.5px; color:var(--muted); margin-top:4px;">대기 ${waiting.length}문항 · 가장 빠른 복습까지 ${bqWaitTime(Math.min(...waiting) - now)}</div>` : ""}
+      </div>`;
+    }
+
+    function bqQuestionStage(q) {
+      const record = getSrs("basic", q.srsId);
+      if (!record) return "";
+      const level = bqStage(record);
+      const wait = record.nextReview - Date.now();
+      return `<div style="display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; margin:0 0 8px;">
+        <span class="badge badge-blue">${level ? `현재 ${level}단계 / ${SRS_INTERVALS_HRS.length}단계` : "첫 복습"}</span>
+        <span class="badge ${wait > 0 ? "" : "badge-warn"}">${wait > 0 ? `다음 복습까지 ${bqWaitTime(wait)}` : "지금 복습 가능"}</span>
+      </div>`;
     }
 
     // ---- 기본문제 복습 ----
@@ -31650,14 +31679,15 @@ window.SAENGYAK_DATA = {
 
     const bqRecordKeys = () => Object.keys(state.qSrs).filter(key => key.startsWith("basic:"));
 
-    function bqPickRecs(match, onlyId) {
+    function bqPickRecs(match, onlyId, questionCache = new Map()) {
       const out = [];
       const recordKeys = bqRecordKeys().filter(key => match(state.qSrs[key]));
       getAllHerbs().filter(x => !onlyId || x.h.id === onlyId).forEach(({ u, h }) => {
         const pre = `basic:${h.id}_`;
         const keys = recordKeys.filter(k => k.startsWith(pre)).map(k => k.slice(pre.length));
         if (!keys.length) return;
-        const questions = bqBuild(h, u);
+        if (!questionCache.has(h.id)) questionCache.set(h.id, bqBuild(h, u));
+        const questions = questionCache.get(h.id);
         for (const [questionKey, recordKey] of bqMatchKeys(questions.map(q => q.key), keys)) {
           out.push({ ...questions.find(q => q.key === questionKey), srsId: `${h.id}_${recordKey}` });
         }
@@ -31680,12 +31710,15 @@ window.SAENGYAK_DATA = {
     }
     function bqReviewCard() {
       if (reviewScope !== "unit") return "";
-      const n = bqDue().length;
       const active = bq && bq.id === "review";
-      return `<div class="card bq-review"><b>✏️ 기본문제 복습 · ${n}문항</b>
-        ${!active && n ? `<button class="btn btn-primary" style="margin-left:8px;" onclick="bqStartReview()">풀기 →</button>` : ""}
-        ${!active && bqWrong().length ? `<button class="btn" style="margin-left:8px; border-color:#dc2626; color:#b91c1c;" onclick="bqStartWrong('review')">❌ 틀린 ${bqWrong().length}문제 바로 풀기</button>` : ""}
-        ${bqWaitText()}
+      const now = Date.now();
+      const cache = new Map();
+      const due = active ? bq.qs.length : bqPickRecs(r => r.nextReview <= now, "", cache).length;
+      const wrong = active ? 0 : bqPickRecs(r => r.lastWrong, "", cache).length;
+      return `<div class="card bq-review"><b>✏️ 기본문제 복습 · ${due}문항${active ? " 진행 중" : ""}</b>
+        ${!active && due ? `<button class="btn btn-primary" style="margin-left:8px;" onclick="bqStartReview()">풀기 →</button>` : ""}
+        ${wrong ? `<button class="btn" style="margin-left:8px; border-color:#dc2626; color:#b91c1c;" onclick="bqStartWrong('review')">❌ 틀린 ${wrong}문제 바로 풀기</button>` : ""}
+        ${active ? "" : bqStageSummary(bqPickRecs(() => true, "", cache), now)}
         <div class="bq-slot">${bqPanel("review")}</div></div>`;
     }
     function bqStartReview() {
@@ -31732,7 +31765,12 @@ window.SAENGYAK_DATA = {
       bqPaint(bq.id);
     }
     function bqNext() { bq.i++; bq.picked = null; bq.peek = false; bqPaint(bq.id); }
-    function bqClose() { const id = bq.id; bq = null; bqPaint(id); }
+    function bqClose() {
+      const id = bq.id;
+      bq = null;
+      if (id === "review") renderMain();
+      else bqPaint(id);
+    }
     function bqNextHerb(id) {
       const u = DATA.units[selectedUnitIdx], i = u.herbs.findIndex(h => h.id === id), next = u.herbs[i + 1];
       if (!next) return;
@@ -31767,6 +31805,7 @@ window.SAENGYAK_DATA = {
       return `<div class="q-card">
         <div class="q-top"><span class="badge badge-blue">기본문제 ${bq.i + 1} / ${total}</span>
           <span><button class="btn btn-sm" onclick="bq.peek=!bq.peek; bqPaint(bq.id);">${bq.peek ? "카드 가리기" : "카드 보기"}</button> <button class="btn btn-sm" onclick="bqClose()">그만</button></span></div>
+        ${id === "review" ? bqQuestionStage(q) : ""}
         <div class="q-prompt">${e(q.prompt)}</div>
         <div class="opt-list">${q.opts.map((o, oi) => `<button class="opt-btn ${done && oi === q.a ? "correct" : done && oi === bq.picked ? "wrong" : ""}" ${done ? "disabled" : ""} onclick="bqPick(${oi})">${oi + 1}) ${e(o)}</button>`).join("")}</div>
         ${done ? `<div style="margin-top:8px;">${bq.picked === q.a ? "⭕ 정답" : `❌ 정답은 <b>${e(q.opts[q.a])}</b>`} <button class="btn btn-primary btn-sm" onclick="bqNext()">${bq.i + 1 < total ? "다음 문제 →" : "결과 보기"}</button></div>` : ""}
