@@ -264,11 +264,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=4"></script>
+<script src="organic_data.js?v=5"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=4";
+const IMG_VER = "?v=5";
 
 let state = loadState();
 let currentTab = "study";
@@ -366,12 +366,13 @@ function importStudyData(ev) {
   reader.readAsText(file); ev.target.value = "";
 }
 
-function isFinalNightMode() { return new Date() >= new Date("2026-12-07T19:00:00+09:00"); }
+const NIGHT_START = new Date("2026-12-07T19:00:00+09:00").getTime();
+function isFinalNightMode() { return Date.now() >= NIGHT_START; }
 function getDueQuestions() {
   const now = Date.now(), night = isFinalNightMode();
   return ORGANIC_DATA.questions.filter(q => {
     const s = state.qSrs[q.id];
-    if (night) return !s || s.status !== "pass" || (s.nextReview && s.nextReview <= now);
+    if (night) return !s || !(s.lastReview >= NIGHT_START) || (s.status !== "pass" && s.nextReview <= now);
     if (!s) return false;
     return (s.status === "fail" || s.status === "partial" || s.hintUsed) && (!s.nextReview || s.nextReview <= now);
   });
@@ -739,6 +740,7 @@ function renderDrill(el) {
       <button class="btn btn-primary btn-sm" onclick="flipFlash()">${flashFlipped ? '가리기' : '정답 확인'}</button>
       <button class="btn btn-sm" onclick="moveFlash(1)">다음 →</button>
     </div>
+    ${flashFlipped ? `<div style="display:flex;gap:8px;justify-content:center;margin-top:8px;"><button class="btn btn-sm" onclick="gradeFlash(true)">✅ 알았음</button><button class="btn btn-sm" onclick="gradeFlash(false)">❌ 몰랐음</button></div>` : ''}
   </div>`;
 
   html += `<div class="card"><h3 style="margin:0 0 8px;font-size:16px;">🧮 26장 아미노산 등전점(pI) 확인</h3>`;
@@ -746,7 +748,7 @@ function renderDrill(el) {
     const shown = ecUserAns[p.id];
     html += `<div style="border-top:1px solid var(--line);padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <div><strong>${p.name}</strong> <span style="font-size:13px;color:var(--muted);">(${p.pkas})</span>
-      ${shown ? `<div style="color:var(--green);font-size:13px;font-weight:700;margin-top:3px;">pI = ${p.ans} (${p.formula})</div>` : ''}</div>
+      ${shown ? `<div style="color:var(--green);font-size:13px;font-weight:700;margin-top:3px;">pI = ${p.ans} (${p.formula})</div><div style="display:flex;gap:6px;margin-top:5px;"><button class="btn btn-sm" onclick="gradePi('${p.id}',true)">✅ 맞음</button><button class="btn btn-sm" onclick="gradePi('${p.id}',false)">❌ 틀림</button></div>` : ''}</div>
       <button class="btn btn-sm" onclick="ecUserAns['${p.id}']=true;render()">답 보기</button>
     </div>`;
   });
@@ -758,10 +760,30 @@ function tapOrderItem(did, itemId, totalLen) {
   const arr = orderSelection[did] ? [...orderSelection[did]] : [];
   const idx = arr.indexOf(itemId);
   if (idx >= 0) arr.splice(idx, 1); else if (arr.length < totalLen) arr.push(itemId);
-  orderSelection[did] = arr; render();
+  orderSelection[did] = arr;
+  if (idx < 0 && arr.length === totalLen) {
+    const d = ORGANIC_DATA.drills.ranking.find(x => x.id === did);
+    logDrill(did, d.title, arr.join(">"), arr.every((id, i) => d.items.find(x => x.id === id).rank === i + 1));
+  }
+  render();
 }
 function resetOrderDrill(did) { delete orderSelection[did]; delete shuffledItemsCache[did]; render(); }
-function answerEc(id, val) { ecUserAns[id] = val; render(); }
+function logDrill(qid, title, selected, isCorrect) {
+  state.logs.push({ ts: new Date().toISOString(), type: "drill", topicId: "drill", topicTitle: title, quizIdx: 0, qid, selected, isCorrect, isIdk: selected === "몰랐음" });
+  saveState();
+}
+function answerEc(id, val) {
+  const ec = ORGANIC_DATA.drills.electrocyclic.find(x => x.id === id);
+  ecUserAns[id] = val; logDrill(id, ec.title, val, val === ec.rot); render();
+}
+function gradeFlash(ok) {
+  const f = ORGANIC_DATA.drills.flash[flashIdx];
+  logDrill(`flash_${flashIdx}`, f.q, ok ? "알았음" : "몰랐음", ok); moveFlash(1);
+}
+function gradePi(id, ok) {
+  const p = ORGANIC_DATA.drills.piQuiz.find(x => x.id === id);
+  logDrill(id, p.name, ok ? "알았음" : "몰랐음", ok); ecUserAns[id] = false; render();
+}
 function flipFlash() { flashFlipped = !flashFlipped; render(); }
 function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.length) % ORGANIC_DATA.drills.flash.length; flashFlipped = false; render(); }
 
@@ -805,7 +827,7 @@ function renderRecall(el, footer) {
   let html = `<div class="filter-bar">
     ${[
       ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
-      ['tier3', '3층: 예상 10선'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
+      ['tier3', '3층: 예상·보강'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
     ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
   </div>
   <div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
@@ -857,7 +879,7 @@ function renderMockMode(el, footer) {
 function renderQuestionCard(q) {
   const s = state.qSrs[q.id];
   const tierBadge = q.tier === 1 ? `<span class="badge badge-hot">${q.years.join('·')} 기출</span>`
-    : q.tier === 2 ? `<span class="badge badge-t2">2024 타교수 보충</span>` : `<span class="badge badge-t3">예상 10선</span>`;
+    : q.tier === 2 ? `<span class="badge badge-t2">2024 타교수 보충</span>` : `<span class="badge badge-t3">${q.years[0] === "보강" ? "25·26장 보강" : "예상 10선"}</span>`;
 
   let html = `<div class="card">
     <div class="card-header"><div>
@@ -920,7 +942,7 @@ function renderStickyFooter(footer, q, list) {
     ? `<button class="btn btn-soft btn-sm" onclick="openHint()">💡 힌트</button><button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 해설 보기</button>`
     : revealStage === 1
     ? `<button class="btn btn-primary btn-sm" onclick="openAnswer()">⚗️ 전체 해설 보기</button>`
-    : `<button class="btn btn-sm" style="background:var(--green-soft);color:var(--green);" onclick="gradeQuestion('${q.id}','pass')">✅ 완벽</button><button class="btn btn-sm" style="background:var(--red-soft);color:var(--red);" onclick="gradeQuestion('${q.id}','fail')">❌ 못 그림</button>`;
+    : `<button class="btn btn-sm" style="background:var(--green-soft);color:var(--green);" onclick="gradeQuestion('${q.id}','pass')">✅ 완벽</button><button class="btn btn-sm" onclick="gradeQuestion('${q.id}','partial')">🟡 헷갈림</button><button class="btn btn-sm" style="background:var(--red-soft);color:var(--red);" onclick="gradeQuestion('${q.id}','fail')">❌ 못 그림</button>`;
 
   document.getElementById("sticky-inner").innerHTML = `
     <div>${prevQ && !mockActive ? `<button class="btn btn-sm" onclick="selectQuestion('${prevQ.id}')">← 이전</button>` : ''}</div>
@@ -942,6 +964,7 @@ function gradeQuestion(qid, status) {
   state.qSrs[qid] = {
     level: effectiveStatus === "pass" ? (prev.level || 0) + 1 : 0,
     nextReview: Date.now() + nextHours * 3600000,
+    lastReview: Date.now(),
     wrongCount: effectiveStatus === "pass" ? (prev.wrongCount || 0) : (prev.wrongCount || 0) + 1,
     lastWrong: effectiveStatus === "pass" ? prev.lastWrong : new Date().toISOString(),
     status: effectiveStatus, hintUsed: hintUsedCurrent,
@@ -976,7 +999,7 @@ function renderReview(el) {
     due.forEach(q => {
       const s = state.qSrs[q.id];
       html += `<div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div><span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s?'미풀이':s.status==='fail'?'못 그림':'헷갈림/힌트'}</span>
+        <div><span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s?'미풀이':s.status==='fail'?'못 그림':s.status==='pass'?'전날 재확인':'헷갈림/힌트'}</span>
           <strong style="margin-left:6px;font-size:14px;">${q.promptTitle}</strong>
           ${s?.missedChecks?.length ? `<div style="font-size:12px;color:var(--red);margin-top:2px;">놓친 체크: ${s.missedChecks.join(', ')}</div>` : ''}</div>
         <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${q.id}')">다시 그리기 →</button>
