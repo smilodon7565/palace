@@ -462,11 +462,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=16"></script>
+<script src="organic_data.js?v=17"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=16";
+const IMG_VER = "?v=17";
 
 let state = loadState();
 let currentTab = "study";
@@ -825,19 +825,20 @@ function progOf(keys) {
   const waits = ids.filter(id => chkStatus(id) === "ok").map(id => state.qSrs[id].nextReview);
   return { total: ids.length, solved: ids.length - count("new"), ok: count("ok"), no: count("no"), due: count("due"), next: waits.length ? Math.min(...waits) : 0 };
 }
-function untilText(ts) { const h = (ts - Date.now()) / 3600000; return h < 24 ? `${Math.max(1, Math.ceil(h))}시간 뒤` : `${Math.round(h / 24)}일 뒤`; }
+function untilText(ts) { const h = (ts - Date.now()) / 3600000; return h < 23 ? `${Math.max(1, Math.ceil(h))}시간 뒤` : `${Math.round(h / 24)}일 뒤`; }
 function progInner(keys) {
   const p = progOf(keys);
   if (!p.total) return "";
   const head = !p.solved ? `<span class="st st-new">안 풂 0/${p.total}</span>` : p.solved < p.total ? `<span class="st st-part">푸는 중 ${p.solved}/${p.total}</span>` : `<span class="st st-ok">다 풂 ${p.total}/${p.total}</span>`;
   return head + (p.no ? `<span class="st st-no">틀림 ${p.no}</span>` : "") + (p.due ? `<span class="st st-due">🔁 지금 복습 ${p.due}</span>` : "") + (p.next ? `<span class="prog-next">⏳ 다음 복습 ${untilText(p.next)}</span>` : "");
 }
+function barInner(keys) { const p = progOf(keys); return ["ok", "due", "no"].map(s => `<i class="b-${s}" style="width:${p[s] / p.total * 100}%"></i>`).join(""); }
 const progChip = keys => `<span class="prog" data-prog="${keys.join(",")}">${progInner(keys)}</span>`;
-function refreshProg() { document.querySelectorAll("[data-prog]").forEach(e => e.innerHTML = progInner(e.dataset.prog.split(","))); }
+function refreshProg() { document.querySelectorAll("[data-prog]").forEach(e => e.innerHTML = progInner(e.dataset.prog.split(","))); document.querySelectorAll("[data-bar]").forEach(e => e.innerHTML = barInner(e.dataset.bar.split(","))); }
 function goUnit(uid) { if (uid === "terms") { setTab("terms"); return; } studyUnitFilter = uid; setTab("study"); }
 function renderProgressBoard() {
   const rows = [["terms", "🔤 용어·생김새", ORGANIC_DATA.terms.map(g => g.k)], ...ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => [u.id, u.title, unitKeys(u.id)])];
-  return `<div class="card"><b style="font-size:15px;">📊 어디까지 했나 (확인문제)</b>${rows.map(([id, title, keys]) => { const p = progOf(keys); return `<div class="board-row" onclick="goUnit('${id}')"><div class="board-title">${title}</div><div class="board-bar"><i class="b-ok" style="width:${p.ok / p.total * 100}%"></i><i class="b-due" style="width:${p.due / p.total * 100}%"></i><i class="b-no" style="width:${p.no / p.total * 100}%"></i></div>${progChip(keys)}</div>`; }).join("")}<div style="font-size:12px;color:var(--muted);margin-top:6px;">초록 맞음 · 노랑 복습할 때 · 빨강 틀림 · 회색 안 풂. 줄을 누르면 이동합니다.</div></div>`;
+  return `<div class="card"><b style="font-size:15px;">📊 어디까지 했나 (확인문제)</b>${rows.map(([id, title, keys]) => { return `<div class="board-row" onclick="goUnit('${id}')"><div class="board-title">${title}</div><div class="board-bar" data-bar="${keys.join(",")}">${barInner(keys)}</div>${progChip(keys)}</div>`; }).join("")}<div style="font-size:12px;color:var(--muted);margin-top:6px;">초록 맞음 · 노랑 복습할 때 · 빨강 틀림 · 회색 안 풂. 줄을 누르면 이동합니다.</div></div>`;
 }
 function chkQuestionHtml(id) {
   const it = chkAll().find(x => x.id === id);
