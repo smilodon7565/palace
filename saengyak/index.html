@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-2034</small>
+      <small id="ver-label">v2026.12.05-2048</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -20393,7 +20393,7 @@ window.SAENGYAK_DATA = {
             "- 약리: 진경작용",
             "- 응용: 눈의 충혈, 급성결막염, 백내장, 이뇨제, 제산제, 지혈약"
           ],
-          "mnemonic": "석결명의 전복 껍데기에서 소라 같은 Concha를 떠올리자.",
+          "mnemonic": "할머니 한의사가 바닷가에서 젤리 든 전복 가족을 만나 거품 칼과 소라 바이올린을 얻고, 껍데기 가루로 경련과 눈병, 열과 속쓰림을 돌본다.",
           "palace": {
             "room": "zoo2",
             "name": "석결명"
@@ -20541,14 +20541,16 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "Concha",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "전복",
-              "meaning": "과명: supertexta / Haliotidae 전복과"
-            }
+            { "token": "전복 껍데기", "meaning": "Nardotidis seu Sulculi Concha 석결명 (石決明)" },
+            { "token": "젤리 든 전복 가족", "meaning": "Haliotidae 전복과" },
+            { "token": "큰 전복", "meaning": "Nardotis gigantea" },
+            { "token": "알록달록한 작은 전복", "meaning": "Sulculus diversicolor supertexta" },
+            { "token": "거품 칼", "meaning": "CaCO₃" },
+            { "token": "소라 바이올린", "meaning": "conchiolin" },
+            { "token": "편안한 아이", "meaning": "진경" },
+            { "token": "빨간 눈과 뿌연 눈", "meaning": "눈 충혈 · 급성결막염 · 백내장" },
+            { "token": "열과 화장실", "meaning": "발열 · 임질" },
+            { "token": "불 끄기와 반창고", "meaning": "이뇨 · 제산 · 지혈" }
           ],
           "structClean": {
             "family": "Haliotidae 전복과",
@@ -20621,7 +20623,9 @@ window.SAENGYAK_DATA = {
               "진경작용 생약 (2019–2023)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음07A_석결명-우황.jpg",
+          "comicSet": {"id": "set_07", "title": "석결명 · 우황", "img": "comics/묶음07A_석결명-우황.jpg"}
         },
         {
           "id": "h_12_17",
@@ -21741,7 +21745,7 @@ window.SAENGYAK_DATA = {
             "- 응용: 강심, 진정, 진경, 해열, 해독약 (열병, 경간, 심계항진)",
             "- 이담작용 생약(필기): 울금, 치자, 인진호, 우황, 웅담, 저담"
           ],
-          "mnemonic": "우황은 소(Bovis)의 결석(Calculus). Bovis Calculus.",
+          "mnemonic": "집 외양간에서 소의 쓸개 노란 돌을 받고, 루비와 베레모, 코알라를 지나, 돌의 빛으로 손님들을 돌본다.",
           "palace": {
             "room": "zoo1",
             "name": "우황"
@@ -21862,18 +21866,18 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "소(Bovis)",
-              "meaning": "라틴명 (Bezoar Bovis)"
-            },
-            {
-              "token": "결석(Calculus)",
-              "meaning": "핵심 성분/특징"
-            },
-            {
-              "token": "소",
-              "meaning": "과명: Bovidae 소과"
-            }
+            { "token": "쓸개의 노란 돌", "meaning": "Bezoar Bovis 우황 (牛黃): 담낭 결석" },
+            { "token": "집 외양간 소", "meaning": "Bos taurus var. domesticus · Bovidae 소과" },
+            { "token": "루비와 초록 베레모", "meaning": "Bile pigment: bilirubin · biliverdin" },
+            { "token": "코알라 두 마리", "meaning": "Bile acid: cholic · deoxycholic acid" },
+            { "token": "잠드는 아이", "meaning": "진정 · 진경" },
+            { "token": "붉은 병", "meaning": "조혈" },
+            { "token": "혈압계", "meaning": "혈압강하" },
+            { "token": "흐르는 담즙", "meaning": "이담" },
+            { "token": "온도계와 불꽃", "meaning": "해열 · 항염" },
+            { "token": "뚫리는 파이프", "meaning": "항혈전" },
+            { "token": "심장과 방패", "meaning": "강심 · 해독 (열병 · 경간 · 심계항진)" },
+            { "token": "부채", "meaning": "한방: 평간식풍약" }
           ],
           "structClean": {
             "family": "Bovidae 소과",
@@ -21973,7 +21977,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "이담: 울금·치자·인진호·우황·웅담·저담"
             ]
-          }
+          },
+          "comicImg": "comics/묶음07A_석결명-우황.jpg",
+          "comicSet": {"id": "set_07", "title": "석결명 · 우황", "img": "comics/묶음07A_석결명-우황.jpg"}
         },
         {
           "id": "h_12_24",
@@ -33622,7 +33628,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-2034";
+    const APP_VERSION = "2026.12.05-2048";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
