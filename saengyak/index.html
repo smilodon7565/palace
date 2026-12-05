@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-2059</small>
+      <small id="ver-label">v2026.12.05-2107</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -27441,7 +27441,7 @@ window.SAENGYAK_DATA = {
             "– 이름은 '납'이지만 wax가 아니라 지방(glyceride)",
             "- 응용: 연고기제, 포마드 원료"
           ],
-          "mnemonic": "목납은 검양옻나무(Rhus) 열매에서 얻는 Cera Rhois.",
+          "mnemonic": "양초 장인 세라가 옻나무 아래에서 긁적이며 열매껍질을 햇볕에 말리고, 초의 속을 열자 지방이 나온다.",
           "palace": {
             "room": "oil",
             "name": "목납"
@@ -27658,22 +27658,12 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "검양옻나무(Rhus)",
-              "meaning": "학명 (Rhus succedanea)"
-            },
-            {
-              "token": "Cera",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "Rhois",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "옻나무",
-              "meaning": "과명: Anacardiaceae 옻나무과"
-            }
+            { "token": "로이스 초", "meaning": "Cera Rhois 목납 (木蠟)" },
+            { "token": "옻나무와 긁는 팔", "meaning": "Rhus succedanea · Anacardiaceae 옻나무과" },
+            { "token": "햇볕의 열매껍질", "meaning": "과피·과육의 지방을 일광 표백" },
+            { "token": "일본 부채", "meaning": "japan wax" },
+            { "token": "속의 지방", "meaning": "납이 아니라 지방(glyceride)" },
+            { "token": "연고 통과 포마드", "meaning": "연고기제 · 포마드 원료" }
           ],
           "structClean": {
             "family": "Anacardiaceae 옻나무과",
@@ -27722,7 +27712,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "검양옻나무, japan wax"
             ]
-          }
+          },
+          "comicImg": "comics/묶음08_납.jpg",
+          "comicSet": {"id": "set_08", "title": "목납 · 카르나우바납 · 황납 · 백납 · 경납", "img": "comics/묶음08_납.jpg"}
         },
         {
           "id": "h_13-2_4",
@@ -28683,7 +28675,7 @@ window.SAENGYAK_DATA = {
             "- myricyl cerotate 주성분",
             "- 응용: 정제의 방습피포제, 광택제, 연고·경고의 기제"
           ],
-          "mnemonic": "카르나우바의 소리를 그대로 Carnauba에 붙인 Cera Carnauba.",
+          "mnemonic": "해변에서 코페르니쿠스와 야자잎의 가루를 털고, 결정과 기름방울을 지나 알약에 우비를 입힌다.",
           "palace": {
             "room": "oil",
             "name": "카르나우바납"
@@ -28752,7 +28744,14 @@ window.SAENGYAK_DATA = {
             "uses": "카르나우바야자나무의 잎에서 얻은 납 (식물성 wax) · 정제의 방습피포제, 광택제, 연고·경고의 기제",
             "extra": "-"
           },
-          "mnemonicParts": [],
+          "mnemonicParts": [
+            { "token": "코페르니쿠스", "meaning": "Copernicia cerifera · Cera Carnauba" },
+            { "token": "야자잎", "meaning": "Palmae 야자과 · 잎의 납" },
+            { "token": "큰 결정", "meaning": "myricyl cerotate" },
+            { "token": "기름방울 셋과 거미", "meaning": "cerotic · arachidic · behenic acid" },
+            { "token": "우비 알약", "meaning": "정제 방습피포제" },
+            { "token": "구두와 연고 통", "meaning": "광택제 · 연고·경고 기제" }
+          ],
           "structClean": {
             "family": "Palmae 야자과",
             "latin": "Cera Carnauba",
@@ -28814,7 +28813,9 @@ window.SAENGYAK_DATA = {
               "식물 유래 고르기 (2020)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음08_납.jpg",
+          "comicSet": {"id": "set_08", "title": "목납 · 카르나우바납 · 황납 · 백납 · 경납", "img": "comics/묶음08_납.jpg"}
         },
         {
           "id": "h_13-3_3",
@@ -28829,7 +28830,7 @@ window.SAENGYAK_DATA = {
             "- 고급지방산과 고급알코올의 ester (myricyl palmitate 등)",
             "- 응용: 연고, 경고, 좌제, 화장품 기초제, 양초"
           ],
-          "mnemonic": "황납의 노란빛을 Flava로 칠하자. Cera Flava.",
+          "mnemonic": "벌집 앞에서 멜로디 벌과 코끼리 탄 벌을 만나 노란 초를 만들고, 두 신사가 악수한다.",
           "palace": {
             "room": "oil",
             "name": "황납"
@@ -28871,14 +28872,11 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "Cera",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "Flava",
-              "meaning": "라틴명 연결"
-            }
+            { "token": "노란 초", "meaning": "Cera Flava (黃蠟) 밀랍" },
+            { "token": "노래하는 벌과 코끼리 탄 벌", "meaning": "Apis mellifera · A. indica" },
+            { "token": "벌집", "meaning": "Apidae 꿀벌과" },
+            { "token": "악수하는 신사", "meaning": "고급지방산+고급알코올 ester (myricyl palmitate)" },
+            { "token": "소품 모음", "meaning": "연고·경고·좌제·유납제·화장품·양초" }
           ],
           "structClean": {
             "family": "Apidae 꿀벌과",
@@ -28933,7 +28931,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "밀랍"
             ]
-          }
+          },
+          "comicImg": "comics/묶음08_납.jpg",
+          "comicSet": {"id": "set_08", "title": "목납 · 카르나우바납 · 황납 · 백납 · 경납", "img": "comics/묶음08_납.jpg"}
         },
         {
           "id": "h_13-3_4",
@@ -28949,7 +28949,7 @@ window.SAENGYAK_DATA = {
             "[ 식물정유류 총론 – 뇌분과 유분 ]",
             "- 정유 제법: 수증기 증류법(가장 일반적), 압착법(Citrus 과피, 향기 가장 신선), 추출법(석유에테르, 고가 꽃), 포마드법"
           ],
-          "mnemonic": "백납은 황납을 하얗게(Alba) 표백한 것, Cera Alba.",
+          "mnemonic": "노란 초를 햇볕에 두면 하얀 초가 된다.",
           "palace": {
             "room": "oil",
             "name": "백납"
@@ -29118,7 +29118,10 @@ window.SAENGYAK_DATA = {
             "uses": "※ 백납은 kp12 이름 파일에 없음 → 황납의 표백품으로 정리본 표 기준 추가 · ※ 이 생약이 정답인 기출은 없음 (선지로만 등장) · [ 식물정유류 총론 – 뇌분과 유분 ]",
             "extra": "-"
           },
-          "mnemonicParts": [],
+          "mnemonicParts": [
+            { "token": "하얀 초", "meaning": "Cera Alba (白蠟) = 황납 표백" },
+            { "token": "멜로디 벌과 벌집", "meaning": "Apis mellifera · Apidae 꿀벌과" }
+          ],
           "structClean": {
             "family": "Apidae 꿀벌과",
             "latin": "Cera Alba",
@@ -29158,7 +29161,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "필기 정리표 기준 추가"
             ]
-          }
+          },
+          "comicImg": "comics/묶음08_납.jpg",
+          "comicSet": {"id": "set_08", "title": "목납 · 카르나우바납 · 황납 · 백납 · 경납", "img": "comics/묶음08_납.jpg"}
         },
         {
           "id": "h_13-3_5",
@@ -29171,7 +29176,7 @@ window.SAENGYAK_DATA = {
           "bullets": [
             "- 향유고래 머리의 납, cetin (cetyl palmitate), 연고·화장품 기제"
           ],
-          "mnemonic": "경납은 향유고래 Physeter에서, ‘피세터의 납’으로 기억하자.",
+          "mnemonic": "피서 온 향유고래가 마이크를 들고, 머리에서 하얀 덩어리를 받는다. 기름병에는 X.",
           "card3": {
             "part": [
               "향유고래 머리의 납",
@@ -29208,7 +29213,17 @@ window.SAENGYAK_DATA = {
               "기원 동물이 같은 '경유'(고래 지방)와 구분"
             ]
           },
-          "questions": []
+          "questions": [],
+          "comicImg": "comics/묶음08_납.jpg",
+          "comicSet": {"id": "set_08", "title": "목납 · 카르나우바납 · 황납 · 백납 · 경납", "img": "comics/묶음08_납.jpg"},
+          "mnemonicParts": [
+            { "token": "하얀 덩어리", "meaning": "Cetaceum 경납 (鯨蠟)" },
+            { "token": "향유고래와 파라솔", "meaning": "Physeter microcephalus · Physeteridae 향유고래과" },
+            { "token": "고래 머리", "meaning": "cetin (cetyl palmitate)" },
+            { "token": "연고와 화장품", "meaning": "연고 · 화장품 기제" },
+            { "token": "X 기름병", "meaning": "경유(지방)와 구분" },
+            { "token": "아래 큰 띠", "meaning": "납이 아닌 것 = 목납 (정제라놀린은 납)" }
+          ]
         }
       ]
     },
@@ -33631,7 +33646,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-2059";
+    const APP_VERSION = "2026.12.05-2107";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
