@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-2241</small>
+      <small id="ver-label">v2026.12.05-2252</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -29900,7 +29900,7 @@ window.SAENGYAK_DATA = {
             "- 금기: 신생아·유아의 얼굴(특히 코)에 사용하지 않음",
             "※ 이 생약이 정답인 기출은 없음 (선지로만 등장)"
           ],
-          "mnemonic": "유칼리 잎의 유칼립투스 향이 Oleum Eucalypti.",
+          "mnemonic": "코알라 나무 아래에서 유칼리유 병은 물 위에 둥둥 뜬다. 장인은 가래를 빼 주고, 아기 코 앞에는 X 팻말을 세운다.",
           "palace": {
             "room": "perfume",
             "name": "유칼리유"
@@ -29926,7 +29926,22 @@ window.SAENGYAK_DATA = {
             "uses": "소염, 방부, 거담제, 가글제 · ※ 이 생약이 정답인 기출은 없음 (선지로만 등장)",
             "extra": "금기: 신생아·유아의 얼굴(특히 코)에 사용하지 않음"
           },
-          "mnemonicParts": [],
+          "mnemonicParts": [
+            { "token": "간판", "meaning": "Oleum Eucalypti" },
+            { "token": "지구본", "meaning": "Eucalyptus globulus" },
+            { "token": "문패", "meaning": "Myrtaceae 정향나무과" },
+            { "token": "뜨는 병", "meaning": "비중 1 이하" },
+            { "token": "영화관 표", "meaning": "cineole = eucalyptol (70~85%)" },
+            { "token": "외발 로봇", "meaning": "Monoterpenoid" },
+            { "token": "파·소나무·찻잔·큐민", "meaning": "p-cymene · pinene · terpineol · cuminal" },
+            { "token": "나오는 가래", "meaning": "거담" },
+            { "token": "별과 불", "meaning": "진통 · 항염" },
+            { "token": "방패와 파리채", "meaning": "방부 · 살충" },
+            { "token": "세균과 저울", "meaning": "항균 · 항바이러스 · 항당뇨" },
+            { "token": "가글컵", "meaning": "소염·방부·거담·함수제" },
+            { "token": "선반", "meaning": "감기시럽·정제·코점안액·흡입제" },
+            { "token": "X 팻말", "meaning": "신생아·유아 얼굴(코) 금지†" }
+          ],
           "structClean": {
             "family": "-",
             "latin": "Eucalyptus globulus",
@@ -30008,7 +30023,9 @@ window.SAENGYAK_DATA = {
               "선지로만 등장"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음14_정향유-유칼리유.jpg",
+          "comicSet": {"id": "set_14", "title": "정향유 · 유칼리유", "img": "comics/묶음14_정향유-유칼리유.jpg"}
         },
         {
           "id": "h_14_6",
@@ -30330,7 +30347,7 @@ window.SAENGYAK_DATA = {
             "- 주성분 eugenol (84~95%, Phenylpropanoid) → 비중 1 이상 (물보다 무거움)",
             "- 응용: 치과에서 충치의 국소마취·진통, 구강청정제, 치약, 방향성 건위"
           ],
-          "mnemonic": "정향유에는 정향 이름 Syzygii가 그대로, 앞에 Oleum.",
+          "mnemonic": "정유 장인이 정향 꽃봉오리를 쪄서 기름을 받는다. 점원 유진과 꼬마 차비가 돕고, 병은 계피 막대와 함께 물 밑에 가라앉는다.",
           "palace": {
             "room": "perfume",
             "name": "정향유"
@@ -30586,14 +30603,22 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "Oleum",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "Syzygii",
-              "meaning": "라틴명 연결"
-            }
+            { "token": "시계 간판", "meaning": "Oleum Syzygii = Oleum Caryophylli" },
+            { "token": "아로마 병", "meaning": "Syzygium aromaticum = Eugenia caryophyllata" },
+            { "token": "문패", "meaning": "Myrtaceae 정향나무과" },
+            { "token": "찜통", "meaning": "꽃봉오리의 수증기 증류" },
+            { "token": "점원 유진", "meaning": "eugenol (84~95%)" },
+            { "token": "꼬마 동생", "meaning": "chavicol" },
+            { "token": "앞치마", "meaning": "Phenylpropanoid" },
+            { "token": "가라앉은 병", "meaning": "비중 1 이상" },
+            { "token": "치과 의자", "meaning": "치과 국소마취 · 진통" },
+            { "token": "표지판", "meaning": "조직 손상 위험" },
+            { "token": "편한 배", "meaning": "방향성 건위약" },
+            { "token": "도망가는 셋", "meaning": "항균 · 항진균 · 항바이러스" },
+            { "token": "벌레와 혹", "meaning": "살충 · 항암(세포독성)" },
+            { "token": "불·핏방울·저울", "meaning": "항염 · 혈소판응집 억제 · 항당뇨" },
+            { "token": "칫솔과 향수", "meaning": "살균·방부·향료·구강청정제·치약" },
+            { "token": "계피 막대", "meaning": "비중>1: eugenol · cinnamaldehyde" }
           ],
           "structClean": {
             "family": "Myrtaceae 정향나무과",
@@ -30689,7 +30714,9 @@ window.SAENGYAK_DATA = {
               "비중 > 1: eugenol (2016–2024)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음14_정향유-유칼리유.jpg",
+          "comicSet": {"id": "set_14", "title": "정향유 · 유칼리유", "img": "comics/묶음14_정향유-유칼리유.jpg"}
         },
         {
           "id": "h_14_9",
@@ -33717,7 +33744,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-2241";
+    const APP_VERSION = "2026.12.05-2252";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
