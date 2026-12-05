@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-2119</small>
+      <small id="ver-label">v2026.12.05-2125</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -24107,7 +24107,7 @@ window.SAENGYAK_DATA = {
             "- 응용: paint 용제, 장판지 도포제, 인쇄잉크, 비누, 식용",
             "- 불포화지방산의 함량이 높아 건강식품으로 권장"
           ],
-          "mnemonic": "들깨의 페릴라(Perilla) 향을 맡으며 Oleum Perillae를 읽자.",
+          "mnemonic": "기름 배달원이 페리에서 일본 부채를 부치며 들깨를 짠다. 왕관 쓴 알파가 시상대에 서고, 칠한 기름은 금세 마른다.",
           "palace": {
             "room": "oil",
             "name": "들기름"
@@ -24235,18 +24235,17 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "페릴라(Perilla)",
-              "meaning": "라틴명·학명 (Perilla)"
-            },
-            {
-              "token": "Oleum",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "Perillae",
-              "meaning": "라틴명 연결"
-            }
+            { "token": "페리", "meaning": "Oleum Perillae" },
+            { "token": "일본 부채", "meaning": "Perilla frutescens var. japonica" },
+            { "token": "꿀단지 풀", "meaning": "Labiatae 꿀풀과" },
+            { "token": "맷돌", "meaning": "들깨 씨 압착 지방유" },
+            { "token": "린스 병", "meaning": "linoleic acid" },
+            { "token": "왕관 쓴 알파", "meaning": "α-linolenic acid (ω-3)가 가장 많음" },
+            { "token": "알통 할아버지", "meaning": "불포화지방산 많음: 건강식품" },
+            { "token": "마르는 칠", "meaning": "건성유" },
+            { "token": "페인트 · 장판 · 인쇄기", "meaning": "paint 용제 · 장판 도포 · 인쇄잉크" },
+            { "token": "비누와 밥", "meaning": "비누 · 식용" },
+            { "token": "불 꺼지는 귀", "meaning": "항염 (귀)†" }
           ],
           "structClean": {
             "family": "Labiatae 꿀풀과",
@@ -24313,7 +24312,9 @@ window.SAENGYAK_DATA = {
               "α-linolenic acid·오메가-3 최다 (2024)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음10_들기름-채종유.jpg",
+          "comicSet": {"id": "set_10", "title": "들기름 · 채종유", "img": "comics/묶음10_들기름-채종유.jpg"}
         },
         {
           "id": "h_13-1_6",
@@ -26344,7 +26345,7 @@ window.SAENGYAK_DATA = {
             "- erucic acid는 ω-9 지방산",
             "- 규격: 면실유가 들어 있으면 안 됨(Halphen)"
           ],
-          "mnemonic": "유채의 영어 rapeseed에서 rape를 남겨 Oleum Rapae.",
+          "mnemonic": "유채밭 텐트 앞에서 배달원이 랩을 하며 씨를 짠다. 마지막엔 \"이루!\" 하는 기름이 하트를 감싸고, 캐나다 깃발과 5% 표지판이 선다.",
           "palace": {
             "room": "oil",
             "name": "채종유"
@@ -26422,14 +26423,17 @@ window.SAENGYAK_DATA = {
             "extra": "규격: 면실유가 들어 있으면 안 됨(Halphen)"
           },
           "mnemonicParts": [
-            {
-              "token": "Oleum",
-              "meaning": "라틴명 연결"
-            },
-            {
-              "token": "Rapae",
-              "meaning": "라틴명 연결"
-            }
+            { "token": "랩 하는 배달원", "meaning": "Oleum Rapae" },
+            { "token": "캠핑 텐트", "meaning": "Brassica campestris subsp. napus" },
+            { "token": "일본 모자", "meaning": "var. nippo-oleifera" },
+            { "token": "십자 꽃", "meaning": "Cruciferae 십자화과" },
+            { "token": "기름방울 셋", "meaning": "oleic · linoleic · linolenic acid" },
+            { "token": "연고 통", "meaning": "연고·경고·리니멘트 기제" },
+            { "token": "목화 X와 하프", "meaning": "면실유 혼입 금지 (Halphen)" },
+            { "token": "이루! 기름", "meaning": "erucic acid (45~55%), ω-9 지방산" },
+            { "token": "지방과 실뭉치 하트", "meaning": "다량(rat): 심근 지방증 · 선유증" },
+            { "token": "캐나다 5% 표지판", "meaning": "5% 이하 규제" },
+            { "token": "카놀라 병", "meaning": "카놀라유 = erucic acid를 낮춘 품종" }
           ],
           "structClean": {
             "family": "Cruciferae",
@@ -26502,7 +26506,9 @@ window.SAENGYAK_DATA = {
               "카놀라유 = erucic acid를 낮춘 품종",
               "십자화과"
             ]
-          }
+          },
+          "comicImg": "comics/묶음10_들기름-채종유.jpg",
+          "comicSet": {"id": "set_10", "title": "들기름 · 채종유", "img": "comics/묶음10_들기름-채종유.jpg"}
         },
         {
           "id": "h_13-1_13",
@@ -33657,7 +33663,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-2119";
+    const APP_VERSION = "2026.12.05-2125";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
