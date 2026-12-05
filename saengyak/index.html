@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-2125</small>
+      <small id="ver-label">v2026.12.05-2207</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -17040,7 +17040,7 @@ window.SAENGYAK_DATA = {
           "bullets": [
             "- 해인초의 전조"
           ],
-          "mnemonic": "해인초의 디게(Digenea) 단순한(simplex) 이름, Digenea simplex.",
+          "mnemonic": "구충 해결사가 바닷속에서 땅 파는 게에게 해초를 받는다. 알파 연 두 개와 도미가 따라오고, 달인 물에 회충이 도망간다.",
           "palace": {
             "room": "cave",
             "name": "해인초"
@@ -17219,18 +17219,17 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "디게(Digenea)",
-              "meaning": "라틴명·학명 (Digenea)"
-            },
-            {
-              "token": "단순한(simplex)",
-              "meaning": "학명 (Digenea simplex)"
-            },
-            {
-              "token": "해인초",
-              "meaning": "과명: Rhodomelaceae 해인초과"
-            }
+            { "token": "땅 파는 게", "meaning": "Digenea simplex" },
+            { "token": "문패", "meaning": "Rhodomelaceae 해인초과" },
+            { "token": "말리는 해초", "meaning": "전조" },
+            { "token": "첫 번째 연", "meaning": "α-kainic acid" },
+            { "token": "뒤집힌 연", "meaning": "α-allokainic acid" },
+            { "token": "도미", "meaning": "domoic acid" },
+            { "token": "도망가는 회충", "meaning": "회충구제약" },
+            { "token": "어깨동무 친구들", "meaning": "센나 · 대황 · santonin과 전제" },
+            { "token": "연줄과 뇌세포", "meaning": "kainic acid: 신경세포 선택적 독성" },
+            { "token": "모형 뇌", "meaning": "퇴행성 신경질환 모델" },
+            { "token": "아래 큰 띠", "meaning": "구충 짝: ascaridol · kainic acid" }
           ],
           "structClean": {
             "family": "Rhodomelaceae 해인초과",
@@ -17308,7 +17307,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "kainic acid: 신경세포 선택적 독성 → 퇴행성 신경질환 모델"
             ]
-          }
+          },
+          "comicImg": "comics/묶음11_헤노포디유-해인초.jpg",
+          "comicSet": {"id": "set_11", "title": "헤노포디유 · 해인초", "img": "comics/묶음11_헤노포디유-해인초.jpg"}
         }
       ]
     },
@@ -31041,7 +31042,7 @@ window.SAENGYAK_DATA = {
             "- 주의: 독성이 강해 소량으로도 오심, 구토, 복통, 두통, 이명, 난청 – 다량 시 적혈구 파괴, 황달, 중추신경 마비, 혼수,",
             "사망"
           ],
-          "mnemonic": "헤노포디유의 가운데 '노포디'는 Chenopodii에도 남는다.",
+          "mnemonic": "구충 해결사가 명아주 밭에서 풀을 통째로 증류한다. 산소 다리를 쑥 친구가 함께 건너고, 벌레는 도망가지만 커다란 경고판이 선다.",
           "palace": {
             "room": "perfume",
             "name": "헤노포디유"
@@ -31235,7 +31236,22 @@ window.SAENGYAK_DATA = {
             "uses": "헤노포디움 전초의 정유 · ascaridol(40~70%, 분자 내 endoperoxide 구조), p-cymene · 사망",
             "extra": "주의: 독성이 강해 소량으로도 오심, 구토, 복통, 두통, 이명, 난청 – 다량 시 적혈구 파괴, 황달, 중추신경 마비, 혼수,"
           },
-          "mnemonicParts": [],
+          "mnemonicParts": [
+            { "token": "새 노트", "meaning": "Oleum Chenopodii" },
+            { "token": "밭 팻말", "meaning": "Chenopodium ambrosioides var. anthelminticum" },
+            { "token": "명아주 지팡이", "meaning": "Chenopodiaceae 명아주과" },
+            { "token": "증류기", "meaning": "전초의 정유" },
+            { "token": "아스파라거스 칼", "meaning": "ascaridol (40~70%)" },
+            { "token": "산소 다리", "meaning": "분자 내 endoperoxide" },
+            { "token": "향 심지", "meaning": "p-cymene" },
+            { "token": "쑥 친구", "meaning": "peroxide 2개: artemisinin · ascaridol" },
+            { "token": "도망가는 벌레", "meaning": "구충 · 살충" },
+            { "token": "경고판", "meaning": "구충력은 강하나 부작용 큼" },
+            { "token": "아픈 손님", "meaning": "소량 독성: 오심·구토·복통·두통" },
+            { "token": "귀를 잡은 손", "meaning": "이명 · 난청" },
+            { "token": "구슬·얼굴·뇌", "meaning": "다량: 적혈구 파괴 · 황달 · 중추신경 마비 · 혼수 · 사망" },
+            { "token": "국화 캐릭터", "meaning": "제충국은 살충제 (구충 X)" }
+          ],
           "structClean": {
             "family": "Chenopodiaceae 명아주과",
             "latin": "Oleum Chenopodii",
@@ -31314,7 +31330,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "peroxide 구조 2개: artemisinin, ascaridol"
             ]
-          }
+          },
+          "comicImg": "comics/묶음11_헤노포디유-해인초.jpg",
+          "comicSet": {"id": "set_11", "title": "헤노포디유 · 해인초", "img": "comics/묶음11_헤노포디유-해인초.jpg"}
         }
       ]
     },
@@ -33663,7 +33681,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-2125";
+    const APP_VERSION = "2026.12.05-2207";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
