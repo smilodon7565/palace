@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.05-1950</small>
+      <small id="ver-label">v2026.12.05-2000</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -19329,7 +19329,7 @@ window.SAENGYAK_DATA = {
           "bullets": [
             "- 굴, 대연만모려, 근강모려의 껍질"
           ],
-          "mnemonic": "모려는 굴(Ostrea)의 껍데기(Testa).",
+          "mnemonic": "발굴 대원이 바닷가에서 거대한 굴 껍데기를 들고 \"오! 스트레스 테스트!\"를 외친다. 거품 칼과 인삼·귤을 쓰자 속쓰림 불이 꺼지고 손님이 잠든다.",
           "palace": {
             "room": "zoo2",
             "name": "모려"
@@ -19479,14 +19479,12 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "굴(Ostrea)",
-              "meaning": "라틴명·학명 (Ostrea)"
-            },
-            {
-              "token": "껍데기(Testa)",
-              "meaning": "라틴명 (Ostreae Testa)"
-            }
+            { "token": "굴 껍데기", "meaning": "Ostreae Testa 모려 (牡蠣)" },
+            { "token": "거대한 굴", "meaning": "Ostrea gigas" },
+            { "token": "조개 가족", "meaning": "Ostreidae 조개과" },
+            { "token": "거품 나는 칼", "meaning": "주성분: 탄산칼슘 CaCO₃" },
+            { "token": "인삼 칼과 귤", "meaning": "인산칼슘 · 규산염" },
+            { "token": "꺼지는 불과 잠", "meaning": "제산 · 진정" }
           ],
           "structClean": {
             "family": "Ostreidae 조개과",
@@ -19547,7 +19545,9 @@ window.SAENGYAK_DATA = {
               "모려·용골·석고 주성분·약리 비교 (2016·2017·2019)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음06_광물성.jpg",
+          "comicSet": {"id": "set_06", "title": "모려 · 용골 · 석고", "img": "comics/묶음06_광물성.jpg"}
         },
         {
           "id": "h_12_11",
@@ -21476,7 +21476,7 @@ window.SAENGYAK_DATA = {
             "- 큰 포유동물의 화석화된 뼈",
             "- 응용: 수렴성 진정약 (심계항진, 정신불안, 불면, 유정) – 모려와 함께 처방"
           ],
-          "mnemonic": "용골은 화석(Fossilia)이 된 뼈(Ossis).",
+          "mnemonic": "동굴에서 용처럼 큰 마스토돈 뼈를 캔다. 거품 칼과 오므린 주머니를 지니고, 뼈는 굴과 손을 잡는다.",
           "palace": {
             "room": "zoo1",
             "name": "용골"
@@ -21599,14 +21599,12 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "화석(Fossilia)",
-              "meaning": "라틴명 (Fossilia Ossis Mastodi)"
-            },
-            {
-              "token": "뼈(Ossis)",
-              "meaning": "라틴명 (Fossilia Ossis Mastodi)"
-            }
+            { "token": "마스토돈 뼈", "meaning": "Fossilia Ossis Mastodi 용골 (龍骨)" },
+            { "token": "거대한 뼈", "meaning": "큰 포유동물의 화석화된 뼈" },
+            { "token": "거품 칼", "meaning": "주성분: 탄산칼슘 CaCO₃" },
+            { "token": "오므린 주머니", "meaning": "수렴성 진정" },
+            { "token": "네 가지 모습", "meaning": "심계항진 · 불면 · 정신불안 · 유정" },
+            { "token": "맞잡은 손", "meaning": "모려와 함께 처방" }
           ],
           "structClean": {
             "family": "-",
@@ -21692,7 +21690,9 @@ window.SAENGYAK_DATA = {
               "모려·용골 공통성분 CaCO3·진정 (2016–2022)"
             ],
             "more": []
-          }
+          },
+          "comicImg": "comics/묶음06_광물성.jpg",
+          "comicSet": {"id": "set_06", "title": "모려 · 용골 · 석고", "img": "comics/묶음06_광물성.jpg"}
         },
         {
           "id": "h_12_23",
@@ -31982,7 +31982,7 @@ window.SAENGYAK_DATA = {
             "- 응용: 해열, 진정, 지갈약 – 구갈, 천식, 위통",
             "- 소석고(Gypsum Exsiccatum)"
           ],
-          "mnemonic": "석고 깁스를 떠올리고 같은 첫소리 Gypsum을 붙이자.",
+          "mnemonic": "사막 천막에서 섬유 실뭉치 같은 돌을 받는다. 노란 칼에 물방울 두 개가 맺히고, 열이 내리고 갈증이 풀린다. 시상대에서 석고만 따로 선다.",
           "palace": {
             "room": "mine",
             "name": "석고"
@@ -32142,10 +32142,12 @@ window.SAENGYAK_DATA = {
             "extra": "-"
           },
           "mnemonicParts": [
-            {
-              "token": "Gypsum",
-              "meaning": "라틴명 연결"
-            }
+            { "token": "섬유 돌", "meaning": "Gypsum Fibrosum 석고 (石膏)" },
+            { "token": "노란 칼과 물방울 2개", "meaning": "CaSO₄·2H₂O 함수황산칼슘" },
+            { "token": "온도계 · 잠 · 물컵", "meaning": "해열 · 진정 · 지갈" },
+            { "token": "아픈 세 사람", "meaning": "구갈 · 천식 · 위통" },
+            { "token": "화덕의 구운 틀", "meaning": "소석고" },
+            { "token": "시상대 비교", "meaning": "모려·용골 공통: CaCO₃ · 진정 / 석고만 황산칼슘" }
           ],
           "structClean": {
             "family": "-",
@@ -32221,7 +32223,9 @@ window.SAENGYAK_DATA = {
             "more": [
               "소석고"
             ]
-          }
+          },
+          "comicImg": "comics/묶음06_광물성.jpg",
+          "comicSet": {"id": "set_06", "title": "모려 · 용골 · 석고", "img": "comics/묶음06_광물성.jpg"}
         },
         {
           "id": "h_16_3",
@@ -33548,7 +33552,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.05-1950";
+    const APP_VERSION = "2026.12.05-2000";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
