@@ -414,6 +414,15 @@
   .b-ok { background:#5c9a6e; } .b-due { background:#d9b04a; } .b-no { background:#c0685a; }
   .board.closed > :not(.fold-head) { display:none; }
   .mech-x img { width:100%; height:auto; background:#fff; }
+  .vis { border:2px solid #4a5272; border-radius:12px; padding:10px; background:#fff; margin-bottom:12px; }
+  .vis-lanes { display:flex; gap:5px; margin:8px 0; }
+  .vis-lanes button { flex:1; border:1px solid #c9c5b8; background:#f4f2ec; border-radius:8px; padding:9px 2px; font-size:13px; font-weight:800; cursor:pointer; color:#555b6e; }
+  .vis-lanes button.on { background:#4a5272; color:#fff; border-color:#4a5272; }
+  .vis-title { font-weight:800; font-size:14.5px; }
+  .vis img { display:block; width:100%; max-width:440px; height:auto; margin:4px auto; }
+  .vis-what { font-size:14px; font-weight:700; line-height:1.6; }
+  .vis-why { font-size:13.5px; line-height:1.7; background:#eef2f5; border-radius:8px; padding:8px 10px; margin-top:6px; }
+  .vis-nav { display:flex; gap:8px; margin-top:8px; } .vis-nav button { flex:1; }
 </style>
 </head>
 <body>
@@ -464,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=19"></script>
+<script src="organic_data.js?v=20"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=19";
+const IMG_VER = "?v=20";
 
 let state = loadState();
 let currentTab = "study";
@@ -779,7 +788,7 @@ function renderExBar() {
 function renderToc(u) {
   const items = (ORGANIC_DATA.cards[u.id] || []).map((c, i) => [`rx-${u.id}_${i}`, i + 1, c.n]);
   if (u.compareTable) items.push([`cmp-${u.id}`, "🧩", "비교표"]);
-  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" class="${typeof n === "number" ? "is-" + exOf(`${u.id}_${n - 1}`) : ""}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t} ${typeof n === "number" ? exChip(`${u.id}_${n - 1}`) : ""}</span>${typeof n === "number" ? chkTocMark(`${u.id}_${n - 1}`) : ""}</a>`).join("")}</div><div class="toc-tools"><button class="btn btn-sm" onclick="foldAllCards('${u.id}', true)">▲ 개념 모두 접기</button><button class="btn btn-sm" onclick="foldAllCards('${u.id}', false)">▼ 모두 펼치기</button></div></nav>`;
+  return `<nav class="toc" id="toc-${u.id}"><b>📑 이 단원 목차 (누르면 이동)</b><div class="toc-grid">${items.map(([id, n, t]) => `<a href="#${id}" class="${typeof n === "number" ? "is-" + exOf(`${u.id}_${n - 1}`) : ""}" onclick="goAnchor('${id}');return false;"><i>${n}</i><span>${t} ${typeof n === "number" ? exChip(`${u.id}_${n - 1}`) : ""}${ORGANIC_DATA.visual[`${u.id}_${n - 1}`] ? " 🖼️" : ""}</span>${typeof n === "number" ? chkTocMark(`${u.id}_${n - 1}`) : ""}</a>`).join("")}</div><div class="toc-tools"><button class="btn btn-sm" onclick="foldAllCards('${u.id}', true)">▲ 개념 모두 접기</button><button class="btn btn-sm" onclick="foldAllCards('${u.id}', false)">▼ 모두 펼치기</button></div></nav>`;
 }
 function goAnchor(id) {
   const t = document.getElementById(id);
@@ -932,6 +941,20 @@ function renderTerms(el) {
       <div class="term-grid">${g.items.map(t => `<div class="term"><b>${t.n}</b>${t.s ? `<div class="q-svg">${t.s}</div>` : ""}<div>${t.m}</div><div class="term-see">👀 ${t.see}</div>${t.trap ? `<div class="term-trap">⚠️ ${t.trap}</div>` : ""}</div>`).join("")}</div>
       ${renderChkBox(g.k)}</div>`).join("");
 }
+// ── 그림으로 이해: 갈래(lane)별로 한 화면에 한 단계 ──
+const visPos = {};
+function visInner(key) {
+  const lanes = ORGANIC_DATA.visual[key], p = visPos[key] || (visPos[key] = { l: 0, i: 0 });
+  const lane = lanes[p.l], [img, title, what, why] = lane.steps[p.i];
+  return `<b style="font-size:14.5px;">🖼️ 그림으로 이해</b>
+    <div class="vis-lanes">${lanes.map((x, l) => `<button class="${l === p.l ? "on" : ""}" onclick="moveVis('${key}',${l},0)">${x.name}</button>`).join("")}</div>
+    <div class="vis-title">${p.i + 1} / ${lane.steps.length} · ${title}</div>
+    <img src="${imgUrl(img)}" alt="${title}" onclick="openZoom('${imgUrl(img)}')" />
+    <div class="vis-what">👉 ${what}</div><div class="vis-why">💡 ${why}</div>
+    <div class="vis-nav"><button class="btn" ${p.i === 0 ? "disabled" : ""} onclick="moveVis('${key}',${p.l},${p.i - 1})">← 앞</button><button class="btn btn-primary" ${p.i === lane.steps.length - 1 ? "disabled" : ""} onclick="moveVis('${key}',${p.l},${p.i + 1})">다음 →</button></div>`;
+}
+function moveVis(key, l, i) { visPos[key] = { l, i }; document.getElementById("vis-" + key).innerHTML = visInner(key); }
+const renderVis = key => ORGANIC_DATA.visual[key] ? `<div class="vis" id="vis-${key}">${visInner(key)}</div>` : "";
 function renderReactionCard(c, key) {
   const open = !!studyMechOpen[key];
   const q = ORGANIC_DATA.questions.find(x => x.id === c.q);
@@ -940,6 +963,7 @@ function renderReactionCard(c, key) {
     <div class="rx-head" onclick="if(!event.target.closest('button'))toggleFold('rx-${key}')"><div><strong>${c.n}</strong> ${exChip(key)}<div>${progChip([key])}</div></div>
       <div style="display:flex;gap:6px;">${c.q ? `<button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${c.q}')">✍️ 백지 인출 →</button>` : ''}<button class="fold-btn" aria-label="개념 접기·펼치기" onclick="toggleFold('rx-${key}')"></button></div></div>
     <div class="ex-row">${exChip(key)}<span>${(ORGANIC_DATA.examTag[key] || [])[1] || ""}</span></div>
+    ${renderVis(key)}
     <div class="rx-key"><span class="rx-tag">📌 핵심</span>${colorMark(c.k)}</div>
     ${ORGANIC_DATA.draws[key] ? renderDraws(ORGANIC_DATA.draws[key]) : c.flows.length ? `<div class="rx-flows">${c.flows.map(f => `<div class="rx-flow"><div class="rx-label">${f.h}</div>
       <div class="rx-row"><div class="rx-box">${f.f}</div><div class="rx-arrow"><span>${f.r}</span>➜</div><div class="rx-box rx-prod">${f.t}</div></div></div>`).join("")}</div>` : ''}
