@@ -420,7 +420,7 @@
   .vis-lanes button.on { background:#4a5272; color:#fff; border-color:#4a5272; }
   .vis-title { font-weight:800; font-size:14.5px; }
   .vis img { display:block; width:100%; max-width:440px; height:auto; margin:4px auto; }
-  .vis-what { font-size:14px; font-weight:700; line-height:1.6; }
+  .vis-what { font-size:14px; line-height:1.75; } .vis-so { font-size:14px; line-height:1.75; background:#edf3ee; border-radius:8px; padding:8px 10px; margin-top:6px; }
   .vis-why { font-size:13.5px; line-height:1.7; background:#eef2f5; border-radius:8px; padding:8px 10px; margin-top:6px; }
   .vis-nav { display:flex; gap:8px; margin-top:8px; } .vis-nav button { flex:1; }
 </style>
@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=22"></script>
+<script src="organic_data.js?v=23"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=22";
+const IMG_VER = "?v=23";
 
 let state = loadState();
 let currentTab = "study";
@@ -945,12 +945,12 @@ function renderTerms(el) {
 const visPos = {};
 function visInner(key) {
   const lanes = ORGANIC_DATA.visual[key], p = visPos[key] || (visPos[key] = { l: 0, i: 0 });
-  const lane = lanes[p.l], [img, title, what, why] = lane.steps[p.i];
+  const lane = lanes[p.l], [img, title, what, why, so] = lane.steps[p.i];
   return `<b style="font-size:14.5px;">🖼️ 그림으로 이해</b>
     <div class="vis-lanes">${lanes.map((x, l) => `<button class="${l === p.l ? "on" : ""}" onclick="moveVis('${key}',${l},0)">${x.name}</button>`).join("")}</div>
     <div class="vis-title">${p.i + 1} / ${lane.steps.length} · ${title}</div>
     <img src="${imgUrl(img)}" alt="${title}" onclick="openZoom('${imgUrl(img)}')" />
-    <div class="vis-what">👉 ${what}</div><div class="vis-why">💡 ${why}</div>
+    <div class="vis-what"><b>👉 무슨 일</b><br>${what}</div><div class="vis-why"><b>💡 왜</b><br>${why}</div><div class="vis-so"><b>✅ 그래서</b><br>${so}</div>
     <div class="vis-nav"><button class="btn" ${p.i === 0 ? "disabled" : ""} onclick="moveVis('${key}',${p.l},${p.i - 1})">← 앞</button><button class="btn btn-primary" ${p.i === lane.steps.length - 1 ? "disabled" : ""} onclick="moveVis('${key}',${p.l},${p.i + 1})">다음 →</button></div>`;
 }
 function moveVis(key, l, i) { visPos[key] = { l, i }; document.getElementById("vis-" + key).innerHTML = visInner(key); }
