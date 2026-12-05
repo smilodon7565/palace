@@ -416,7 +416,7 @@
   .mech-x img { width:100%; height:auto; background:#fff; }
   .vis { border:2px solid #4a5272; border-radius:12px; padding:10px; background:#fff; margin-bottom:12px; }
   .vis-lanes { display:flex; gap:5px; margin:8px 0; }
-  .vis-lanes button { flex:1; border:1px solid #c9c5b8; background:#f4f2ec; border-radius:8px; padding:9px 2px; font-size:13px; font-weight:800; cursor:pointer; color:#555b6e; }
+  .vis-lanes button { flex:1; border:1px solid #c9c5b8; background:#f4f2ec; border-radius:8px; padding:9px 2px; font-size:12.5px; white-space:nowrap; font-weight:800; cursor:pointer; color:#555b6e; }
   .vis-lanes button.on { background:#4a5272; color:#fff; border-color:#4a5272; }
   .vis-title { font-weight:800; font-size:14.5px; }
   .vis img { display:block; width:100%; max-width:440px; height:auto; margin:4px auto; }
@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=21"></script>
+<script src="organic_data.js?v=22"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=21";
+const IMG_VER = "?v=22";
 
 let state = loadState();
 let currentTab = "study";
