@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=37"></script>
+<script src="organic_data.js?v=38"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=37";
+const IMG_VER = "?v=38";
 
 let state = loadState();
 let currentTab = "study";
@@ -1370,6 +1370,9 @@ function renderQuestionCard(q) {
       <ul class="clean">${q.keySteps.map(st => `<li>${st}</li>`).join("")}</ul>
       ${q.mechImg ? renderMech(q, `ans_${q.id}`) : ''}
     </div>`;
+    if (q.modelAnswer) {
+      html += `<div class="reveal-box" style="background:#f3f7ff;border:1px solid #c7d6f5;"><b>✍️ 답안용 — 시험지에 이 순서로 쓰세요</b>${q.modelAnswer.map(l => `<p style="margin:7px 0;font-size:14px;line-height:1.6;">${l}</p>`).join("")}<div style="font-size:12px;color:var(--muted);">그대로 외우지 말고, 각 문장이 위 해설의 어느 단계인지 말로 설명할 수 있어야 합니다.</div></div>`;
+    }
     if (q.traps) {
       html += `<div class="reveal-box reveal-trap"><b>⚠️ 함정 & 주의사항</b><br/><span style="font-size:13.5px;">${q.traps}</span></div>`;
     }
