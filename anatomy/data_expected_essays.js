@@ -132,12 +132,12 @@ window.ANAT_EXPECTED_ESSAYS = [
     ansText: "NFP = 55 − (30 + 15) = 10 mmHg / 들세동맥 굵기 / 자동조절(근원성+TGF) / 교감→GFR↓",
     checks: [
       "3가지 힘: GBHP 55(촉진) − [BCOP 30(방해) + CHP 15(방해)] = NFP 10 mmHg",
-      "병적 변화: 화상(BCOP↓→GFR↑), 설사(BCOP↑→GFR↓), 요로폐쇄(CHP↑→GFR↓)",
+      "병적 변화 (다른 여과 인자 일정 조건): 화상(혈장단백↓→BCOP↓→GFR↑), 설사(BCOP↑→GFR↓), 요로폐쇄(CHP↑→GFR↓)",
       "조절 수단: 들세동맥(afferent) 수축→GFR↓ / 확장→GFR↑",
       "자동조절 2기전: 근원성 기전(들세동맥 평활근 자동 수축) + 세관사구체 되먹임(TGF, 치밀반 NaCl 감지)",
       "교감신경: 혈압↓→압수용기 반사→단기(심박출·저항↑) + 장기(들세동맥 수축→GFR↓→소변↓→체액 보존)"
     ],
-    explain: "① Starling force: GBHP 55 − (BCOP 30 + CHP 15) = NFP 10 mmHg. GFR = Kf × NFP.\n② 병적 변화: 화상→GFR↑, 설사→GFR↓, 요로폐쇄→GFR↓.\n③ 들세동맥 굵기 조절.\n④ 자동조절: 근원성 기전 + TGF(치밀반 NaCl 감지).\n⑤ 교감신경: 혈압↓ 시 들세동맥 수축 → GFR↓ → 체액 보존.",
+    explain: "① Starling force: GBHP 55 − (BCOP 30 + CHP 15) = NFP 10 mmHg. GFR = Kf × NFP.\n② 병적 변화 (다른 여과 인자·혈압이 일정할 때): 화상(BCOP↓)→GFR↑, 설사(BCOP↑)→GFR↓, 요로폐쇄(CHP↑)→GFR↓.\n③ 들세동맥 굵기 조절.\n④ 자동조절: 근원성 기전 + TGF(치밀반 NaCl 감지).\n⑤ 교감신경: 혈압↓ 시 들세동맥 수축 → GFR↓ → 체액 보존.",
     related: ["21-11", "22-9", "23-8", "25-9", "신규-2"]
   },
   {

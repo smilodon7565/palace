@@ -11,8 +11,8 @@ window.ANAT_CH17_18 = [
       "submucosa에는 myenteric plexus 뉴런이 존재한다.",
       "융모 안 중심에 있는 큰 lymph vessel을 lacteal이라 한다."
     ],
-    ans: 2, ansText: "③",
-    warn: "②(lamina propria가 연동운동 매개)도 부정확하지만 족보 정답은 ③입니다.",
+    ans: 2, ansText: "③ (채점 보류 · ② 복원 모호)", ungradable: true,
+    warn: "학습용 · 채점 보류: ②(lamina propria가 연동운동 매개)도 부정확한 복원이라 자동채점·모의시험에서 제외했습니다. 족보 표기 정답은 ③입니다.",
     explain: "submucosa에 있는 신경망은 submucosal plexus이며, myenteric plexus는 근육층의 돌림근과 세로근 사이에 존재합니다.\n○ ① mucosa의 lamina propria에 GALT(림프조직) 존재(12p).\n✕ ② 연동운동은 muscularis externa·근육층신경총(복원 오류 의심, 족보 답 ③).\n✕ ③ submucosa에는 submucosal plexus(정답).\n○ ④ 융모 중심 림프관 = lacteal(chylomicron 흡수).",
     related: ["21-1", "22-1", "23-1", "24-주1", "25-1"]
   },
@@ -291,7 +291,8 @@ window.ANAT_CH17_18 = [
       "GIP는 글루카곤을 ~ (선지 미복원)",
       "리파아제는 유일한 지방분해 효소이다."
     ],
-    ans: 2, ansText: "③ (추정)",
+    ans: 2, ansText: "③ (추정 · 선지 미복원)", ungradable: true,
+    warn: "학습용 · 채점 보류: 정답 후보 ③ 선지가 미복원 상태라 자동채점·모의시험에서 제외했습니다. 해설로 GIP(인슐린 촉진) 개념만 확인하세요.",
     explain: "이자 분비 조절 3호르몬: Secretin(산→관세포 NaHCO₃↑), CCK(지방·단백질→선방세포 효소↑), GIP(지방산·당→인슐린↑, 글루카곤 X).\n✕ ③ GIP는 인슐린 분비 촉진(정답).",
     related: ["20-39", "22-단4", "23-3", "25-서2"]
   },
@@ -535,8 +536,8 @@ window.ANAT_CH17_18 = [
       "~가 internal membrane에 존재한다. (미복원)",
       "Enteroendocrine cell은 주로 융모에 존재한다."
     ],
-    ans: 2, ansText: "③ (족보 표기)",
-    warn: "⑤도 주의: enteroendocrine cell은 융모보다 장샘(crypt)에 주로 존재(23p)하므로 출제 표현을 꼼꼼히 확인하세요.",
+    ans: 2, ansText: "③ (채점 보류 · 복수 오답 의심)", ungradable: true,
+    warn: "학습용 · 채점 보류: ④ 선지 미복원 및 ⑤(enteroendocrine cell은 융모보다 장샘에 주로 존재, 17-2 22p) 복수 오답 소지가 있어 자동채점·모의시험에서 제외했습니다.",
     explain: "대부분의 소화·흡수는 십이지장만이 아니라 '십이지장과 공장(duodenum and jejunum)'에서 일어납니다.\n○ ① VIP → intestinal juice 분비 자극(24p).\n○ ② 과당 = GLUT5.\n✕ ③ 십이지장+공장(족보 답).",
     related: ["20-2", "25-단1", "25-단3"]
   },
@@ -620,7 +621,8 @@ window.ANAT_CH17_18 = [
       "포도당과 과당은 SGLT를 통하여 융모의 상피세포 내로 들어간다.",
       "(나머지 선지 미복원)"
     ],
-    ans: 0, ansText: "① (포도당=SGLT, 과당=GLUT5)",
+    ans: 0, ansText: "① (채점 보류 · 선지 1개만 복원)", ungradable: true,
+    warn: "학습용 · 채점 보류: 복원된 선지가 1개뿐이라 자동채점·모의시험에서 제외했습니다. 포도당=SGLT, 과당=GLUT5 핵심만 암기하세요.",
     explain: "SGLT1은 포도당·갈락토스만 나르며 과당은 GLUT5(촉진확산)로 들어옵니다. 2020·2021·2022·2024·2025 반복 출제 핵심입니다.",
     related: ["20-3", "21-8", "22-7", "23-서2", "25-6"]
   },

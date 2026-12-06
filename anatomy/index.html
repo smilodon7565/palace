@@ -789,8 +789,8 @@ function setTab(t) {
   ui.tab = t;
   ui.reviewQueue = null;
   ui.essayReviewQueue = null;
-  if (t === "quiz") rebuildQuizSnap();
-  if (t === "essay") rebuildEssaySnap();
+  if (t === "quiz") { rebuildQuizSnap(); resetQView(); }
+  if (t === "essay") { rebuildEssaySnap(); ui.eRevealed = false; ui.eChecks = {}; }
   if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1525,6 +1525,7 @@ function startMockExam() {
 }
 
 function finishMockExam() {
+  if (ui.mockFinished) return;
   if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
   ui.mockFinished = true;
   // 객관식 오답을 SRS에 반영
@@ -1563,12 +1564,19 @@ function renderMockBody() {
         ${ui.mockQs.map((q, i) => {
           const p = ui.mockAns[q.id];
           const ok = q.kind === "mc" && typeof p === "number" && (Array.isArray(q.ans) ? q.ans.includes(p) : q.ans === p);
-          return `<div class="sched-row">
-            <div><b>${i+1}. [${esc(q.code)}]</b> ${esc(q.q.slice(0, 56))}...</div>
-            <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-              ${q.kind==="mc" ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답":"오답"} (${esc(q.ansText)})</span>` : `<span class="badge b-exp">${kindLabel(q.kind)}</span>`}
-              <button class="btn-xs" onclick="jumpToCode('${esc(q.code)}')">해설 →</button>
+          const written = q.kind !== "mc" ? String(p || "").trim() : "";
+          return `<div class="sched-row" style="flex-direction:column;align-items:stretch;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div><b>${i+1}. [${esc(q.code)}]</b> ${esc(q.q.slice(0, 56))}...</div>
+              <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+                ${q.kind==="mc" ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답":"오답"} (${esc(q.ansText)})</span>` : `<span class="badge b-exp">${kindLabel(q.kind)}</span>`}
+                <button class="btn-xs" onclick="jumpToCode('${esc(q.code)}')">해설 →</button>
+              </div>
             </div>
+            ${q.kind !== "mc" ? `<div style="font-size:12.5px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;line-height:1.5">
+              <div><b>내 답안:</b> ${written ? esc(written).replace(/\n/g,"<br>") : `<span style="color:var(--muted)">(미작성)</span>`}</div>
+              <div style="margin-top:4px;color:var(--ok)"><b>모범 핵심:</b> ${esc(q.ansText || "")}</div>
+            </div>` : ""}
           </div>`;
         }).join("")}
       </div>
@@ -1623,11 +1631,20 @@ function render() {
 
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeZoom(); return; }
-  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const zm = document.getElementById("zoom-modal");
+  if (zm && zm.classList.contains("open")) return;
+  const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.key === " " && (tag === "BUTTON" || tag === "A")) return;
   if (ui.tab === "quiz") {
     if (e.key === "ArrowRight") moveQuiz(1);
     else if (e.key === "ArrowLeft") moveQuiz(-1);
-    else if (e.key === " " && !ui.qRevealed) { e.preventDefault(); ui.qRevealed = true; render(); }
+    else if (e.key === " " && !ui.qRevealed) {
+      e.preventDefault();
+      const list = getQuizList();
+      const q = list[ui.qIdx];
+      if (q) revealQuizSelf(q.id);
+    }
   } else if (ui.tab === "essay") {
     if (e.key === "ArrowRight") moveEssay(1);
     else if (e.key === "ArrowLeft") moveEssay(-1);
