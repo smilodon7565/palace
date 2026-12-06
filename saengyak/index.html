@@ -319,7 +319,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.06-1703</small>
+      <small id="ver-label">v2026.12.06-1708</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -34035,7 +34035,7 @@ window.SAENGYAK_DATA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.06-1703";
+    const APP_VERSION = "2026.12.06-1708";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -34974,7 +34974,10 @@ window.SAENGYAK_DATA = {
                 <span style="display:block; font-size:12px;">원본 이미지 크게 보기 ↗</span>
               </a>
               ${h.comicSet && h.comicSet.img !== h.comicImg ? `<a href="${escapeHtml(h.comicSet.img)}" target="_blank" rel="noopener" style="display:block; font-size:12px; margin-top:4px;">전체 그림 보기 (${escapeHtml(h.comicSet.title)}) ↗</a>` : ""}
-              ${h.comicExtra ? `<a href="${escapeHtml(h.comicExtra.img)}" target="_blank" rel="noopener" style="display:block; font-size:12px; margin-top:4px; font-weight:700;">📎 보충 그림 보기 (${escapeHtml(h.comicExtra.note)}) ↗</a>` : ""}
+              ${h.comicExtra ? `<div style="margin-top:12px; padding-top:8px; border-top:1px dashed #93c5fd;">
+                <div style="font-size:13px; font-weight:700; color:#1d4ed8;">📎 보충 그림 — ${escapeHtml(h.comicExtra.note)}</div>
+                <a href="${escapeHtml(h.comicExtra.img)}" target="_blank" rel="noopener"><img src="${escapeHtml(h.comicExtra.img)}" alt="${escapeHtml(h.name)} 보충 만화" loading="lazy" style="max-width:100%; max-height:560px; margin-top:6px; border-radius:10px; border:1px solid #cbd5e1;" /></a>
+              </div>` : ""}
             </div>` : ""}
           ${(h.friendMnemonics && h.friendMnemonics.length) ? h.friendMnemonics.map(fm => {
             const chips = autoMnemonicChips(fm.text, h, "");
@@ -35355,13 +35358,16 @@ window.SAENGYAK_DATA = {
             <span class="herb-title-action">접기 <span aria-hidden="true">▴</span></span>
           </button></h3>
           ${h.members.filter(m => COMIC_REDRAW[m.name]).map(m => `<p style="margin:6px 0; padding:6px 10px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; font-size:13px;">🔧 다시 그릴 예정: ${escapeHtml(m.name)} — 빠진 내용: ${escapeHtml(COMIC_REDRAW[m.name])}</p>`).join("")}
-          ${h.members.filter(m => m.comicExtra).map(m => `<p style="margin:6px 0; padding:6px 10px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; font-size:13px;">📎 보충 그림: <a href="${escapeHtml(m.comicExtra.img)}" target="_blank" rel="noopener">${escapeHtml(m.comicExtra.note)} ↗</a><br><img src="${escapeHtml(m.comicExtra.img)}" alt="${escapeHtml(m.name)} 보충 만화" loading="lazy" style="max-width:100%; margin-top:6px; border-radius:8px; border:1px solid #cbd5e1;" /></p>`).join("")}
           <div id="comic-panel-${id}">
           <a class="comic-review-image" href="${escapeHtml(h.img)}" target="_blank" rel="noopener"
             aria-label="${escapeHtml(h.name)} 만화 원본 이미지 크게 보기">
             <img src="${escapeHtml(h.img)}" alt="${escapeHtml(h.name)} 말만들기 만화" decoding="async" />
             <span>원본 이미지 크게 보기 ↗</span>
           </a>
+          ${h.members.filter(m => m.comicExtra).map(m => `<div style="margin:12px 0; padding-top:8px; border-top:1px dashed #93c5fd;">
+            <div style="font-size:13px; font-weight:700; color:#1d4ed8;">📎 보충 그림 — ${escapeHtml(m.comicExtra.note)}</div>
+            <a class="comic-review-image" href="${escapeHtml(m.comicExtra.img)}" target="_blank" rel="noopener"><img src="${escapeHtml(m.comicExtra.img)}" alt="${escapeHtml(m.name)} 보충 만화" loading="lazy" /><span>보충 그림 크게 보기 ↗</span></a>
+          </div>`).join("")}
           ${h.members.map(m => renderComicNotes(m, h.members.length > 1 ? `${m.name} 해설` : "말만들기 해설")).join("")}
           <nav class="comic-review-nav" aria-label="${escapeHtml(h.name)} 만화에서 이동">
             ${previous ? `<button type="button" class="btn" onclick="toggleComicReview('${escapeJs(previous.id)}')">← ${escapeHtml(previous.name)}</button>` : ""}
