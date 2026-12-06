@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=30"></script>
+<script src="organic_data.js?v=31"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=30";
+const IMG_VER = "?v=31";
 
 let state = loadState();
 let currentTab = "study";
@@ -1211,15 +1211,30 @@ function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.len
 function agoText(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 전` : `${Math.floor(m / 1440)}일 전`; }
 function leftText(ts) { const m = Math.round((ts - Date.now()) / 60000); if (m <= 0) return "지금 복습"; return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 뒤` : `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤`; }
 function srsLine(r) { return r ? `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${r.nextReview <= Date.now() ? "지금" : leftText(r.nextReview)}` : "아직 안 풂"; }
+function stageOf(r) { return r.status !== "pass" ? 0 : Math.min(Math.max(r.level || 1, 1), 3); }
+const STAGE_NAME = ["틀림·헷갈림", "1단계 (4시간 뒤)", "2단계 (10시간 뒤)", "3단계 (20시간 뒤)"];
+const STAGE_COLOR = ["#c0685a", "#d9b04a", "#6aa6d6", "#5c9a6e"];
+function soonText(rows) { if (!rows.length) return "—"; const t = Math.min(...rows.map(x => x.r.nextReview)); return t <= Date.now() ? "지금 복습!" : "가장 빠른 복습 " + leftText(t); }
+let recallSort = "default";
+function setSort(v) { recallSort = v; render(); }
 function recallBoard() {
-  const rows = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]).map(q => ({ q, r: state.qSrs[q.id] })).sort((a, b) => a.r.nextReview - b.r.nextReview);
-  const n = f => rows.filter(x => f((x.r.nextReview - Date.now()) / 3600000)).length;
-  const unsolved = ORGANIC_DATA.questions.length - rows.length;
-  return `<details class="card" ${currentFilter === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · 지금 ${n(h => h <= 0)} / 3시간 안 ${n(h => h > 0 && h <= 3)} / 오늘 안(12시간) ${n(h => h > 3 && h <= 12)} / 그 뒤 ${n(h => h > 12)} / 안 품 ${unsolved}</summary>
-    <div style="margin-top:8px;font-size:13px;">${rows.length ? rows.map(({ q, r }) => `<div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0;"><span>${r.nextReview <= Date.now() ? "🔁 " : ""}${q.promptTitle}</span><span style="white-space:nowrap;color:var(--muted);">${leftText(r.nextReview)}</span></div>`).join("") : "아직 푼 문제가 없습니다."}</div></details>`;
+  const total = ORGANIC_DATA.questions.length;
+  const rows = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]).map(q => ({ q, r: state.qSrs[q.id] }));
+  const bar = (n, color) => `<div style="flex:1;height:12px;background:#eef0f5;border-radius:6px;overflow:hidden;"><div style="width:${n / total * 100}%;height:100%;background:${color};"></div></div>`;
+  const line = (label, list, color) => `<div style="display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;"><span style="width:118px;flex-shrink:0;font-weight:600;">${label}</span>${bar(list.length, color)}<span style="width:36px;text-align:right;">${list.length}개</span></div><div style="margin:-3px 0 4px 126px;font-size:12px;color:var(--muted);">${list.length ? soonText(list) : "해당 문제 없음"}</div>`;
+  const dueN = rows.filter(x => x.r.nextReview <= Date.now()).length;
+  return `<details class="card" ${currentFilter === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · ${soonText(rows)} · 지금 복습 ${dueN}개</summary>
+    <div style="margin-top:6px;">${line("전체 푼 문제", rows, "#6366f1")}${[0, 1, 2, 3].map(k => line(STAGE_NAME[k], rows.filter(x => stageOf(x.r) === k), STAGE_COLOR[k])).join("")}
+    <div style="font-size:12.5px;color:var(--muted);">안 푼 문제 ${total - rows.length}개 · 막대 길이 = 전체 ${total}문제 중 비율 · 단계가 오를수록 복습 간격이 길어지고, 틀리면 다시 틀림·헷갈림으로 내려옵니다.</div></div></details>`;
 }
 function isDueQ(q) { const r = state.qSrs[q.id]; return !!r && (!r.nextReview || r.nextReview <= Date.now()); }
 function getFilteredQuestions() {
+  const out = getFilteredBase();
+  if (recallSort !== "soon") return out;
+  const key = q => state.qSrs[q.id] ? state.qSrs[q.id].nextReview : Infinity;
+  return [...out].sort((a, b) => key(a) - key(b));
+}
+function getFilteredBase() {
   return ORGANIC_DATA.questions.filter(q => {
     if (currentFilter === "due") return isDueQ(q);
     if (currentFilter === "all") return true;
@@ -1262,6 +1277,9 @@ function renderRecall(el, footer) {
       ['tier3', '3층: 예상·보강'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
     ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
   </div>
+  <div class="filter-bar" style="margin-top:-4px;"><span style="font-size:12.5px;color:var(--muted);align-self:center;">정렬</span>
+    <button class="chip ${recallSort==='default'?'active':''}" onclick="setSort('default')">기본 순서</button>
+    <button class="chip ${recallSort==='soon'?'active':''}" onclick="setSort('soon')">⏱ 빠른 복습 순</button></div>
   <div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
     <span>📋 문항 목록 (${q.promptTitle.split('·')[0].trim()} · ${list.length}문항)</span>
     <span>${listCollapsed ? '▼ 열기' : '▲ 닫기'}</span>
