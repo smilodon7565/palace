@@ -40,15 +40,53 @@ button{cursor:pointer}
 .tab-btn.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
 
 /* Layout */
-.container{max-width:1240px;margin:0 auto;padding:14px 14px 84px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.grid-map{display:grid;grid-template-columns:1fr 370px;gap:14px;align-items:start}
-@media(max-width:940px){.grid-map{grid-template-columns:1fr}}
+.container{max-width:1240px;margin:0 auto;padding:14px 14px 88px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.map-card{padding:14px 16px;margin-bottom:14px}
+.map-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.map-svg{width:100%;max-height:430px;height:auto;display:block;margin:0 auto}
+.concept-card{padding:22px 24px}
+.concept-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;margin-top:16px}
+@media(max-width:960px){.concept-grid{grid-template-columns:1fr}.concept-card{padding:16px}}
+
+/* Typography & Semantic Highlighting */
+.node-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.node-title{margin:4px 0 2px;font-size:22px;font-weight:900;letter-spacing:-.02em;color:#0f172a}
+.node-meta{font-size:13px;color:var(--muted)}
+.tldr-box{margin-top:14px;padding:13px 16px;border-radius:11px;background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);border:1px solid #c7d2fe;border-left:5px solid var(--primary)}
+.tldr-label{font-size:11.5px;font-weight:800;color:var(--primary);letter-spacing:.03em;margin-bottom:3px;text-transform:uppercase}
+.tldr-text{font-size:16px;font-weight:800;color:#1e1b4b;line-height:1.55}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.sec-head h3{margin:0;font-size:14.5px;font-weight:800;color:#1e293b;display:flex;align-items:center;gap:6px}
+.summary-blocks{display:flex;flex-direction:column;gap:10px}
+.sum-block{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.sum-title{display:inline-block;font-size:12.5px;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.sum-body{font-size:14.5px;line-height:1.78;color:#1e293b}
+.sum-ul{margin:4px 0 0;padding-left:18px}
+.sum-ul li{margin-bottom:4px;line-height:1.72}
+.end-summary{margin-top:16px;padding:13px 15px;border-radius:11px;background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid var(--ok)}
+.end-summary-title{font-size:12.5px;font-weight:800;color:var(--ok);margin-bottom:6px}
+.hl-mark{background:linear-gradient(transparent 55%,#fef08a 55%);padding:0 2px;font-weight:800;color:#0f172a;border-radius:2px}
+.hl-loc{color:#1d4ed8;font-weight:800}
+.hl-neg{color:#b91c1c;font-weight:800}
+.hl-arr{display:inline-block;color:var(--primary);font-weight:900;margin:0 3px}
+
+/* Rich Explanation Blocks */
+.exp-wrap{display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.75;color:#1e293b}
+.exp-step{background:#fff;border:1px solid var(--line);border-left:3.5px solid var(--primary);border-radius:8px;padding:9px 12px}
+.exp-opt{display:flex;gap:8px;align-items:flex-start;padding:7px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.65}
+.exp-opt.ok{border-color:#bbf7d0;background:#f0fdf4}
+.exp-opt.bad{border-color:#fecaca;background:#fff5f5;font-weight:600}
+.exp-opt.mid{border-color:#fde68a;background:#fffbeb}
+.exp-ico{font-weight:900;min-width:18px;text-align:center}
+.exp-opt.ok .exp-ico{color:var(--ok)}
+.exp-opt.bad .exp-ico{color:var(--bad)}
+.exp-opt.mid .exp-ico{color:var(--warn)}
+.exp-note{padding:8px 11px;border-radius:8px;background:#f1f5f9;font-size:13.8px;line-height:1.68}
 
 /* Map SVG */
-.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px;align-items:center}
+.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
 .map-legend b{color:var(--ink)}
-.map-svg{width:100%;height:auto;display:block}
 .m-path{fill:none;stroke:#d0d7e2;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 .m-path2{fill:none;stroke:#c4cddb;stroke-width:2;stroke-dasharray:4 4}
 .m-area{font-size:15px;font-weight:800;fill:var(--ink)}
@@ -61,20 +99,17 @@ button{cursor:pointer}
 .m-node.sel circle.c{stroke:#111827;stroke-width:3.5}
 .m-st{font-size:12px;font-weight:900}
 
-/* Side Panel */
-.side-panel{position:sticky;top:110px}
-@media(max-width:940px){.side-panel{position:static}}
-.node-title{margin:0 0 4px;font-size:18px;font-weight:800}
-.node-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
-.node-big{font-size:14.5px;font-weight:700;background:var(--primary-soft);color:#1e3a8a;padding:10px 12px;border-radius:10px;margin-bottom:10px}
-.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.pill{font-size:12px;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;font-weight:600}
-.lec-box{border-left:3px solid var(--primary);background:#f8fafc;padding:7px 10px;font-size:12.5px;color:#334155;margin-bottom:10px;border-radius:0 8px 8px 0}
-.warn-box{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 10px;font-size:12.5px;color:#92400e;margin-bottom:10px;border-radius:0 8px 8px 0;font-weight:600}
-.summary-list{margin:8px 0;padding-left:18px;font-size:13px}
-.summary-list li{margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1e293b;font-weight:700}
+.lec-box{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 13px;font-size:13.8px;color:#3b0764;margin-bottom:10px;border-radius:0 9px 9px 0;font-weight:600;line-height:1.6}
+.warn-box{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 13px;font-size:13.8px;color:#92400e;margin-bottom:10px;border-radius:0 9px 9px 0;font-weight:700;line-height:1.6}
 .masked .mask-txt{background:#cbd5e1;color:transparent;border-radius:4px;user-select:none;cursor:pointer;transition:.15s}
+.masked .mask-txt .hl-mark,.masked .mask-txt .hl-loc,.masked .mask-txt .hl-neg,.masked .mask-txt .hl-arr{background:transparent;color:transparent}
 .masked .mask-txt.peek{background:transparent;color:inherit}
+.masked .mask-txt.peek .hl-mark{background:linear-gradient(transparent 55%,#fef08a 55%);color:#0f172a}
+.masked .mask-txt.peek .hl-loc{color:#1d4ed8}
+.masked .mask-txt.peek .hl-neg{color:#b91c1c}
+.masked .mask-txt.peek .hl-arr{color:var(--primary)}
 
 /* Badges */
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
@@ -170,11 +205,14 @@ button{cursor:pointer}
 .empty{text-align:center;padding:34px 16px;color:var(--muted)}
 
 /* Slide Figures & Zoom Lightbox */
-.fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
-.fig-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;transition:.12s}
-.fig-card:hover{border-color:var(--primary);transform:translateY(-1px)}
-.fig-card img{width:100%;height:96px;object-fit:cover;display:block;background:#f8fafc}
-.fig-cap{padding:5px 7px;font-size:11.5px;font-weight:600;color:#334155;line-height:1.35}
+.fig-stack{display:flex;flex-direction:column;gap:12px}
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}
+.fig-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;transition:.14s;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.fig-card:hover{border-color:var(--primary);box-shadow:0 4px 12px rgba(59,91,219,.12)}
+.fig-card img{width:100%;height:auto;max-height:280px;object-fit:contain;display:block;background:#fff;padding:4px}
+.fig-stack .fig-card img{max-height:360px}
+.fig-cap{padding:7px 10px;font-size:12.5px;font-weight:700;color:#1e293b;background:#f8fafc;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fig-cap::after{content:"🔍 확대";font-size:11px;color:var(--primary);font-weight:700;flex-shrink:0}
 .zoom-modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;padding:16px}
 .zoom-modal.open{display:flex}
 .zoom-box{max-width:96vw;max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -466,6 +504,7 @@ function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
 let ui = {
   tab: "map",             // map | drill | quiz | essay | review
   selNode: "17-1",
+  mapCollapsed: false,
   maskSummary: false,
   // Drill
   drillSub: "membrane",   // membrane | order | compare
@@ -533,15 +572,66 @@ function freqBadge(q) {
 function kindLabel(k) {
   return k === "mc" ? "객관식" : (k === "short" ? "단답형" : "서술형");
 }
-function renderFigsHtml(nodeId, title = "🖼️ 강의 슬라이드 그림 (탭하면 확대)") {
+// 의미 기반 자동 형광펜 & 색상 강조 (색은 의미가 있을 때만!)
+function hlTerms(raw) {
+  let s = esc(raw);
+  // 1) 화살표
+  s = s.replace(/→|↔/g, m => `<span class="hl-arr">${m}</span>`);
+  // 2) 막 위치·부위 (파랑)
+  s = s.replace(/(내강막|기저외측막|기저측막|기저측|luminal|basolateral|brush border|portal triad|중심정맥|간문맥|회장 말단|근위세뇨관|굵은 상행지|집합관|포막세포|과립세포|치밀반|토리곁세포|세르톨리\s?세포|레이디히\s?세포|Sertoli\s?세포|Leydig\s?세포)/gi,
+    m => `<span class="hl-loc">${m}</span>`);
+  // 3) 핵심 수치·효소·수송체·호르몬 (노란 형광펜)
+  s = s.replace(/(20\s?:\s?1|20배|95%|67%|25%|8%|80%|375\s?mg\/min|300→1200|1200\s?mOsm|100\s?mOsm|2n,\s?4C|2n,\s?2C|n,\s?2C|n,\s?C|SGLT1?|GLUT5|GLUT2|AQP-?[1-4]|Pendrin|AE1|Aromatase|NKCC2|H⁺\/K⁺-?ATPase|Na⁺\/K⁺-?ATPase|Na⁺\/H⁺|cAMP|RAAS|CCK|Secretin|세크레틴|Leptin|렙틴|Ghrelin|그렐린|NPY|HDL|GALT|Peyer&#39;s patch|lacteal|유미관|chylomicron|tetrad|enterokinase|carboxypeptidase|ductus venosus|정맥관|난원공|동맥관|PDE5|옥시토신|프로락틴|인히빈|inhibin|알도스테론|바소프레신|ADH|ANP|BNP|Paneth|파네트|zone\s?[13])/gi,
+    m => `<mark class="hl-mark">${m}</mark>`);
+  // 4) 부정·함정·억제 (빨강)
+  s = s.replace(/(아님|불투과|억제|감소|오답|틀림|절대 분비 안 됨|없음|못함|\bX\b|✗|✕)/g,
+    m => `<span class="hl-neg">${m}</span>`);
+  return s;
+}
+function renderSummaryBlocks(lines) {
+  return `<div class="summary-blocks">${(lines || []).map(line => {
+    const idx = line.indexOf(":");
+    let title = "", body = line;
+    if (idx > 0 && idx < 22) {
+      title = line.slice(0, idx).trim();
+      body = line.slice(idx + 1).trim();
+    }
+    // '/'로 구분된 항목이 2개 이상이면 깔끔한 불릿 리스트로 줄바꿈!
+    const parts = body.split(/\s+\/\s+/).map(x => x.trim()).filter(Boolean);
+    const bodyHtml = parts.length >= 2
+      ? `<ul class="sum-ul">${parts.map(p => `<li><span class="mask-txt" onclick="this.classList.toggle('peek')">${hlTerms(p)}</span></li>`).join("")}</ul>`
+      : `<div class="sum-body"><span class="mask-txt" onclick="this.classList.toggle('peek')">${hlTerms(body)}</span></div>`;
+    return `<div class="sum-block">${title ? `<div class="sum-title">${esc(title)}</div>` : ""}${bodyHtml}</div>`;
+  }).join("")}</div>`;
+}
+function formatRichExplain(text) {
+  if (!text) return "";
+  const lines = String(text).split("\n").map(l => l.trim()).filter(Boolean);
+  return `<div class="exp-wrap">${lines.map(line => {
+    if (/^[○◯]/.test(line)) {
+      return `<div class="exp-opt ok"><span class="exp-ico">○</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+    }
+    if (/^[✕✖×]/.test(line)) {
+      return `<div class="exp-opt bad"><span class="exp-ico">✕</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+    }
+    if (/^△/.test(line)) {
+      return `<div class="exp-opt mid"><span class="exp-ico">△</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+    }
+    if (/^[①②③④⑤⑥⑦]/.test(line)) {
+      return `<div class="exp-step">${hlTerms(line)}</div>`;
+    }
+    return `<div class="exp-note">${hlTerms(line)}</div>`;
+  }).join("")}</div>`;
+}
+function renderFigsHtml(nodeId, title = "🖼️ 강의 슬라이드 그림 (탭하면 전체 확대)", stack = false) {
   const figs = NODE_FIGS[nodeId] || [];
   if (!figs.length) return "";
-  return `<div style="margin-top:10px">
-    <div style="font-size:12.5px;font-weight:800;color:var(--muted)">${title}</div>
-    <div class="fig-grid">
+  return `<div style="margin-top:12px">
+    <div style="font-size:13px;font-weight:800;color:#334155;margin-bottom:8px">${title}</div>
+    <div class="${stack ? "fig-stack" : "fig-grid"}">
       ${figs.map(f => `<div class="fig-card" onclick="openZoom('${esc(f.file)}','${esc(f.cap)}')">
         <img src="${esc(f.file)}" alt="${esc(f.cap)}" loading="lazy">
-        <div class="fig-cap">${esc(f.cap)}</div>
+        <div class="fig-cap"><span>${esc(f.cap)}</span></div>
       </div>`).join("")}
     </div>
   </div>`;
@@ -638,7 +728,7 @@ function jumpNodeToQuiz(nodeId, kind) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ========== 6. 탭 1: 몸속 경로 지도 ==========
+// ========== 6. 탭 1: 몸속 경로 지도 + 와이드 개념 카드 ==========
 function renderMapTab() {
   const n = NODE_BY_ID[ui.selNode] || MAP_NODES[0];
   const nodeQs = ALL_QUESTIONS.filter(q => q.nodeId === n.id);
@@ -647,50 +737,78 @@ function renderMapTab() {
   const solvedCnt = nodeQs.filter(q => state.solvedExam[q.id]).length;
   const wrongCnt = nodeQs.filter(q => getQStatus(q.id) === "wrong").length;
   const mark = state.nodeMarks[n.id] || "";
+  const figs = NODE_FIGS[n.id] || [];
 
   const html = `
-  <div class="grid-map">
-    <div class="card">
+  <div class="card map-card">
+    <div class="map-header">
       <div class="map-legend">
-        <span><b>6</b> 매년 출제</span>
+        <span><b>6</b> 매년</span>
         <span><b>5</b> 거의 매년</span>
         <span><b>4·3</b> 자주</span>
         <span>✔ 교수님 강조</span>
-        <span>✎ 서술형 기출</span>
-        <span style="margin-left:auto;font-weight:700;color:var(--primary)">노드를 눌러 핵심 확인 & 바로 풀기</span>
+        <span>✎ 서술형</span>
       </div>
-      <svg id="body-svg" class="map-svg" viewBox="0 0 960 600" role="img" aria-label="해부생리학2 몸속 경로 출제 지도"></svg>
+      <button class="btn-xs" onclick="ui.mapCollapsed=!ui.mapCollapsed;renderMapTab()">${ui.mapCollapsed ? "🗺️ 몸속 지도 펼치기" : "▲ 지도 접고 개념만 크게 보기"}</button>
     </div>
-    <aside class="card side-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-        <span class="badge b-freq2">${n.ch}장 · ${n.id}</span>
-        <span style="font-size:12px;color:var(--muted)">진행 <b>${solvedCnt}/${nodeQs.length}</b>${wrongCnt ? ` · <span style="color:var(--bad)">오답 ${wrongCnt}</span>` : ""}</span>
+    ${ui.mapCollapsed ? `
+      <div class="fbar" style="margin-bottom:0">
+        ${MAP_NODES.map(x => `<button class="fbtn ${x.id===n.id?"active":""}" onclick="ui.selNode='${x.id}';renderMapTab()">${x.ch}장·${esc(x.name)}</button>`).join("")}
+      </div>` : `<svg id="body-svg" class="map-svg" viewBox="0 0 960 585" role="img" aria-label="해부생리학2 몸속 경로 출제 지도"></svg>`}
+  </div>
+
+  <section class="card concept-card" id="concept-detail">
+    <div class="node-top">
+      <div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span class="badge b-freq2">${n.ch}장 · ${n.id}</span>
+          <span class="badge ${n.yrs>=5?"b-freq6":"b-freq3"}">족보 6년 중 ${n.yrs}년</span>
+          ${n.lec ? `<span class="badge b-exp">✔ 교수님 강조</span>` : ""}
+          ${n.wr ? `<span class="badge b-new">✎ 서술형 출제</span>` : ""}
+        </div>
+        <h2 class="node-title">${esc(n.name)}</h2>
+        <div class="node-meta">풀이 진행 <b>${solvedCnt}/${nodeQs.length}</b>${wrongCnt ? ` · <b style="color:var(--bad)">오답 ${wrongCnt}</b>` : ""}</div>
       </div>
-      <h2 class="node-title">${esc(n.name)}</h2>
-      <div class="node-meta">족보 6년 중 <b>${n.yrs}년</b>${n.lec ? " · 교수님 강조 ✔" : ""}${n.wr ? " · 서술형 ✎" : ""}</div>
-      <div class="node-big">${esc(n.big)}</div>
-      <div class="pills">${n.keys.map(k => `<span class="pill">${esc(k)}</span>`).join("")}</div>
-      ${n.lecQuote ? `<div class="lec-box">🎙️ ${esc(n.lecQuote)}</div>` : ""}
-      ${n.warn ? `<div class="warn-box">⚠️ ${esc(n.warn)}</div>` : ""}
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
-        <b style="font-size:13px">📖 핵심 정리</b>
-        <button class="btn-xs" onclick="ui.maskSummary=!ui.maskSummary;render()">${ui.maskSummary ? "👀 다 보이기" : "🙈 가리고 떠올리기"}</button>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn btn-primary" onclick="jumpNodeToQuiz('${n.id}','quiz')">🎯 이 주제 문제 풀기 (${mcShortCnt})</button>
+        ${essayCnt ? `<button class="btn btn-soft" onclick="jumpNodeToQuiz('${n.id}','essay')">✍️ 서술형 백지 (${essayCnt})</button>` : ""}
       </div>
-      <ul class="summary-list ${ui.maskSummary ? "masked" : ""}">
-        ${n.summary.map(s => `<li><span class="mask-txt" onclick="this.classList.toggle('peek')">${esc(s)}</span></li>`).join("")}
-      </ul>
-      ${renderFigsHtml(n.id)}
-      <div class="btn-row">
-        <button class="btn btn-primary" style="flex:1" onclick="jumpNodeToQuiz('${n.id}','quiz')">🎯 문제 풀기 (${mcShortCnt})</button>
-        ${essayCnt ? `<button class="btn btn-soft" onclick="jumpNodeToQuiz('${n.id}','essay')">✍️ 서술형 (${essayCnt})</button>` : ""}
+    </div>
+
+    <div class="tldr-box">
+      <div class="tldr-label">📌 한 줄 결론으로 시작하기</div>
+      <div class="tldr-text">${hlTerms(n.big)}</div>
+    </div>
+
+    <div class="concept-grid">
+      <div>
+        ${n.lecQuote ? `<div class="lec-box">🎙️ <b>교수님 강의 포인트:</b> ${hlTerms(n.lecQuote)}</div>` : ""}
+        ${n.warn ? `<div class="warn-box">⚠️ <b>족보 함정·오답 주의:</b> ${hlTerms(n.warn)}</div>` : ""}
+
+        <div class="sec-head">
+          <h3>📖 핵심 개념 정리</h3>
+          <button class="btn-xs" onclick="ui.maskSummary=!ui.maskSummary;renderMapTab()">${ui.maskSummary ? "👀 전체 보이기" : "🙈 가리고 떠올리기"}</button>
+        </div>
+        <div class="${ui.maskSummary ? "masked" : ""}">
+          ${renderSummaryBlocks(n.summary)}
+        </div>
+
+        <div class="end-summary">
+          <div class="end-summary-title">🏁 시험 직전 10초 핵심 키워드 마무리</div>
+          <div class="pills">${n.keys.map(k => `<span class="pill">✔ ${esc(k)}</span>`).join("")}</div>
+          <div class="marks">
+            ${["○","△","✕"].map(m => `<button class="${mark===m?"on":""}" onclick="toggleNodeMark('${n.id}','${m}')">${m} ${m==="○"?"이해 완료":m==="△"?"헷갈림":"취약 · 다시 보기"}</button>`).join("")}
+          </div>
+        </div>
       </div>
-      <div class="marks">
-        ${["○","△","✕"].map(m => `<button class="${mark===m?"on":""}" onclick="toggleNodeMark('${n.id}','${m}')">${m} ${m==="○"?"완료":m==="△"?"헷갈림":"취약"}</button>`).join("")}
+
+      <div>
+        ${figs.length ? renderFigsHtml(n.id, `🖼️ 핵심 강의 슬라이드 (${figs.length}장 · 탭하면 전체 확대)`, true) : `<div class="card empty">이 주제는 왼쪽 핵심 정리로 충분합니다.</div>`}
       </div>
-    </aside>
-  </div>`;
+    </div>
+  </section>`;
   document.getElementById("app").innerHTML = html;
-  drawBodyMap();
+  if (!ui.mapCollapsed) drawBodyMap();
 }
 
 function toggleNodeMark(id, m) {
@@ -750,7 +868,12 @@ function drawBodyMap() {
       const st = txt(n.x + r * 0.78, n.y - r * 0.78, mk, "m-st", g);
       st.setAttribute("fill", mk === "○" ? "#0f766e" : mk === "△" ? "#d97706" : "#c92a2a");
     }
-    g.addEventListener("click", () => { ui.selNode = n.id; renderMapTab(); });
+    g.addEventListener("click", () => {
+      ui.selNode = n.id;
+      renderMapTab();
+      const det = document.getElementById("concept-detail");
+      if (det && det.scrollIntoView) det.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 }
 
@@ -975,11 +1098,11 @@ function renderQuizTab() {
     const showSelfGrade = (q.kind === "short") || (ui.qPicked === "self");
     ansHtml = `
     <div class="ans-box">
-      <div class="ans-title">정답: ${esc(q.ansText)}</div>
-      ${q.warn ? `<div class="warn-box">⚠️ ${esc(q.warn)}</div>` : ""}
-      ${q.checks ? `<div class="pills" style="margin-bottom:8px">${q.checks.map(k => `<span class="pill">✔ ${esc(k)}</span>`).join("")}</div>` : ""}
-      <div class="ans-explain">${esc(q.explain)}</div>
-      ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 그림 (탭하면 확대)")}
+      <div class="ans-title" style="font-size:16px">✅ 정답: ${esc(q.ansText)}</div>
+      ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
+      ${formatRichExplain(q.explain)}
+      ${q.checks ? `<div class="end-summary" style="margin-top:12px"><div class="end-summary-title">🔑 핵심 키워드 마무리</div><div class="pills">${q.checks.map(k => `<span class="pill">✔ ${esc(k)}</span>`).join("")}</div></div>` : ""}
+      ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 슬라이드 (탭하면 전체 확대)")}
       ${showSelfGrade ? `
         <div class="btn-row" style="margin-top:12px">
           <button class="btn btn-ok" onclick="selfGradeQ('${q.id}','perfect')">✅ 완벽히 맞힘</button>
@@ -1109,17 +1232,21 @@ function renderEssayTab() {
         <button class="btn" onclick="gradeEssay('${q.id}','wrong')">🤷 전혀 모르겠음 (즉시 오답·복습)</button>
       </div>` : `
       <div class="ans-box">
+        <div class="tldr-box" style="margin-top:0;margin-bottom:12px">
+          <div class="tldr-label">📌 한 줄 모범답안 뼈대</div>
+          <div class="tldr-text" style="font-size:14.5px">${hlTerms(q.ansText)}</div>
+        </div>
         <div class="ans-title">✅ 채점 포인트 체크 (${checkedCnt}/${checks.length}개 포함)</div>
         <div class="check-list">
           ${checks.map((ck, i) => `
             <label class="check-item ${ui.eChecks[i]?"checked":""}">
               <input type="checkbox" ${ui.eChecks[i]?"checked":""} onchange="ui.eChecks[${i}]=this.checked;render()">
-              <span>${esc(ck)}</span>
+              <span>${hlTerms(ck)}</span>
             </label>`).join("")}
         </div>
-        <div style="font-weight:800;font-size:13.5px;margin:10px 0 4px;color:var(--primary)">📖 모범답안 전문</div>
-        <div class="ans-explain">${esc(q.explain)}</div>
-        ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 그림 (탭하면 확대)")}
+        <div style="font-weight:800;font-size:14px;margin:12px 0 6px;color:var(--primary)">📖 단계별 모범답안</div>
+        ${formatRichExplain(q.explain)}
+        ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 슬라이드 (탭하면 전체 확대)")}
         <div class="btn-row" style="margin-top:12px">
           <button class="btn btn-ok" onclick="gradeEssay('${q.id}','perfect')">✅ 완벽히 씀</button>
           <button class="btn btn-warn" onclick="gradeEssay('${q.id}','fuzzy')">🤔 일부 누락·헷갈림 (2h 후)</button>
