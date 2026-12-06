@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=33"></script>
+<script src="organic_data.js?v=34"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=33";
+const IMG_VER = "?v=34";
 
 let state = loadState();
 let currentTab = "study";
@@ -630,6 +630,7 @@ function startEssentialRecall() {
   currentQId = pending.id; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
 }
+function goNewQuestions() { currentFilter = "new"; recallSort = "default"; mockActive = false; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; setTab("recall"); }
 function jumpToQuestion(qid) {
   currentFilter = "all"; currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
@@ -1462,6 +1463,9 @@ function renderReview(el) {
     });
     html += `</div>`;
   }
+  const fresh = ORGANIC_DATA.questions.filter(q => !state.qSrs[q.id]);
+  html += `<div class="card"><h4 style="margin:0 0 8px;">🆕 아직 안 푼 문제 (${fresh.length}개)</h4>
+    ${fresh.length ? `<button class="btn btn-primary btn-sm" onclick="goNewQuestions()">안 푼 문제 풀러 가기 →</button>` + fresh.map(q => `<div style="border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:8px;"><span style="font-size:13.5px;">${q.promptTitle}</span><button class="btn btn-sm" onclick="jumpToQuestion('${q.id}')">풀기</button></div>`).join("") : "모두 풀었습니다!"}</div>`;
   html += `<div class="card"><h3 style="margin:0 0 8px;font-size:16px;">✅ 시험 직전 체크리스트 (해설집 p.35)</h3>
     ${ORGANIC_DATA.checklist.map((txt, idx) => `<label class="check-list-item"><input type="checkbox" ${state.checklist[idx]?'checked':''} onchange="toggleChecklist(${idx},this.checked)" /><span>${txt}</span></label>`).join("")}
   </div>`;
