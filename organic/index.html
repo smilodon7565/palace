@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=29"></script>
+<script src="organic_data.js?v=30"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=29";
+const IMG_VER = "?v=30";
 
 let state = loadState();
 let currentTab = "study";
@@ -1208,9 +1208,9 @@ function flipFlash() { flashFlipped = !flashFlipped; render(); }
 function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.length) % ORGANIC_DATA.drills.flash.length; flashFlipped = false; render(); }
 
 // ================= TAB 3: 백지 인출 & 모의시험 =================
-function agoText(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 전` : `${Math.floor(m / 1440)}일 전`; }
-function leftText(ts) { const m = Math.round((ts - Date.now()) / 60000); if (m <= 0) return "지금 복습"; return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 뒤` : `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤`; }
-function srsLine(r) { return r ? `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${leftText(r.nextReview)}` : "아직 안 풂"; }
+function agoText(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 전` : `${Math.floor(m / 1440)}일 전`; }
+function leftText(ts) { const m = Math.round((ts - Date.now()) / 60000); if (m <= 0) return "지금 복습"; return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 뒤` : `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤`; }
+function srsLine(r) { return r ? `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${r.nextReview <= Date.now() ? "지금" : leftText(r.nextReview)}` : "아직 안 풂"; }
 function recallBoard() {
   const rows = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]).map(q => ({ q, r: state.qSrs[q.id] })).sort((a, b) => a.r.nextReview - b.r.nextReview);
   const n = f => rows.filter(x => f((x.r.nextReview - Date.now()) / 3600000)).length;
