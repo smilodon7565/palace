@@ -470,7 +470,11 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   state.qSrs[q.id] = s;
   if (!hadSolved) state.solvedExam.push(q.id);
   if (ok && !hadComp) state.completed.push(q.id);
-  state.logs.push({ ts: now, qid: q.id, code: q.code, w: q.w, kind: q.kind, ok: !!ok, idk: !!idk, chosen, qual: s.lastQual, missedChecks: missedChecks || [] });
+  state.logs.push({
+    ts: now, qid: q.id, code: q.code, w: q.w, topicId: q.nodeId, kind: q.kind,
+    ok: !!ok, isCorrect: !!ok, idk: !!idk, isIdk: !!idk, chosen, selected: chosen,
+    qual: s.lastQual, missedChecks: missedChecks || []
+  });
   if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; }
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, logTs: now };
   saveState();
