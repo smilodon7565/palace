@@ -591,12 +591,13 @@ function updateHeader() {
     nBtn.style.background = on ? "#111827" : "";
     nBtn.style.color = on ? "#fff" : "";
   }
-  const solved = state.solvedExam.length;
+  const gradableTotal = ALL_QUESTIONS.filter(q => !q.ungradable).length;
+  const solved = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
   const mastered = Object.values(state.qSrs).filter(s => (s.lv || 0) >= 3).length;
   const due = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id)).length;
   const hs = document.getElementById("header-stats");
   if (hs) {
-    hs.innerHTML = `<span>풀이 <b>${solved}/${ALL_QUESTIONS.length}</b></span><span>마스터 <b>${mastered}</b></span><span>복습 <b>${due}</b></span>`;
+    hs.innerHTML = `<span>풀이 <b>${solved}/${gradableTotal}</b></span><span>마스터 <b>${mastered}</b></span><span>복습 <b>${due}</b></span>`;
   }
   const tabs = [
     { id: "map", label: "🗺️ 대사 지도·개념", badge: `${MAP_NODES.length}` },
@@ -895,7 +896,7 @@ function renderDrillTab() {
             <div style="font-weight:800;font-size:14px;margin-bottom:6px">${esc(a.name)}</div>
             <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">β-산화 ${a.rounds}회 · Acetyl-CoA ${a.acetyl}개 · 활성화 −2</div>
             <div style="display:flex;gap:6px;align-items:center">
-              <input class="atp-input" type="number" placeholder="ATP" value="${esc(val)}" oninput="ui.atpInputs['${a.id}']=this.value">
+              <input class="atp-input" type="number" placeholder="ATP" value="${esc(val)}" oninput="ui.atpInputs['${a.id}']=this.value;if(ui.atpChecked['${a.id}']){ui.atpChecked['${a.id}']=false;const b=this.parentElement.querySelector('.badge');if(b)b.remove();}">
               <button class="btn-xs" onclick="ui.atpChecked['${a.id}']=true;render()">확인</button>
               ${chk ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답!":"정답: "+a.net}</span>` : ""}
             </div>
@@ -1320,16 +1321,18 @@ function moveClicker(delta) {
 
 // ========== 10. 탭 5: D-9 복습 · 실전 모의시험 ==========
 function renderReviewTab() {
+  const gradableTotal = ALL_QUESTIONS.filter(q => !q.ungradable).length;
+  const solvedGradable = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
   const dueQs = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
-  const wrongQs = ALL_QUESTIONS.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv === 0);
+  const wrongQs = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv === 0);
   const dueKo = dueQs.filter(q => q.tier !== "clicker"), dueCk = dueQs.filter(q => q.tier === "clicker");
-  const wrongKo = wrongQs.filter(q => q.tier !== "clicker" && !q.ungradable), wrongCk = wrongQs.filter(q => q.tier === "clicker");
-  const mastered = ALL_QUESTIONS.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv >= 3);
+  const wrongKo = wrongQs.filter(q => q.tier !== "clicker"), wrongCk = wrongQs.filter(q => q.tier === "clicker");
+  const mastered = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv >= 3);
   const weakNodes = MAP_NODES.filter(n => state.nodeMarks[n.id] === "✕" || state.nodeMarks[n.id] === "△");
 
   const html = `
   <div class="stat-grid">
-    <div class="stat-box"><div class="k">전체 풀이 진도</div><div class="v">${state.solvedExam.length} / ${ALL_QUESTIONS.length}</div></div>
+    <div class="stat-box"><div class="k">전체 풀이 진도</div><div class="v">${solvedGradable} / ${gradableTotal}</div></div>
     <div class="stat-box"><div class="k">마스터 (Lv.3+)</div><div class="v" style="color:var(--ok)">${mastered.length}</div></div>
     <div class="stat-box"><div class="k">지금 복습 필요</div><div class="v" style="color:var(--warn)">${dueQs.length}</div></div>
     <div class="stat-box"><div class="k">오답 누적 (Lv.0)</div><div class="v" style="color:var(--bad)">${wrongQs.length}</div></div>

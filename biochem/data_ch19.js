@@ -1,4 +1,4 @@
-// 약품생화학2 — 19장 아미노산 대사 (2024·2025 기출 + 강의 신규 예상, 총 35문항)
+// 약품생화학2 — 19장 아미노산 대사 (2024·2025 기출 + 강의 신규 예상, 총 34문항)
 window.BIOCHEM_CH19_QUESTIONS = [
   // 요소회로 (최다 출제 10문항)
   {
@@ -356,8 +356,8 @@ window.BIOCHEM_CH19_QUESTIONS = [
   },
   {
     id: "B19-25-29", reconstructed: true, code: "25-29", ch: "19", nodeId: "19-4", group: "신생아 황달 원인 효소",
-    kind: "mc", tier: "past", freq: 1, ppt: "19-2 41~42p · 11-17 강의", noAnsTrap: true,
-    q: "신생아 황달의 주된 원인이 되는 간 빌리루빈 포합 효소는? (2025 기출 '답 없음' 유형)",
+    kind: "mc", tier: "past", freq: 1, ppt: "19-2 41~42p · 11-17 강의",
+    q: "신생아 황달의 주된 원인이 되는 간 빌리루빈 포합 효소는? (재구성: 2025 족보 원문 선지·정답 미기재, 아래 선지는 학습용)",
     choices: [
       "Ferrochelatase",
       "Xanthine oxidase",
@@ -366,7 +366,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
       "답 없음"
     ],
     ans: 4, ansText: "⑤ 답 없음 (정답: Bilirubin UDP-glucuronosyltransferase, UGT1A1)",
-    explain: "신생아 황달은 지용성 빌리루빈에 글루쿠론산을 붙여 수용성으로 바꾸는 간 효소 **Bilirubin UDP-glucuronosyltransferase(UGT1A1)** 활성이 미숙해서 발생합니다.",
+    explain: "신생아 황달은 지용성 빌리루빈에 글루쿠론산을 붙여 수용성으로 바꾸는 간 효소 **Bilirubin UDP-glucuronosyltransferase(UGT1A1)** 활성이 미숙해서 발생합니다. ※ 실제 2025 족보에는 선지·정답이 복원되지 않아 학습용으로 재구성한 문항이므로 ‘⑤ 답 없음 패턴’이 아니라 효소 이름(UGT1A1)을 암기하세요.",
     related: ["25-28"]
   },
   {
@@ -379,9 +379,9 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-30"]
   },
   {
-    id: "B19-25-30", reconstructed: true, code: "25-30", ch: "19", nodeId: "19-4", group: "글루타티온 전구체 (답 없음 함정)",
-    kind: "mc", tier: "past", freq: 2, ppt: "19-2 46~47p", noAnsTrap: true,
-    q: "글루타티온(Glutathione)의 직접적인 전구체 아미노산 조합으로 옳은 것은?",
+    id: "B19-25-30", reconstructed: true, code: "25-30", ch: "19", nodeId: "19-4", group: "글루타티온 전구체 (재구성)",
+    kind: "mc", tier: "past", freq: 2, ppt: "19-2 46~47p",
+    q: "글루타티온(Glutathione)의 직접적인 전구체 아미노산 조합으로 옳은 것은? (재구성: 2025 족보 원문 선지·정답 미기재)",
     choices: [
       "Glutamine, Cysteine, Glycine",
       "Glutamate, Alanine, Glycine",
@@ -390,7 +390,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
       "답 없음"
     ],
     ans: 4, ansText: "⑤ 답 없음 (정답: Glutamate, Cysteine, Glycine)",
-    explain: "①은 Glutamine(X), ②는 Alanine(X), ③은 Aspartate(X), ④는 Methionine(X). 정확한 조합은 **Glutamate + Cysteine + Glycine**이므로 **⑤ 답 없음**입니다.",
+    explain: "①은 Glutamine(X), ②는 Alanine(X), ③은 Aspartate(X), ④는 Methionine(X). 정확한 조합은 **Glutamate + Cysteine + Glycine**이므로 학습용 선지에서는 **⑤ 답 없음**입니다. ※ 실제 2025 족보에 원문 선지·정답이 복원되지 않아 재구성한 문항이므로 Glu–Cys–Gly 3종 조합 자체를 암기하세요.",
     related: ["24-주1"]
   },
   {

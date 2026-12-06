@@ -446,6 +446,7 @@ window.BIOCHEM_COMPARE_GROUPS = [
     rows: [
       ["Chylomicron", "최대 · 최저밀도", "식이 TAG", "소장 → 림프 → 말초 (ApoC-II→LPL 활성)"],
       ["VLDL", "큼 · 매우 낮음", "간 합성 TAG", "간 → 말초 조직 (TAG 방출 후 IDL→LDL)"],
+      ["IDL", "중대 · 중간밀도", "TAG·콜레스테롤 에스터", "VLDL 잔여물 → 간 회수 또는 LDL 전환"],
       ["LDL", "중간 · 낮음", "콜레스테롤 에스터", "간 → 말초 (ApoB-100 · LDL 수용체 결함=FH)"],
       ["HDL", "최소 · 최고밀도", "단백질·인지질↑", "말초 → 간 역수송 (ApoA-I · 항동맥경화)"]
     ]

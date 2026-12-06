@@ -1,4 +1,4 @@
-// 약품생화학2 — 20장 뉴클레오타이드 대사 & 22장 대사의 통합적 조절 + 1학기 RTK/GPCR (총 32문항)
+// 약품생화학2 — 20장 뉴클레오타이드 대사 & 22장 대사의 통합적 조절 + 1학기 RTK/GPCR (총 27문항)
 window.BIOCHEM_CH20_22_QUESTIONS = [
   // ===== 20장 뉴클레오타이드 대사 기출 =====
   {
@@ -29,9 +29,9 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     related: ["25-19", "24-주3", "25-20"]
   },
   {
-    id: "B20-25-19", reconstructed: true, code: "25-19", ch: "20", nodeId: "20-1", group: "퓨린 당인산골격 합성 경로 (답 없음 함정)",
-    kind: "mc", tier: "past", freq: 2, ppt: "20장 18p", noAnsTrap: true,
-    q: "퓨린 뉴클레오타이드 신생합성에서 당인산 골격(리보스-5-인산 → PRPP)을 공급하는 주요 대사 경로는?",
+    id: "B20-25-19", reconstructed: true, code: "25-19", ch: "20", nodeId: "20-1", group: "퓨린 당인산골격 합성 경로 (재구성)",
+    kind: "mc", tier: "past", freq: 2, ppt: "20장 18p",
+    q: "퓨린 뉴클레오타이드 신생합성에서 당인산 골격(리보스-5-인산 → PRPP)을 공급하는 주요 대사 경로는? (재구성: 2025 족보 원문 선지·정답 미기재)",
     choices: [
       "해당과정 (Glycolysis)",
       "시트르산 회로 (TCA cycle)",
@@ -40,7 +40,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
       "답 없음"
     ],
     ans: 4, ansText: "⑤ 답 없음 (정답: 오탄당 인산 경로, Pentose Phosphate Pathway · PPP)",
-    explain: "PRPP의 원료인 리보스-5-인산은 **오탄당 인산 경로(PPP)**에서 공급됩니다. 보기에 PPP가 없으므로 **⑤ 답 없음**이 정답입니다.",
+    explain: "PRPP의 원료인 리보스-5-인산은 **오탄당 인산 경로(PPP)**에서 공급됩니다. 학습용 보기에 PPP가 없으므로 **⑤ 답 없음**이 정답입니다. ※ 실제 2025 족보에는 원문 선지·정답이 복원되지 않아 재구성한 문항이므로 ‘오탄당 인산 경로(PPP)’ 자체를 암기하세요.",
     related: ["24-3", "24-주3"]
   },
   {
