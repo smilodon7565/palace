@@ -331,41 +331,41 @@ window.BD_ORDER_DRILLS = [
     id: "ord-1", w: "9", title: "Morgan Algorithm으로 Canonical SMILES 도출 4단계 (24-42 서술 12점 ★)",
     hint: "모두 1 부여(n=1) → 이웃 수(n=2)부터 반복 합산 → 중단 조건 → 탄소 시작",
     items: [
-      "① n=1: 모든 비수소 원자에 초기값 1 부여",
-      "② n=2부터 각 원자 값을 인접 이웃 원자들의 이전 값 합으로 반복 갱신",
-      "③ 서로 다른 고유값 개수(#values)가 더 이상 늘지 않으면 중단",
-      "④ 수업 약속대로 탄소를 시작점으로 유일한 Canonical SMILES 작성"
+      "n=1: 모든 비수소 원자에 초기값 1 부여",
+      "n=2부터 각 원자 값을 인접 이웃 원자들의 이전 값 합으로 반복 갱신",
+      "서로 다른 고유값 개수(#values)가 더 이상 늘지 않으면 중단",
+      "수업 약속대로 탄소를 시작점으로 유일한 Canonical SMILES 작성"
     ]
   },
   {
     id: "ord-2", w: "11", title: "가상 스크리닝(VS) 계산 비용 낮은 순 → 높은 순 파이프라인",
     hint: "가장 빠른 규칙 필터에서 시작해 가장 비싼 동역학 시뮬레이션으로",
     items: [
-      "① Lipinski RO5 / QED 물성 필터링 (가장 빠름)",
-      "② 2D Fingerprint 유사도 검색 (Tanimoto · LBVS)",
-      "③ 분자 도킹 (Molecular Docking · 정적 포즈)",
-      "④ 분자동역학 (MD Simulation · 물/힘장 · 최고 비용)"
+      "Lipinski RO5 / QED 물성 필터링 (가장 빠름)",
+      "2D Fingerprint 유사도 검색 (Tanimoto · LBVS)",
+      "분자 도킹 (Molecular Docking · 정적 포즈)",
+      "분자동역학 (MD Simulation · 물/힘장 · 최고 비용)"
     ]
   },
   {
     id: "ord-3", w: "12", title: "신약개발 지도학습 AI 모델링 5단계 워크플로우 (12주차)",
     hint: "데이터 정제(중복·단위) → 분할 → 학습 → 독립 평가 → 실험 검증",
     items: [
-      "① 다중 DB 수집 · 단위(pIC50) 통일 · 중복 제거",
-      "② Train / Validation / Test 분할 (Scaffold·Time 등)",
-      "③ 모델 학습(경사하강법) 및 검증셋 하이퍼파라미터 튜닝",
-      "④ 미사용 Test셋 독립 평가 (ROC-AUC · PR Curve · RMSE)",
-      "⑤ 최종 선별 후보의 Wet-lab 실험 검증"
+      "다중 DB 수집 · 단위(pIC50) 통일 · 중복 제거",
+      "Train / Validation / Test 분할 (Scaffold·Time 등)",
+      "모델 학습(경사하강법) 및 검증셋 하이퍼파라미터 튜닝",
+      "미사용 Test셋 독립 평가 (ROC-AUC · PR Curve · RMSE)",
+      "최종 선별 후보의 Wet-lab 실험 검증"
     ]
   },
   {
     id: "ord-4", w: "13", title: "건선(Th17/RORγt) 딥러닝 신약 후보 다중 검증 파이프라인 (13주차)",
-    hint: "대규모 천연물 예측 → 세포(VP16 대조) → Cop 동물 효능 → SPR(직접결합)·도킹/MD(포즈)",
+    hint: "표적·VP16 대조 모델로 27만 개 선별 → 세포 → Cop 동물 효능 → SPR(직접결합)·도킹/MD(포즈)",
     items: [
-      "① 딥러닝 모델로 27만 개 천연물 RORγt 억제 점수 예측",
-      "② 세포실험 (Th17 억제 · Cop 2.65 μM · Ber 2.57 μM · VP16 비특이 대조)",
-      "③ 동물모델(건선 마우스, Cop) 생체 내 효능 확인",
-      "④ SPR(직접 결합 Kd 60/108 μM) 및 도킹·MD(포즈·안정성) 교차 확인"
+      "RORγt 표적 모델 + VP16 대조 모델(비특이 배제)로 27만 개 천연물 점수 예측 → 상위 1,000개 → Protoberberine 6개 선별",
+      "세포실험 (Th17 분화 억제 · Cop 2.65 μM · Ber 2.57 μM)",
+      "동물모델(건선 마우스, Cop) 생체 내 효능 확인",
+      "SPR(직접 결합 Kd 60/108 μM) 및 도킹·MD(포즈·안정성) 교차 확인"
     ]
   }
 ];
@@ -403,11 +403,11 @@ window.BD_COMPARE_GROUPS = [
   },
   {
     id: "cmp-4", w: "11", title: "LBVS vs SBVS & 분자 도킹 vs MD 시뮬레이션",
-    headers: ["구분", "LBVS / 도킹", "SBVS / MD 시뮬레이션"],
+    headers: ["구분", "LBVS · 도킹(SBVS)", "MD(SBVS)"],
     rows: [
-      ["LBVS vs SBVS", "LBVS: 표적 3D 불필요, 2D 지문·Tanimoto·QSAR", "SBVS: 표적 3D(PDB) 필수, 도킹·MD"],
+      ["LBVS vs SBVS", "LBVS: 표적 3D 불필요, 2D 지문·Tanimoto·QSAR / SBVS: 표적 3D(PDB) 필수", "SBVS 안에서 도킹(빠름)·MD(정밀) 순차 적용"],
       ["도킹 vs MD", "도킹: 정적 사진, 빠름, 수용체 고정 한계", "MD: 동적 동영상, 물·힘장 반영, 고비용"],
-      ["핵심 지표", "도킹: 수소결합 최우선, RMSD ≤ 2 Å", "MD: 자유에너지·실험 순위 일치(Kendall's τ)"]
+      ["핵심 지표", "도킹: 수소결합 최우선, RMSD < 2 Å (TopN 기준)", "MD: 자유에너지·실험 순위 일치(Kendall's τ)"]
     ]
   },
   {

@@ -310,7 +310,7 @@ function saveState() {
   scheduleSync(true);
 }
 
-const syncState = { revision: 0, logCount: 0, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
+const syncState = { revision: 0, logCount: 0, needReplace: false, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
 function setSyncPill(txt, cls) {
   const el = document.getElementById("sync-pill");
   if (!el) return;
@@ -338,7 +338,9 @@ async function runSync() {
   if (!IS_LOCAL_HOST || syncState.syncing) return;
   syncState.syncing = true;
   try {
-    const isInc = syncState.revision > 0 && state.logs.length >= syncState.logCount;
+    const snapAt = state.updatedAt;
+    const hasRev = typeof syncState.revision === "string" && syncState.revision !== "";
+    const isInc = hasRev && !syncState.needReplace && state.logs.length >= syncState.logCount;
     const payload = {
       subject: SUBJECT_KEY, app: "바이오데이터사이언스2", storageKey: STORAGE_KEY,
       revision: syncState.revision,
@@ -346,6 +348,7 @@ async function runSync() {
       state: buildWireState(!isInc)
     };
     if (isInc) { payload.logOffset = syncState.logCount; payload.logs = state.logs.slice(syncState.logCount); }
+    else if (hasRev && syncState.needReplace) payload.replace = true;
     const res = await fetch(SYNC_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -353,8 +356,8 @@ async function runSync() {
     });
     if (res.status === 409) {
       const data = await res.json();
-      syncState.revision = (data && data.revision) || syncState.revision;
-      syncState.logCount = (data && typeof data.logCount === "number") ? data.logCount : 0;
+      if (data && typeof data.revision === "string") syncState.revision = data.revision;
+      syncState.needReplace = true;
       syncState.conflictRetries++;
       if (syncState.conflictRetries <= 2) { syncState.syncing = false; setTimeout(runSync, 600); return; }
       setSyncPill("충돌 보류(로컬 유지)", "err");
@@ -362,10 +365,12 @@ async function runSync() {
     }
     if (res.ok) {
       const data = await res.json();
-      syncState.revision = (data && data.revision) || syncState.revision + 1;
+      if (data && typeof data.revision === "string") syncState.revision = data.revision;
       syncState.logCount = (data && typeof data.logCount === "number") ? data.logCount : state.logs.length;
-      syncState.dirty = false; syncState.conflictRetries = 0;
+      syncState.needReplace = false; syncState.conflictRetries = 0;
+      syncState.dirty = state.updatedAt !== snapAt;
       setSyncPill("동기화됨 ✓", "ok");
+      if (syncState.dirty) { syncState.syncing = false; scheduleSync(false); return; }
     } else setSyncPill("로컬 저장", "");
   } catch (e) { setSyncPill("로컬 저장", ""); }
   syncState.syncing = false;
@@ -386,23 +391,24 @@ function importStudyData(ev) {
   if (!file) return;
   const r = new FileReader();
   r.onload = () => {
+    const resetInput = () => { ev.target.value = ""; };
     try {
       const obj = JSON.parse(r.result);
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("형식 오류");
       if (obj.storageKey && obj.storageKey !== STORAGE_KEY) {
         alert(`다른 과목 파일입니다 (${obj.subject || obj.storageKey}). 바이오데이터사이언스 파일만 불러올 수 있습니다.`);
-        return;
+        resetInput(); return;
       }
       const inc = (obj.state && typeof obj.state === "object" && !Array.isArray(obj.state)) ? obj.state : obj;
       if (!inc || typeof inc !== "object" || Array.isArray(inc)) throw new Error("데이터 오류");
       if (inc.subject && inc.subject !== SUBJECT_KEY) {
         alert(`다른 과목 데이터입니다 (${inc.subject}). 바이오데이터사이언스 백업만 불러올 수 있습니다.`);
-        return;
+        resetInput(); return;
       }
       const incLogs = Array.isArray(inc.logs) ? inc.logs : [];
       const incSolved = toArrIds(inc.solvedExam);
       const incComp = toArrIds(inc.completed);
-      if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) return;
+      if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) { resetInput(); return; }
       const merged = defaultState();
       merged.completed = Array.from(new Set([...toArrIds(state.completed), ...incComp]));
       merged.solvedExam = Array.from(new Set([...toArrIds(state.solvedExam), ...incSolved]));
@@ -423,6 +429,9 @@ function importStudyData(ev) {
         seen.add(key); return true;
       }).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-2000);
       state = merged;
+      ui.eDraft = Object.assign({}, state.essayDrafts || {});
+      ui.lastUndo = null;
+      syncState.needReplace = true;
       saveState(); render();
       alert(`병합 완료! 총 풀이 ${state.solvedExam.length}문항 · 로그 ${state.logs.length}건`);
     } catch (e) { alert("불러오기 실패: 올바른 바이오데이터사이언스 JSON 파일이 아닙니다."); }
@@ -462,7 +471,7 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   if (!hadSolved) state.solvedExam.push(q.id);
   if (ok && !hadComp) state.completed.push(q.id);
   state.logs.push({ ts: now, qid: q.id, code: q.code, w: q.w, kind: q.kind, ok: !!ok, idk: !!idk, chosen, qual: s.lastQual, missedChecks: missedChecks || [] });
-  if (state.logs.length > 2000) state.logs = state.logs.slice(-2000);
+  if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; }
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, logTs: now };
   saveState();
 }
@@ -473,6 +482,7 @@ function undoLastAnswer() {
   if (!u.hadSolved) state.solvedExam = state.solvedExam.filter(x => x !== u.qid);
   if (!u.hadComp) state.completed = state.completed.filter(x => x !== u.qid);
   state.logs = state.logs.filter(l => !(l.ts === u.logTs && l.qid === u.qid));
+  syncState.needReplace = true;
   ui.lastUndo = null; ui.qPicked = null; ui.qRevealed = false;
   saveState(); render();
 }
@@ -505,7 +515,9 @@ function parseFracOrDec(str) {
   const s = String(str || "").trim().replace(/\s+/g, "");
   if (!s) return NaN;
   if (s.includes("/")) {
-    const [a, b] = s.split("/").map(Number);
+    const parts = s.split("/");
+    if (parts.length !== 2 || !/^-?\d+(\.\d+)?$/.test(parts[0]) || !/^-?\d+(\.\d+)?$/.test(parts[1])) return NaN;
+    const [a, b] = parts.map(Number);
     return (Number.isFinite(a) && Number.isFinite(b) && b !== 0) ? a / b : NaN;
   }
   const n = Number(s);
@@ -513,7 +525,8 @@ function parseFracOrDec(str) {
 }
 function isSameNum(inputStr, targetStr) {
   const a = parseFracOrDec(inputStr), b = parseFracOrDec(targetStr);
-  return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.015;
+  const strict = String(inputStr || "").includes("/");
+  return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= (strict ? 1e-9 : 0.005);
 }
 
 // ========== 5. 유틸 · 의미 형광펜 · 슬라이드 확대 ==========
