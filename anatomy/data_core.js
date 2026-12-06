@@ -380,6 +380,86 @@ window.ANAT_COMPARE_GROUPS = [
 ];
 
 // 🆕 강의 자막(6강 전체) 강조 기반 신규 예상 12문항 (족보 미출제 영역 보강)
+window.ANAT_NODE_FIGS = {
+  "17-6": [
+    { file: "img/17_1_p40.webp", cap: "17-1 40p · 위 벽세포 HCl 분비 기작" },
+    { file: "img/17_1_p41.webp", cap: "17-1 41p · 위점막 장벽 4중 보호" }
+  ],
+  "18-1": [
+    { file: "img/18_p59.webp", cap: "18장 17p · 식욕조절 호르몬 (NPY·그렐린·렙틴)" },
+    { file: "img/18_p60.webp", cap: "18장 18p · 식욕조절 호르몬 표 ★출제 암시" }
+  ],
+  "17-2": [
+    { file: "img/17_2_p05.webp", cap: "17-2 5p · 간소엽 (혈액 vs 담즙 반대 방향)" },
+    { file: "img/17_2_p06.webp", cap: "17-2 6p · Liver Zonation (Zone 1 당신생 vs Zone 3)" },
+    { file: "img/17_2_p09.webp", cap: "17-2 9p · 담즙 장간순환 (회장 말단 95%)" }
+  ],
+  "17-4": [
+    { file: "img/17_1_p49.webp", cap: "17-1 49p · 췌장 외분비 조절 (Secretin · CCK)" }
+  ],
+  "17-1": [
+    { file: "img/17_2_p27.webp", cap: "17-2 27p · 탄수화물 흡수 (SGLT·GLUT5·GLUT2) ★" },
+    { file: "img/17_2_p28.webp", cap: "17-2 28p · 단백질 소화·흡수 (Na⁺/H⁺ 공동수송) ★" },
+    { file: "img/17_2_p30.webp", cap: "17-2 30p · 지방 흡수·Chylomicron·유미관 ★" }
+  ],
+  "17-3": [
+    { file: "img/17_1_p10.webp", cap: "17-1 10p · 소화관 벽 4층 구조 & 신경총" }
+  ],
+  "17-7": [
+    { file: "img/17_1_p17.webp", cap: "17-1 17p · 소장 공장(근위) vs 회장(원위) 비교" },
+    { file: "img/17_2_p23.webp", cap: "17-2 23p · 소장 장샘 상피 4종 세포" }
+  ],
+  "17-5": [
+    { file: "img/17_2_p36.webp", cap: "17-2 36p · 대장 구조 & 충수(Appendix)" }
+  ],
+  "20-4": [
+    { file: "img/20_1_p18.webp", cap: "20-1 18p · 신장 혈관 & 겉질(80%)/속질곁(20%) 네프론" }
+  ],
+  "20-2": [
+    { file: "img/20_1_p29.webp", cap: "20-2 1p · 사구체 여과막 3층 (발세포)" },
+    { file: "img/20_1_p31.webp", cap: "20-2 3p · Starling force (NFP = 55−30−15 = 10)" },
+    { file: "img/20_1_p36.webp", cap: "20-2 8p · 토리곁장치(JGA: 치밀반·토리곁세포)" },
+    { file: "img/20_1_p52.webp", cap: "20-2 24p · RAAS 전체 경로 도식 ★강력 암기" }
+  ],
+  "20-1": [
+    { file: "img/20_1_p44.webp", cap: "20-2 16p · Na⁺ 재흡수 원동력 (기저측 Na⁺/K⁺-ATPase)" },
+    { file: "img/20_1_p45.webp", cap: "20-2 17p · 근위세뇨관(PCT) 포도당 SGLT 재흡수" },
+    { file: "img/20_1_p48.webp", cap: "20-2 20p · 굵은 상행지 NKCC2 symporter" },
+    { file: "img/20_1_p49.webp", cap: "20-2 21p · 주세포(Principal cell) 알도스테론 작용" }
+  ],
+  "20-3": [
+    { file: "img/20_2_p08.webp", cap: "20-3 8p · 반류증폭계 (300→1200 mOsm)" },
+    { file: "img/20_2_p11.webp", cap: "20-3 11p · 바소프레신(ADH) cAMP·내강막 AQP-2" }
+  ],
+  "21-1": [
+    { file: "img/21_p49.webp", cap: "21장 31p · A형 삽입세포 (산증: 내강 H⁺ · 기저 AE1)" },
+    { file: "img/21_p50.webp", cap: "21장 32p · B형 삽입세포 (알칼리증: 내강 Pendrin)" },
+    { file: "img/21_p58.webp", cap: "21장 40p · 산-염기 20:1 황금비율 (pH 7.4) ★" }
+  ],
+  "21-2": [
+    { file: "img/21_p26.webp", cap: "21장 8p · ECF vs ICF 이온 조성 비교 (2025 서술형)" }
+  ],
+  "22-1": [
+    { file: "img/22_1_p18.webp", cap: "22-1 18p · 정자형성 단계·염색체(2n,4C→n,C)" },
+    { file: "img/22_1_p27.webp", cap: "22-1 27p · 남성 호르몬 조절·음성되먹임" }
+  ],
+  "22-2": [
+    { file: "img/22_1_p52.webp", cap: "22-1 52p · 발기 분자 기전 (NO → cGMP · PDE5)" }
+  ],
+  "22-3": [
+    { file: "img/22_2_p17.webp", cap: "22-2 17p · 난자 형성 (감수 I·II 두 번의 정지)" },
+    { file: "img/22_2_p32.webp", cap: "22-2 32p · Two-cell 에스트로겐 합성 (Aromatase)" },
+    { file: "img/22_2_p35.webp", cap: "22-2 35p · 28일 여성 생식주기 호르몬 그래프" }
+  ],
+  "22-4": [
+    { file: "img/22_2_p64.webp", cap: "22-2 64p · 태아 순환 3우회로 & 산소 농도 순서" },
+    { file: "img/22_2_p67.webp", cap: "22-2 67p · 태반-태아 스테로이드 합성 협력 (DHEA)" }
+  ],
+  "22-5": [
+    { file: "img/22_2_p71.webp", cap: "22-2 71p · 수유 흡유 반사 (옥시토신 vs 프로락틴)" }
+  ]
+};
+
 window.ANAT_LECTURE_NEW_QUESTIONS = [
   {
     id: "NEW-01", code: "신규-1", ch: "17", nodeId: "17-4", group: "강의 신규 예상 · 약물 연계",
