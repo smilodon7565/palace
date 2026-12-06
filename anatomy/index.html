@@ -292,25 +292,33 @@ function defaultState() {
   return {
     completed: {},      // { [nodeId]: true }
     solvedExam: {},     // { [qid]: true }
-    qSrs: {},           // { [qid]: { level, nextReview, wrongCount, lastWrong } }
+    qSrs: {},           // { [qid]: { level, nextReview, wrongCount, lastWrong, lastReview } }
     logs: [],           // [{ ts, type, topicId, topicTitle, quizIdx, qid, selected, isCorrect, isIdk }]
     missedChecks: {},   // { [qid]: [idx, ...] }
     nodeMarks: {},      // { [nodeId]: '○'|'△'|'✕' }
     drillWrong: {},     // { [drillId]: true }
-    finalNight: false
+    finalNight: null,   // null=자동, true=강제 ON, false=강제 OFF
+    finalNightSince: 0
   };
 }
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (!raw || typeof raw !== "object") return defaultState();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return defaultState();
     return Object.assign(defaultState(), raw);
   } catch (e) { return defaultState(); }
 }
 let state = loadState();
 
-// 로컬 자동 동기화 (/api/study-sync/v2)
-let syncState = { inFlight: false, dirty: false, replace: false, revision: null, logCount: 0, initialized: false };
+// 로컬 자동 동기화 (/api/study-sync/v2) — 맥 로컬 환경에서만 시도, 409 무한 재시도 방지
+function canLocalSync() {
+  try {
+    const proto = location.protocol;
+    const host = location.hostname;
+    return proto === "file:" || host === "127.0.0.1" || host === "localhost";
+  } catch (e) { return false; }
+}
+let syncState = { inFlight: false, dirty: false, replace: false, revision: null, logCount: 0, initialized: false, conflictRetries: 0 };
 
 function buildSummary() {
   return {
@@ -327,12 +335,16 @@ function setSyncPill(text, ok) {
   el.className = "sync-pill" + (ok ? " ok" : "");
 }
 function scheduleSync(replace = false) {
+  if (!canLocalSync()) {
+    setSyncPill("브라우저 저장 · 내보내기 백업", true);
+    return;
+  }
   syncState.dirty = true;
   if (replace) syncState.replace = true;
   if (!syncState.inFlight) runSync();
 }
 async function runSync() {
-  if (syncState.inFlight || !syncState.dirty) return;
+  if (!canLocalSync() || syncState.inFlight || !syncState.dirty) return;
   syncState.inFlight = true;
   syncState.dirty = false;
   const doFull = !syncState.initialized || syncState.replace;
@@ -367,12 +379,17 @@ async function runSync() {
       syncState.logCount = typeof data.logCount === "number" ? data.logCount : (state.logs || []).length;
       syncState.initialized = true;
       syncState.replace = false;
+      syncState.conflictRetries = 0;
       setSyncPill("동기화됨", true);
     } else if (res.status === 409) {
-      // 서버 기준 변경 시 전체 상태 확인 재시도
-      syncState.initialized = false;
-      syncState.dirty = true;
-      setSyncPill("로컬 저장 (동기화 대기)", false);
+      syncState.conflictRetries += 1;
+      if (syncState.conflictRetries <= 2) {
+        syncState.initialized = false;
+        syncState.dirty = true;
+        setSyncPill("로컬 저장 (동기화 재시도)", false);
+      } else {
+        setSyncPill("로컬 저장 (동기화 충돌)", false);
+      }
     } else {
       setSyncPill("로컬 저장", false);
     }
@@ -380,15 +397,18 @@ async function runSync() {
     setSyncPill("오프라인 · 로컬 저장", false);
   } finally {
     syncState.inFlight = false;
-    if (syncState.dirty) setTimeout(runSync, 400);
+    if (syncState.dirty && syncState.conflictRetries <= 2) setTimeout(runSync, 600);
   }
 }
-window.addEventListener("online", () => scheduleSync(false));
+window.addEventListener("online", () => { syncState.conflictRetries = 0; scheduleSync(false); });
 
 function saveState(replace = false) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  let saved = true;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { saved = false; }
   updateHeader();
-  scheduleSync(replace);
+  if (!saved) setSyncPill("⚠️ 저장 불가 (사파리 비공개 모드 확인)", false);
+  else scheduleSync(replace);
 }
 
 function exportStudyData() {
@@ -400,12 +420,40 @@ function exportStudyData() {
     state: state
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   const d = new Date().toISOString().slice(0, 10);
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = `해부생리학2_학습데이터_${d}.json`;
+  a.style.display = "none";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function mergeStudyStates(cur, inc) {
+  const out = defaultState();
+  out.completed = Object.assign({}, cur.completed, inc.completed);
+  out.solvedExam = Object.assign({}, cur.solvedExam, inc.solvedExam);
+  out.nodeMarks = Object.assign({}, cur.nodeMarks, inc.nodeMarks);
+  out.missedChecks = Object.assign({}, cur.missedChecks, inc.missedChecks);
+  out.drillWrong = Object.assign({}, cur.drillWrong, inc.drillWrong);
+  out.finalNight = inc.finalNight !== undefined ? inc.finalNight : cur.finalNight;
+  out.finalNightSince = Math.max(cur.finalNightSince || 0, inc.finalNightSince || 0);
+  const allSrsKeys = new Set([...Object.keys(cur.qSrs || {}), ...Object.keys(inc.qSrs || {})]);
+  allSrsKeys.forEach(k => {
+    const a = (cur.qSrs || {})[k], b = (inc.qSrs || {})[k];
+    if (!a) out.qSrs[k] = b;
+    else if (!b) out.qSrs[k] = a;
+    else out.qSrs[k] = ((b.lastReview || b.nextReview || 0) >= (a.lastReview || a.nextReview || 0)) ? b : a;
+  });
+  const seen = new Set();
+  out.logs = [...(cur.logs || []), ...(inc.logs || [])].filter(l => {
+    const key = `${l.ts}|${l.qid}`;
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  }).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  return out;
 }
 function importStudyData(ev) {
   const file = ev.target.files && ev.target.files[0];
@@ -414,14 +462,23 @@ function importStudyData(ev) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      const next = (parsed && parsed.state && typeof parsed.state === "object") ? parsed.state : parsed;
-      if (!next || typeof next !== "object") throw new Error("형식 오류");
-      state = Object.assign(defaultState(), next);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("형식 오류");
+      if (parsed.storageKey && parsed.storageKey !== STORAGE_KEY) {
+        alert(`다른 과목 파일입니다 (${parsed.storageKey}). 해부생리학2 백업 파일을 선택해주세요.`);
+        return;
+      }
+      const next = (parsed.state && typeof parsed.state === "object" && !Array.isArray(parsed.state)) ? parsed.state : parsed;
+      if (!next || typeof next !== "object" || Array.isArray(next)) throw new Error("state 형식 오류");
+      const incCount = Object.keys(next.solvedExam || {}).length;
+      if (!confirm(`백업 파일(풀이 ${incCount}문항)을 현재 기록과 병합하여 불러올까요?\n(취소하면 변경되지 않습니다.)`)) return;
+      state = mergeStudyStates(state, next);
       saveState(true);
+      rebuildQuizSnap();
+      rebuildEssaySnap();
       render();
-      alert("학습 데이터를 불러왔습니다!");
+      alert("학습 데이터를 안전하게 병합해 불러왔습니다!");
     } catch (e) {
-      alert("불러오기 실패: JSON 형식을 확인해주세요.");
+      alert("불러오기 실패: 올바른 해부생리학2 JSON 백업 파일인지 확인해주세요.");
     }
   };
   reader.readAsText(file);
@@ -430,35 +487,49 @@ function importStudyData(ev) {
 
 // ========== 3. SRS / 복습 계산 ==========
 function isFinalNightMode() {
-  if (state.finalNight) return true;
+  if (state.finalNight === true) return true;
+  if (state.finalNight === false) return false;
   const leftHours = (EXAM_TIME - Date.now()) / 3600000;
   return leftHours > 0 && leftHours <= 18;
 }
 function toggleFinalNight() {
-  state.finalNight = !state.finalNight;
+  const cur = isFinalNightMode();
+  state.finalNight = !cur;
+  if (state.finalNight) state.finalNightSince = Date.now();
   saveState();
+  rebuildQuizSnap();
+  rebuildEssaySnap();
   render();
 }
 function getQStatus(qid) {
   const rec = state.qSrs[qid];
   if (!rec) return "unsolved";
   if (rec.lastWrong || rec.level === 0) return "wrong";
-  if (isFinalNightMode()) return "due";
+  if (isFinalNightMode()) {
+    const since = state.finalNightSince || (EXAM_TIME - 18 * 3600000);
+    if ((rec.lastReview || 0) < since) return "due";
+    return "ok";
+  }
   if (rec.nextReview && rec.nextReview <= Date.now()) return "due";
   return "ok";
 }
 function getDueQuestions() {
   return ALL_QUESTIONS.filter(q => {
+    if (q.ungradable) return false;
     const st = getQStatus(q.id);
     return st === "wrong" || st === "due";
   });
 }
 function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
-  // gradeQuality: 'perfect' | 'fuzzy' | 'wrong'
   const now = Date.now();
-  const prev = state.qSrs[q.id] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false };
-  let nextLevel = prev.level;
-  let wrongCount = prev.wrongCount || 0;
+  const prev = state.qSrs[q.id] ? Object.assign({}, state.qSrs[q.id]) : null;
+  const prevSolved = !!state.solvedExam[q.id];
+  const prevComp = !!state.completed[q.nodeId];
+  ui.lastUndo = { qid: q.id, prevSrs: prev, prevSolved, prevComp, nodeId: q.nodeId, prevLogLen: state.logs.length };
+
+  const base = prev || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false, lastReview: 0 };
+  let nextLevel = base.level;
+  let wrongCount = base.wrongCount || 0;
   let lastWrong = false;
   let hours = 2;
 
@@ -466,19 +537,20 @@ function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
     nextLevel = 0;
     wrongCount += 1;
     lastWrong = true;
-    hours = 0; // 즉시 복습
+    hours = 0;
   } else if (gradeQuality === "fuzzy") {
-    nextLevel = Math.max(1, prev.level);
+    nextLevel = Math.max(1, base.level);
     hours = 2;
   } else {
-    nextLevel = Math.min(4, prev.level + 1);
+    nextLevel = Math.min(4, base.level + 1);
     hours = SRS_HOURS[nextLevel - 1] || 24;
   }
   state.qSrs[q.id] = {
     level: nextLevel,
     nextReview: hours === 0 ? now : now + hours * 3600000,
     wrongCount,
-    lastWrong
+    lastWrong,
+    lastReview: now
   };
   state.solvedExam[q.id] = true;
   state.logs.push({
@@ -492,12 +564,24 @@ function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
     isCorrect: !!isCorrect,
     isIdk: !!isIdk
   });
-  // 해당 노드 전 문항을 다 풀었으면 completed 체크
-  const nodeQs = ALL_QUESTIONS.filter(x => x.nodeId === q.nodeId);
+  const nodeQs = ALL_QUESTIONS.filter(x => x.nodeId === q.nodeId && !x.ungradable);
   if (nodeQs.length && nodeQs.every(x => state.solvedExam[x.id])) {
     state.completed[q.nodeId] = true;
   }
   saveState();
+}
+function undoLastAnswer() {
+  const u = ui.lastUndo;
+  if (!u) return;
+  if (u.prevSrs) state.qSrs[u.qid] = u.prevSrs;
+  else delete state.qSrs[u.qid];
+  if (!u.prevSolved) delete state.solvedExam[u.qid];
+  if (!u.prevComp) delete state.completed[u.nodeId];
+  state.logs = state.logs.slice(0, u.prevLogLen);
+  ui.lastUndo = null;
+  resetQView();
+  saveState();
+  render();
 }
 
 // ========== 4. UI 상태 ==========
@@ -521,22 +605,26 @@ let ui = {
   qTier: "all",           // all | high | past | lecture_new | warn
   qStat: "all",           // all | unsolved | wrong | due
   qNode: null,
+  qSnapIds: null,         // 필터 스냅샷 고정 (풀이 중 목록 밀림 방지)
   qIdx: 0,
   qPicked: null,
   qRevealed: false,
-  qMultiPicked: [],
+  lastUndo: null,
   // Essay (서술형 37문항)
   eCh: "all",
   eTier: "all",           // all | past | expected
   eStat: "all",           // all | unsolved | wrong | due
+  eSnapIds: null,         // 서술형 필터 스냅샷 고정
   eIdx: 0,
   eRevealed: false,
   eChecks: {},
+  eDraft: {},             // { [qid]: string } 백지 메모 보존
   // Review & Mock
   revSub: "schedule",     // schedule | mock
   schedLvl: "all",
   schedTime: "all",
   reviewQueue: null,      // [qid, ...]
+  essayReviewQueue: null, // [qid, ...]
   reviewPos: 0,
   // Mock exam
   mockActive: false,
@@ -572,20 +660,26 @@ function freqBadge(q) {
 function kindLabel(k) {
   return k === "mc" ? "객관식" : (k === "short" ? "단답형" : "서술형");
 }
-// 의미 기반 자동 형광펜 & 색상 강조 (색은 의미가 있을 때만!)
+// 의미 기반 자동 형광펜 & 색상 강조 (단어 경계 적용 + 블록당 첫 등장만 강조, 무분별한 빨강 제거)
 function hlTerms(raw) {
   let s = esc(raw);
-  // 1) 화살표
+  const seen = new Set();
+  // 1) 막 위치·부위 (파랑, 블록당 첫 등장)
+  s = s.replace(/(내강막|기저외측막|기저측막|기저측|\bluminal\b|\bbasolateral\b|\bbrush border\b|\bportal triad\b|중심정맥|간문맥|회장 말단|근위세뇨관|굵은 상행지|집합관|포막세포|과립세포|치밀반|토리곁세포|세르톨리\s?세포|레이디히\s?세포|Sertoli\s?세포|Leydig\s?세포)/gi, m => {
+    const k = "loc:" + m.toLowerCase();
+    if (seen.has(k)) return m;
+    seen.add(k);
+    return `<span class="hl-loc">${m}</span>`;
+  });
+  // 2) 핵심 수치·효소·수송체·호르몬 (노란 형광펜, 단어 경계 + 블록당 첫 등장)
+  s = s.replace(/(20\s?:\s?1|20배|95%|67%|25%|8%|375\s?mg\/min|1200\s?mOsm|100\s?mOsm|2n,\s?4C|2n,\s?2C|\bn,\s?2C\b|\bn,\s?C\b|\bSGLT1?\b|\bGLUT5\b|\bGLUT2\b|\bAQP-?[1-4]\b|\bPendrin\b|\bAE1\b|\bAromatase\b|\bNKCC2\b|H⁺\/K⁺-?ATPase|Na⁺\/K⁺-?ATPase|Na⁺\/H⁺|\bcAMP\b|\bRAAS\b|\bCCK\b|\bSecretin\b|세크레틴|\bLeptin\b|렙틴|\bGhrelin\b|그렐린|\bNPY\b|\bHDL\b|\bGALT\b|Peyer&#39;s patch|\blacteal\b|유미관|\bchylomicron\b|\btetrad\b|\benterokinase\b|\bcarboxypeptidase\b|\bductus venosus\b|정맥관|난원공|동맥관|\bPDE5\b|옥시토신|프로락틴|인히빈|\binhibin\b|알도스테론|바소프레신|\bADH\b|\bANP\b|\bBNP\b|\bPaneth\b|파네트|\bzone\s?[13]\b)/gi, m => {
+    const k = "mk:" + m.toLowerCase();
+    if (seen.has(k)) return m;
+    seen.add(k);
+    return `<mark class="hl-mark">${m}</mark>`;
+  });
+  // 3) 화살표
   s = s.replace(/→|↔/g, m => `<span class="hl-arr">${m}</span>`);
-  // 2) 막 위치·부위 (파랑)
-  s = s.replace(/(내강막|기저외측막|기저측막|기저측|luminal|basolateral|brush border|portal triad|중심정맥|간문맥|회장 말단|근위세뇨관|굵은 상행지|집합관|포막세포|과립세포|치밀반|토리곁세포|세르톨리\s?세포|레이디히\s?세포|Sertoli\s?세포|Leydig\s?세포)/gi,
-    m => `<span class="hl-loc">${m}</span>`);
-  // 3) 핵심 수치·효소·수송체·호르몬 (노란 형광펜)
-  s = s.replace(/(20\s?:\s?1|20배|95%|67%|25%|8%|80%|375\s?mg\/min|300→1200|1200\s?mOsm|100\s?mOsm|2n,\s?4C|2n,\s?2C|n,\s?2C|n,\s?C|SGLT1?|GLUT5|GLUT2|AQP-?[1-4]|Pendrin|AE1|Aromatase|NKCC2|H⁺\/K⁺-?ATPase|Na⁺\/K⁺-?ATPase|Na⁺\/H⁺|cAMP|RAAS|CCK|Secretin|세크레틴|Leptin|렙틴|Ghrelin|그렐린|NPY|HDL|GALT|Peyer&#39;s patch|lacteal|유미관|chylomicron|tetrad|enterokinase|carboxypeptidase|ductus venosus|정맥관|난원공|동맥관|PDE5|옥시토신|프로락틴|인히빈|inhibin|알도스테론|바소프레신|ADH|ANP|BNP|Paneth|파네트|zone\s?[13])/gi,
-    m => `<mark class="hl-mark">${m}</mark>`);
-  // 4) 부정·함정·억제 (빨강)
-  s = s.replace(/(아님|불투과|억제|감소|오답|틀림|절대 분비 안 됨|없음|못함|\bX\b|✗|✕)/g,
-    m => `<span class="hl-neg">${m}</span>`);
   return s;
 }
 function renderSummaryBlocks(lines) {
@@ -656,10 +750,15 @@ function updateHeader() {
   const due = getDueQuestions().length;
   const essaySolved = ALL_QUESTIONS.filter(q => q.kind === "essay" && state.solvedExam[q.id]).length;
   const hrsLeft = Math.max(0, Math.ceil((EXAM_TIME - Date.now()) / 3600000));
-  const daysLeft = Math.floor(hrsLeft / 24);
+  // 달력 기준 D-day 계산 (2026-12-09 − 오늘 날짜)
+  const nowDate = new Date();
+  const todayMid = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+  const examMid = new Date(2026, 11, 9).getTime();
+  const daysLeft = Math.max(0, Math.round((examMid - todayMid) / 86400000));
+  const nightOn = isFinalNightMode();
   const pill = document.getElementById("dday-pill");
   if (pill) {
-    if (isFinalNightMode()) {
+    if (nightOn) {
       pill.textContent = `🌙 전날 밤 모드 (D-${daysLeft})`;
       pill.className = "dday night";
     } else {
@@ -668,7 +767,7 @@ function updateHeader() {
     }
   }
   const nb = document.getElementById("night-btn");
-  if (nb) nb.textContent = state.finalNight ? "🌙 전날 밤 ON" : "🌙 전날 밤";
+  if (nb) nb.textContent = nightOn ? "🌙 전날 밤 ON" : "🌙 전날 밤";
   const hs = document.getElementById("header-stats");
   if (hs) {
     hs.innerHTML = `<span>풀이 <b>${solved}/${ALL_QUESTIONS.length}</b></span><span>복습 필요 <b style="color:${due?'var(--bad)':'var(--ok)'}">${due}</b></span><span>서술형 <b>${essaySolved}/37</b></span>`;
@@ -689,6 +788,9 @@ function updateHeader() {
 function setTab(t) {
   ui.tab = t;
   ui.reviewQueue = null;
+  ui.essayReviewQueue = null;
+  if (t === "quiz") rebuildQuizSnap();
+  if (t === "essay") rebuildEssaySnap();
   if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -698,18 +800,21 @@ function jumpToCode(code) {
   const q = Q_BY_CODE[code];
   if (!q) return;
   ui.reviewQueue = null;
+  ui.essayReviewQueue = null;
   if (q.kind === "essay") {
     ui.tab = "essay";
     ui.eCh = "all"; ui.eTier = "all"; ui.eStat = "all";
+    rebuildEssaySnap();
     const list = getEssayList();
     ui.eIdx = Math.max(0, list.findIndex(x => x.id === q.id));
     ui.eRevealed = false; ui.eChecks = {};
   } else {
     ui.tab = "quiz";
     ui.qCh = "all"; ui.qTier = "all"; ui.qStat = "all"; ui.qNode = null;
+    rebuildQuizSnap();
     const list = getQuizList();
     ui.qIdx = Math.max(0, list.findIndex(x => x.id === q.id));
-    ui.qPicked = null; ui.qRevealed = false; ui.qMultiPicked = [];
+    resetQView();
   }
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -717,13 +822,15 @@ function jumpToCode(code) {
 
 function jumpNodeToQuiz(nodeId, kind) {
   ui.reviewQueue = null;
+  ui.essayReviewQueue = null;
   if (kind === "essay") {
     const first = ALL_QUESTIONS.find(q => q.nodeId === nodeId && q.kind === "essay");
     if (first) return jumpToCode(first.code);
   }
   ui.tab = "quiz";
   ui.qCh = "all"; ui.qTier = "all"; ui.qStat = "all"; ui.qNode = nodeId;
-  ui.qIdx = 0; ui.qPicked = null; ui.qRevealed = false; ui.qMultiPicked = [];
+  rebuildQuizSnap();
+  ui.qIdx = 0; resetQView();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1019,9 +1126,8 @@ function unpickOrder(slotIdx) {
   render();
 }
 
-// ========== 8. 탭 3: 족보 실전 (객관식 + 단답형) ==========
-function getQuizList() {
-  if (ui.reviewQueue) return ui.reviewQueue.map(id => Q_BY_ID[id]).filter(Boolean);
+// ========== 8. 탭 3: 족보 실전 (객관식 + 단답형, 스냅샷 고정으로 필터 밀림 방지) ==========
+function computeQuizIds() {
   return ALL_QUESTIONS.filter(q => {
     if (q.kind === "essay") return false;
     if (ui.qNode && q.nodeId !== ui.qNode) return false;
@@ -1029,13 +1135,21 @@ function getQuizList() {
     if (ui.qTier === "high" && q.freq < 4) return false;
     if (ui.qTier === "past" && q.tier !== "past") return false;
     if (ui.qTier === "lecture_new" && q.tier !== "lecture_new") return false;
-    if (ui.qTier === "warn" && !q.warn) return false;
+    if (ui.qTier === "warn" && !q.warn && !q.corrected) return false;
     const st = getQStatus(q.id);
-    if (ui.qStat === "unsolved" && st !== "unsolved") return false;
+    if (ui.qStat === "unsolved" && (st !== "unsolved" || q.ungradable)) return false;
     if (ui.qStat === "wrong" && st !== "wrong") return false;
     if (ui.qStat === "due" && st !== "due" && st !== "wrong") return false;
     return true;
-  });
+  }).map(q => q.id);
+}
+function rebuildQuizSnap() {
+  ui.qSnapIds = computeQuizIds();
+}
+function getQuizList() {
+  if (ui.reviewQueue) return ui.reviewQueue.map(id => Q_BY_ID[id]).filter(Boolean);
+  if (!ui.qSnapIds) rebuildQuizSnap();
+  return ui.qSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
 
 function renderQuizTab() {
@@ -1049,12 +1163,12 @@ function renderQuizTab() {
       <button class="btn-xs" onclick="ui.reviewQueue=null;ui.tab='review';render()">복습 스케줄로 돌아가기</button>
     </div>` : `
     <div class="fbar">
-      ${ui.qNode ? `<span class="badge b-freq2">🗺️ ${esc(NODE_BY_ID[ui.qNode]?.name)} <button style="border:none;background:none;font-weight:900" onclick="ui.qNode=null;ui.qIdx=0;render()">✕</button></span>` : ""}
-      ${["all","17","18","20","21","22"].map(c => `<button class="fbtn ${ui.qCh===c?"active":""}" onclick="ui.qCh='${c}';ui.qNode=null;ui.qIdx=0;resetQView();render()">${c==="all"?"전 장":c+"장"}</button>`).join("")}
+      ${ui.qNode ? `<span class="badge b-freq2">🗺️ ${esc(NODE_BY_ID[ui.qNode]?.name)} <button style="border:none;background:none;font-weight:900" onclick="ui.qNode=null;ui.qIdx=0;rebuildQuizSnap();resetQView();render()">✕</button></span>` : ""}
+      ${["all","17","18","20","21","22"].map(c => `<button class="fbtn ${ui.qCh===c?"active":""}" onclick="ui.qCh='${c}';ui.qNode=null;ui.qIdx=0;rebuildQuizSnap();resetQView();render()">${c==="all"?"전 장":c+"장"}</button>`).join("")}
       <span class="fsep"></span>
-      ${[["all","전체"],["high","★4개년+"],["lecture_new","🆕강의신규"],["warn","⚠️오답주의"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+      ${[["all","전체"],["high","★4개년+"],["lecture_new","🆕강의신규"],["warn","⚠️오답·교정"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.qIdx=0;rebuildQuizSnap();resetQView();render()">${l}</button>`).join("")}
       <span class="fsep"></span>
-      ${[["all","모두"],["unsolved","안 푼"],["wrong","🟥오답"],["due","🟧복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+      ${[["all","모두"],["unsolved","안 푼"],["wrong","🟥오답"],["due","🟧복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.qIdx=0;rebuildQuizSnap();resetQView();render()">${l}</button>`).join("")}
     </div>`;
 
   if (!list.length) {
@@ -1068,12 +1182,16 @@ function renderQuizTab() {
   }).join("")}</div>`;
 
   let interactHtml = "";
-  if (q.kind === "mc") {
-    const isMulti = Array.isArray(q.ans);
+  if (q.ungradable) {
+    // 정답 선지가 미복원인 학습 전용 문항 (채점/SRS 제외)
+    interactHtml = `<div class="warn-box">📚 <b>학습 전용 (채점 제외)</b> — 원문 정답 선지가 미복원 상태여서 자동 채점과 SRS 기록에서 제외했습니다. 복원된 선지의 정오와 핵심 해설을 확인하세요.</div>
+    <div class="choice-list">${(q.choices || []).map((c, i) => `<div class="choice-btn" style="cursor:default;opacity:.85"><span class="choice-num">${"①②③④⑤"[i]}</span><span>${esc(c)}</span></div>`).join("")}</div>
+    ${!ui.qRevealed ? `<div class="btn-row"><button class="btn btn-primary" onclick="ui.qRevealed=true;render()">👀 해설 보기</button></div>` : ""}`;
+  } else if (q.kind === "mc") {
     interactHtml = `<div class="choice-list">${q.choices.map((c, i) => {
       let cls = "choice-btn";
       if (ui.qRevealed) {
-        const isAns = isMulti ? q.ans.includes(i) : q.ans === i;
+        const isAns = Array.isArray(q.ans) ? q.ans.includes(i) : q.ans === i;
         if (isAns) cls += " correct";
         else if (ui.qPicked === i) cls += " wrong";
       }
@@ -1084,7 +1202,6 @@ function renderQuizTab() {
       <button class="btn" onclick="idkQuiz('${q.id}')">🤷 모르겠음 (바로 오답·복습)</button>
     </div>` : ""}`;
   } else {
-    // 단답형
     interactHtml = !ui.qRevealed ? `
       <input type="text" class="scratch" style="min-height:42px" placeholder="정답을 떠올리거나 입력해 보세요 (Enter로 정답 확인)" onkeydown="if(event.key==='Enter'){ui.qRevealed=true;render();}">
       <div class="btn-row">
@@ -1095,10 +1212,14 @@ function renderQuizTab() {
 
   let ansHtml = "";
   if (ui.qRevealed) {
-    const showSelfGrade = (q.kind === "short") || (ui.qPicked === "self");
+    const showSelfGrade = !q.ungradable && ((q.kind === "short") || (ui.qPicked === "self"));
+    const canUndo = !q.ungradable && ui.lastUndo && ui.lastUndo.qid === q.id && !showSelfGrade;
     ansHtml = `
     <div class="ans-box">
-      <div class="ans-title" style="font-size:16px">✅ 정답: ${esc(q.ansText)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <div class="ans-title" style="font-size:16px;margin-bottom:0">✅ 정답: ${esc(q.ansText)}</div>
+        ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()" title="실수로 잘못 눌렀을 때 기록 취소">↩ 방금 답 되돌리기</button>` : ""}
+      </div>
       ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
       ${formatRichExplain(q.explain)}
       ${q.checks ? `<div class="end-summary" style="margin-top:12px"><div class="end-summary-title">🔑 핵심 키워드 마무리</div><div class="pills">${q.checks.map(k => `<span class="pill">✔ ${esc(k)}</span>`).join("")}</div></div>` : ""}
@@ -1124,6 +1245,8 @@ function renderQuizTab() {
         <span class="q-code">${esc(q.code)}</span>
         <span class="badge b-ppt">${q.ch}장 · ${kindLabel(q.kind)}</span>
         ${freqBadge(q)}
+        ${q.corrected ? `<span class="badge b-freq3">🔧 족보 오답 교정됨</span>` : ""}
+        ${q.ungradable ? `<span class="badge b-ppt">📚 학습용</span>` : ""}
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <span class="badge b-ppt">PPT ${esc(q.ppt)}</span>
@@ -1143,7 +1266,7 @@ function renderQuizTab() {
   `);
 }
 
-function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.qMultiPicked = []; }
+function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; }
 function answerMC(qid, idx) {
   const q = Q_BY_ID[qid];
   ui.qPicked = idx;
@@ -1173,8 +1296,8 @@ function moveQuiz(delta) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ========== 9. 탭 4: 서술형 백지 인출 (기출 18 + 예상 19 = 37문항) ==========
-function getEssayList() {
+// ========== 9. 탭 4: 서술형 백지 인출 (기출 18 + 예상 19 = 37문항, 스냅샷·초안·놓친포인트 보존) ==========
+function computeEssayIds() {
   return ALL_QUESTIONS.filter(q => {
     if (q.kind !== "essay") return false;
     if (ui.eCh !== "all" && q.ch !== ui.eCh) return false;
@@ -1184,20 +1307,33 @@ function getEssayList() {
     if (ui.eStat === "wrong" && st !== "wrong") return false;
     if (ui.eStat === "due" && st !== "due" && st !== "wrong") return false;
     return true;
-  });
+  }).map(q => q.id);
+}
+function rebuildEssaySnap() {
+  ui.eSnapIds = computeEssayIds();
+}
+function getEssayList() {
+  if (ui.essayReviewQueue) return ui.essayReviewQueue.map(id => Q_BY_ID[id]).filter(Boolean);
+  if (!ui.eSnapIds) rebuildEssaySnap();
+  return ui.eSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
 
 function renderEssayTab() {
   const list = getEssayList();
+  const isRev = !!ui.essayReviewQueue;
   if (ui.eIdx >= list.length) ui.eIdx = 0;
 
-  const filterHtml = `
+  const filterHtml = isRev ? `
   <div class="fbar">
-    ${[["all","전체 37"],["past","기출 18"],["expected","✨예상 19"]].map(([k,l]) => `<button class="fbtn ${ui.eTier===k?"active":""}" onclick="ui.eTier='${k}';ui.eIdx=0;ui.eRevealed=false;ui.eChecks={};render()">${l}</button>`).join("")}
+    <span class="badge b-freq6">🔁 서술형 집중 복습 (${ui.eIdx + 1} / ${list.length})</span>
+    <button class="btn-xs" onclick="ui.essayReviewQueue=null;ui.tab='review';render()">복습 스케줄로 돌아가기</button>
+  </div>` : `
+  <div class="fbar">
+    ${[["all","전체 37"],["past","기출 18"],["expected","✨예상 19"]].map(([k,l]) => `<button class="fbtn ${ui.eTier===k?"active":""}" onclick="ui.eTier='${k}';ui.eIdx=0;rebuildEssaySnap();ui.eRevealed=false;ui.eChecks={};render()">${l}</button>`).join("")}
     <span class="fsep"></span>
-    ${["all","17","18","20","21","22"].map(c => `<button class="fbtn ${ui.eCh===c?"active":""}" onclick="ui.eCh='${c}';ui.eIdx=0;ui.eRevealed=false;ui.eChecks={};render()">${c==="all"?"전 장":c+"장"}</button>`).join("")}
+    ${["all","17","18","20","21","22"].map(c => `<button class="fbtn ${ui.eCh===c?"active":""}" onclick="ui.eCh='${c}';ui.eIdx=0;rebuildEssaySnap();ui.eRevealed=false;ui.eChecks={};render()">${c==="all"?"전 장":c+"장"}</button>`).join("")}
     <span class="fsep"></span>
-    ${[["all","모두"],["unsolved","안 푼"],["wrong","🟥못 씀"],["due","🟧복습"]].map(([k,l]) => `<button class="fbtn ${ui.eStat===k?"active":""}" onclick="ui.eStat='${k}';ui.eIdx=0;ui.eRevealed=false;ui.eChecks={};render()">${l}</button>`).join("")}
+    ${[["all","모두"],["unsolved","안 푼"],["wrong","🟥못 씀"],["due","🟧복습"]].map(([k,l]) => `<button class="fbtn ${ui.eStat===k?"active":""}" onclick="ui.eStat='${k}';ui.eIdx=0;rebuildEssaySnap();ui.eRevealed=false;ui.eChecks={};render()">${l}</button>`).join("")}
   </div>`;
 
   if (!list.length) {
@@ -1212,6 +1348,8 @@ function renderEssayTab() {
 
   const checks = q.checks || [];
   const checkedCnt = checks.filter((_, i) => ui.eChecks[i]).length;
+  const prevMissed = state.missedChecks[q.id] || [];
+  const draftVal = ui.eDraft[q.id] || "";
 
   const card = `
   <div class="q-card">
@@ -1220,18 +1358,20 @@ function renderEssayTab() {
         <span class="q-code">${esc(q.code)}</span>
         <span class="badge b-ppt">${q.ch}장 · 서술형</span>
         ${freqBadge(q)}
+        ${prevMissed.length ? `<span class="badge b-srs-due">⚠️ 지난번 누락 ${prevMissed.length}개</span>` : ""}
       </div>
       <span class="badge b-ppt">PPT ${esc(q.ppt)}</span>
     </div>
     <p class="q-stem">${esc(q.q)}</p>
     ${q.basis ? `<div style="font-size:12.5px;color:var(--warn);background:var(--warn-bg);padding:6px 10px;border-radius:8px;margin-bottom:10px">📌 출제 근거: ${esc(q.basis)}</div>` : ""}
-    <textarea class="scratch" placeholder="종이·아이패드 노트에 먼저 쓰거나, 여기에 핵심 키워드를 적어본 뒤 채점하세요 (스포일러 차단)"></textarea>
+    <textarea class="scratch" placeholder="종이·아이패드 노트에 먼저 쓰거나, 여기에 핵심 키워드를 적어본 뒤 채점하세요 (정답 보기·체크 시에도 작성 내용이 유지됩니다)" oninput="ui.eDraft['${q.id}']=this.value">${esc(draftVal)}</textarea>
     ${!ui.eRevealed ? `
       <div class="btn-row">
         <button class="btn btn-primary" onclick="ui.eRevealed=true;render()">👀 모범답안 & 채점 체크리스트 보기</button>
         <button class="btn" onclick="gradeEssay('${q.id}','wrong')">🤷 전혀 모르겠음 (즉시 오답·복습)</button>
       </div>` : `
       <div class="ans-box">
+        ${prevMissed.length ? `<div class="warn-box">⚠️ <b>지난번에 놓친 채점 포인트 (${prevMissed.length}개):</b><br>${prevMissed.map(idx => checks[idx] ? "• " + esc(checks[idx]) : "").filter(Boolean).join("<br>")}</div>` : ""}
         <div class="tldr-box" style="margin-top:0;margin-bottom:12px">
           <div class="tldr-label">📌 한 줄 모범답안 뼈대</div>
           <div class="tldr-text" style="font-size:14.5px">${hlTerms(q.ansText)}</div>
@@ -1241,7 +1381,7 @@ function renderEssayTab() {
           ${checks.map((ck, i) => `
             <label class="check-item ${ui.eChecks[i]?"checked":""}">
               <input type="checkbox" ${ui.eChecks[i]?"checked":""} onchange="ui.eChecks[${i}]=this.checked;render()">
-              <span>${hlTerms(ck)}</span>
+              <span>${prevMissed.includes(i) ? `<b style="color:var(--bad)">[지난번 누락]</b> ` : ""}${hlTerms(ck)}</span>
             </label>`).join("")}
         </div>
         <div style="font-weight:800;font-size:14px;margin:12px 0 6px;color:var(--primary)">📖 단계별 모범답안</div>
@@ -1317,7 +1457,14 @@ function renderReviewTab() {
       </div>
       <div class="fbar">
         ${[["all","전체 시간"],["due",`🔴 지금 필요 (${dueCnt})`],["h1",`🟡 1시간 이내 (${h1Cnt})`]].map(([k,l]) => `<button class="fbtn ${ui.schedTime===k?"active":""}" onclick="ui.schedTime='${k}';render()">${l}</button>`).join("")}
-        ${filtered.length ? `<button class="btn btn-primary" style="margin-left:auto" onclick="startReviewQueue([${filtered.map(x=>`'${x.q.id}'`).join(",")}])">🔁 선택한 ${filtered.length}문제 바로 복습</button>` : ""}
+        ${(() => {
+          const quizIds = filtered.filter(x => x.q.kind !== "essay").map(x => x.q.id);
+          const essayIds = filtered.filter(x => x.q.kind === "essay").map(x => x.q.id);
+          let btns = "";
+          if (quizIds.length) btns += `<button class="btn btn-primary" onclick="startReviewQueue([${quizIds.map(id=>`'${id}'`).join(",")}])">🔁 객관식·단답 ${quizIds.length}문제 복습</button>`;
+          if (essayIds.length) btns += `<button class="btn btn-soft" onclick="startEssayReviewQueue([${essayIds.map(id=>`'${id}'`).join(",")}])">✍️ 서술형 ${essayIds.length}문제 복습</button>`;
+          return btns ? `<div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">${btns}</div>` : "";
+        })()}
       </div>
       <div class="sched-list">
         ${filtered.length ? filtered.slice(0, 60).map(x => `
@@ -1346,17 +1493,23 @@ function renderReviewTab() {
 
 function startReviewQueue(ids) {
   const nonEssay = ids.filter(id => Q_BY_ID[id] && Q_BY_ID[id].kind !== "essay");
-  if (!nonEssay.length) {
-    ui.tab = "essay"; ui.eStat = "due"; ui.eIdx = 0; render(); return;
-  }
+  if (!nonEssay.length) return;
   ui.reviewQueue = nonEssay;
+  ui.essayReviewQueue = null;
   ui.tab = "quiz"; ui.qIdx = 0; resetQView(); render();
+}
+function startEssayReviewQueue(ids) {
+  const essays = ids.filter(id => Q_BY_ID[id] && Q_BY_ID[id].kind === "essay");
+  if (!essays.length) return;
+  ui.essayReviewQueue = essays;
+  ui.reviewQueue = null;
+  ui.tab = "essay"; ui.eIdx = 0; ui.eRevealed = false; ui.eChecks = {}; render();
 }
 
 function startMockExam() {
   const pick = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
-  const mc = pick(ALL_QUESTIONS.filter(q => q.kind === "mc"), 18);
-  const sh = pick(ALL_QUESTIONS.filter(q => q.kind === "short"), 6);
+  const mc = pick(ALL_QUESTIONS.filter(q => q.kind === "mc" && !q.ungradable), 18);
+  const sh = pick(ALL_QUESTIONS.filter(q => q.kind === "short" && !q.ungradable), 6);
   const es = pick(ALL_QUESTIONS.filter(q => q.kind === "essay"), 4);
   ui.mockQs = [...mc, ...sh, ...es];
   ui.mockIdx = 0; ui.mockAns = {}; ui.mockStart = Date.now();

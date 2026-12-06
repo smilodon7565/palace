@@ -328,7 +328,7 @@ window.ANAT_CH22 = [
   },
   {
     id: "22-23-16", code: "23-16", ch: "22", nodeId: "22-3", group: "여포 발달과 난자 형성",
-    kind: "mc", tier: "past", freq: 5, ppt: "22-2 16~19p",
+    kind: "mc", tier: "past", freq: 5, ppt: "22-2 16~19p", ungradable: true,
     q: "다음 중 난자 형성 과정에 대한 설명으로 옳지 않은 것은?",
     choices: [
       "하나의 제1 난모세포에서 최종적으로 하나의 난자가 만들어진다.",
@@ -491,7 +491,7 @@ window.ANAT_CH22 = [
   },
   {
     id: "22-24-주7", code: "24-주7", ch: "22", nodeId: "22-3", group: "여포의 에스트로겐 합성 — theca · granulosa",
-    kind: "short", tier: "past", freq: 4, ppt: "22-2 32p",
+    kind: "short", tier: "past", freq: 4, ppt: "22-2 32p", corrected: true,
     q: "FSH에 의해 활성화되며 안드로겐을 에스트로겐으로 전환하는 단백질 효소는?",
     choices: null, ans: "Aromatase (아로마테이스)", ansText: "Aromatase (아로마테이스, 방향화효소)",
     warn: "★ 족보 오답 교정: 24 족보에 'Granulosa cell(과립세포)'로 적혀 있으나 문항은 '단백질 효소'를 물었으므로 정답은 Aromatase입니다!",
@@ -592,7 +592,7 @@ window.ANAT_CH22 = [
   },
   {
     id: "22-24-18", code: "24-18", ch: "22", nodeId: "22-5", group: "수유 · 피임",
-    kind: "mc", tier: "past", freq: 3, ppt: "22-2 69p · 74p",
+    kind: "mc", tier: "past", freq: 3, ppt: "22-2 69p · 74p", ungradable: true,
     q: "여성의 생식계에 대한 설명으로 옳지 않은 것은? (선지 일부 미복원)",
     choices: [
       "경구피임약은 estrogen과 progesterone으로 되어있다.",

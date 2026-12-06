@@ -154,7 +154,7 @@ window.ANAT_CH17_18 = [
   // ===== 17장 · 위의 운동과 위 배출 =====
   {
     id: "17-20-36", code: "20-36", ch: "17", nodeId: "17-6", group: "위의 운동과 위 배출",
-    kind: "mc", tier: "past", freq: 2, ppt: "17-1 33~36p",
+    kind: "mc", tier: "past", freq: 2, ppt: "17-1 33~36p", corrected: true,
     q: "다음 중 gastric emptying을 촉진하는 방향으로 옳은 것은?\nㄱ. 십이지장에서 지방이 가득 차 있음.\nㄴ. 십이지장 내용물의 삼투농도가 낮음.\nㄷ. 십이지장에서 secretin 분비가 촉진됨.\nㄹ. 위의 부피가 증가됨.",
     choices: ["ㄱ, ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄴ, ㄹ", "ㄱ, ㄴ"],
     ans: 2, ansText: "③ ㄴ, ㄹ",
@@ -306,7 +306,7 @@ window.ANAT_CH17_18 = [
   },
   {
     id: "17-23-3", code: "23-3", ch: "17", nodeId: "17-4", group: "이자(췌장)의 외분비와 조절",
-    kind: "mc", tier: "past", freq: 6, ppt: "17-1 46~50p · 17-2 23p",
+    kind: "mc", tier: "past", freq: 6, ppt: "17-1 46~50p · 17-2 23p", corrected: true,
     q: "다음 중 췌장에 관한 설명으로 옳지 않은 것은?",
     choices: [
       "세크레틴은 이자의 관세포를 자극하여 alkaline solution의 분비를 증가시킨다.",
@@ -316,8 +316,8 @@ window.ANAT_CH17_18 = [
       "췌장의 소화액에는 지방을 분해하는 효소가 포함되어 있다."
     ],
     ans: 1, ansText: "②",
-    warn: "★ 자막 특이 주의: PPT(17-2 23p)·교과서 기준 정답은 ②(GIP는 소장 분비)이나, 10-28 수업 중 교수님이 구두로 'GIP는 위에서 분비'라고 언급한 구간이 있어 양쪽 맥락을 모두 인지하세요!",
-    explain: "GIP(gastric inhibitory peptide)는 이름과 달리 소장(십이지장·공장) enteroendocrine cell에서 분비됩니다(17-2 23p).\n○ ① 49~50p.\n✕ ② GIP는 소장 분비(정답).\n○ ③ 총담관+이자관 합류.\n○ ④ β세포 65% > α 20% > δ 10%.\n○ ⑤ pancreatic lipase.",
+    warn: "시험 정답은 ②(소장 분비, PPT 17-2 23p 확정)로 고르세요. (10-28 수업 중 교수님 구두 언급 '위 분비'는 말실수로 보고 무시하는 것이 안전합니다.)",
+    explain: "GIP(gastric inhibitory peptide)는 이름과 달리 소장(십이지장·공장) enteroendocrine cell에서 분비됩니다(17-2 23p).\n○ ① 세크레틴 → 이자 관세포 → 알칼리성 NaHCO₃ 수용액 분비 촉진.\n✕ ② GIP는 위가 아니라 소장 분비(정답).\n○ ③ 총담관과 이자관이 합쳐져 십이지장으로 열림.\n○ ④ 랑게르한스섬 β세포 65% > α 20% > δ 10%.\n○ ⑤ 이자 소화액에 유일한 지방분해효소인 pancreatic lipase 포함.",
     related: ["20-39", "21-3", "25-서2"]
   },
   {
@@ -415,7 +415,7 @@ window.ANAT_CH17_18 = [
   },
   {
     id: "17-25-4", code: "25-4", ch: "17", nodeId: "17-2", group: "간의 혈액 공급 · 간소엽 · zone",
-    kind: "mc", tier: "past", freq: 6, ppt: "17-2 4~9p",
+    kind: "mc", tier: "past", freq: 6, ppt: "17-2 4~9p", corrected: true,
     q: "간과 담즙 설명으로 옳지 않은 것은?",
     choices: [
       "간문맥과 비장은 연결되어 있다.",
@@ -503,15 +503,16 @@ window.ANAT_CH17_18 = [
   {
     id: "17-20-2", code: "20-2", ch: "17", nodeId: "17-7", group: "소장의 표면과 융모 상피세포",
     kind: "mc", tier: "past", freq: 3, ppt: "17-2 20~23p",
-    q: "다음 중 융모의 epithelium 세포에 대한 설명 중 옳은 것은? (부분 점수 있음 · 모두 옳은 문항)",
+    q: "다음 중 융모의 epithelium 세포에 대한 설명 중 옳은 것은? (원문 부분 점수 문항)",
     choices: [
       "내분비 세포는 콜레시스토키닌을 분비한다.",
-      "파네스 세포는 장내 미생물을 죽일 수 있다.",
+      "파네트(Paneth) 세포는 장내 미생물을 죽일 수 있다.",
       "소장의 mucus는 goblet 세포에 의해 형성된다.",
-      "상피세포는 microvilli를 갖고 있다."
+      "상피세포는 microvilli를 갖고 있다.",
+      "①②③④ 모두 옳다."
     ],
-    ans: [0, 1, 2, 3], ansText: "①②③④ 모두 옳음",
-    explain: "장샘 상피 4종 세포 모두 맞는 설명입니다: Enterocyte(microvilli·흡수), Goblet(mucus), Enteroendocrine(secretin·CCK·GIP), Paneth(lysozyme·포식).",
+    ans: 4, ansText: "⑤ (①②③④ 모두 옳음)",
+    explain: "장샘 상피 4종 세포 모두 맞는 설명입니다:\n○ ① Enteroendocrine(내분비) 세포 → secretin·CCK·GIP 분비.\n○ ② Paneth(파네트) 세포 → 주 기능은 lysozyme·항균 펩타이드(defensin) 분비로 장내 세균 제어(PPT 17-2 23p에는 포식능력도 함께 표기).\n○ ③ Goblet(술잔) 세포 → mucus 분비.\n○ ④ Enterocyte(상피세포) → microvilli(brush border) 보유.",
     related: ["23-주1", "25-5", "25-단1", "25-단3"]
   },
   {

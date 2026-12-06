@@ -27,7 +27,7 @@ window.ANAT_CH20_21 = [
   },
   {
     id: "20-24-7", code: "24-7", ch: "20", nodeId: "20-4", group: "콩팥의 해부와 혈관 경로",
-    kind: "mc", tier: "past", freq: 3, ppt: "20-1 11~12p · 18~20p · 25~26p",
+    kind: "mc", tier: "past", freq: 3, ppt: "20-1 11~12p · 18~20p · 25~26p", corrected: true,
     q: "비뇨계에 대한 설명으로 옳지 않은 것은?",
     choices: [
       "오른쪽 신장이 왼쪽 신장보다 아래에 위치한다.",
@@ -68,7 +68,7 @@ window.ANAT_CH20_21 = [
   },
   {
     id: "20-23-8", code: "23-8", ch: "20", nodeId: "20-2", group: "사구체 여과막 · 여과 압력 · GFR 조절",
-    kind: "mc", tier: "past", freq: 3, ppt: "20-2 1~9p",
+    kind: "mc", tier: "past", freq: 3, ppt: "20-2 1~9p", ungradable: true,
     q: "다음 중 사구체에 관한 설명으로 옳지 않은 것은?",
     choices: [
       "발세포는 혈관 바깥에 존재한다.",
@@ -206,7 +206,7 @@ window.ANAT_CH20_21 = [
   },
   {
     id: "20-24-8", code: "24-8", ch: "20", nodeId: "20-1", group: "세관 재흡수 — Na⁺ · 포도당 · HCO₃⁻",
-    kind: "mc", tier: "past", freq: 5, ppt: "20-2 15~16p · 22p",
+    kind: "mc", tier: "past", freq: 5, ppt: "20-2 15~16p · 22p", ungradable: true,
     q: "옳지 않은 것은? (선지 ②③ 미복원)",
     choices: [
       "근위세뇨관에서 Na⁺ 대부분이 흡수된다.",
@@ -297,7 +297,7 @@ window.ANAT_CH20_21 = [
   // ===== 20장 · 반류증폭계 · 바소프레신 · 소변 농축 (4개년) =====
   {
     id: "20-21-18", code: "21-18", ch: "20", nodeId: "20-3", group: "반류증폭계 · 바소프레신 · 소변 농축",
-    kind: "mc", tier: "past", freq: 4, ppt: "20-3 6~11p",
+    kind: "mc", tier: "past", freq: 4, ppt: "20-3 6~11p", corrected: true,
     q: "역류증폭계에 대한 설명으로 옳지 않은 것은?",
     choices: [
       "Medulla로 갈수록 삼투농도가 증가한다.",
@@ -416,7 +416,7 @@ window.ANAT_CH20_21 = [
   // ===== 21장 · Na⁺ 증가와 체액 조절 호르몬 =====
   {
     id: "21-21-19", code: "21-19", ch: "21", nodeId: "21-2", group: "Na⁺ 증가와 체액 조절 호르몬",
-    kind: "short", tier: "past", freq: 2, ppt: "21 10~12p · 17~21p · 20-2 23~26p",
+    kind: "short", tier: "past", freq: 2, ppt: "21 10~12p · 17~21p · 20-2 23~26p", corrected: true,
     q: "몸에 Na⁺ 증가 시 주요 체액 조절 호르몬(바소프레신, 알도스테론, ANP)의 변화 방향은? (원문 보기 미복원)",
     choices: null, ans: "바소프레신·갈증 ↑, 알도스테론(RAAS) ↓, ANP ↑ → Na⁺·물 배설 ↑", ansText: "바소프레신 ↑ (삼투압), 알도스테론(RAAS) ↓, ANP ↑",
     warn: "21 족보 필기 주의: '바소프레신↓'라고 잘못 적힌 필기가 있으나, 체내 Na⁺ 증가→삼투농도↑ 시 시상하부 삼투수용기가 자극되어 바소프레신은 ↑가 기본입니다!",
@@ -461,7 +461,7 @@ window.ANAT_CH20_21 = [
   },
   {
     id: "21-23-주5", code: "23-주5", ch: "21", nodeId: "21-1", group: "콩팥의 pH 조절 — A형 · B형 삽입세포",
-    kind: "short", tier: "past", freq: 3, ppt: "21 32p",
+    kind: "short", tier: "past", freq: 3, ppt: "21 32p", corrected: true,
     q: "B형 삽입세포에 존재하는 Cl⁻-HCO₃⁻ antiporter로 세뇨관 lumen 쪽에 존재하며 소변의 염기성화를 도와줄 수 있는 수송체의 이름은?",
     choices: null, ans: "Pendrin (펜드린)", ansText: "Pendrin (펜드린, SLC26A4)",
     warn: "★ 족보 오답 교정: 23 족보에 'NHE3(SLC9A3)'로 잘못 적혀 있으나 명백한 오답! 정답은 Pendrin이며 11-18 강의에서도 직접 강조했습니다.",
