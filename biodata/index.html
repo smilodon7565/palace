@@ -278,15 +278,29 @@ function defaultState() {
   return {
     version: 1, subject: SUBJECT_KEY, updatedAt: 0,
     completed: [], solvedExam: [], qSrs: {}, logs: [],
-    nodeMarks: {}, finalNight: false, drillDone: {}
+    nodeMarks: {}, finalNight: false, finalNightAt: 0, drillDone: {}, essayDrafts: {}
   };
+}
+function toArrIds(v) {
+  if (Array.isArray(v)) return v;
+  if (v && typeof v === "object") return Object.keys(v).filter(k => v[k]);
+  return [];
+}
+function toMapIds(v) {
+  const m = {};
+  toArrIds(v).forEach(k => { m[k] = true; });
+  return m;
 }
 let state = loadState();
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
-    return Object.assign(defaultState(), JSON.parse(raw));
+    const p = JSON.parse(raw);
+    const s = Object.assign(defaultState(), p);
+    s.completed = toArrIds(s.completed);
+    s.solvedExam = toArrIds(s.solvedExam);
+    return s;
   } catch (e) { storageErr = true; return defaultState(); }
 }
 function saveState() {
@@ -296,7 +310,7 @@ function saveState() {
   scheduleSync(true);
 }
 
-const syncState = { revision: 0, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
+const syncState = { revision: 0, logCount: 0, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
 function setSyncPill(txt, cls) {
   const el = document.getElementById("sync-pill");
   if (!el) return;
@@ -310,22 +324,37 @@ function scheduleSync(dirty) {
   if (syncState.timer) clearTimeout(syncState.timer);
   syncState.timer = setTimeout(runSync, 500);
 }
+function buildWireState(includeLogs) {
+  const wire = {
+    version: state.version, subject: SUBJECT_KEY, updatedAt: state.updatedAt,
+    completed: toMapIds(state.completed), solvedExam: toMapIds(state.solvedExam),
+    qSrs: state.qSrs, nodeMarks: state.nodeMarks, finalNight: state.finalNight,
+    finalNightAt: state.finalNightAt || 0, drillDone: state.drillDone, essayDrafts: state.essayDrafts || {}
+  };
+  if (includeLogs) wire.logs = state.logs;
+  return wire;
+}
 async function runSync() {
   if (!IS_LOCAL_HOST || syncState.syncing) return;
   syncState.syncing = true;
   try {
+    const isInc = syncState.revision > 0 && state.logs.length >= syncState.logCount;
+    const payload = {
+      subject: SUBJECT_KEY, app: "바이오데이터사이언스2", storageKey: STORAGE_KEY,
+      revision: syncState.revision,
+      summary: { completedTopics: state.completed.length, solvedExamCount: state.solvedExam.length, qSrsCount: Object.keys(state.qSrs).length, totalLogs: state.logs.length },
+      state: buildWireState(!isInc)
+    };
+    if (isInc) { payload.logOffset = syncState.logCount; payload.logs = state.logs.slice(syncState.logCount); }
     const res = await fetch(SYNC_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subject: SUBJECT_KEY, storageKey: STORAGE_KEY, baseRevision: syncState.revision, state })
+      body: JSON.stringify(payload)
     });
     if (res.status === 409) {
       const data = await res.json();
-      if (data && data.state && (data.state.logs || []).length >= (state.logs || []).length) {
-        state = Object.assign(defaultState(), data.state);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
       syncState.revision = (data && data.revision) || syncState.revision;
+      syncState.logCount = (data && typeof data.logCount === "number") ? data.logCount : 0;
       syncState.conflictRetries++;
       if (syncState.conflictRetries <= 2) { syncState.syncing = false; setTimeout(runSync, 600); return; }
       setSyncPill("충돌 보류(로컬 유지)", "err");
@@ -334,6 +363,7 @@ async function runSync() {
     if (res.ok) {
       const data = await res.json();
       syncState.revision = (data && data.revision) || syncState.revision + 1;
+      syncState.logCount = (data && typeof data.logCount === "number") ? data.logCount : state.logs.length;
       syncState.dirty = false; syncState.conflictRetries = 0;
       setSyncPill("동기화됨 ✓", "ok");
     } else setSyncPill("로컬 저장", "");
@@ -365,15 +395,22 @@ function importStudyData(ev) {
       }
       const inc = (obj.state && typeof obj.state === "object" && !Array.isArray(obj.state)) ? obj.state : obj;
       if (!inc || typeof inc !== "object" || Array.isArray(inc)) throw new Error("데이터 오류");
+      if (inc.subject && inc.subject !== SUBJECT_KEY) {
+        alert(`다른 과목 데이터입니다 (${inc.subject}). 바이오데이터사이언스 백업만 불러올 수 있습니다.`);
+        return;
+      }
       const incLogs = Array.isArray(inc.logs) ? inc.logs : [];
-      const incSolved = Array.isArray(inc.solvedExam) ? inc.solvedExam : [];
+      const incSolved = toArrIds(inc.solvedExam);
+      const incComp = toArrIds(inc.completed);
       if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) return;
       const merged = defaultState();
-      merged.completed = Array.from(new Set([...(state.completed||[]), ...(inc.completed||[])]));
-      merged.solvedExam = Array.from(new Set([...(state.solvedExam||[]), ...incSolved]));
+      merged.completed = Array.from(new Set([...toArrIds(state.completed), ...incComp]));
+      merged.solvedExam = Array.from(new Set([...toArrIds(state.solvedExam), ...incSolved]));
       merged.nodeMarks = Object.assign({}, inc.nodeMarks || {}, state.nodeMarks || {});
       merged.drillDone = Object.assign({}, inc.drillDone || {}, state.drillDone || {});
+      merged.essayDrafts = Object.assign({}, inc.essayDrafts || {}, state.essayDrafts || {});
       merged.finalNight = !!(state.finalNight || inc.finalNight);
+      merged.finalNightAt = Math.max(state.finalNightAt || 0, inc.finalNightAt || 0);
       const srs = Object.assign({}, state.qSrs || {});
       Object.entries(inc.qSrs || {}).forEach(([k, v]) => {
         if (!srs[k] || (v && (v.lastAt || 0) > (srs[k].lastAt || 0))) srs[k] = v;
@@ -458,12 +495,26 @@ const ui = {
   qSnapIds: null, reviewQueue: null,
   // Tab 4: Essays
   eTier: "all", eStat: "all",
-  eIdx: 0, eRevealed: false, eChecks: {}, eDraft: {},
+  eIdx: 0, eRevealed: false, eChecks: {}, eDraft: Object.assign({}, state.essayDrafts || {}),
   eSnapIds: null,
   lastUndo: null,
   // Mock
-  mockActive: false, mockQs: [], mockIdx: 0, mockAns: {}, mockStart: 0, mockTimerId: null, mockFinished: false
+  mockActive: false, mockQs: [], mockIdx: 0, mockAns: {}, mockStart: 0, mockElapsed: 0, mockTimerId: null, mockFinished: false
 };
+function parseFracOrDec(str) {
+  const s = String(str || "").trim().replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (s.includes("/")) {
+    const [a, b] = s.split("/").map(Number);
+    return (Number.isFinite(a) && Number.isFinite(b) && b !== 0) ? a / b : NaN;
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function isSameNum(inputStr, targetStr) {
+  const a = parseFracOrDec(inputStr), b = parseFracOrDec(targetStr);
+  return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.015;
+}
 
 // ========== 5. 유틸 · 의미 형광펜 · 슬라이드 확대 ==========
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
@@ -556,9 +607,9 @@ function updateHeader() {
 }
 function setTab(t) {
   ui.tab = t; ui.reviewQueue = null;
-  if (t === "quiz") { rebuildQuizSnap(); resetQView(); }
-  if (t === "essay") { rebuildEssaySnap(); ui.eRevealed = false; ui.eChecks = {}; }
-  if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
+  if (t === "quiz") { rebuildQuizSnap(); ui.qIdx = 0; resetQView(); }
+  if (t === "essay") { rebuildEssaySnap(); ui.eIdx = 0; ui.eRevealed = false; ui.eChecks = {}; }
+  if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length && !ui.ordPicked.length) initOrderDrill(ui.ordIdx);
   render(); window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function toggleFinalNight() {
@@ -795,7 +846,7 @@ function renderDrillTab() {
         ${CALC_TANIMOTO.map(t => {
           const vT = (ui.calcIn[t.id+"_t"] || "").trim(), vD = (ui.calcIn[t.id+"_d"] || "").trim();
           const chk = ui.calcChk[t.id];
-          const okT = chk && vT === t.tan, okD = chk && vD === t.dice;
+          const okT = chk && isSameNum(vT, t.tan), okD = chk && isSameNum(vD, t.dice);
           return `<div class="calc-card">
             <div style="font-weight:800;font-size:13.5px;margin-bottom:4px">${esc(t.title)}</div>
             <div style="font-family:monospace;font-size:13.5px;background:#f8fafc;padding:6px 8px;border-radius:6px;margin-bottom:8px">(가) ${t.aStr}<br>(나) ${t.bStr}</div>
@@ -811,12 +862,12 @@ function renderDrillTab() {
     </div>
 
     <div class="card" style="margin-bottom:14px">
-      <h3 style="margin:0 0 6px;font-size:15px">💊 2) Lipinski's Rule of 5 위반 개수 판정 <span class="badge b-freq2">MW&lt;500 · logP&lt;5 · HBD&lt;5 · HBA&lt;10</span></h3>
+      <h3 style="margin:0 0 6px;font-size:15px">💊 2) Lipinski's Rule of 5 위반 개수 판정 <span class="badge b-freq2">통과: MW≤500 · logP≤5 · HBD≤5 · HBA≤10</span></h3>
       <div class="calc-grid">
         ${CALC_RO5.map(r => {
-          const v = ui.calcIn[r.id] ?? "";
+          const v = String(ui.calcIn[r.id] ?? "").trim();
           const chk = ui.calcChk[r.id];
-          const ok = chk && Number(v) === r.viol;
+          const ok = chk && v !== "" && Number(v) === r.viol;
           return `<div class="calc-card">
             <div style="font-weight:800;font-size:13.5px;margin-bottom:4px">${esc(r.name)}</div>
             <div style="font-size:12.5px;color:#334155;margin-bottom:8px">MW <b>${r.mw}</b> · logP <b>${r.logp}</b> · HBD <b>${r.hbd}</b> · HBA <b>${r.hba}</b></div>
@@ -836,9 +887,9 @@ function renderDrillTab() {
       <h3 style="margin:0 0 6px;font-size:15px">📉 3) IC₅₀ → pIC₅₀ 로그 변환 <span class="badge b-new">pIC₅₀ = −log₁₀(IC₅₀[M])</span></h3>
       <div class="calc-grid" style="margin-bottom:0">
         ${CALC_PIC50.map(p => {
-          const v = ui.calcIn[p.id] ?? "";
+          const v = String(ui.calcIn[p.id] ?? "").trim();
           const chk = ui.calcChk[p.id];
-          const ok = chk && Number(v) === p.ans;
+          const ok = chk && v !== "" && Number(v) === p.ans;
           return `<div class="calc-card">
             <div style="font-weight:800;font-size:13.5px;margin-bottom:8px">${esc(p.label)}</div>
             <div style="display:flex;gap:6px;align-items:center">
@@ -853,7 +904,7 @@ function renderDrillTab() {
       </div>
     </div>`;
   } else if (ui.drillSub === "order") {
-    if (!ui.ordPool.length) initOrderDrill(ui.ordIdx);
+    if (!ui.ordPool.length && !ui.ordPicked.length) initOrderDrill(ui.ordIdx);
     const d = ORDER_DRILLS[ui.ordIdx];
     const doneOrd = ui.ordPicked.length === d.items.length;
     const isOkOrd = doneOrd && ui.ordPicked.every((x, idx) => x.text === d.items[idx]);
@@ -1074,7 +1125,7 @@ function renderEssayTab() {
     </div>
     <p class="q-stem">${esc(q.q)}</p>
     ${prevMissed.length ? `<div class="warn-box">🔁 <b>지난번에 놓친 채점 포인트:</b> ${prevMissed.map(esc).join(" · ")}</div>` : ""}
-    <textarea class="scratch" placeholder="키워드·공식·단계를 직접 백지에 써 본 뒤 모범답안을 열어 나란히 비교하세요..." oninput="ui.eDraft['${q.id}']=this.value">${esc(ui.eDraft[q.id]||"")}</textarea>
+    <textarea class="scratch" placeholder="키워드·공식·단계를 직접 백지에 써 본 뒤 모범답안을 열어 나란히 비교하세요..." oninput="saveEssayDraft('${q.id}',this.value)">${esc(ui.eDraft[q.id]||"")}</textarea>
     ${!ui.eRevealed ? `<div class="btn-row"><button class="btn btn-primary" onclick="ui.eRevealed=true;render()">👀 모범 답안 · 채점 체크리스트 보기</button></div>` : `
       <div class="ans-box">
         <div class="ans-title">✅ 모범 핵심: ${esc(q.ansText)}</div>
@@ -1095,8 +1146,18 @@ function renderEssayTab() {
   document.getElementById("app").innerHTML = fbar + strip + card;
   showStickyBar(`<button class="btn" onclick="moveEssay(-1)" ${ui.eIdx===0?"disabled":""}>← 이전</button><span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.eIdx+1}/${list.length})</span><button class="btn btn-primary" onclick="moveEssay(1)">다음 →</button>`);
 }
+function saveEssayDraft(qid, val) {
+  ui.eDraft[qid] = val;
+  state.essayDrafts = state.essayDrafts || {};
+  state.essayDrafts[qid] = val;
+  saveState();
+}
 function gradeEssay(qid, qual) {
   const q = Q_BY_ID[qid];
+  const checkedCnt = (q.checks || []).filter((_, ci) => !!ui.eChecks[ci]).length;
+  if (qual === "perfect" && (q.checks || []).length > 0 && checkedCnt === 0) {
+    if (!confirm("채점 포인트를 하나도 체크하지 않았습니다. 그래도 '완벽히 서술'로 기록할까요?")) return;
+  }
   const missed = (q.checks || []).filter((_, ci) => !ui.eChecks[ci]);
   recordAttempt(q, qual !== "wrong", false, qual === "wrong" ? -1 : 0, qual, missed);
   moveEssay(1);
@@ -1160,6 +1221,7 @@ function startMockExam() {
 function finishMockExam() {
   if (ui.mockFinished) return;
   if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
+  ui.mockElapsed = Math.max(0, Math.floor((Date.now() - ui.mockStart) / 1000));
   ui.mockFinished = true;
   ui.mockQs.forEach(q => {
     if (q.kind === "mc" && typeof ui.mockAns[q.id] === "number") {
@@ -1180,7 +1242,7 @@ function renderMockBody() {
   if (ui.mockFinished) {
     const mcs = ui.mockQs.filter(q => q.kind === "mc");
     const right = mcs.filter(q => typeof ui.mockAns[q.id] === "number" && q.ans === ui.mockAns[q.id]).length;
-    const elapsed = Math.floor((Date.now() - ui.mockStart) / 1000);
+    const elapsed = ui.mockElapsed || 0;
     return `<div class="card">
       <h2 style="margin-top:0">📊 모의시험 결과 (소요 ${Math.floor(elapsed/60)}분 ${elapsed%60}초)</h2>
       <p><b>객관식 점수: ${right} / ${mcs.length}</b> (서술·계산 5문항은 아래에서 내 답안과 모범 핵심 대조)</p>

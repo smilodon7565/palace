@@ -41,8 +41,8 @@ window.BD_PAST_QUESTIONS = [
     related: ["24-2", "24-7"]
   },
   {
-    id: "BD-24-06", code: "24-6", w: "8", nodeId: "w08-2", tier: "past", kind: "mc", ppt: "8주차 · 24기출 6번", corrected: true,
-    q: "Microarray(마이크로어레이)에 관한 설명 중 옳은 것은? (2024 족보 오답 교정)",
+    id: "BD-24-06", code: "24-6", w: "8", nodeId: "w08-2", tier: "past", kind: "mc", ppt: "8주차 · 24기출 6번 (기출 재구성)", corrected: true,
+    q: "[기출 재구성] Microarray(마이크로어레이)에 관한 설명 중 옳은 것은? (2024 족보 오답 교정)",
     choices: [
       "한 번에 유전자 1개의 발현만 측정할 수 있다.",
       "대용량의 유전체(유전자 발현) 정보를 손쉽게 측정할 수 있는 고효율(high-throughput) 실험기법이다.",
@@ -301,8 +301,8 @@ window.BD_PAST_QUESTIONS = [
     related: ["24-11", "24-39"]
   },
   {
-    id: "BD-24-11", code: "24-11", w: "sup", nodeId: "w08-2", tier: "past_sup", kind: "mc", ppt: "2024 보충 · 대사체학",
-    q: "[2024 보충] 대사체학(Metabolomics)의 정의로 가장 적합한 것은?",
+    id: "BD-24-11", code: "24-11", w: "8", nodeId: "w08-2", tier: "past", kind: "mc", ppt: "8주차 17p · 24기출 11번",
+    q: "대사체학(Metabolomics)의 정의로 가장 적합한 것은?",
     choices: [
       "세포 내 DNA 염기서열 전체를 해독하는 학문",
       "생체 내 모든 저분자 대사산물(metabolites)의 집합을 연구하는 학문",
@@ -353,8 +353,8 @@ window.BD_PAST_QUESTIONS = [
     related: ["24-11", "24-13"]
   },
   {
-    id: "BD-24-38", code: "24-38", w: "sup", nodeId: "w12-2", tier: "past_sup", kind: "mc", ppt: "2024 보충 · 데이터 전처리",
-    q: "[2024 보충] 데이터 정규화(Normalization)를 적용해야 하는 상황으로 가장 옳은 것은?",
+    id: "BD-24-38", code: "24-38", w: "12", nodeId: "w12-2", tier: "past", kind: "mc", ppt: "12주차 21p · 24기출 38번",
+    q: "데이터 정규화(Normalization · 스케일 조정)를 적용해야 하는 상황으로 가장 옳은 것은?",
     choices: [
       "모든 변수의 단위와 수치 범위가 완전히 동일할 때",
       "각 변수(특징)의 수치 범위와 스케일이 서로 크게 다를 때",
