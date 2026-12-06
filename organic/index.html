@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=34"></script>
+<script src="organic_data.js?v=35"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=34";
+const IMG_VER = "?v=35";
 
 let state = loadState();
 let currentTab = "study";
@@ -630,9 +630,9 @@ function startEssentialRecall() {
   currentQId = pending.id; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
 }
-function goNewQuestions() { currentFilter = "new"; recallSort = "default"; mockActive = false; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; setTab("recall"); }
+function goNewQuestions() { currentFilter = "all"; recallSort = "new"; mockActive = false; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; setTab("recall"); }
 function jumpToQuestion(qid) {
-  currentFilter = "all"; currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
+  currentFilter = "all"; recallSort = "default"; currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
   setTab("recall");
 }
 
@@ -1224,21 +1224,21 @@ function recallBoard() {
   const bar = (n, color) => `<div style="flex:1;height:12px;background:#eef0f5;border-radius:6px;overflow:hidden;"><div style="width:${n / total * 100}%;height:100%;background:${color};"></div></div>`;
   const line = (label, list, color) => `<div style="display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;"><span style="width:118px;flex-shrink:0;font-weight:600;">${label}</span>${bar(list.length, color)}<span style="width:36px;text-align:right;">${list.length}개</span></div><div style="margin:-3px 0 4px 126px;font-size:12px;color:var(--muted);">${list.length ? soonText(list) : "해당 문제 없음"}</div>`;
   const dueN = rows.filter(x => x.r.nextReview <= Date.now()).length;
-  return `<details class="card" ${currentFilter === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · ${soonText(rows)} · 지금 복습 ${dueN}개</summary>
+  return `<details class="card" ${recallSort === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · ${soonText(rows)} · 지금 복습 ${dueN}개</summary>
     <div style="margin-top:6px;">${line("전체 푼 문제", rows, "#6366f1")}${[0, 1, 2, 3].map(k => line(STAGE_NAME[k], rows.filter(x => stageOf(x.r) === k), STAGE_COLOR[k])).join("")}
     <div style="font-size:12.5px;color:var(--muted);">안 푼 문제 ${total - rows.length}개 · 막대 길이 = 전체 ${total}문제 중 비율 · 단계가 오를수록 복습 간격이 길어지고, 틀리면 다시 틀림·헷갈림으로 내려옵니다.</div></div></details>`;
 }
 function isDueQ(q) { const r = state.qSrs[q.id]; return !!r && (!r.nextReview || r.nextReview <= Date.now()); }
 function getFilteredQuestions() {
   const out = getFilteredBase();
+  if (recallSort === "new") return out.filter(q => !state.qSrs[q.id]);
+  if (recallSort === "due") return out.filter(isDueQ).sort((a, b) => state.qSrs[a.id].nextReview - state.qSrs[b.id].nextReview);
   if (recallSort !== "soon") return out;
   const key = q => state.qSrs[q.id] ? state.qSrs[q.id].nextReview : Infinity;
   return [...out].sort((a, b) => key(a) - key(b));
 }
 function getFilteredBase() {
   return ORGANIC_DATA.questions.filter(q => {
-    if (currentFilter === "due") return isDueQ(q);
-    if (currentFilter === "new") return !state.qSrs[q.id];
     if (currentFilter === "all") return true;
     if (currentFilter === "tier1") return q.tier === 1;
     if (currentFilter === "tier2") return q.tier === 2;
@@ -1269,19 +1269,21 @@ function stopMockTimer() { if (mockTimerInterval) { clearInterval(mockTimerInter
 
 function renderRecall(el, footer) {
   if (mockActive) { renderMockMode(el, footer); return; }
-  const list = getFilteredQuestions();
+  const list = getFilteredQuestions(), cat = getFilteredBase();
   if (!list.some(q => q.id === currentQId) && list.length > 0) { currentQId = list[0].id; revealStage = 0; }
   const q = list.find(x => x.id === currentQId) || ORGANIC_DATA.questions[0];
 
   let html = recallBoard() + `<div class="filter-bar">
     ${[
-      ['due', `🔁 지금 복습 ${ORGANIC_DATA.questions.filter(isDueQ).length}`], ['new', `🆕 안 푼 문제 ${ORGANIC_DATA.questions.filter(q => !state.qSrs[q.id]).length}`], ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
+      ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
       ['tier3', '3층: 예상·보강'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
     ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
   </div>
-  <div class="filter-bar" style="margin-top:-4px;"><span style="font-size:12.5px;color:var(--muted);align-self:center;">정렬</span>
+  <div class="filter-bar" style="margin-top:-4px;"><span style="font-size:12.5px;color:var(--muted);align-self:center;">보기</span>
     <button class="chip ${recallSort==='default'?'active':''}" onclick="setSort('default')">기본 순서</button>
-    <button class="chip ${recallSort==='soon'?'active':''}" onclick="setSort('soon')">⏱ 빠른 복습 순</button></div>
+    <button class="chip ${recallSort==='soon'?'active':''}" onclick="setSort('soon')">⏱ 빠른 복습 순</button>
+    <button class="chip ${recallSort==='new'?'active':''}" onclick="setSort('new')">🆕 안 푼 문제 ${cat.filter(q => !state.qSrs[q.id]).length}</button>
+    <button class="chip ${recallSort==='due'?'active':''}" onclick="setSort('due')">🔁 지금 복습 ${cat.filter(isDueQ).length}</button></div>
   <div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
     <span>📋 문항 목록 (${q.promptTitle.split('·')[0].trim()} · ${list.length}문항)</span>
     <span>${listCollapsed ? '▼ 열기' : '▲ 닫기'}</span>
@@ -1300,7 +1302,7 @@ function renderRecall(el, footer) {
   </div>`;
 
   if (!list.length) {
-    el.innerHTML = html.slice(0, html.indexOf('<div class="collapsible-head')) + `<div class="card">${currentFilter === "new" ? "안 푼 문제가 없습니다. 모두 풀었습니다!" : "지금 다시 볼 문항이 없습니다. ‘🆕 안 푼 문제’를 눌러 새 문제를 푸세요."}</div>`;
+    el.innerHTML = html.slice(0, html.indexOf('<div class="collapsible-head')) + `<div class="card">${recallSort === "new" ? "이 범주에는 안 푼 문제가 없습니다. 모두 풀었습니다!" : "이 범주에는 지금 다시 볼 문항이 없습니다. ‘🆕 안 푼 문제’를 눌러 새 문제를 푸세요."}</div>`;
     return;
   }
   el.innerHTML = html;
