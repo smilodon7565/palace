@@ -89,7 +89,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-37", "24-22"]
   },
   {
-    id: "B19-25-37", code: "25-37", ch: "19", nodeId: "19-2", group: "Argininosuccinate → Fumarate",
+    id: "B19-25-37", reconstructed: true, code: "25-37", ch: "19", nodeId: "19-2", group: "Argininosuccinate → Fumarate",
     kind: "mc", tier: "past", freq: 2, ppt: "19-1 32~34p",
     q: "요소회로 중 Argininosuccinate가 분해될 때 생성되어 TCA 회로의 직접 중간체가 되는 물질은?",
     choices: [
@@ -121,7 +121,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-32", "24-16"]
   },
   {
-    id: "B19-25-32", code: "25-32", ch: "19", nodeId: "19-1", group: "인산 피리독살 (PLP)",
+    id: "B19-25-32", reconstructed: true, code: "25-32", ch: "19", nodeId: "19-1", group: "인산 피리독살 (PLP)",
     kind: "mc", tier: "past", freq: 2, ppt: "19-1 17~18p",
     q: "아미노기 전달반응에서 아미노기를 임시로 받아 쉬프 염기(Schiff base) 중간체를 형성하는 비타민 B6 유래 조효소는?",
     choices: [
@@ -274,7 +274,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-40"]
   },
   {
-    id: "B19-25-40", code: "25-40", ch: "19", nodeId: "19-3", group: "Glycine 분해 3경로",
+    id: "B19-25-40", reconstructed: true, code: "25-40", ch: "19", nodeId: "19-3", group: "Glycine 분해 3경로",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 16~18p · Clicker L18-Q26",
     q: "Glycine 분해 경로 3가지에 해당하지 않는 것은?",
     choices: [
@@ -346,7 +346,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-28", "25-31", "신규-19-2"]
   },
   {
-    id: "B19-25-28", code: "25-28", ch: "19", nodeId: "19-4", group: "헴 분해 색소 · 글리신",
+    id: "B19-25-28", reconstructed: true, code: "25-28", ch: "19", nodeId: "19-4", group: "헴 분해 색소 · 글리신",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 41~42p",
     q: "소변의 유로빌린(urobilin)과 대변의 스터코빌린(stercobilin)을 만드는 헴(Heme) 합성과 직접 관련 있는 아미노산은?",
     choices: ["Arginine", "Glycine", "Tryptophan", "Tyrosine", "답 없음"],
@@ -355,7 +355,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-29", "24-10"]
   },
   {
-    id: "B19-25-29", code: "25-29", ch: "19", nodeId: "19-4", group: "신생아 황달 원인 효소",
+    id: "B19-25-29", reconstructed: true, code: "25-29", ch: "19", nodeId: "19-4", group: "신생아 황달 원인 효소",
     kind: "mc", tier: "past", freq: 1, ppt: "19-2 41~42p · 11-17 강의", noAnsTrap: true,
     q: "신생아 황달의 주된 원인이 되는 간 빌리루빈 포합 효소는? (2025 기출 '답 없음' 유형)",
     choices: [
@@ -379,7 +379,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-30"]
   },
   {
-    id: "B19-25-30", code: "25-30", ch: "19", nodeId: "19-4", group: "글루타티온 전구체 (답 없음 함정)",
+    id: "B19-25-30", reconstructed: true, code: "25-30", ch: "19", nodeId: "19-4", group: "글루타티온 전구체 (답 없음 함정)",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 46~47p", noAnsTrap: true,
     q: "글루타티온(Glutathione)의 직접적인 전구체 아미노산 조합으로 옳은 것은?",
     choices: [
@@ -394,7 +394,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["24-주1"]
   },
   {
-    id: "B19-25-31", code: "25-31", ch: "19", nodeId: "19-4", group: "NO 전구체 아미노산",
+    id: "B19-25-31", reconstructed: true, code: "25-31", ch: "19", nodeId: "19-4", group: "NO 전구체 아미노산",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 52p",
     q: "혈관 확장 신호분자인 일산화질소(NO)를 직접 생성하는 아미노산은?",
     choices: ["Glycine", "Arginine", "Tryptophan", "Glutamate", "Histidine"],

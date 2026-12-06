@@ -243,12 +243,12 @@ window.BIOCHEM_MAP_NODES = [
     id: "22-4", ch: "22", area: "organ", name: "아디포카인 · AMPK · PPAR 약물", yrs: 0, lec: 1, wr: 0, x: 810, y: 565,
     big: "렙틴(식욕↓)·아디포넥틴(AMPK↑·인슐린 감수성), AMPK=에너지 센서, PPARα=피브레이트 / PPARγ=피오글리타존",
     keys: ["아디포넥틴→AMPK↑(메트포르민)", "AMPK: 합성↓(ACC·HMG-CoA) · 이화↑", "PPAR+RXR 이형이량체(핵수용체)", "PPARα=피브레이트 / PPARγ=피오글리타존"],
-    lecQuote: "11-24: \"PPAR 중요하죠. 피브레이트는 PPARα, 피오글리타존은 PPARγ 하나씩 외우죠\"",
+    lecQuote: "11-24: PPAR은 RXR과 결합해 지방 유전자 전사를 바꾸며 고중성지방혈증에 쓰인다고 설명(\"지금 알아두세요\"). PPARγ·피오글리타존은 \"주요 약물은 사실 아니\"라고 언급",
     warn: "AMPK는 18장(ACC 억제)과 22장(에너지 항상성·아디포넥틴·메트포르민) 양쪽을 관통하는 핵심 출제 키워드!",
     story: [
       "지방조직은 단순 창고가 아니라 호르몬(아디포카인)을 분비하는 내분비 기관입니다. 렙틴(Leptin)은 체지방량에 비례해 분비되어 시상하부의 α-MSH를 활성화하고 식욕을 억제합니다. 아디포넥틴(Adiponectin)은 AdipoR1/R2 수용체를 통해 AMPK를 활성화함으로써 지방산 산화를 늘리고 인슐린 감수성을 높여 줍니다(당뇨병 1차 약제 메트포르민도 AMPK 활성화 경로와 연결됩니다).",
       "AMPK는 세포 내 AMP/ATP 비율 상승(에너지 고갈)을 감지하는 총괄 에너지 센서입니다. AMPK가 켜지면 에너지 쓰는 합성 경로(ACC 억제→지방산 합성↓, HMG-CoA 환원효소 억제→콜레스테롤 합성↓)는 즉시 끄고, 에너지 만드는 이화 경로(포도당 흡수 GLUT4↑, 지방산 β-산화↑)는 켭니다.",
-      "식이지질이 유전자 발현을 조절할 때는 핵수용체 PPAR이 RXR과 이형이량체(heterodimer)를 이루어 작동합니다. 교수님이 직접 암기 지정하신 약물 짝을 꼭 외우세요: 고중성지방혈증 약 피브레이트(fibrate)는 간·근육의 지방산 산화를 올리는 PPARα 작용제이고, 당뇨병 인슐린 감수성 개선제 피오글리타존(pioglitazone, TZD)은 지방세포 분화·인슐린 감수성을 올리는 PPARγ 작용제입니다."
+      "식이지질이 유전자 발현을 조절할 때는 핵수용체 PPAR이 RXR과 이형이량체(heterodimer)를 이루어 작동합니다. 교수님이 \"지금 알아두세요\"라며 설명한 약물 짝입니다(피오글리타존은 \"주요 약물은 아니다\"라고 언급): 고중성지방혈증 약 피브레이트(fibrate)는 간·근육의 지방산 산화를 올리는 PPARα 작용제이고, 당뇨병 인슐린 감수성 개선제 피오글리타존(pioglitazone, TZD)은 지방세포 분화·인슐린 감수성을 올리는 PPARγ 작용제입니다."
     ],
     summary: [
       "아디포카인: 렙틴(시상하부 α-MSH↑·식욕 억제) / 아디포넥틴(AdipoR1/R2 → AMPK↑ · 인슐린 감수성↑, 비만 시 감소)",
@@ -380,7 +380,7 @@ window.BIOCHEM_PAIR_DRILL = [
   { id: "pr-16", ch: "20", item: "통풍약 알로푸리놀 (Allopurinol) 표적 효소", options: ["HGPRT", "Xanthine oxidase", "Thymidylate synthase", "DHFR"], ans: 1, tip: "Xanthine oxidase 억제 → 요산 생성 차단 (11-17 강조)" },
   { id: "pr-17", ch: "20", item: "항암제 5-Fluorouracil (5-FU → FdUMP) 표적", options: ["Thymidylate synthase (TS)", "Dihydrofolate reductase (DHFR)", "Ribonucleotide reductase", "ATCase"], ans: 0, tip: "5-FU는 FdUMP로 전환되어 Thymidylate synthase를 기전 기반 불활성화" },
   { id: "pr-18", ch: "20", item: "항암제 Methotrexate (MTX) · 항생제 Trimethoprim 표적", options: ["Thymidylate synthase", "Dihydrofolate reductase (DHFR)", "Xanthine oxidase", "PRPP amidotransferase"], ans: 1, tip: "엽산 유사체로 DHFR을 경쟁적 억제해 THF 재생 차단" },
-  { id: "pr-19", ch: "22", item: "고중성지방약 피브레이트 (Fibrate) 표적 수용체", options: ["PPARα", "PPARγ", "LXR", "KATP 채널"], ans: 0, tip: "11-24 직접 암기 지정: 피브레이트 = PPARα / 피오글리타존 = PPARγ" },
+  { id: "pr-19", ch: "22", item: "고중성지방약 피브레이트 (Fibrate) 표적 수용체", options: ["PPARα", "PPARγ", "LXR", "KATP 채널"], ans: 0, tip: "11-24 강의 설명: 피브레이트 = PPARα(고중성지방혈증) / 피오글리타존 = PPARγ(주요 약물은 아니라고 언급)" },
   { id: "pr-20", ch: "22", item: "당뇨병 약 피오글리타존 (Pioglitazone) 표적 수용체", options: ["PPARα", "PPARγ", "KATP 채널", "AdipoR1"], ans: 1, tip: "PPARγ 활성화 → 지방세포 분화·인슐린 감수성 개선 (설포닐유레아=KATP)" }
 ];
 

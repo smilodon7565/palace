@@ -334,7 +334,7 @@ async function runSync() {
     });
     if (res.status === 409) {
       const data = await res.json();
-      if (data && data.state && (data.state.logs || []).length >= (state.logs || []).length) {
+      if (data && data.state && (data.state.logs || []).length > (state.logs || []).length) {
         state = Object.assign(defaultState(), data.state);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
@@ -380,19 +380,21 @@ function importStudyData(ev) {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("형식 오류");
       if (obj.storageKey && obj.storageKey !== STORAGE_KEY) {
         alert(`다른 과목 파일입니다 (${obj.subject || obj.storageKey}). 약품생화학2 파일만 불러올 수 있습니다.`);
+        ev.target.value = "";
         return;
       }
       const inc = (obj.state && typeof obj.state === "object" && !Array.isArray(obj.state)) ? obj.state : obj;
       if (!inc || typeof inc !== "object" || Array.isArray(inc)) throw new Error("데이터 오류");
       const incLogs = Array.isArray(inc.logs) ? inc.logs : [];
       const incSolved = Array.isArray(inc.solvedExam) ? inc.solvedExam : [];
-      if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) return;
+      if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) { ev.target.value = ""; return; }
       const merged = defaultState();
       merged.completed = Array.from(new Set([...(state.completed||[]), ...(inc.completed||[])]));
       merged.solvedExam = Array.from(new Set([...(state.solvedExam||[]), ...incSolved]));
       merged.nodeMarks = Object.assign({}, inc.nodeMarks || {}, state.nodeMarks || {});
       merged.drillDone = Object.assign({}, inc.drillDone || {}, state.drillDone || {});
       merged.finalNight = !!(state.finalNight || inc.finalNight);
+      merged.finalNightAt = Math.max(state.finalNightAt || 0, inc.finalNightAt || 0) || (merged.finalNight ? Date.now() : 0);
       const srs = Object.assign({}, state.qSrs || {});
       Object.entries(inc.qSrs || {}).forEach(([k, v]) => {
         if (!srs[k] || (v && (v.lastAt || 0) > (srs[k].lastAt || 0))) srs[k] = v;
@@ -493,7 +495,7 @@ const ui = {
   // Tab 4: English Clicker
   cScope: "core", cCh: "all", cStat: "all",
   cIdx: 0, cPicked: null, cRevealed: false, cShowKo: false,
-  cSnapIds: null,
+  cSnapIds: null, cReviewQueue: null,
   // Undo
   lastUndo: null,
   // Mock
@@ -611,7 +613,7 @@ function updateHeader() {
 
 function setTab(t) {
   ui.tab = t;
-  ui.reviewQueue = null;
+  ui.reviewQueue = null; ui.cReviewQueue = null;
   if (t === "quiz") { rebuildQuizSnap(); resetQView(); }
   if (t === "clicker") { rebuildClickerSnap(); resetCView(); }
   if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
@@ -627,7 +629,7 @@ function toggleFinalNight() {
 function jumpToCode(code) {
   const q = Q_BY_CODE[code];
   if (!q) return;
-  ui.reviewQueue = null;
+  ui.reviewQueue = null; ui.cReviewQueue = null;
   if (q.tier === "clicker") {
     ui.tab = "clicker";
     ui.cScope = "all"; ui.cCh = "all"; ui.cStat = "all";
@@ -647,7 +649,7 @@ function jumpToCode(code) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function jumpNodeToQuiz(nodeId, target) {
-  ui.reviewQueue = null;
+  ui.reviewQueue = null; ui.cReviewQueue = null;
   if (target === "clicker") {
     const n = NODE_BY_ID[nodeId];
     ui.tab = "clicker";
@@ -806,7 +808,8 @@ function initOrderDrill(idx) {
   ui.ordIdx = idx;
   ui.ordPicked = [];
   const d = ORDER_DRILLS[idx];
-  ui.ordPool = d.items.map((text, i) => ({ text, i })).sort(() => Math.random() - .5);
+  ui.ordPool = d.items.map((text, i) => ({ text, i }));
+  for (let i = ui.ordPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ui.ordPool[i], ui.ordPool[j]] = [ui.ordPool[j], ui.ordPool[i]]; }
 }
 function renderDrillTab() {
   const subs = [
@@ -1093,7 +1096,7 @@ function renderQuizTab() {
 
   let ansHtml = "";
   if (ui.qRevealed) {
-    const showSelfGrade = !q.ungradable && ((q.kind !== "mc") || (ui.qPicked === "self"));
+    const showSelfGrade = !q.ungradable && ui.qPicked !== -1 && ((q.kind !== "mc") || (ui.qPicked === "self"));
     const canUndo = !q.ungradable && ui.lastUndo && ui.lastUndo.qid === q.id && !showSelfGrade;
     ansHtml = `<div class="ans-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
@@ -1135,6 +1138,7 @@ function renderQuizTab() {
         ${q.noAnsTrap ? `<span class="badge b-freq3">⑤ 답없음 함정</span>` : ""}
         ${q.corrected ? `<span class="badge b-exp">🔧 족보교정</span>` : ""}
         ${q.ungradable ? `<span class="badge b-ppt">📚 학습용</span>` : ""}
+        ${q.reconstructed ? `<span class="badge b-exp" title="실제 시험의 선지·정답이 족보에 복원되지 않아 학습용으로 재구성한 문항">🧩 재구성(원문 선지 미복원)</span>` : ""}
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <span class="badge b-ppt">${esc(q.ppt || "")}</span>
@@ -1207,11 +1211,13 @@ function computeClickerList() {
     if (ui.cCh !== "all" && q.ch !== ui.cCh) return false;
     if (ui.cStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
     if (ui.cStat === "wrong" && !(state.qSrs[q.id] && state.qSrs[q.id].lv === 0)) return false;
+    if (ui.cStat === "due" && !isDue(q.id)) return false;
     return true;
   });
 }
 function rebuildClickerSnap() { ui.cSnapIds = computeClickerList().map(q => q.id); }
 function getClickerList() {
+  if (ui.cReviewQueue) return ui.cReviewQueue.map(id => Q_BY_ID[id]).filter(Boolean);
   if (!ui.cSnapIds) rebuildClickerSnap();
   return ui.cSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
@@ -1223,12 +1229,13 @@ function renderClickerTab() {
   const coreCnt = CLICKER_QUESTIONS.filter(q => q.core).length;
   const filterHtml = `
   <div class="fbar">
-    <button class="fbtn ${ui.cScope==="core"?"active":""}" onclick="ui.cScope='core';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">★ 핵심 강조 (${coreCnt})</button>
-    <button class="fbtn ${ui.cScope==="all"?"active":""}" onclick="ui.cScope='all';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">범위 전체 (${CLICKER_QUESTIONS.length})</button>
+    ${ui.cReviewQueue ? `<span class="badge b-srs-due">🔁 Clicker 복습 큐 (${list.length}문항)</span><button class="btn-xs" onclick="ui.cReviewQueue=null;rebuildClickerSnap();ui.cIdx=0;resetCView();render()">큐 종료</button>` : ""}
+    <button class="fbtn ${ui.cScope==="core"?"active":""}" onclick="ui.cReviewQueue=null;ui.cScope='core';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">★ 핵심 강조 (${coreCnt})</button>
+    <button class="fbtn ${ui.cScope==="all"?"active":""}" onclick="ui.cReviewQueue=null;ui.cScope='all';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">범위 전체 (${CLICKER_QUESTIONS.length})</button>
     <span class="fsep"></span>
-    ${[["all","전체"],["18","18장 지방산"],["19","19장 아미노산"],["20","20장 핵산"]].map(([k,l]) => `<button class="fbtn ${ui.cCh===k?"active":""}" onclick="ui.cCh='${k}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
+    ${[["all","전체"],["18","18장 지방산"],["19","19장 아미노산"],["20","20장 핵산"]].map(([k,l]) => `<button class="fbtn ${ui.cCh===k?"active":""}" onclick="ui.cReviewQueue=null;ui.cCh='${k}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
-    ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"]].map(([k,l]) => `<button class="fbtn ${ui.cStat===k?"active":""}" onclick="ui.cStat='${k}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
+    ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.cStat===k?"active":""}" onclick="ui.cReviewQueue=null;ui.cStat='${k}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
   </div>`;
 
   if (!list.length) {
@@ -1315,6 +1322,8 @@ function moveClicker(delta) {
 function renderReviewTab() {
   const dueQs = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
   const wrongQs = ALL_QUESTIONS.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv === 0);
+  const dueKo = dueQs.filter(q => q.tier !== "clicker"), dueCk = dueQs.filter(q => q.tier === "clicker");
+  const wrongKo = wrongQs.filter(q => q.tier !== "clicker" && !q.ungradable), wrongCk = wrongQs.filter(q => q.tier === "clicker");
   const mastered = ALL_QUESTIONS.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv >= 3);
   const weakNodes = MAP_NODES.filter(n => state.nodeMarks[n.id] === "✕" || state.nodeMarks[n.id] === "△");
 
@@ -1329,8 +1338,10 @@ function renderReviewTab() {
   <div class="card" style="margin-bottom:14px">
     <h3 style="margin:0 0 8px">🔁 D-9 압축 복습 (6h → 1d → 2d → 4d)</h3>
     <div class="btn-row" style="margin-top:0">
-      <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueQs.length?"":"disabled"}>🟧 지금 복습 큐 (${dueQs.length})</button>
-      <button class="btn btn-bad" onclick="startReviewQueue('wrong')" ${wrongQs.length?"":"disabled"}>🟥 오답 집중 큐 (${wrongQs.length})</button>
+      <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueKo.length?"":"disabled"}>🟧 족보 복습 큐 (${dueKo.length})</button>
+      <button class="btn btn-bad" onclick="startReviewQueue('wrong')" ${wrongKo.length?"":"disabled"}>🟥 족보 오답 큐 (${wrongKo.length})</button>
+      <button class="btn btn-primary" onclick="startReviewQueue('due','clicker')" ${dueCk.length?"":"disabled"}>🇬🇧 Clicker 복습 큐 (${dueCk.length})</button>
+      <button class="btn btn-bad" onclick="startReviewQueue('wrong','clicker')" ${wrongCk.length?"":"disabled"}>🇬🇧 Clicker 오답 큐 (${wrongCk.length})</button>
       <button class="btn" onclick="toggleFinalNight()">${isFinalNightMode() ? "🌙 전날 밤 모드 끄기" : "🌙 전날 밤 전 문항 복습 ON"}</button>
     </div>
     ${weakNodes.length ? `<div style="margin-top:12px;font-size:13px"><b>취약 표시 개념 노드:</b> ${weakNodes.map(n => `<button class="rel-link" style="margin:2px" onclick="ui.selNode='${n.id}';setTab('map')">${n.ch}장·${esc(n.name)} (${state.nodeMarks[n.id]})</button>`).join("")}</div>` : ""}
@@ -1339,20 +1350,25 @@ function renderReviewTab() {
   ${renderMockBody()}`;
   document.getElementById("app").innerHTML = html;
 }
-function startReviewQueue(mode) {
+function startReviewQueue(mode, scope) {
+  const src = scope === "clicker" ? CLICKER_QUESTIONS : KOREAN_QUESTIONS;
   const pool = mode === "wrong"
-    ? KOREAN_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv === 0)
-    : KOREAN_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
+    ? src.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv === 0)
+    : src.filter(q => !q.ungradable && isDue(q.id));
   if (!pool.length) { alert("해당 복습 문항이 없습니다!"); return; }
-  ui.reviewQueue = pool.map(q => q.id);
-  ui.tab = "quiz";
-  ui.qIdx = 0;
-  resetQView();
+  ui.reviewQueue = null; ui.cReviewQueue = null;
+  if (scope === "clicker") {
+    ui.cReviewQueue = pool.map(q => q.id);
+    ui.tab = "clicker"; ui.cIdx = 0; resetCView();
+  } else {
+    ui.reviewQueue = pool.map(q => q.id);
+    ui.tab = "quiz"; ui.qIdx = 0; resetQView();
+  }
   render();
 }
 
 function startMockExam() {
-  const shuf = arr => [...arr].sort(() => Math.random() - .5);
+  const shuf = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const koMc = shuf(KOREAN_QUESTIONS.filter(q => q.kind === "mc" && !q.ungradable)).slice(0, 25);
   const ckMc = shuf(CLICKER_QUESTIONS.filter(q => q.core)).slice(0, 10);
   ui.mockQs = [...koMc, ...ckMc];
@@ -1385,7 +1401,7 @@ function toggleMockMulti(qid, idx) {
 function finishMockExam() {
   if (ui.mockFinished) return;
   if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
-  ui.mockFinished = true;
+  ui.mockFinished = true; ui.mockEnd = Date.now();
   ui.mockQs.forEach(q => {
     const p = ui.mockAns[q.id];
     const answered = q.multi ? (Array.isArray(p) && p.length > 0) : (typeof p === "number");
@@ -1400,13 +1416,13 @@ function renderMockBody() {
   if (!ui.mockActive) {
     return `<div class="card empty">
       <h2 style="margin-top:0">⏱️ 약품생화학2 실전 모의시험 (2025 전 문항 객관식 형식)</h2>
-      <p><b>한국어 객관식 25문항 (단일·복수정답·⑤ 답없음 포함) + 영문 Clicker 핵심 10문항 = 총 35문항</b>을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 오답은 자동으로 D-9 복습 스케줄에 등록됩니다.</p>
+      <p><b>한국어 객관식 25문항 (단일·복수정답·⑤ 답없음 포함) + 영문 Clicker 핵심 10문항 = 총 35문항</b>을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 푼 문항의 오답은 자동으로 복습 스케줄에 등록됩니다(안 푼 문항은 등록되지 않음).</p>
       <button class="btn btn-primary" onclick="startMockExam()">🚀 실전 모의시험 시작하기</button>
     </div>`;
   }
   if (ui.mockFinished) {
     const right = ui.mockQs.filter(q => isMockCorrect(q, ui.mockAns[q.id])).length;
-    const elapsed = Math.floor((Date.now() - ui.mockStart) / 1000);
+    const elapsed = Math.floor(((ui.mockEnd || Date.now()) - ui.mockStart) / 1000);
     return `<div class="card">
       <h2 style="margin-top:0">📊 모의시험 결과 (소요 ${Math.floor(elapsed/60)}분 ${elapsed%60}초)</h2>
       <p><b>총점: ${right} / ${ui.mockQs.length}</b> (${Math.round(right*100/ui.mockQs.length)}점)</p>

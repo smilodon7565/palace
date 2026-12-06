@@ -29,7 +29,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     related: ["25-19", "24-주3", "25-20"]
   },
   {
-    id: "B20-25-19", code: "25-19", ch: "20", nodeId: "20-1", group: "퓨린 당인산골격 합성 경로 (답 없음 함정)",
+    id: "B20-25-19", reconstructed: true, code: "25-19", ch: "20", nodeId: "20-1", group: "퓨린 당인산골격 합성 경로 (답 없음 함정)",
     kind: "mc", tier: "past", freq: 2, ppt: "20장 18p", noAnsTrap: true,
     q: "퓨린 뉴클레오타이드 신생합성에서 당인산 골격(리보스-5-인산 → PRPP)을 공급하는 주요 대사 경로는?",
     choices: [
@@ -298,7 +298,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
       "고중성지방약 피브레이트(Fibrate)는 PPARγ 작용제이고, 당뇨약 피오글리타존(Pioglitazone)은 PPARα 작용제이다."
     ],
     ans: 3, ansText: "④",
-    explain: "11-24 강의(68:28)에서 교수님이 **\"피브레이트는 PPARα, 피오글리타존은 PPARγ 하나씩 외우죠\"**라고 직접 짚어주셨습니다! ④는 α와 γ가 뒤바뀌어 있습니다.",
+    explain: "11-24 강의(68:28)에서 PPAR 설명 중 PPARα는 고중성지방혈증(피브레이트), PPARγ는 피오글리타존·제2형 당뇨로 짚었습니다(피오글리타존은 \"주요 약물은 사실 아니\"라고 덧붙임). ④는 α와 γ가 뒤바뀌어 있습니다.",
     related: ["25-47", "신규-22-5"]
   },
   {

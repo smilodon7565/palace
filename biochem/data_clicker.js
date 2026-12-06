@@ -494,7 +494,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 3,
     "ansText": "D. NADP+",
-    "explain": "NADP⁺는 TCA 회로 기질/조효소로 쓰이지 않습니다."
+    "explain": "NADP⁺는 TCA 회로 기질/조효소로 쓰이지 않습니다. (참고: FAD도 SDH의 보조인자일 뿐 TCA 기질은 아니지만, NADP⁺는 β-산화 산물이 아니고 TCA와도 무관해 가장 확실한 답입니다.)"
   },
   {
     "id": "CK-17-24",
@@ -687,7 +687,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 2,
     "ansText": "C. causes hormone-stimulated release of proteases from the stomach, pancreas, and intestine.",
-    "explain": "식이 단백질은 위·췌장·소장에서 호르몬(가스트린·CCK 등) 자극에 의한 단백질분해효소 분비를 유도합니다."
+    "explain": "식이 단백질은 위·췌장·소장에서 호르몬(가스트린·CCK 등) 자극에 의한 단백질분해효소 분비를 유도합니다. (A는 흡수 후 장세포에서 아미노산으로 분해되고 최종적으로 문맥(림프 아님)으로 이동하므로 ‘소펩타이드 흡수 후 그대로 쓰임’은 부정확해 C가 가장 알맞습니다.)"
   },
   {
     "id": "CK-18-5",
@@ -1032,7 +1032,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 3,
     "ansText": "D. that are glucogenic all produce oxaloacetate and then glucose.",
-    "explain": "포도당생성(glucogenic) 아미노산은 모두 OAA를 거쳐 포도당을 만들 수 있습니다(순수 케톤생성은 Leu·Lys 2개뿐)."
+    "explain": "포도당생성(glucogenic) 아미노산은 모두 OAA를 거쳐 포도당을 만들 수 있습니다(순수 케톤생성은 Leu·Lys 2개뿐). (A는 순수 케톤생성이 2개뿐이라 틀리고, B·C도 틀려 소거법으로 D입니다. 엄밀히는 TCA 중간체(피루브산·α-KG·숙신일CoA·푸마르산·OAA)를 거쳐 포도당이 되며, ‘모두 OAA’는 단순화한 표현입니다.)"
   },
   {
     "id": "CK-18-21",
@@ -1354,7 +1354,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 3,
     "ansText": "D. acts as a redox buffer.",
-    "explain": "세포 내 산화·환원 균형을 지키는 redox buffer(항산화제)로 작용합니다."
+    "explain": "세포 내 산화·환원 균형을 지키는 redox buffer(항산화제)로 작용합니다. (C는 Glu의 γ-카복실기가 Cys와 결합하는 비정상 결합이라 ‘일반 펩타이드 결합’으로 보기 어렵고, B는 Glu를 빠뜨려 틀립니다.)"
   },
   {
     "id": "CK-22-25",
@@ -1482,7 +1482,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 3,
     "ansText": "D. IMP synthase",
-    "explain": "IMP synthase(최초 완성 고리 중간체 = IMP, 24-주3·25-20 직결!)."
+    "explain": "IMP synthase(최초 완성 고리 중간체 = IMP, 24-주3·25-20 직결!). (참고: 교수님이 수업에서 ‘첫 효소’는 glutamine-PRPP amidotransferase(PRPP+Gln, 첫 조절 단계)라고 짚었지만, 이 문항은 ‘완전한 퓨린 고리를 처음 갖는 중간체(IMP) 생성 효소’를 묻기 때문에 정답은 IMP synthase(마지막 11단계)입니다.)"
   },
   {
     "id": "CK-22-31",

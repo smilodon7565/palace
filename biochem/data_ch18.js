@@ -80,9 +80,9 @@ window.BIOCHEM_CH18_QUESTIONS = [
     related: ["25-45", "25-4", "24-주10"]
   },
   {
-    id: "B18-25-45", code: "25-45", ch: "18", nodeId: "18-2", group: "β-산화 4단계 · NADH 생성",
-    kind: "mc", tier: "past", freq: 2, ppt: "18-1 33~34p", noAnsTrap: true,
-    q: "지방산 β-산화 4단계 중 NADH를 생성하여 전자전달계 Complex I으로 전자를 전달하는 단계는? (선지 ①~④에 3단계 효소가 없다고 가정한 2025 기출 변형)",
+    id: "B18-25-45", reconstructed: true, code: "25-45", ch: "18", nodeId: "18-2", group: "β-산화 4단계 · NADH 생성",
+    kind: "mc", tier: "past", freq: 2, ppt: "18-1 33~34p", ungradable: true,
+    q: "지방산 β-산화 4단계 중 NADH를 생성하여 전자전달계 Complex I으로 전자를 전달하는 단계는? (재구성: 실제 2025 원문은 β-산화 그림 A~D 중 NADH 생성 단계를 고르는 문제이며 선지·정답이 족보에 미기재. 아래 선지는 학습용으로 새로 만든 것)",
     choices: [
       "Acyl-CoA dehydrogenase (1단계)",
       "Enoyl-CoA hydratase (2단계)",
@@ -91,11 +91,11 @@ window.BIOCHEM_CH18_QUESTIONS = [
       "답 없음"
     ],
     ans: 4, ansText: "⑤ 답 없음 (정답 효소: 3단계 β-hydroxyacyl-CoA dehydrogenase)",
-    explain: "10-27 강의에서 약사국시 기출로 직접 짚어준 핵심! **3단계 β-hydroxyacyl-CoA dehydrogenase**가 NADH를 생성해 Complex I으로 보냅니다. 선지에 해당 효소가 없으면 과감히 **⑤ 답 없음**을 고르세요.",
+    explain: "10-27 강의에서 약사국시 기출로 직접 짚어준 핵심! **3단계 β-hydroxyacyl-CoA dehydrogenase**가 NADH를 생성해 Complex I으로 보냅니다. ※ 실제 시험 정답은 족보에 기록되지 않았습니다(정보분석관 추정: 3단계). 이 문항의 ⑤는 학습용 가정이므로 ‘답 없음 패턴’으로 외우지 말고, 그림에서 3단계(NADH→Complex I)를 찾으세요.",
     related: ["24-30", "25-4"]
   },
   {
-    id: "B18-25-4", code: "25-4", ch: "18", nodeId: "18-2", group: "β-산화 반응 구성 (Clicker 직출제)",
+    id: "B18-25-4", reconstructed: true, code: "25-4", ch: "18", nodeId: "18-2", group: "β-산화 반응 구성 (Clicker 직출제)",
     kind: "mc", tier: "past", freq: 2, ppt: "18-1 31~35p · Clicker L17-Q15",
     q: "[2025 영문 Clicker 직출제] The reactions of mitochondrial β oxidation do NOT include:",
     choices: [
