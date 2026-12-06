@@ -1097,11 +1097,24 @@ const ORGANIC_DATA = {
       hint: "2023-6(4) Michael 첨가 + 2025-32 분자 내 알돌이 결합된 반응입니다.",
       answerSummary: "① Michael 첨가(→ 1,5-다이케톤)  ② 분자 내 알돌 + 탈수 → Δ¹⁽⁹⁾-2-octalone",
       keySteps: [
-        "1단계 Michael 첨가: cyclohexanone 에놀레이트가 MVK β-C 공격 → 2-(3-oxobutyl)cyclohexanone",
-        "2단계 분자 내 알돌 + E1cB 탈수 → 6+6 이고리 α,β-불포화 케톤"
+        "<b>[1단계 Michael 첨가]</b> ① OH⁻(염기)가 cyclohexanone의 α-탄소에 붙은 H를 떼어 에놀레이트(α-탄소가 음전하)를 만든다.",
+        "② 에놀레이트의 α-탄소(전자 주는 쪽)가 MVK의 β-탄소(C=C 끝 CH₂, 전자 받는 쪽)를 공격한다. MVK의 C=C 전자는 C=O 쪽으로 밀려 MVK 쪽 O가 음전하를 가진 새 에놀레이트가 된다. (1,4-첨가 = 짝지음 첨가)",
+        "③ MVK 쪽 에놀레이트의 α-탄소가 물에서 H⁺를 받아 케톤으로 돌아온다 → 1,5-다이케톤 2-(3-oxobutyl)cyclohexanone. 이것이 Michael 생성물이다.",
+        "<b>[2단계 분자 내 알돌 + 탈수]</b> ④ OH⁻가 사슬 끝 CH₃(MVK에서 온 메틸 케톤의 CH₃)의 α-H를 뗀다 → 사슬 끝 에놀레이트. 이 CH₃를 고르는 이유: 고리 C=O 탄소를 공격했을 때 <b>6원환</b>이 되는 유일한 자리이기 때문(다른 α-H를 쓰면 4원환·8원환 등 불안정한 고리).",
+        "⑤ 사슬 끝 탄소 음이온(전자 주는 쪽)이 고리의 C=O 탄소(전자 받는 쪽)를 공격해 새 C–C 결합을 만들고, C=O 전자는 O로 올라가 알콕사이드(O⁻)가 된다 → 6원환 두 개가 붙은 이고리 골격.",
+        "⑥ 알콕사이드 O⁻가 물에서 H⁺를 받는다 → β-hydroxy ketone(알돌 생성물: C=O에서 두 칸 떨어진 β-탄소에 OH).",
+        "⑦ 가열 조건에서 OH⁻가 C=O와 C–OH 사이 탄소(C1)의 α-H를 뗀다 → 에놀레이트.",
+        "⑧ 에놀레이트 전자가 C1–C8a 사이로 밀려 들어와 C=C를 만들고, 동시에 OH⁻가 떨어진다(E1cB 탈수: 짝염기를 먼저 만든 뒤 이탈기가 나감) → C=C와 C=O가 공액된 Δ¹⁽⁹⁾-2-octalone. OH⁻는 다시 나오므로 촉매처럼 쓰인다."
+      ],
+      modelAnswer: [
+        "생성물: Δ¹⁽⁹⁾-2-octalone (4,4a,5,6,7,8-hexahydronaphthalen-2(3H)-one) — 두 6원환이 붙은 구조, C=O(C2)와 C=C(C1=C8a, 고리 접합 탄소)가 공액.",
+        "반응 이름: ① Michael 첨가 ② 분자 내 알돌 축합(알돌 첨가 + E1cB 탈수). 두 반응을 합쳐 Robinson 고리화(Robinson annulation)라고 한다.",
+        "① Michael 첨가: OH⁻가 cyclohexanone α-H를 떼어 만든 에놀레이트가 MVK의 β-탄소를 공격(1,4-첨가) → 양성자화 → 1,5-다이케톤 2-(3-oxobutyl)cyclohexanone.",
+        "② 분자 내 알돌: OH⁻가 사슬 끝 CH₃의 α-H를 떼고, 그 탄소 음이온이 고리 C=O 탄소를 공격해 6원환 형성 → β-hydroxy ketone.",
+        "③ 탈수: 가열하면 OH⁻가 C1의 α-H를 떼고, 에놀레이트가 OH⁻를 밀어내며(E1cB) C=C 생성 → α,β-불포화 케톤(이고리 엔온)."
       ],
       mechImg: "img/m_exp_3.png",
-      traps: "두 단계 반응 이름(Michael 첨가 → 분자 내 알돌 축합)을 모두 명시할 것.",
+      traps: "① 두 단계 반응 이름(Michael 첨가 → 분자 내 알돌 축합)을 모두 쓸 것. ② Michael은 MVK의 C=O 탄소가 아니라 <b>β-탄소</b>를 공격(1,4-첨가). ③ 알돌은 사슬 끝 CH₃가 고리 C=O를 공격해야 6원환 — 다른 α-H를 고르면 고리 크기가 틀림. ④ 이중결합은 C=O와 공액되는 C1=C8a(고리 접합 탄소 쪽)에 그린다. 탈수 전 β-hydroxy ketone에서 멈추면 감점.",
       checkItems: ["1단계 Michael 첨가(1,5-다이케톤)", "2단계 분자 내 알돌+탈수", "Δ¹⁽⁹⁾-2-octalone 이중결합 위치"]
     },
     {
@@ -1699,6 +1712,16 @@ ORGANIC_DATA.cards = {
  ]
 };
 ORGANIC_DATA.steps = {
+ "qexp_3": [
+  ["img/s_exp_3_1.svg", "[Michael ①] OH⁻가 cyclohexanone의 α-H를 뗍니다 → 에놀레이트 (음전하가 α-탄소와 O에 퍼짐)"],
+  ["img/s_exp_3_2.svg", "[Michael ②] 에놀레이트 α-탄소가 MVK의 β-탄소를 공격 → C=C 전자가 C=O 쪽으로 밀려 MVK 쪽 O⁻ (1,4-첨가)"],
+  ["img/s_exp_3_3.svg", "[Michael ③] MVK 쪽 에놀레이트의 α-탄소가 물에서 H⁺를 받음 → 1,5-다이케톤"],
+  ["img/s_exp_3_4.svg", "[알돌 ④] OH⁻가 사슬 끝 CH₃의 α-H를 뗍니다 → 고리 C=O를 공격하면 6원환이 되는 자리"],
+  ["img/s_exp_3_5.svg", "[알돌 ⑤] 사슬 끝 탄소 음이온이 고리 C=O 탄소를 공격 → 새 6원환 + 알콕사이드(O⁻)"],
+  ["img/s_exp_3_6.svg", "[알돌 ⑥] 알콕사이드 O⁻가 물에서 H⁺를 받음 → β-hydroxy ketone (알돌 생성물)"],
+  ["img/s_exp_3_7.svg", "[탈수 ⑦] 가열: OH⁻가 C=O와 C–OH 사이 탄소(C1)의 α-H를 뗍니다 → 에놀레이트"],
+  ["img/s_exp_3_8.svg", "[탈수 ⑧] 에놀레이트 전자가 밀려 C1=C8a 이중결합 생성, OH⁻ 이탈(E1cB) → Δ¹⁽⁹⁾-2-octalone"]
+ ],
  "q2023_6_3": [
   [
    "img/s_2023_6_3_1.png",
