@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=27"></script>
+<script src="organic_data.js?v=28"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=27";
+const IMG_VER = "?v=28";
 
 let state = loadState();
 let currentTab = "study";
@@ -1271,7 +1271,6 @@ function renderRecall(el, footer) {
 
   if (!list.length) {
     el.innerHTML = html.slice(0, html.indexOf('<div class="collapsible-head')) + `<div class="card">지금 다시 볼 문항이 없습니다. ‘전체’를 눌러 새 문제를 푸세요.</div>`;
-    footer.innerHTML = "";
     return;
   }
   el.innerHTML = html;
