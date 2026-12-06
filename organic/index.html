@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=32"></script>
+<script src="organic_data.js?v=33"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=32";
+const IMG_VER = "?v=33";
 
 let state = loadState();
 let currentTab = "study";
@@ -1237,6 +1237,7 @@ function getFilteredQuestions() {
 function getFilteredBase() {
   return ORGANIC_DATA.questions.filter(q => {
     if (currentFilter === "due") return isDueQ(q);
+    if (currentFilter === "new") return !state.qSrs[q.id];
     if (currentFilter === "all") return true;
     if (currentFilter === "tier1") return q.tier === 1;
     if (currentFilter === "tier2") return q.tier === 2;
@@ -1273,7 +1274,7 @@ function renderRecall(el, footer) {
 
   let html = recallBoard() + `<div class="filter-bar">
     ${[
-      ['due', `🔁 지금 복습 ${ORGANIC_DATA.questions.filter(isDueQ).length}`], ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
+      ['due', `🔁 지금 복습 ${ORGANIC_DATA.questions.filter(isDueQ).length}`], ['new', `🆕 안 푼 문제 ${ORGANIC_DATA.questions.filter(q => !state.qSrs[q.id]).length}`], ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
       ['tier3', '3층: 예상·보강'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
     ].map(([k, lbl]) => `<button class="chip ${currentFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`).join("")}
   </div>
@@ -1298,7 +1299,7 @@ function renderRecall(el, footer) {
   </div>`;
 
   if (!list.length) {
-    el.innerHTML = html.slice(0, html.indexOf('<div class="collapsible-head')) + `<div class="card">지금 다시 볼 문항이 없습니다. ‘전체’를 눌러 새 문제를 푸세요.</div>`;
+    el.innerHTML = html.slice(0, html.indexOf('<div class="collapsible-head')) + `<div class="card">${currentFilter === "new" ? "안 푼 문제가 없습니다. 모두 풀었습니다!" : "지금 다시 볼 문항이 없습니다. ‘🆕 안 푼 문제’를 눌러 새 문제를 푸세요."}</div>`;
     return;
   }
   el.innerHTML = html;
