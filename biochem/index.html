@@ -151,6 +151,17 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
 .chk-item input{margin-top:3px;transform:scale(1.15)}
 
 /* Drills & Tables */
+.drill-intro{margin-bottom:12px;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 100%);border:1px solid #c7d2fe;border-left:4px solid var(--primary)}
+.drill-intro-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.drill-intro-title{font-size:14px;font-weight:800;color:#1e1b4b}
+.drill-intro-sub{margin:4px 0 9px;font-size:13px;color:#334155;line-height:1.55}
+.drill-intro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+@media(max-width:960px){.drill-intro-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.drill-intro-grid{grid-template-columns:1fr}}
+.drill-intro-item{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#334155;cursor:pointer;transition:.12s}
+.drill-intro-item:hover,.drill-intro-item.on{border-color:var(--primary);box-shadow:0 2px 8px rgba(43,89,195,.1)}
+.drill-intro-item b{display:block;font-size:13px;color:#0f172a;margin-bottom:3px}
+.drill-intro-tip{font-size:12.5px;color:#1e3a8a;background:rgba(43,89,195,.08);padding:7px 11px;border-radius:8px;line-height:1.5}
 .drill-card{max-width:740px;margin:0 auto;text-align:center;padding:24px 18px}
 .drill-q{font-size:18px;font-weight:900;margin:12px 0 18px;line-height:1.5}
 .drill-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -468,7 +479,7 @@ const ui = {
   mapCollapsed: false,
   maskSummary: false,
   // Drill
-  drillSub: "switch",
+  drillSub: "switch", drillGuideCollapsed: false,
   swIdx: 0, swPicked: null,
   prIdx: 0, prPicked: null,
   atpInputs: {}, atpChecked: {},
@@ -931,7 +942,30 @@ function renderDrillTab() {
         </div>`).join("")}
     </div>`;
   }
+  const introHtml = ui.drillGuideCollapsed ? `
+    <div class="drill-intro" style="padding:9px 14px">
+      <div class="drill-intro-top">
+        <span class="drill-intro-title">⚡ 생화학 드릴 — 세포 구획·조절 스위치·전구체/질환/약물·ATP 계산 10~20초 집중 반복 훈련</span>
+        <button class="btn-xs" onclick="ui.drillGuideCollapsed=false;render()">❓ 안내 펼치기</button>
+      </div>
+    </div>` : `
+    <div class="drill-intro">
+      <div class="drill-intro-top">
+        <span class="drill-intro-title">⚡ 생화학 드릴이란?</span>
+        <button class="btn-xs" onclick="ui.drillGuideCollapsed=true;render()">▲ 안내 접기</button>
+      </div>
+      <div class="drill-intro-sub">긴 족보·복수정답·⑤ 답 없음 함정 문제를 풀기 전에, <b>박미소 교수님 시험에서 가장 자주 바꿔 내는 암기 포인트만 10~20초씩 빠르게 반복 훈련</b>하는 곳입니다.</div>
+      <div class="drill-intro-grid">
+        <div class="drill-intro-item ${ui.drillSub==="switch"?"on":""}" onclick="ui.drillSub='switch';render()"><b>⚡ 장소·스위치 (${SWITCH_DRILL.length})</b>세포질 vs 미토콘드리아, 인슐린·LXR(ON) vs AMPK·글루카곤(OFF), CPS I vs II, 수용성 vs 핵수용체 2지선다 고속 훈련</div>
+        <div class="drill-intro-item ${ui.drillSub==="pair"?"on":""}" onclick="ui.drillSub='pair';render()"><b>💊 전구체·질환·약물 (${PAIR_DRILL.length})</b>Arg→NO·Gly→헴·GSH, PKU·MSUD·FH·NPC·Lesch-Nyhan, 스타틴·5-FU·MTX·PPAR 약물 표적 1:1 짝짓기</div>
+        <div class="drill-intro-item ${ui.drillSub==="atp"?"on":""}" onclick="ui.drillSub='atp';render()"><b>🧮 ATP계산·순서 (4+6)</b>β-산화 C14·16·18·20 순 ATP 직접 계산 + 지방산 합성/β-산화/콜레스테롤/요소회로/헴 분해 탭 순서 배열</div>
+        <div class="drill-intro-item ${ui.drillSub==="compare"?"on":""}" onclick="ui.drillSub='compare';render()"><b>🧩 묶음 비교표 (${COMPARE_GROUPS.length})</b>지방산 합성 vs β-산화, 지단백질 5종, 퓨린 vs 피리미딘, 일탄소 3조효소, 당뇨 1/2형 표를 <b>🙈 가리고 떠올리기</b></div>
+      </div>
+      <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 대사 지도에서 한 단원 스토리와 슬라이드를 본 직후, 이 드릴로 <b>장소·전구체·약물·ATP 공식만 2~3분 빠르게 굳히고</b> 🎯 족보·예상 실전으로 넘어가면 ⑤ 답 없음·복수정답 함정에 훨씬 덜 걸립니다.</div>
+    </div>`;
+
   document.getElementById("app").innerHTML = `
+    ${introHtml}
     <div class="fbar">${subs.map(s => `<button class="fbtn ${ui.drillSub===s.id?"active":""}" onclick="ui.drillSub='${s.id}';render()">${s.label}</button>`).join("")}</div>
     ${body}`;
 }
