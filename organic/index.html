@@ -475,11 +475,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=41"></script>
+<script src="organic_data.js?v=42"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=40";
+const IMG_VER = "?v=42";
 
 let state = loadState();
 let currentTab = "study";
@@ -510,7 +510,7 @@ function imgUrl(path) {
 }
 
 function defaultState() {
-  return { completed: {}, solvedExam: {}, qSrs: {}, logs: [], checklist: {}, syncMeta: { revision: 0, logCount: 0 } };
+  return { completed: {}, solvedExam: {}, qSrs: {}, logs: [], checklist: {}, syncMeta: { revision: "", logCount: 0 } };
 }
 // 시험 직전 촘촘한 복습 간격(시간). 맞힌 횟수가 늘수록 4h → 10h → 20h
 function passHours(level) { return [4, 10, 20][Math.min(Math.max(level || 1, 1), 3) - 1]; }
@@ -523,6 +523,34 @@ function tightenSrs(st) {
   });
   return st;
 }
+function isPlainObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+function parseImportedState(parsed) {
+  if (!isPlainObj(parsed)) throw new Error("백업 형식이 올바르지 않습니다.");
+  const hasWrap = Object.prototype.hasOwnProperty.call(parsed, "state");
+  if (hasWrap) {
+    if (!isPlainObj(parsed.state)) throw new Error("백업 파일의 state 형식이 올바르지 않습니다.");
+    if (parsed.storageKey && parsed.storageKey !== STORAGE_KEY) {
+      throw new Error("다른 학습 앱의 백업 파일입니다.");
+    }
+  }
+  const raw = hasWrap ? parsed.state : parsed;
+  const knownKeys = ["completed", "solvedExam", "qSrs", "logs", "checklist"];
+  const presentKeys = knownKeys.filter(k => Object.prototype.hasOwnProperty.call(raw, k));
+  if (!presentKeys.length) throw new Error("이 앱의 학습 기록이 들어 있는 백업 파일이 아닙니다.");
+  for (const k of ["completed", "solvedExam", "qSrs", "checklist"]) {
+    if (raw[k] !== undefined && !isPlainObj(raw[k])) throw new Error(`백업 파일의 ${k} 형식이 올바르지 않습니다.`);
+  }
+  if (raw.logs !== undefined && !Array.isArray(raw.logs)) throw new Error("백업 파일의 logs 형식이 올바르지 않습니다.");
+  return {
+    ...defaultState(),
+    completed: raw.completed ? { ...raw.completed } : {},
+    solvedExam: raw.solvedExam ? { ...raw.solvedExam } : {},
+    qSrs: raw.qSrs ? JSON.parse(JSON.stringify(raw.qSrs)) : {},
+    logs: raw.logs ? [...raw.logs] : [],
+    checklist: raw.checklist ? { ...raw.checklist } : {},
+    syncMeta: state?.syncMeta ? { ...state.syncMeta } : { revision: "", logCount: 0 }
+  };
+}
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -534,29 +562,94 @@ function saveState(replaceServer = false) {
   syncStudyData(replaceServer);
 }
 
+let syncInFlight = false;
+let syncQueued = false;
+let syncQueuedReplace = false;
+
+function buildSyncStateSnapshot(includeLogs, logLimit) {
+  const base = {
+    completed: { ...state.completed },
+    solvedExam: { ...state.solvedExam },
+    qSrs: JSON.parse(JSON.stringify(state.qSrs)),
+    checklist: { ...state.checklist }
+  };
+  if (includeLogs) base.logs = state.logs.slice(0, logLimit);
+  return base;
+}
+
+async function postStudySync(payload) {
+  return fetch(SYNC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+}
+
 async function syncStudyData(replaceServer = false) {
+  if (syncInFlight) {
+    syncQueued = true;
+    syncQueuedReplace = syncQueuedReplace || replaceServer;
+    return;
+  }
+  syncInFlight = true;
   const badge = document.getElementById("sync-badge");
   try {
-    const totalLogs = state.logs.length;
-    const syncedCount = state.syncMeta?.logCount || 0;
-    const isFull = replaceServer || syncedCount === 0 || syncedCount > totalLogs;
-    const res = await fetch(SYNC_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        subject: ORGANIC_DATA.meta.subject, app: "유기약화학2_학습앱", storageKey: STORAGE_KEY,
-        summary: buildSummary(), replace: replaceServer, revision: state.syncMeta?.revision || 0,
-        logOffset: isFull ? 0 : syncedCount, logs: isFull ? state.logs : state.logs.slice(syncedCount),
-        state: { completed: state.completed, solvedExam: state.solvedExam, qSrs: state.qSrs, checklist: state.checklist }
-      })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      state.syncMeta = { revision: data.revision || 1, logCount: totalLogs };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      badge.textContent = "로컬+서버 동기화"; badge.style.color = "var(--green)";
-    } else { badge.textContent = "로컬 저장"; }
-  } catch (e) { badge.textContent = "로컬 저장"; }
+    let doReplace = replaceServer;
+    while (true) {
+      syncQueued = false;
+      syncQueuedReplace = false;
+      const totalLogs = state.logs.length;
+      const rev = typeof state.syncMeta?.revision === "string" && state.syncMeta.revision ? state.syncMeta.revision : null;
+      const syncedCount = Number.isInteger(state.syncMeta?.logCount) ? state.syncMeta.logCount : 0;
+      const canIncremental = !doReplace && rev !== null && syncedCount >= 0 && syncedCount <= totalLogs;
+      const common = {
+        subject: ORGANIC_DATA.meta.subject,
+        app: "유기약화학2_학습앱",
+        storageKey: STORAGE_KEY,
+        summary: buildSummary()
+      };
+      const payload = canIncremental
+        ? { ...common, revision: rev, logOffset: syncedCount, logs: state.logs.slice(syncedCount, totalLogs), state: buildSyncStateSnapshot(false, totalLogs) }
+        : { ...common, ...(doReplace ? { replace: true, ...(rev ? { revision: rev } : {}) } : {}), state: buildSyncStateSnapshot(true, totalLogs) };
+
+      let res = await postStudySync(payload);
+      if (res.status === 409 && canIncremental) {
+        // 서버 기준이 바뀌었으면 전체 상태 대조 요청으로 한 번 확인
+        const fullPayload = { ...common, state: buildSyncStateSnapshot(true, totalLogs) };
+        res = await postStudySync(fullPayload);
+      }
+
+      if (res.ok) {
+        const data = await res.json();
+        state.syncMeta = {
+          revision: typeof data.revision === "string" ? data.revision : (rev || ""),
+          logCount: typeof data.logCount === "number" ? data.logCount : totalLogs
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (badge) { badge.textContent = "로컬+서버 동기화"; badge.style.color = "var(--green)"; }
+      } else if (res.status === 409) {
+        if (badge) { badge.textContent = "로컬 저장 (서버 기록 보존)"; badge.style.color = "var(--amber)"; }
+      } else {
+        if (badge) { badge.textContent = "로컬 저장"; badge.style.color = "var(--muted)"; }
+      }
+
+      if (!syncQueued) break;
+      doReplace = syncQueuedReplace;
+    }
+  } catch (e) {
+    if (badge) { badge.textContent = "로컬 저장"; badge.style.color = "var(--muted)"; }
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) {
+      const nextReplace = syncQueuedReplace;
+      syncQueued = false;
+      syncQueuedReplace = false;
+      syncStudyData(nextReplace);
+    }
+  }
+}
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("online", () => syncStudyData(false));
 }
 
 function buildSummary() {
@@ -581,23 +674,35 @@ function importStudyData(ev) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      state = tightenSrs({ ...defaultState(), ...(parsed.state || parsed) });
+      const nextState = tightenSrs(parseImportedState(parsed));
+      state = nextState;
       saveState(true); render(); alert("학습 데이터를 불러왔습니다!");
-    } catch { alert("올바른 JSON 파일이 아닙니다."); }
+    } catch (err) {
+      alert(err && err.message ? `불러오기 실패: ${err.message}` : "올바른 백업 JSON 파일이 아닙니다.");
+    }
   };
   reader.readAsText(file); ev.target.value = "";
 }
 
 const NIGHT_START = new Date("2026-12-07T19:00:00+09:00").getTime();
-function isFinalNightMode() { return Date.now() >= NIGHT_START; }
+function isFinalNightMode(now = Date.now()) { return now >= NIGHT_START; }
+function isDueQ(q, now = Date.now()) {
+  const s = state.qSrs[q.id];
+  if (isFinalNightMode(now)) {
+    return !s || !(s.lastReview >= NIGHT_START) || (s.status !== "pass" && (!s.nextReview || s.nextReview <= now));
+  }
+  if (!s) return false;
+  return !s.nextReview || s.nextReview <= now;
+}
 function getDueQuestions() {
-  const now = Date.now(), night = isFinalNightMode();
-  return ORGANIC_DATA.questions.filter(q => {
-    const s = state.qSrs[q.id];
-    if (night) return !s || !(s.lastReview >= NIGHT_START) || (s.status !== "pass" && s.nextReview <= now);
-    if (!s) return false;
-    return !s.nextReview || s.nextReview <= now;
-  });
+  const now = Date.now();
+  return ORGANIC_DATA.questions.filter(q => isDueQ(q, now));
+}
+
+function resetQuestionUiState() {
+  revealStage = 0;
+  hintUsedCurrent = false;
+  checkedItemsCurrent = {};
 }
 
 function updateHeaderStats() {
@@ -620,6 +725,7 @@ function showGroup() {
 function setTab(tab) {
   currentTab = tab;
   if (tab !== "recall") stopMockTimer();
+  else if (mockActive) ensureMockTimer();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   showGroup();
   render();
@@ -629,12 +735,12 @@ function setTab(tab) {
 function startEssentialRecall() {
   currentFilter = "tier1";
   const pending = ORGANIC_DATA.questions.find(q => q.tier === 1 && state.qSrs[q.id]?.status !== "pass") || ORGANIC_DATA.questions[0];
-  currentQId = pending.id; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
+  currentQId = pending.id; resetQuestionUiState(); mockActive = false;
   setTab("recall");
 }
-function goNewQuestions() { currentFilter = "all"; recallSort = "new"; mockActive = false; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; setTab("recall"); }
+function goNewQuestions() { currentFilter = "all"; recallSort = "new"; mockActive = false; resetQuestionUiState(); setTab("recall"); }
 function jumpToQuestion(qid) {
-  currentFilter = "all"; recallSort = "default"; currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockActive = false;
+  currentFilter = "all"; recallSort = "default"; currentQId = qid; resetQuestionUiState(); mockActive = false;
   setTab("recall");
 }
 
@@ -815,19 +921,23 @@ function goAnchor(id) {
 // ── 개념별 기본 확인문제 (간격 반복) ──
 const chkAns = {}, chkOrder = {}, chkCur = {};
 let chkFilter = "map", chkQueue = [], chkPos = 0;
-const CHK_LABEL = { new: "안 풂", ok: "맞음", no: "틀림 · 다시", due: "복습할 때" };
+const CHK_LABEL = { new: "안 풂", ok: "맞음", no: "틀림 · 대기", due: "복습할 때" };
 function chkAll() { return Object.entries(ORGANIC_DATA.check).flatMap(([key, list]) => list.map((it, i) => ({ ...it, key, i, id: `chk_${key}_${i}` }))); }
 function chkStatus(id) {
   const s = state.qSrs[id];
   if (!s) return "new";
-  if (s.status !== "pass") return "no";
-  return s.nextReview <= Date.now() ? "due" : "ok";
+  if (!s.nextReview || s.nextReview <= Date.now()) return "due";
+  return s.status !== "pass" ? "no" : "ok";
 }
 function chkWhen(id) {
   const s = state.qSrs[id];
   if (!s) return "";
-  const h = (s.nextReview - Date.now()) / 3600000;
-  return h <= 0 ? "지금 복습" : h < 1 ? "곧 다시" : h < 24 ? `${Math.ceil(h)}시간 뒤 복습` : `${Math.round(h / 24)}일 뒤 복습`;
+  const ms = s.nextReview - Date.now();
+  if (ms <= 0) return "지금 복습";
+  const m = Math.ceil(ms / 60000);
+  if (m < 60) return `${m}분 뒤 복습`;
+  const h = ms / 3600000;
+  return h < 24 ? `${Math.ceil(h)}시간 뒤 복습` : `${Math.round(h / 24)}일 뒤 복습`;
 }
 function termGroup(key) { return ORGANIC_DATA.terms.find(g => g.k === key); }
 function chkCardName(key) { if (termGroup(key)) return termGroup(key).title; const cut = key.lastIndexOf("_"); return ORGANIC_DATA.cards[key.slice(0, cut)][+key.slice(cut + 1)].n; }
@@ -847,10 +957,16 @@ const unitKeys = uid => (ORGANIC_DATA.cards[uid] || []).map((_, i) => `${uid}_${
 function progOf(keys) {
   const ids = keys.flatMap(k => (ORGANIC_DATA.check[k] || []).map((_, i) => `chk_${k}_${i}`));
   const st = ids.map(chkStatus), count = s => st.filter(x => x === s).length;
-  const waits = ids.filter(id => chkStatus(id) === "ok").map(id => state.qSrs[id].nextReview);
+  const waits = ids.filter(id => { const s = chkStatus(id); return s === "ok" || s === "no"; }).map(id => state.qSrs[id].nextReview);
   return { total: ids.length, solved: ids.length - count("new"), ok: count("ok"), no: count("no"), due: count("due"), next: waits.length ? Math.min(...waits) : 0 };
 }
-function untilText(ts) { const h = (ts - Date.now()) / 3600000; return h < 23 ? `${Math.max(1, Math.ceil(h))}시간 뒤` : `${Math.round(h / 24)}일 뒤`; }
+function untilText(ts) {
+  const ms = ts - Date.now();
+  const m = Math.max(1, Math.ceil(ms / 60000));
+  if (m < 60) return `${m}분 뒤`;
+  const h = ms / 3600000;
+  return h < 23 ? `${Math.max(1, Math.ceil(h))}시간 뒤` : `${Math.round(h / 24)}일 뒤`;
+}
 function progInner(keys) {
   const p = progOf(keys);
   if (!p.total) return "";
@@ -911,7 +1027,7 @@ function answerChk(id, n) {
   redrawChk(it.key);
 }
 function startChk(mode) {
-  const want = { due: s => s === "due" || s === "no", new: s => s === "new" }[mode];
+  const want = { due: s => s === "due", no: s => s === "no", new: s => s === "new" }[mode];
   chkQueue = chkAll().filter(i => want(chkStatus(i.id))).map(i => i.id);
   chkQueue.forEach(id => { delete chkAns[id]; delete chkOrder[id]; });
   chkFilter = mode; chkPos = 0; render(); window.scrollTo({ top: 0 });
@@ -927,7 +1043,8 @@ function renderCheckTab(el) {
   const all = chkAll(), count = s => all.filter(i => chkStatus(i.id) === s).length;
   let html = `<div class="card"><h3 style="margin:0;font-size:17px;">✅ 개념별 확인문제</h3>
     <div class="chk-sum">${["new", "ok", "no", "due"].map(s => `<span class="st st-${s}">${CHK_LABEL[s]} ${count(s)}</span>`).join("")}</div>
-    <div class="chk-sum"><button class="btn btn-primary" onclick="startChk('due')">🔁 복습하기 (${count("no") + count("due")})</button>
+    <div class="chk-sum"><button class="btn btn-primary" onclick="startChk('due')">🔁 복습하기 (${count("due")})</button>
+    ${count("no") ? `<button class="btn" onclick="startChk('no')">❌ 틀린 것 바로 풀기 (${count("no")})</button>` : ""}
     <button class="btn" onclick="startChk('new')">🆕 안 푼 것 풀기 (${count("new")})</button>
     ${chkFilter !== "map" ? `<button class="btn" onclick="chkFilter='map';render()">📋 전체 현황</button>` : ""}</div>
     <div style="font-size:12.5px;color:var(--muted);">맞히면 4시간 → 10시간 → 20시간 뒤에, 틀리거나 모르면 10분 뒤에 다시 나옵니다.</div></div>`;
@@ -1214,7 +1331,11 @@ function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.len
 // ================= TAB 3: 백지 인출 & 모의시험 =================
 function agoText(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 전` : `${Math.floor(m / 1440)}일 전`; }
 function leftText(ts) { const m = Math.round((ts - Date.now()) / 60000); if (m <= 0) return "지금 복습"; return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + m % 60 + "분" : ""} 뒤` : `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤`; }
-function srsLine(r) { return r ? `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${r.nextReview <= Date.now() ? "지금" : leftText(r.nextReview)}` : "아직 안 풂"; }
+function srsLine(r, q) {
+  if (!r) return "아직 안 풂";
+  const dueNow = q ? isDueQ(q) : (!r.nextReview || r.nextReview <= Date.now());
+  return `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${dueNow ? "지금" : leftText(r.nextReview)}`;
+}
 function stageOf(r) { return r.status !== "pass" ? 0 : Math.min(Math.max(r.level || 1, 1), 3); }
 const STAGE_NAME = ["틀림·헷갈림", "1단계 (4시간 뒤)", "2단계 (10시간 뒤)", "3단계 (20시간 뒤)"];
 const STAGE_COLOR = ["#c0685a", "#d9b04a", "#6aa6d6", "#5c9a6e"];
@@ -1226,16 +1347,19 @@ function recallBoard() {
   const rows = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]).map(q => ({ q, r: state.qSrs[q.id] }));
   const bar = (n, color) => `<div style="flex:1;height:12px;background:#eef0f5;border-radius:6px;overflow:hidden;"><div style="width:${n / total * 100}%;height:100%;background:${color};"></div></div>`;
   const line = (label, list, color) => `<div style="display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;"><span style="width:118px;flex-shrink:0;font-weight:600;">${label}</span>${bar(list.length, color)}<span style="width:36px;text-align:right;">${list.length}개</span></div><div style="margin:-3px 0 4px 126px;font-size:12px;color:var(--muted);">${list.length ? soonText(list) : "해당 문제 없음"}</div>`;
-  const dueN = rows.filter(x => x.r.nextReview <= Date.now()).length;
-  return `<details class="card" ${recallSort === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · ${soonText(rows)} · 지금 복습 ${dueN}개</summary>
+  const dueN = ORGANIC_DATA.questions.filter(q => isDueQ(q)).length;
+  const boardSoon = isFinalNightMode() && dueN > 0 ? "🌙 전날 밤 총복습!" : soonText(rows);
+  return `<details class="card" ${recallSort === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · ${boardSoon} · 지금 복습 ${dueN}개</summary>
     <div style="margin-top:6px;">${line("전체 푼 문제", rows, "#6366f1")}${[0, 1, 2, 3].map(k => line(STAGE_NAME[k], rows.filter(x => stageOf(x.r) === k), STAGE_COLOR[k])).join("")}
     <div style="font-size:12.5px;color:var(--muted);">안 푼 문제 ${total - rows.length}개 · 막대 길이 = 전체 ${total}문제 중 비율 · 단계가 오를수록 복습 간격이 길어지고, 틀리면 다시 틀림·헷갈림으로 내려옵니다.</div></div></details>`;
 }
-function isDueQ(q) { const r = state.qSrs[q.id]; return !!r && (!r.nextReview || r.nextReview <= Date.now()); }
 function getFilteredQuestions() {
   const out = getFilteredBase();
   if (recallSort === "new") return out.filter(q => !state.qSrs[q.id]);
-  if (recallSort === "due") return out.filter(isDueQ).sort((a, b) => state.qSrs[a.id].nextReview - state.qSrs[b.id].nextReview);
+  if (recallSort === "due") {
+    const dueKey = q => state.qSrs[q.id]?.nextReview ?? Infinity;
+    return out.filter(q => isDueQ(q)).sort((a, b) => dueKey(a) - dueKey(b));
+  }
   if (recallSort !== "soon") return out;
   const key = q => state.qSrs[q.id] ? state.qSrs[q.id].nextReview : Infinity;
   return [...out].sort((a, b) => key(a) - key(b));
@@ -1252,13 +1376,8 @@ function getFilteredBase() {
   });
 }
 
-function startMockExam() {
-  const pool = [...ORGANIC_DATA.questions.filter(q => q.tier === 1)];
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  mockQueue = pool.slice(0, 10).map(q => q.id);
-  mockIdx = 0; mockResults = {}; mockActive = true; currentQId = mockQueue[0];
-  revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; mockStartTime = Date.now();
-  stopMockTimer();
+function ensureMockTimer() {
+  if (!mockActive || mockTimerInterval) return;
   mockTimerInterval = setInterval(() => {
     const el = document.getElementById("mock-timer");
     if (el) {
@@ -1266,6 +1385,15 @@ function startMockExam() {
       el.textContent = `⏱️ ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
     }
   }, 1000);
+}
+function startMockExam() {
+  const pool = [...ORGANIC_DATA.questions.filter(q => q.tier === 1)];
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  mockQueue = pool.slice(0, 10).map(q => q.id);
+  mockIdx = 0; mockResults = {}; mockActive = true; currentQId = mockQueue[0];
+  resetQuestionUiState(); mockStartTime = Date.now();
+  stopMockTimer();
+  ensureMockTimer();
   setTab("recall");
 }
 function stopMockTimer() { if (mockTimerInterval) { clearInterval(mockTimerInterval); mockTimerInterval = null; } }
@@ -1273,7 +1401,7 @@ function stopMockTimer() { if (mockTimerInterval) { clearInterval(mockTimerInter
 function renderRecall(el, footer) {
   if (mockActive) { renderMockMode(el, footer); return; }
   const list = getFilteredQuestions(), cat = getFilteredBase();
-  if (!list.some(q => q.id === currentQId) && list.length > 0) { currentQId = list[0].id; revealStage = 0; }
+  if (!list.some(q => q.id === currentQId) && list.length > 0) { currentQId = list[0].id; resetQuestionUiState(); }
   const q = list.find(x => x.id === currentQId) || ORGANIC_DATA.questions[0];
 
   let html = recallBoard() + `<div class="filter-bar">
@@ -1286,7 +1414,7 @@ function renderRecall(el, footer) {
     <button class="chip ${recallSort==='default'?'active':''}" onclick="setSort('default')">기본 순서</button>
     <button class="chip ${recallSort==='soon'?'active':''}" onclick="setSort('soon')">⏱ 빠른 복습 순</button>
     <button class="chip ${recallSort==='new'?'active':''}" onclick="setSort('new')">🆕 안 푼 문제 ${cat.filter(q => !state.qSrs[q.id]).length}</button>
-    <button class="chip ${recallSort==='due'?'active':''}" onclick="setSort('due')">🔁 지금 복습 ${cat.filter(isDueQ).length}</button></div>
+    <button class="chip ${recallSort==='due'?'active':''}" onclick="setSort('due')">🔁 지금 복습 ${cat.filter(q => isDueQ(q)).length}</button></div>
   <div class="collapsible-head mobile-only" onclick="listCollapsed=!listCollapsed;render()">
     <span>📋 문항 목록 (${q.promptTitle.split('·')[0].trim()} · ${list.length}문항)</span>
     <span>${listCollapsed ? '▼ 열기' : '▲ 닫기'}</span>
@@ -1296,7 +1424,7 @@ function renderRecall(el, footer) {
       ${list.map(item => {
         const st = state.qSrs[item.id]?.status || "";
         return `<div class="q-item ${item.id===q.id?'active':''}" onclick="selectQuestion('${item.id}')">
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${isDueQ(item) ? "🔁 " : ""}${item.promptTitle}<small style="display:block;font-weight:400;color:var(--muted);font-size:11.5px;">${state.qSrs[item.id] ? (state.qSrs[item.id].nextReview <= Date.now() ? "지금 복습할 때" : "다음 복습 " + leftText(state.qSrs[item.id].nextReview)) : "아직 안 풂"}</small></span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${isDueQ(item) ? "🔁 " : ""}${item.promptTitle}<small style="display:block;font-weight:400;color:var(--muted);font-size:11.5px;">${isDueQ(item) ? "지금 복습할 때" : state.qSrs[item.id] ? "다음 복습 " + leftText(state.qSrs[item.id].nextReview) : "아직 안 풂"}</small></span>
           <span class="status-dot ${st}"></span>
         </div>`;
       }).join("")}
@@ -1327,10 +1455,12 @@ function renderMockMode(el, footer) {
   </div>`;
 
   if (doneCnt === mockQueue.length) {
+    stopMockTimer();
     const passN = Object.values(mockResults).filter(v => v === "pass").length;
     html += `<div class="card"><h3>🎉 모의시험 완료!</h3><p>소요 시간: <b>${m}분 ${s}초</b> · 완벽히 그림: <b>${passN} / ${mockQueue.length}</b></p>
       <button class="btn btn-primary" onclick="mockActive=false;stopMockTimer();setTab('review')">틀린 문제 복습으로 이동 →</button></div>`;
   } else {
+    ensureMockTimer();
     html += renderQuestionCard(q);
     renderStickyFooter(footer, q, mockQueue.map(id => ORGANIC_DATA.questions.find(x => x.id === id)));
   }
@@ -1346,7 +1476,7 @@ function renderQuestionCard(q) {
     <div class="card-header"><div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;">
         ${tierBadge} <span class="badge">${q.chapter}</span> <span class="badge">${q.provenance}</span>
-        ${s ? `<span class="badge" style="background:#eef2ff;">🕒 ${srsLine(s)}</span>` : ''}
+        ${s ? `<span class="badge" style="background:#eef2ff;">🕒 ${srsLine(s, q)}</span>` : ''}
         ${s ? `<span class="badge">최근: ${s.status==='pass'?'✅ 완벽':s.status==='partial'?'🟡 헷갈림':'❌ 못 그림'}${s.hintUsed?' (힌트)':''}</span>` : ''}
       </div>
       <h3 style="margin:0;font-size:17px;">${q.promptTitle}</h3>
@@ -1412,7 +1542,7 @@ function renderStickyFooter(footer, q, list) {
 }
 
 function setFilter(f) { currentFilter = f; render(); }
-function selectQuestion(qid) { currentQId = qid; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; listCollapsed = true; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function selectQuestion(qid) { currentQId = qid; resetQuestionUiState(); listCollapsed = true; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function openHint() { revealStage = Math.max(revealStage, 1); hintUsedCurrent = true; render(); }
 function openAnswer() { delete stepIdx[`step_ans_${currentQId}`]; revealStage = 2; render(); }
 
@@ -1440,7 +1570,7 @@ function gradeQuestion(qid, status) {
 
   if (mockActive) {
     mockResults[qid] = effectiveStatus;
-    if (mockIdx < mockQueue.length - 1) { mockIdx++; currentQId = mockQueue[mockIdx]; revealStage = 0; hintUsedCurrent = false; checkedItemsCurrent = {}; }
+    if (mockIdx < mockQueue.length - 1) { mockIdx++; currentQId = mockQueue[mockIdx]; resetQuestionUiState(); }
     render(); return;
   }
   const list = getFilteredQuestions();
