@@ -1007,7 +1007,7 @@ const ORGANIC_DATA = {
         "디아조화: ArNH₂ + NaNO₂ + HCl (0~5 °C) → Ar–N₂⁺ Cl⁻",
         "CuCl / CuBr / CuCN 처리 → Ar–Cl / Ar–Br / Ar–CN + N₂↑"
       ],
-      mechImg: null,
+      mechImg: "img/m_2024_5_5.svg",
       traps: "참고: Ar–I는 KI, Ar–F는 HBF₄(Schiemann), Ar–OH는 H₂O 가열, Ar–H는 H₃PO₂ 사용.",
       checkItems: ["아릴 다이아조늄염(ArN₂⁺) 생성", "CuX (CuCl, CuBr, CuCN)", "N₂ 이탈 후 치환"]
     },
