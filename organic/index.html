@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=25"></script>
+<script src="organic_data.js?v=26"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=25";
+const IMG_VER = "?v=26";
 
 let state = loadState();
 let currentTab = "study";
@@ -510,10 +510,21 @@ function imgUrl(path) {
 function defaultState() {
   return { completed: {}, solvedExam: {}, qSrs: {}, logs: [], checklist: {}, syncMeta: { revision: 0, logCount: 0 } };
 }
+// 시험 직전 촘촘한 복습 간격(시간). 맞힌 횟수가 늘수록 4h → 10h → 20h
+function passHours(level) { return [4, 10, 20][Math.min(Math.max(level || 1, 1), 3) - 1]; }
+// 예전의 긴 간격으로 잡힌 기록도 새 간격에 맞춰 앞당긴다(여러 번 실행해도 결과 같음)
+function tightenSrs(st) {
+  Object.values(st.qSrs || {}).forEach(r => {
+    if (!r || !r.lastReview || !r.nextReview) return;
+    const h = r.status === "pass" ? passHours(r.level) : r.status === "partial" ? 1 : 1 / 6;
+    r.nextReview = Math.min(r.nextReview, r.lastReview + h * 3600000);
+  });
+  return st;
+}
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+    return raw ? tightenSrs({ ...defaultState(), ...JSON.parse(raw) }) : defaultState();
   } catch (e) { return defaultState(); }
 }
 function saveState(replaceServer = false) {
@@ -568,7 +579,7 @@ function importStudyData(ev) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      state = { ...defaultState(), ...(parsed.state || parsed) };
+      state = tightenSrs({ ...defaultState(), ...(parsed.state || parsed) });
       saveState(true); render(); alert("학습 데이터를 불러왔습니다!");
     } catch { alert("올바른 JSON 파일이 아닙니다."); }
   };
@@ -583,7 +594,7 @@ function getDueQuestions() {
     const s = state.qSrs[q.id];
     if (night) return !s || !(s.lastReview >= NIGHT_START) || (s.status !== "pass" && s.nextReview <= now);
     if (!s) return false;
-    return (s.status === "fail" || s.status === "partial" || s.hintUsed) && (!s.nextReview || s.nextReview <= now);
+    return !s.nextReview || s.nextReview <= now;
   });
 }
 
@@ -801,7 +812,6 @@ function goAnchor(id) {
 const chkAns = {}, chkOrder = {}, chkCur = {};
 let chkFilter = "map", chkQueue = [], chkPos = 0;
 const CHK_LABEL = { new: "안 풂", ok: "맞음", no: "틀림 · 다시", due: "복습할 때" };
-const CHK_DAYS = [1, 2, 3, 7];
 function chkAll() { return Object.entries(ORGANIC_DATA.check).flatMap(([key, list]) => list.map((it, i) => ({ ...it, key, i, id: `chk_${key}_${i}` }))); }
 function chkStatus(id) {
   const s = state.qSrs[id];
@@ -888,7 +898,7 @@ function answerChk(id, n) {
   const early = ok && prev.status === "pass" && prev.nextReview > now;
   const level = ok ? (early ? prev.level : (prev.level || 0) + 1) : 0;
   state.qSrs[id] = { level, status: ok ? "pass" : "fail", lastReview: now,
-    nextReview: ok ? (early ? prev.nextReview : now + CHK_DAYS[Math.min(level, CHK_DAYS.length) - 1] * 86400000) : now + 600000,
+    nextReview: ok ? (early ? prev.nextReview : now + passHours(level) * 3600000) : now + 600000,
     wrongCount: (prev.wrongCount || 0) + (ok ? 0 : 1), lastWrong: ok ? prev.lastWrong || null : new Date().toISOString() };
   state.logs.push({ ts: new Date().toISOString(), type: "check", topicId: it.key, topicTitle: chkCardName(it.key), quizIdx: it.i, qid: id, selected: idk ? "모름" : chkOrder[id][n], isCorrect: ok, isIdk: idk });
   chkCur[it.key] = it.i;
@@ -916,7 +926,7 @@ function renderCheckTab(el) {
     <div class="chk-sum"><button class="btn btn-primary" onclick="startChk('due')">🔁 복습하기 (${count("no") + count("due")})</button>
     <button class="btn" onclick="startChk('new')">🆕 안 푼 것 풀기 (${count("new")})</button>
     ${chkFilter !== "map" ? `<button class="btn" onclick="chkFilter='map';render()">📋 전체 현황</button>` : ""}</div>
-    <div style="font-size:12.5px;color:var(--muted);">맞히면 1일 → 2일 → 3일 → 7일 뒤에, 틀리거나 모르면 10분 뒤에 다시 나옵니다.</div></div>`;
+    <div style="font-size:12.5px;color:var(--muted);">맞히면 4시간 → 10시간 → 20시간 뒤에, 틀리거나 모르면 10분 뒤에 다시 나옵니다.</div></div>`;
   if (chkFilter === "map") {
     html += `<div class="card"><h3 style="margin:0;font-size:16px;">🔤 용어·생김새</h3>${ORGANIC_DATA.terms.map(g => `<div class="chk-row"><span>${g.title}</span><span>${ORGANIC_DATA.check[g.k].map((_, n) => { const s = chkStatus(`chk_${g.k}_${n}`); return `<button class="dot st-${s}" title="${CHK_LABEL[s]}" onclick="chkCur['${g.k}']=${n};goChkCard('${g.k}')">${{ new: n + 1, ok: "⭕", no: "❌", due: "🔁" }[s]}</button>`; }).join("")}</span></div>`).join("")}</div>`;
     html += ORGANIC_DATA.units.filter(u => ORGANIC_DATA.cards[u.id]).map(u => `<div class="card unit u-${u.id}"><div class="card-header"><h3 style="margin:0;font-size:16px;">${u.title}</h3></div>
@@ -1364,12 +1374,14 @@ function openAnswer() { delete stepIdx[`step_ans_${currentQId}`]; revealStage = 
 function gradeQuestion(qid, status) {
   const q = ORGANIC_DATA.questions.find(x => x.id === qid);
   const prev = state.qSrs[qid] || { level: 0, wrongCount: 0 };
-  let nextHours = 24, effectiveStatus = status;
-  if (status === "fail") nextHours = 0;
-  else if (status === "partial" || hintUsedCurrent) { nextHours = 12; if (status === "pass" && hintUsedCurrent) effectiveStatus = "partial"; }
+  let effectiveStatus = status;
+  if (status === "pass" && hintUsedCurrent) effectiveStatus = "partial";
+  const early = effectiveStatus === "pass" && prev.status === "pass" && prev.nextReview > Date.now();
+  const level = effectiveStatus === "pass" ? (early ? prev.level : (prev.level || 0) + 1) : 0;
+  const nextHours = effectiveStatus === "pass" ? passHours(level) : effectiveStatus === "partial" ? 1 : 0;
 
   state.qSrs[qid] = {
-    level: effectiveStatus === "pass" ? (prev.level || 0) + 1 : 0,
+    level,
     nextReview: Date.now() + nextHours * 3600000,
     lastReview: Date.now(),
     wrongCount: effectiveStatus === "pass" ? (prev.wrongCount || 0) : (prev.wrongCount || 0) + 1,
@@ -1396,17 +1408,17 @@ function gradeQuestion(qid, status) {
 function renderReview(el) {
   const due = getDueQuestions(), night = isFinalNightMode();
   let html = `<div class="card" style="background:${night ? '#fef2f2' : '#f8f9ff'};">
-    <h3 style="margin:0 0 4px;font-size:16px;">🔁 D-4 시험일 맞춤 압축 복습 ${night ? '(🌙 12/7 전날 밤 전체 총복습 활성화!)' : ''}</h3>
-    <div style="font-size:13px;color:var(--muted);">규칙: <b>❌ 못 그림</b> = 즉시 복습 · <b>🟡 헷갈림/힌트 사용</b> = 12시간 뒤 · <b>12/7 밤</b> = 전 문항 총복습</div>
+    <h3 style="margin:0 0 4px;font-size:16px;">🔁 시험일 맞춤 압축 복습 ${night ? '(🌙 12/7 전날 밤 전체 총복습 활성화!)' : ''}</h3>
+    <div style="font-size:13px;color:var(--muted);">규칙: <b>❌ 못 그림</b> = 즉시 · <b>🟡 헷갈림/힌트 사용</b> = 1시간 뒤 · <b>✅ 맞음</b> = 4시간 → 10시간 → 20시간 뒤 · <b>12/7 저녁 7시부터</b> = 전 문항 총복습</div>
   </div>`;
   if (due.length === 0) {
-    html += `<div class="card">🎉 현재 복습 대기 중인 오답·힌트 문항이 없습니다!</div>`;
+    html += `<div class="card">🎉 지금 다시 볼 기출 문항이 없습니다!</div>`;
   } else {
     html += `<div class="card"><h4 style="margin:0 0 10px;">복습 대상 (${due.length}개)</h4>`;
     due.forEach(q => {
       const s = state.qSrs[q.id];
       html += `<div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div><span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s?'미풀이':s.status==='fail'?'못 그림':s.status==='pass'?'전날 재확인':'헷갈림/힌트'}</span>
+        <div><span class="badge ${s?.status==='fail'?'badge-warn':'badge-star'}">${!s?'미풀이':s.status==='fail'?'못 그림':s.status==='pass'?'맞았던 것 다시':'헷갈림/힌트'}</span>
           <strong style="margin-left:6px;font-size:14px;">${q.promptTitle}</strong>
           ${s?.missedChecks?.length ? `<div style="font-size:12px;color:var(--red);margin-top:2px;">놓친 체크: ${s.missedChecks.join(', ')}</div>` : ''}</div>
         <button class="btn btn-primary btn-sm" onclick="jumpToQuestion('${q.id}')">다시 그리기 →</button>
@@ -1438,9 +1450,9 @@ function gradePractice(status) {
   const list = pracList(), i = list.findIndex(p => p.id === pracId), p = list[i];
   if (!p) return;
   const now = Date.now(), key = "p_" + p.id, prev = state.qSrs[key] || {};
-  state.qSrs[key] = { ...prev, status, lastReview: now,
-    level: status === "pass" ? (prev.level || 0) + 1 : 0,
-    nextReview: now + (status === "pass" ? 86400000 : status === "partial" ? 43200000 : 0),
+  const level = status === "pass" ? (prev.level || 0) + 1 : 0;
+  state.qSrs[key] = { ...prev, status, lastReview: now, level,
+    nextReview: now + (status === "pass" ? passHours(level) * 3600000 : status === "partial" ? 3600000 : 0),
     wrongCount: (prev.wrongCount || 0) + (status === "pass" ? 0 : 1),
     lastWrong: status === "pass" ? prev.lastWrong || null : now };
   state.logs.push({ ts: new Date().toISOString(), type: "practice", topicId: "ch" + p.ch, topicTitle: "교재 연습 " + p.id, quizIdx: i, qid: key, selected: status, isCorrect: status === "pass", isIdk: status === "fail" });
