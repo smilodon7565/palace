@@ -1130,15 +1130,36 @@ const ORGANIC_DATA = {
       qImg: null,
       qText: "benzamide를 Br₂, NaOH 수용액으로 처리해 aniline을 얻는 메커니즘을 쓰고, Curtius 자리옮김과의 공통점·차이점을 쓰시오.",
       hint: "N-bromoamide → 탈양성자화 → 페닐기 이동 + Br⁻ 이탈 → isocyanate → CO₂ 이탈.",
-      answerSummary: "공통점: isocyanate 중간체 경유, R기 입체배치 유지하며 C→N 이동, 탄소 1개 줄어든 1차 아민 생성.  차이점: Hofmann은 1차 아마이드+Br₂/NaOH(이탈기 Br⁻), Curtius는 acyl azide 가열(이탈기 N₂).",
+      answerSummary: "공통점: isocyanate 중간체 경유, R기 입체배치 유지하며 C→N 이동, 탄소 1개 줄어든 1차 아민 생성.  차이점: Hofmann은 1차 아마이드+Br₂/NaOH(이탈기 Br⁻), Curtius는 acyl azide 가열(이탈기 N₂).  ※ 이름이 같은 Hofmann 제거는 아민 → 알켄(E2)으로 전혀 다른 반응.",
       keySteps: [
-        "OH⁻로 N–H 제거 → Br₂ 공격 → N-bromoamide",
-        "2번째 N–H 제거 → 페닐기 이동과 동시에 Br⁻ 이탈 → isocyanate(Ph–N=C=O)",
-        "H₂O/OH⁻ 첨가 → carbamic acid → 탈카복실화(−CO₂) → aniline"
+        "<b>[A. Hofmann 자리옮김: benzamide → aniline]</b> ① OH⁻가 아마이드 N에 붙은 H 하나를 뗀다 → 아마이드 음이온(N⁻). 아마이드 N–H는 옆 C=O가 음전하를 나눠 받아 줘서 일반 아민 N–H보다 산성이 강하다.",
+        "② 아마이드 음이온의 N(전자 주는 쪽)이 Br₂의 Br 하나를 공격하고, Br–Br 결합 전자는 다른 Br이 가져가 Br⁻로 떨어진다 → N-bromoamide (Ph–CO–NHBr).",
+        "③ OH⁻가 N에 남은 두 번째 H를 뗀다 → N-bromoamide 음이온. 이번 H는 C=O와 Br 둘 다 전자를 끌어가므로 ①보다 더 쉽게 떨어진다. (그래서 출발물은 N–H가 2개인 1차 아마이드여야 한다)",
+        "④ <b>자리옮김(핵심)</b>: 카보닐 탄소에 붙어 있던 페닐기가 결합 전자쌍을 가진 채 N으로 옮겨 가고, 동시에 N–Br 결합 전자를 Br이 가져가 Br⁻로 떨어진다 → phenyl isocyanate (Ph–N=C=O). 페닐기는 붙어 있던 면 그대로 옮겨 가므로 입체배치가 유지된다.",
+        "⑤ OH⁻(또는 물)가 isocyanate의 가운데 탄소(N과 O 사이, 전자가 부족한 쪽)를 공격하고, 생긴 N⁻가 물에서 H⁺를 받는다 → carbamic acid (Ph–NH–COOH).",
+        "⑥ carbamic acid는 불안정해서 저절로 CO₂를 내놓는다(탈카복실화) → aniline (Ph–NH₂). 원래 C=O 탄소가 CO₂로 빠져나가므로 생성물은 출발물보다 탄소가 1개 적다.",
+        "<b>[B. Curtius 자리옮김: benzoic acid → aniline]</b> ① SOCl₂가 카복실산의 OH를 Cl로 바꾼다 → benzoyl chloride (Ph–COCl). OH⁻는 나쁜 이탈기라서 먼저 좋은 이탈기(Cl⁻)로 바꾸는 단계.",
+        "② 아자이드 이온 N₃⁻(전자 주는 쪽)가 산염화물의 C=O 탄소를 공격해 사면체 중간체를 만들고, C=O가 다시 생기면서 Cl⁻가 떨어진다(친핵성 아실 치환) → benzoyl azide (Ph–CO–N=N⁺=N⁻, acyl azide).",
+        "③ <b>자리옮김(핵심, 가열)</b>: 페닐기가 결합 전자쌍을 가진 채 카보닐 탄소에서 N으로 옮겨 가고, 동시에 N₂ 기체가 떨어진다 → phenyl isocyanate (Ph–N=C=O). N₂는 아주 안정한 기체라 염기 없이 가열만으로 빠진다. 입체배치 유지.",
+        "④ 물이 isocyanate 가운데 탄소를 공격 → 양성자 이동 → carbamic acid → 저절로 CO₂ 이탈 → aniline. (여기부터는 Hofmann ⑤⑥과 똑같다)",
+        "<b>요점</b>: A와 B는 <b>isocyanate 이후가 완전히 같다</b>. 다른 것은 isocyanate를 만들기 전 N에 무엇을 붙여 두었다가 떨어뜨리느냐 — Hofmann은 Br(→Br⁻, 염기 조건), Curtius는 N₂(→N₂ 기체, 가열).",
+        "Curtius 전체 그림 (2023-6(9)과 같은 반응)" + "<div class=\"img-box\" onclick=\"openZoom('img/m_2023_6_9.png')\" style=\"margin:8px 0;cursor:zoom-in;\"><img src=\"img/m_2023_6_9.png\" alt=\"Curtius 자리옮김 메커니즘\" style=\"max-width:100%;\" /><div class=\"img-cap\">🔍 Curtius 자리옮김 메커니즘 (누르면 확대)</div></div>",
+        "<b>[C. Hofmann 제거: 아민 → 알켄] — 이름만 같고 전혀 다른 반응</b> ① 아민 N의 비공유 전자쌍이 CH₃I의 탄소를 공격하고 I⁻가 떨어진다(SN2). 이것을 과량 CH₃I로 세 번 반복(중간에 N–H의 H⁺는 빠짐) → 4차 암모늄 아이오다이드 R–N⁺(CH₃)₃ I⁻ (완전 메틸화).",
+        "② Ag₂O, H₂O를 넣으면 Ag⁺가 I⁻와 만나 AgI로 가라앉고, 짝이온이 OH⁻로 바뀐다 → 4차 암모늄 수산화물 R–N⁺(CH₃)₃ OH⁻. (E2를 일으킬 염기 OH⁻를 바로 옆에 붙여 두는 단계)",
+        "③ <b>가열 → E2 제거</b>: OH⁻가 N⁺가 붙은 탄소의 바로 옆 탄소(β-탄소)의 H를 떼고, 그 C–H 결합 전자가 C=C를 만들며, 동시에 –N⁺(CH₃)₃가 중성 N(CH₃)₃로 떨어진다 → 알켄 + N(CH₃)₃ + H₂O. β-H와 N⁺은 서로 반대편 일직선(anti-periplanar)이어야 한다.",
+        "④ <b>방향(Hofmann 규칙)</b>: β-H가 여러 곳이면 <b>덜 치환된 알켄</b>이 주생성물. 이유: –N⁺(CH₃)₃가 크고 이탈 능력이 약해서, OH⁻가 덜 붐비고 산성이 상대적으로 큰 바깥쪽(CH₃ 등)의 β-H를 뗀다. (보통 E2의 Zaitsev 규칙 = 더 치환된 알켄과 반대)",
+        "Hofmann 제거 전체 그림 (2023-6(7) cyclohexylamine → cyclohexene)" + "<div class=\"img-box\" onclick=\"openZoom('img/m_2023_6_7.png')\" style=\"margin:8px 0;cursor:zoom-in;\"><img src=\"img/m_2023_6_7.png\" alt=\"Hofmann 제거 메커니즘\" style=\"max-width:100%;\" /><div class=\"img-cap\">🔍 Hofmann 제거 메커니즘 (누르면 확대)</div></div>",
+        "<b>[세 반응 한눈에 비교]</b>" + "<table class=\"cmp\"><tr><th></th><th>Hofmann 자리옮김</th><th>Curtius 자리옮김</th><th>Hofmann 제거</th></tr><tr><td>출발물</td><td>1차 아마이드 R–CONH₂ (N–H 2개 필요)</td><td>카복실산 R–COOH → 산염화물 → acyl azide R–CON₃</td><td>아민 (1차·2차·3차 모두 가능)</td></tr><tr><td>시약</td><td>Br₂, NaOH, H₂O (염기성)</td><td>① SOCl₂ ② NaN₃ ③ 가열 ④ H₂O</td><td>① CH₃I 과량 ② Ag₂O, H₂O ③ 가열</td></tr><tr><td>핵심 중간체</td><td>N-bromoamide → <b>isocyanate</b></td><td>acyl azide → <b>isocyanate</b></td><td><b>4차 암모늄</b> 수산화물 –N⁺(CH₃)₃ OH⁻</td></tr><tr><td>떠나는 것(이탈기)</td><td>Br⁻</td><td>N₂ (기체)</td><td>N(CH₃)₃ (중성 3차 아민)</td></tr><tr><td>핵심 단계</td><td>R이 C→N으로 이동 + Br⁻ 이탈 (동시)</td><td>R이 C→N으로 이동 + N₂ 이탈 (동시)</td><td>OH⁻가 β-H를 떼며 E2 제거</td></tr><tr><td>생성물</td><td>1차 아민 R–NH₂ + CO₂</td><td>1차 아민 R–NH₂ + CO₂ + N₂</td><td><b>알켄</b> (덜 치환된 쪽, Hofmann 규칙)</td></tr><tr><td>탄소 수</td><td>1개 줄어듦 (C=O 탄소가 CO₂로)</td><td>1개 줄어듦 (C=O 탄소가 CO₂로)</td><td>골격 탄소 그대로, N이 빠짐</td></tr><tr><td>입체화학</td><td>이동하는 R의 배치 유지</td><td>이동하는 R의 배치 유지</td><td>anti-periplanar(β-H와 N⁺이 반대편 일직선)</td></tr></table>"
       ],
       mechImg: "img/m_exp_4.png",
-      traps: "Hofmann 제거(4차 암모늄염 → 알켄)와 Hofmann 자리옮김(아마이드 → 1차 아민)을 절대 혼동하지 말 것.",
-      checkItems: ["N-bromoamide 중간체", "페닐 이동 + Br⁻ 이탈 → isocyanate", "Curtius와 공통점·차이점"]
+      modelAnswer: [
+        "메커니즘: ① OH⁻가 N–H 제거 → ② N⁻가 Br₂ 공격, Br⁻ 이탈 → N-bromoamide ③ OH⁻가 두 번째 N–H 제거 ④ 페닐기가 C→N 이동하며 Br⁻ 이탈 → phenyl isocyanate ⑤ OH⁻/H₂O 첨가 → carbamic acid ⑥ −CO₂ → aniline.",
+        "공통점: 둘 다 isocyanate(R–N=C=O)를 거치고, R기가 입체배치를 유지한 채 카보닐 탄소에서 N으로 이동하며, C=O 탄소가 CO₂로 빠져 탄소가 1개 적은 1차 아민이 생긴다.",
+        "차이점: Hofmann은 1차 아마이드 + Br₂/NaOH(염기 조건), 이탈기 Br⁻. Curtius는 acyl azide(카복실산 → SOCl₂ → NaN₃)를 가열, 이탈기 N₂ 기체 — 염기·할로젠 없이 진행.",
+        "(구분) Hofmann 제거는 아민 → 과량 CH₃I → Ag₂O → 가열(E2)로 덜 치환된 알켄을 만드는 반응으로, 자리옮김이 아니다."
+      ],
+      traps: "① Hofmann 제거(4차 암모늄염 → 알켄, E2, 덜 치환된 알켄)와 Hofmann 자리옮김(아마이드 → 탄소 1개 적은 1차 아민)을 절대 혼동하지 말 것. ② 자리옮김에서 이동하는 것은 R(페닐)기이고 떠나는 것은 Br⁻(Hofmann)/N₂(Curtius) — 이동과 이탈이 동시. ③ 생성 아민은 탄소가 1개 적다(벤즈아마이드 C7 → 아닐린 C6). ④ 'NH₃ 없이' 조건이면 Curtius.",
+      checkItems: ["N-bromoamide 중간체", "페닐 이동 + Br⁻ 이탈 → isocyanate", "Curtius: acyl azide 가열, N₂ 이탈", "공통점(isocyanate·C 1개 감소·배치 유지)", "Hofmann 제거(아민→알켄, E2)와 구분"]
     },
     {
       id: "qexp_5",
