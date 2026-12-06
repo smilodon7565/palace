@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=28"></script>
+<script src="organic_data.js?v=29"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=28";
+const IMG_VER = "?v=29";
 
 let state = loadState();
 let currentTab = "study";
@@ -1208,6 +1208,16 @@ function flipFlash() { flashFlipped = !flashFlipped; render(); }
 function moveFlash(d) { flashIdx = (flashIdx + d + ORGANIC_DATA.drills.flash.length) % ORGANIC_DATA.drills.flash.length; flashFlipped = false; render(); }
 
 // ================= TAB 3: 백지 인출 & 모의시험 =================
+function agoText(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 전` : `${Math.floor(m / 1440)}일 전`; }
+function leftText(ts) { const m = Math.round((ts - Date.now()) / 60000); if (m <= 0) return "지금 복습"; return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 뒤` : `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤`; }
+function srsLine(r) { return r ? `마지막 복습 ${agoText(r.lastReview)} · 다음 복습 ${leftText(r.nextReview)}` : "아직 안 풂"; }
+function recallBoard() {
+  const rows = ORGANIC_DATA.questions.filter(q => state.qSrs[q.id]).map(q => ({ q, r: state.qSrs[q.id] })).sort((a, b) => a.r.nextReview - b.r.nextReview);
+  const n = f => rows.filter(x => f((x.r.nextReview - Date.now()) / 3600000)).length;
+  const unsolved = ORGANIC_DATA.questions.length - rows.length;
+  return `<details class="card" ${currentFilter === "due" ? "open" : ""} style="padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">⏳ 복습 현황판 · 지금 ${n(h => h <= 0)} / 3시간 안 ${n(h => h > 0 && h <= 3)} / 오늘 안(12시간) ${n(h => h > 3 && h <= 12)} / 그 뒤 ${n(h => h > 12)} / 안 품 ${unsolved}</summary>
+    <div style="margin-top:8px;font-size:13px;">${rows.length ? rows.map(({ q, r }) => `<div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0;"><span>${r.nextReview <= Date.now() ? "🔁 " : ""}${q.promptTitle}</span><span style="white-space:nowrap;color:var(--muted);">${leftText(r.nextReview)}</span></div>`).join("") : "아직 푼 문제가 없습니다."}</div></details>`;
+}
 function isDueQ(q) { const r = state.qSrs[q.id]; return !!r && (!r.nextReview || r.nextReview <= Date.now()); }
 function getFilteredQuestions() {
   return ORGANIC_DATA.questions.filter(q => {
@@ -1246,7 +1256,7 @@ function renderRecall(el, footer) {
   if (!list.some(q => q.id === currentQId) && list.length > 0) { currentQId = list[0].id; revealStage = 0; }
   const q = list.find(x => x.id === currentQId) || ORGANIC_DATA.questions[0];
 
-  let html = `<div class="filter-bar">
+  let html = recallBoard() + `<div class="filter-bar">
     ${[
       ['due', `🔁 지금 복습 ${ORGANIC_DATA.questions.filter(isDueQ).length}`], ['all', '전체'], ['tier1', '1층: 2023·2025 필수'], ['tier2', '2층: 2024 타교수 보충'],
       ['tier3', '3층: 예상·보강'], ['hot', '🔥 2년 연속'], ['star', '⭐ 교재 예시']
@@ -1261,7 +1271,7 @@ function renderRecall(el, footer) {
       ${list.map(item => {
         const st = state.qSrs[item.id]?.status || "";
         return `<div class="q-item ${item.id===q.id?'active':''}" onclick="selectQuestion('${item.id}')">
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${isDueQ(item) ? "🔁 " : ""}${item.promptTitle}</span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${isDueQ(item) ? "🔁 " : ""}${item.promptTitle}<small style="display:block;font-weight:400;color:var(--muted);font-size:11.5px;">${state.qSrs[item.id] ? "다음 복습 " + leftText(state.qSrs[item.id].nextReview) : "아직 안 풂"}</small></span>
           <span class="status-dot ${st}"></span>
         </div>`;
       }).join("")}
@@ -1311,6 +1321,7 @@ function renderQuestionCard(q) {
     <div class="card-header"><div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;">
         ${tierBadge} <span class="badge">${q.chapter}</span> <span class="badge">${q.provenance}</span>
+        ${s ? `<span class="badge" style="background:#eef2ff;">🕒 ${srsLine(s)}</span>` : ''}
         ${s ? `<span class="badge">최근: ${s.status==='pass'?'✅ 완벽':s.status==='partial'?'🟡 헷갈림':'❌ 못 그림'}${s.hintUsed?' (힌트)':''}</span>` : ''}
       </div>
       <h3 style="margin:0;font-size:17px;">${q.promptTitle}</h3>
