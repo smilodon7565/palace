@@ -53,7 +53,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which statement is false regarding the processing of dietary lipids in vertebrates?",
-    "ko": "식이 지질 처리에 대한 설명 중 거짓은?",
+    "ko": "척추동물에서 식이 지질 처리에 대한 설명 중 거짓은?",
     "choices": [
       "Dietary lipids are emulsified by bile salts in the intestine.",
       "Triacylglycerols in mixed micelles in the intestine diffuse into cells of the intestinal mucosa.",
@@ -206,7 +206,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "How do fatty acids get into the mitochondrial matrix?",
-    "ko": "장쇄 지방산이 미토콘드리아 기질로 들어가는 경로는?",
+    "ko": "지방산이 어떻게 미토콘드리아 기질로 들어가는가?",
     "choices": [
       "spontaneously",
       "via the malate shuttle",
@@ -216,7 +216,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 2,
     "ansText": "C. via carnitine palmitoyltransferase",
-    "explain": "Carnitine palmitoyltransferase(CPT1/CAT1)를 통한 카르니틴 셔틀로 진입합니다(24-주12, 25-43 기출)."
+    "explain": "장쇄 지방산은 Carnitine palmitoyltransferase(CPT1/CAT1)를 통한 카르니틴 셔틀로 미토콘드리아 기질에 진입합니다(24-주12, 25-43 기출)."
   },
   {
     "id": "CK-17-11",
@@ -293,7 +293,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which sequence of electron carriers transfers electrons from a fatty acyl–CoA to the mitochondrial respiratory chain?",
-    "ko": "Fatty acyl-CoA에서 호흡사슬로 전자가 전달되는 올바른 순서는?",
+    "ko": "Fatty acyl-CoA에서 미토콘드리아 호흡사슬로 전자를 전달하는 전자 운반체의 올바른 순서는?",
     "choices": [
       "ETF → ubiquinone → ETF:ubiquinone oxidoreductase → FADH2",
       "FADH2 → ETF → ETF:ubiquinone oxidoreductase → ubiquinone",
@@ -314,7 +314,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "The reactions of mitochondrial β oxidation do NOT include:",
-    "ko": "[25-4 직출제!] 미토콘드리아 β-산화 반응에 포함되지 않는 효소는?",
+    "ko": "미토콘드리아 β-산화 반응에 포함되지 않는 것은?",
     "choices": [
       "a hydratase",
       "a thiolase",
@@ -569,7 +569,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which molecule is produced in high concentration as a result of both enhanced gluconeogenesis during starvation and in untreated diabetes, which has the same fate under those two conditions?",
-    "ko": "기아 및 미치료 당뇨병에서 공통으로 고농도 축적되는 분자는?",
+    "ko": "기아 또는 치료하지 않은 당뇨병에서 포도당 신생합성이 증가할 때, 두 상황에서 모두 높은 농도로 생성되고 대사 경로도 같은 분자는?",
     "choices": [
       "acetyl-CoA",
       "glyceraldehyde 3-phosphate",
@@ -634,7 +634,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Cholecystokinin stimulates the secretion of which pancreatic enzymes?",
-    "ko": "CCK가 분비를 자극하는 췌장 단백질분해 전구효소는?",
+    "ko": "콜레시스토키닌(CCK)이 분비를 자극하는 췌장 효소는?",
     "choices": [
       "trypsinogen",
       "chymotrypsinogen",
@@ -644,7 +644,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 4,
     "ansText": "E. All of the answers are correct.",
-    "explain": "trypsinogen, chymotrypsinogen, procarboxypeptidase A/B 모두 CCK 자극으로 분비됩니다."
+    "explain": "trypsinogen, chymotrypsinogen, procarboxypeptidase A/B(모두 단백질분해 전구효소)가 CCK 자극으로 췌장에서 분비됩니다."
   },
   {
     "id": "CK-18-3",
@@ -656,7 +656,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "The acidic and alkaline environments of the upper gastrointestinal tract promote what type of enzymes needed to activate pro-enzymes that are required for protein metabolism?",
-    "ko": "상부 소화관의 산성·알칼리성 환경이 전구효소 활성화에 촉진하는 효소군은?",
+    "ko": "상부 위장관의 산성·알칼리성 환경은 단백질 대사에 필요한 전구효소를 활성화하는 어떤 효소군의 작용을 촉진하는가?",
     "choices": [
       "aminotransferases",
       "mixed-function oxidases",
@@ -678,7 +678,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Dietary protein:",
-    "ko": "식이 단백질 소화에 대한 옳은 설명은?",
+    "ko": "식이 단백질에 대한 설명으로 옳은 것은?",
     "choices": [
       "is digested to small peptides that are then absorbed by intestinal cells.",
       "is digested completely to free amino acids, which then pass through intestinal cells into the lymph system.",
@@ -687,7 +687,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 2,
     "ansText": "C. causes hormone-stimulated release of proteases from the stomach, pancreas, and intestine.",
-    "explain": "식이 단백질은 위·췌장·소장에서 호르몬(가스트린·CCK 등) 자극에 의한 단백질분해효소 분비를 유도합니다. (A는 흡수 후 장세포에서 아미노산으로 분해되고 최종적으로 문맥(림프 아님)으로 이동하므로 ‘소펩타이드 흡수 후 그대로 쓰임’은 부정확해 C가 가장 알맞습니다.)"
+    "explain": "식이 단백질은 위·췌장·소장에서 호르몬(가스트린·CCK 등) 자극에 의한 단백질분해효소 분비를 유도합니다. ※ 주의: 소장에서 다이펩타이드 등 소펩타이드가 장세포로 흡수되는 현상 자체는 생리학적으로 존재하지만, Lehninger Clicker 공식 정답 키는 C입니다."
   },
   {
     "id": "CK-18-5",
@@ -699,7 +699,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "All enzyme-catalyzed aminotransferase reactions remove amino groups from amino acids, producing what byproduct that is important during metabolic stress?",
-    "ko": "모든 아미노기 전이효소가 아미노산에서 아미노기를 떼어낼 때 생성하는 산물은?",
+    "ko": "모든 효소 촉매 아미노기 전이반응은 아미노산에서 아미노기를 제거하며, 대사 스트레스 상황에서 중요한 어떤 부산물을 생성하는가?",
     "choices": [
       "pyruvate",
       "a hydride and a H+",
@@ -785,7 +785,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Amino acids are not stored in appreciable concentrations. However, which amino acid would be found in significant concentration in the blood of basketball players after a long and intense workout in a gym?",
-    "ko": "[25-9 직출제!] 격렬한 운동 후 농구선수 혈중에 크게 증가하는 아미노산은?",
+    "ko": "아미노산은 상당한 농도로 저장되지 않는다. 그렇다면 오랫동안 격렬하게 운동한 뒤 농구선수 혈중에서 상당한 농도로 발견되는 아미노산은?",
     "choices": [
       "histidine",
       "alanine",
@@ -795,7 +795,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 1,
     "ansText": "B. alanine",
-    "explain": "근육이 피루브산+암모니아를 Alanine 형태로 간에 보내므로 혈중 Alanine이 급증합니다."
+    "explain": "격렬한 운동 중인 근육은 ALT를 통해 글루탐산의 아미노기를 피루브산에 전달해 Alanine 형태로 간에 보내므로 혈중 Alanine이 상당한 농도로 검출됩니다(25-9 직출제)."
   },
   {
     "id": "CK-18-10",
@@ -829,7 +829,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "The urea cycle itself requires two different cellular compartments. What other pathway also requires two cellular compartments?",
-    "ko": "요소회로처럼 두 세포 구획(미토콘드리아+세포질)을 모두 쓰는 다른 경로는?",
+    "ko": "요소회로에는 서로 다른 두 세포 구획이 필요하다. 두 구획이 필요한 다른 경로는?",
     "choices": [
       "glycolysis",
       "pentose phosphate, oxidative phase",
@@ -1002,7 +1002,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which compound is NOT considered a degradation product of an amino acid?",
-    "ko": "아미노산 분해의 6대 주요 산물에 해당하지 않는 것은?",
+    "ko": "아미노산의 분해 산물에 해당하지 않는 것은?",
     "choices": [
       "citrate",
       "acetyl-CoA",
@@ -1011,7 +1011,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 0,
     "ansText": "A. citrate",
-    "explain": "6대 산물은 Pyruvate, Acetyl-CoA, α-KG, Succinyl-CoA, Fumarate, OAA이며 Citrate는 아닙니다."
+    "explain": "아미노산 탄소골격의 주요 분해 산물은 Pyruvate, Acetyl-CoA, Acetoacetyl-CoA(케톤생성), α-KG, Succinyl-CoA, Fumarate, OAA이며 Citrate는 아닙니다."
   },
   {
     "id": "CK-18-20",
@@ -1066,7 +1066,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Amino acid oxidation requires cofactors that can serve as a one-carbon source for amino acid and nucleotide synthesis. Which molecule does NOT function as a one-carbon transfer molecule?",
-    "ko": "일탄소 전달(One-carbon transfer) 분자로 작용하지 않는 것은?",
+    "ko": "아미노산 산화에 필요한 조효소 중에는 아미노산과 뉴클레오타이드 합성에 일탄소 단위를 제공하는 것이 있다. 일탄소 전달 분자로 작용하지 않는 것은?",
     "choices": [
       "pyridoxal phosphate",
       "biotin",
@@ -1237,7 +1237,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which molecule is produced by oxidation of most amino acids, leading to potential carbon loss by organisms that cannot fix carbon?",
-    "ko": "대부분의 아미노산 산화에서 생성되어 탄소 손실을 일으키는 분자는?",
+    "ko": "대부분의 아미노산 산화에서 생성되어 탄소를 고정할 수 없는 생물에서 탄소 손실로 이어질 수 있는 분자는?",
     "choices": [
       "methane",
       "acetate",
@@ -1259,7 +1259,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Maple syrup urine disease:",
-    "ko": "단풍당뇨증(Maple syrup urine disease, MSUD)의 기전은?",
+    "ko": "단풍당뇨증(MSUD)에 관한 설명으로 옳은 것은?",
     "choices": [
       "occurs because three amino acids that are normally used by the liver as a fuel source are instead catabolized in extrahepatic tissues.",
       "is easily treated by limiting intake of all of the ketogenic amino acids.",
@@ -1537,7 +1537,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which enzymes are required to form GTP from ATP?",
-    "ko": "ATP를 이용해 GMP로부터 GTP를 만드는 데 필요한 두 효소는?",
+    "ko": "ATP를 이용해 GTP를 만드는 데 필요한 효소는?",
     "choices": [
       "adenylate kinase and a nucleoside monophosphate kinase",
       "adenylate kinase and nucleoside diphosphate kinase",
@@ -1558,7 +1558,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Ribonucleotide reductase was altered by site-directed mutagenesis such that Met was added in place of Cys. What effect would this have on the activity of the enzyme?",
-    "ko": "Ribonucleotide reductase(RNR)의 활성부위 Cys를 Met로 치환하면?",
+    "ko": "부위 특이적 돌연변이로 RNR의 Cys를 Met로 바꾸면 효소 활성에 어떤 영향이 있는가?",
     "choices": [
       "The active site would remove the correct hydroxyl group from ribose.",
       "The active site would be nonfunctional.",
@@ -1580,7 +1580,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     "kind": "mc",
     "tier": "clicker",
     "q": "Which statement regarding synthesis of deoxyribonucleotides is false?",
-    "ko": "데옥시리보뉴클레오타이드(dNTP) 합성에 대한 설명 중 거짓은?",
+    "ko": "데옥시리보뉴클레오타이드 합성에 대한 설명 중 거짓은?",
     "choices": [
       "They are synthesized (with the exception of dTTP) from ribonucleotides by a mechanism involving a tyrosyl radical.",
       "dUDP is synthesized from UDP .",
@@ -1589,7 +1589,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 3,
     "ansText": "D. Purines are acted on by purine ribonucleotide reductase, and pyrimidines are acted on by both purine and pyrimidine ribonucleotide reductases.",
-    "explain": "퓨린용·피리미딘용이 따로 있지 않고 단 하나의 RNR 효소가 4종 NDP를 모두 환원합니다(24-12 연계!)."
+    "explain": "퓨린용·피리미딘용이 따로 있지 않고 단 하나의 RNR 효소가 4종 NDP를 dNDP로 환원한 뒤 인산화되어 최종 dNTP가 됩니다(24-12 연계!)."
   },
   {
     "id": "CK-22-36",

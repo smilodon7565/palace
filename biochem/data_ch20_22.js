@@ -53,7 +53,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     related: ["25-20", "25-22", "24-4"]
   },
   {
-    id: "B20-25-20", code: "25-20", ch: "20", nodeId: "20-1", group: "첫 완성 퓨린 중간체 (Inosinate)",
+    id: "B20-25-20", reconstructed: true, code: "25-20", ch: "20", nodeId: "20-1", group: "첫 완성 퓨린 중간체 (Inosinate)",
     kind: "mc", tier: "past", freq: 2, ppt: "20장 22p",
     q: "퓨린 신생합성 과정에서 완전한 퓨린 고리가 처음으로 완성되는 중간체는?",
     choices: ["Orotidylate (OMP)", "Inosinate (IMP)", "Xanthylate (XMP)", "Adenylate (AMP)", "답 없음"],
@@ -102,10 +102,10 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
   {
     id: "B20-24-7", code: "24-7", ch: "20", nodeId: "20-1", group: "ATCase 알로스테릭 조절",
     kind: "mc", tier: "past", freq: 1, ppt: "20장 33p · 36p · Clicker L22-Q32",
-    q: "피리미딘 신생합성의 조절 효소인 Aspartate transcarbamoylase(ATCase)의 활성 곡선 해석으로 옳은 것은?\nㄱ. CTP를 첨가하면 활성 곡선이 왼쪽으로 이동(활성 증가)한다.\nㄴ. ATP를 첨가하면 알로스테릭 촉진으로 활성이 증가한다.\nㄷ. 최종 산물 CTP는 ATCase를 피드백 억제한다.",
+    q: "세균 피리미딘 신생합성의 조절 효소인 Aspartate transcarbamoylase(ATCase)의 활성 곡선 해석으로 옳은 것은?\nㄱ. CTP를 첨가하면 활성 곡선이 왼쪽으로 이동(활성 증가)한다.\nㄴ. ATP를 첨가하면 알로스테릭 촉진으로 활성이 증가한다.\nㄷ. 최종 산물 CTP는 ATCase를 피드백 억제한다.",
     choices: ["ㄱ", "ㄴ", "ㄴ, ㄷ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
     ans: 2, ansText: "③ (ㄴ, ㄷ)",
-    explain: "ATCase는 피리미딘 최종 산물인 **CTP에 의해 억제**(곡선 우측 이동)되고, 퓨린과 균형을 맞추기 위해 **ATP에 의해 촉진**(곡선 좌측 이동)됩니다.",
+    explain: "세균 ATCase(20장 36p 그래프)는 피리미딘 최종 산물인 **CTP에 의해 억제**(곡선 우측 이동)되고, 퓨린과 균형을 맞추기 위해 **ATP에 의해 촉진**(곡선 좌측 이동)됩니다.",
     related: ["24-5", "25-21"]
   },
   {
@@ -145,9 +145,9 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     id: "B20-24-11", code: "24-11", ch: "20", nodeId: "20-2", group: "피리미딘 이화작용 산물",
     kind: "mc", tier: "past", freq: 1, ppt: "20장 47p · Clicker L22-Q38",
     q: "다음 중 피리미딘(Pyrimidine) 이화작용의 산물이 아닌 것은?",
-    choices: ["NH₄⁺ (요소로 배설)", "β-Alanine / β-Aminoisobutyrate", "Succinyl-CoA (티민 유래 TCA 중간체)", "Lactate", "Malonyl-CoA"],
+    choices: ["Acetyl-CoA", "Urea (NH₄⁺ 경유)", "Succinyl-CoA", "Lactate", "답 없음"],
     ans: 3, ansText: "④ Lactate",
-    explain: "피리미딘 분해는 수용성 산물(NH₄⁺→요소, malonyl-CoA, 티민 유래 succinyl-CoA 등)을 생성하며 **Lactate는 생성되지 않습니다**.",
+    explain: "피리미딘 분해는 수용성 산물을 생성합니다(20장 47p): NH₄⁺는 요소(urea)로 배설되고, C/U의 탄소골격은 β-alanine을 거쳐 **Acetyl-CoA**, T의 탄소골격은 β-aminoisobutyrate를 거쳐 **Succinyl-CoA**가 됩니다. **Lactate**는 생성되지 않습니다.",
     related: ["24-14"]
   },
   {
@@ -206,7 +206,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     kind: "mc", tier: "lecture_new", freq: 1, ppt: "20장 53~58p · 11-17 강의",
     q: "[강의 신규 예상] 뉴클레오타이드 대사 표적 약물과 그 작용 기전의 짝짓기로 옳지 않은 것은?",
     choices: [
-      "Allopurinol — Xanthine oxidase 경쟁적 억제로 통풍(요산 과잉) 치료",
+      "Allopurinol — Xanthine oxidase(xanthine oxidoreductase)를 억제해 요산 생성을 감소시켜 통풍을 치료",
       "5-Fluorouracil (5-FU → FdUMP) — Thymidylate synthase 기전 기반 불활성화",
       "Methotrexate (MTX) · Trimethoprim — DHFR(dihydrofolate reductase) 경쟁적 억제",
       "5-Fluorouracil (5-FU) — 엽산 재생 효소 DHFR을 직접 억제하여 항암 작용"
@@ -223,12 +223,12 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     q: "[11-24 출제 직접 예고 · 1학기 복습] 세포표면 수용체인 GPCR과 RTK(수용체 타이로신 인산화효소) 신호전달 개요 비교로 옳지 않은 것은?",
     choices: [
       "GPCR은 7회 막관통 수용체로, 리간드 결합 시 Gα의 GDP가 GTP로 교환되며 활성화된다.",
-      "글루카곤과 에피네프린은 GPCR을 통해 Adenylyl cyclase → cAMP → PKA 경로를 활성화한다.",
+      "글루카곤과 에피네프린(β-아드레날린 수용체)은 GPCR을 통해 Adenylyl cyclase → cAMP → PKA 경로를 활성화한다.",
       "인슐린 수용체는 RTK 계열로, 리간드 결합 시 자가인산화 후 IRS-1 → PI3K/PKB(AKT) 경로를 켠다.",
       "스테로이드 호르몬과 갑상샘 호르몬(T₄)은 수용성이므로 주로 세포표면 GPCR에만 결합한다."
     ],
     ans: 3, ansText: "④",
-    explain: "11-24 강의(20:35)에서 **\"1학기 RTK·GPCR 개요에서 한 문제 내겠습니다\"**라고 직접 예고했습니다! 스테로이드·T₄는 지용성으로 세포막을 통과해 **핵수용체(nuclear receptor)**에 결합합니다.",
+    explain: "11-24 강의(20:35)에서 **\"1학기 RTK·GPCR 개요에서 한 문제 내겠습니다\"**라고 직접 예고했습니다! 스테로이드·갑상샘 호르몬은 지용성으로 세포막을 통과해 **핵수용체(nuclear receptor)**에 결합합니다(갑상샘 호르몬의 핵수용체 작용은 주로 활성형 **T₃**를 통해 일어납니다).",
     related: ["신규-22-2", "신규-18-2"]
   },
   {
@@ -264,7 +264,7 @@ window.BIOCHEM_CH20_22_QUESTIONS = [
     kind: "mc", tier: "lecture_new", freq: 1, ppt: "22장 14~15p · 11-24 강의",
     q: "[강의 신규 예상] 췌장 β세포의 인슐린 분비 기전과 작용에 대한 설명으로 옳지 않은 것은?",
     choices: [
-      "혈당이 오르면 GLUT2로 포도당이 유입되어 세포 내 ATP가 증가한다.",
+      "강의의 GLUT2 모델에서 혈당이 오르면 GLUT2로 포도당이 유입되어 세포 내 ATP가 증가한다.",
       "증가한 ATP가 ATP-민감성 K⁺ 채널(KATP)을 닫아 세포막 탈분극과 Ca²⁺ 유입을 일으켜 인슐린을 방출한다.",
       "당뇨병 약물 설포닐유레아(톨부타마이드 등)는 KATP 채널을 닫아 인슐린 분비를 촉진한다.",
       "인슐린은 근육과 지방세포에서 GLUT4 수송체를 세포 안 소포로 회수시켜 혈당 흡수를 억제한다."

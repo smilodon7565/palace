@@ -387,7 +387,8 @@ function importStudyData(ev) {
       if (!inc || typeof inc !== "object" || Array.isArray(inc)) throw new Error("데이터 오류");
       const incLogs = Array.isArray(inc.logs) ? inc.logs : [];
       const incSolved = Array.isArray(inc.solvedExam) ? inc.solvedExam : [];
-      if (!confirm(`불러온 기록(풀이 ${incSolved.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) { ev.target.value = ""; return; }
+      const incSolvedValid = incSolved.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable);
+      if (!confirm(`불러온 기록(풀이 ${incSolvedValid.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) { ev.target.value = ""; return; }
       const merged = defaultState();
       merged.completed = Array.from(new Set([...(state.completed||[]), ...(inc.completed||[])]));
       merged.solvedExam = Array.from(new Set([...(state.solvedExam||[]), ...incSolved]));
@@ -408,9 +409,11 @@ function importStudyData(ev) {
       }).sort((a, b) => (a.ts || 0) - (b.ts || 0));
       merged.logs = allLogs.slice(-2000);
       state = merged;
+      ui.lastUndo = null;
       saveState();
       render();
-      alert(`병합 완료! 총 풀이 ${state.solvedExam.length}문항 · 로그 ${state.logs.length}건`);
+      const mergedSolvedValid = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
+      alert(`병합 완료! 총 풀이 ${mergedSolvedValid}문항 · 로그 ${state.logs.length}건`);
     } catch (e) { alert("불러오기 실패: 올바른 약품생화학2 JSON 파일이 아닙니다."); }
     ev.target.value = "";
   };
@@ -591,10 +594,11 @@ function updateHeader() {
     nBtn.style.background = on ? "#111827" : "";
     nBtn.style.color = on ? "#fff" : "";
   }
-  const gradableTotal = ALL_QUESTIONS.filter(q => !q.ungradable).length;
+  const gradableQs = ALL_QUESTIONS.filter(q => !q.ungradable);
+  const gradableTotal = gradableQs.length;
   const solved = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
-  const mastered = Object.values(state.qSrs).filter(s => (s.lv || 0) >= 3).length;
-  const due = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id)).length;
+  const mastered = gradableQs.filter(q => state.qSrs[q.id] && (state.qSrs[q.id].lv || 0) >= 3).length;
+  const due = gradableQs.filter(q => isDue(q.id)).length;
   const hs = document.getElementById("header-stats");
   if (hs) {
     hs.innerHTML = `<span>풀이 <b>${solved}/${gradableTotal}</b></span><span>마스터 <b>${mastered}</b></span><span>복습 <b>${due}</b></span>`;
@@ -896,11 +900,11 @@ function renderDrillTab() {
             <div style="font-weight:800;font-size:14px;margin-bottom:6px">${esc(a.name)}</div>
             <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">β-산화 ${a.rounds}회 · Acetyl-CoA ${a.acetyl}개 · 활성화 −2</div>
             <div style="display:flex;gap:6px;align-items:center">
-              <input class="atp-input" type="number" placeholder="ATP" value="${esc(val)}" oninput="ui.atpInputs['${a.id}']=this.value;if(ui.atpChecked['${a.id}']){ui.atpChecked['${a.id}']=false;const b=this.parentElement.querySelector('.badge');if(b)b.remove();}">
-              <button class="btn-xs" onclick="ui.atpChecked['${a.id}']=true;render()">확인</button>
+              <input class="atp-input" type="number" placeholder="ATP" value="${esc(val)}" oninput="ui.atpInputs['${a.id}']=this.value;if(ui.atpChecked['${a.id}']){ui.atpChecked['${a.id}']=false;const card=this.closest('.atp-card');if(card){const b=card.querySelector('.badge');if(b)b.remove();const n=card.querySelector('.atp-note');if(n)n.remove();}}">
+              <button class="btn-xs" onclick="if(String(ui.atpInputs['${a.id}']??'').trim()===''){alert('ATP 숫자를 먼저 입력하세요.');return;}ui.atpChecked['${a.id}']=true;render()">확인</button>
               ${chk ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답!":"정답: "+a.net}</span>` : ""}
             </div>
-            ${chk ? `<div style="margin-top:8px;font-size:12px;color:#334155;line-height:1.5">${esc(a.note)}</div>` : ""}
+            ${chk ? `<div class="atp-note" style="margin-top:8px;font-size:12px;color:#334155;line-height:1.5">${esc(a.note)}</div>` : ""}
           </div>`;
         }).join("")}
       </div>
@@ -1140,6 +1144,7 @@ function renderQuizTab() {
         ${q.corrected ? `<span class="badge b-exp">🔧 족보교정</span>` : ""}
         ${q.ungradable ? `<span class="badge b-ppt">📚 학습용</span>` : ""}
         ${q.reconstructed ? `<span class="badge b-exp" title="실제 시험의 선지·정답이 족보에 복원되지 않아 학습용으로 재구성한 문항">🧩 재구성(원문 선지 미복원)</span>` : ""}
+        ${q.modified ? `<span class="badge b-exp" title="정답 개념은 유지하되 원문 보기 순서나 일부 오답 표현을 변형한 문항">✏️ 변형</span>` : ""}
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <span class="badge b-ppt">${esc(q.ppt || "")}</span>
@@ -1155,7 +1160,7 @@ function renderQuizTab() {
   showStickyBar(`
     <button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button>
     <span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span>
-    <button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>
+    <button class="btn btn-primary" onclick="moveQuiz(1)" ${ui.qIdx>=list.length-1?"disabled":""}>다음 →</button>
   `);
 }
 
@@ -1199,7 +1204,9 @@ function selfGradeQ(qid, qual) {
 function moveQuiz(delta) {
   const list = getQuizList();
   if (!list.length) return;
-  ui.qIdx = Math.max(0, Math.min(list.length - 1, ui.qIdx + delta));
+  const nextIdx = Math.max(0, Math.min(list.length - 1, ui.qIdx + delta));
+  if (nextIdx === ui.qIdx) return;
+  ui.qIdx = nextIdx;
   resetQView();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1294,7 +1301,7 @@ function renderClickerTab() {
   showStickyBar(`
     <button class="btn" onclick="moveClicker(-1)" ${ui.cIdx===0?"disabled":""}>← 이전</button>
     <span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.cIdx+1}/${list.length})</span>
-    <button class="btn btn-primary" onclick="moveClicker(1)">다음 →</button>
+    <button class="btn btn-primary" onclick="moveClicker(1)" ${ui.cIdx>=list.length-1?"disabled":""}>다음 →</button>
   `);
 }
 function answerClicker(qid, idx) {
@@ -1313,7 +1320,9 @@ function idkClicker(qid) {
 function moveClicker(delta) {
   const list = getClickerList();
   if (!list.length) return;
-  ui.cIdx = Math.max(0, Math.min(list.length - 1, ui.cIdx + delta));
+  const nextIdx = Math.max(0, Math.min(list.length - 1, ui.cIdx + delta));
+  if (nextIdx === ui.cIdx) return;
+  ui.cIdx = nextIdx;
   resetCView();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });

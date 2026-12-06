@@ -151,7 +151,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-33", "24-17"]
   },
   {
-    id: "B19-24-17", code: "24-17", ch: "19", nodeId: "19-1", group: "Transamination 산물 (답 없음 함정)",
+    id: "B19-24-17", modified: true, code: "24-17", ch: "19", nodeId: "19-1", group: "Transamination 산물 (답 없음 함정)",
     kind: "mc", tier: "past", freq: 2, ppt: "19-1 17p", noAnsTrap: true,
     q: "아미노기 전이반응식 `L-Amino acid + α-Ketoglutarate ⇌ α-Keto acid + (A)`에서 (A)에 해당하는 물질은?",
     choices: [
@@ -194,9 +194,9 @@ window.BIOCHEM_CH19_QUESTIONS = [
     id: "B19-24-주6", code: "24-주6", ch: "19", nodeId: "19-1", group: "Glucose-Alanine cycle",
     kind: "short", tier: "past", freq: 2, ppt: "19-1 24p · Clicker L18-Q10",
     q: "포도당-알라닌 회로(Glucose-Alanine cycle)의 주된 역할을 서술하시오.",
-    choices: null, ans: "근육의 암모니아와 피루브산 탄소골격을 Alanine 형태로 간에 운반(요소 배출 + 포도당 재생 후 근육 재공급)", ansText: "근육 → 간으로 암모니아(요소 배출)와 피루브산(포도당 재생)을 Alanine 형태로 운반",
-    checks: ["근육 → 간으로 독성 암모니아(아미노기)를 Alanine 형태로 안전 운반", "간에서 암모니아는 요소로 배출, 피루브산은 포도당신생으로 포도당 재생 후 근육 재공급"],
-    explain: "11-10 강의에서 근육 암모니아 수집의 핵심으로 강조했습니다. 격렬한 운동 후 혈중 Alanine이 급증합니다.",
+    choices: null, ans: "근육의 아미노기(글루탐산→ALT→피루브산)와 탄소골격을 Alanine 형태로 간에 운반(요소 배출 + 포도당 재생 후 근육 재공급)", ansText: "근육 → 간으로 글루탐산의 아미노기(요소 배출)와 피루브산(포도당 재생)을 Alanine 형태로 운반",
+    checks: ["근육에서 ALT가 글루탐산의 아미노기를 피루브산에 전달해 Alanine 생성 → 간으로 안전 운반", "간에서 아미노기는 요소로 배출, 피루브산은 포도당신생으로 포도당 재생 후 근육 재공급"],
+    explain: "11-10 강의에서 근육 아미노기(암모니아 전구체) 수집의 핵심으로 강조했습니다. 격렬한 운동 후 혈중 Alanine이 상당한 농도로 검출됩니다.",
     related: ["25-9", "신규-22-2"]
   },
   {
@@ -205,7 +205,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     q: "[2025 영문 Clicker 직출제] Which amino acid would be found in significant concentration in the blood of basketball players after a long and intense workout?",
     choices: ["Histidine", "Alanine", "Glutamine", "Cysteine", "Proline"],
     ans: 1, ansText: "② Alanine",
-    explain: "격렬한 운동 중인 골격근은 피루브산에 암모니아를 붙여 **Alanine** 형태로 혈액에 방출하여 간으로 보냅니다(Glucose-Alanine cycle).",
+    explain: "격렬한 운동 중인 골격근은 ALT(alanine aminotransferase)를 통해 글루탐산(glutamate)의 **아미노기**를 피루브산(pyruvate)에 전달해 **Alanine** 형태로 혈액에 방출하여 간으로 보냅니다(Glucose-Alanine cycle).",
     related: ["24-주6"]
   },
 
@@ -300,7 +300,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     id: "B19-24-서2", code: "24-서2", ch: "19", nodeId: "19-3", group: "페닐케톤뇨증 (PKU) 서술형",
     kind: "essay", tier: "past", freq: 2, ppt: "19-2 22~25p", corrected: true,
     q: "페닐케톤뇨증(PKU)의 생화학적 원인과 치료하지 않을 때 위험한 이유를 서술하시오.",
-    choices: null, ans: "PAH 결핍으로 Phe→Tyr 차단 → 페닐피루브산 등 축적·뇌 BBB 아미노산 수송 경쟁 저해 → 영유아 신경발달/지적장애", ansText: "PAH 결핍(Phe→Tyr 차단) → Phe·페닐피루브산 축적 & 뇌 BBB 수송 저해 → 지적장애",
+    choices: null, ans: "PAH 결핍으로 Phe→Tyr 차단 → 혈중 Phe·페닐피루브산 축적 & 혈중 과잉 Phe의 뇌 BBB 아미노산 수송 경쟁 저해 → 영유아 신경발달/지적장애", ansText: "PAH 결핍(Phe→Tyr 차단) → 혈중 Phe·페닐피루브산 축적 & 과잉 Phe의 뇌 BBB 수송 저해 → 지적장애",
     warn: "🔧 24년 족보 불완전 답안 보완: 'phenylalanine 유전적 결함'이 아니라 'Phenylalanine hydroxylase(PAH) 결핍'과 '뇌 발달 장애 기전'까지 써야 만점입니다.",
     checks: [
       "원인: Phenylalanine hydroxylase(PAH)(또는 BH₄ 재생 효소)의 유전적 결핍",
@@ -311,7 +311,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-11", "25-39", "신규-19-1"]
   },
   {
-    id: "B19-25-11", code: "25-11", ch: "19", nodeId: "19-3", group: "PKU 식이 (Clicker 직출제)",
+    id: "B19-25-11", reconstructed: true, code: "25-11", ch: "19", nodeId: "19-3", group: "PKU 식이 (Clicker 직출제)",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 22p · Clicker L18-Q28",
     q: "페닐케톤뇨증(PKU) 환자가 반드시 피해야 하는 식품은?",
     choices: ["오렌지 주스", "다이어트 소다 (아스파탐 함유)", "메이플 시럽", "일반 탄산음료", "답 없음"],
@@ -320,7 +320,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["24-서2", "25-39"]
   },
   {
-    id: "B19-25-39", code: "25-39", ch: "19", nodeId: "19-3", group: "PKU · MSUD 종합",
+    id: "B19-25-39", modified: true, code: "25-39", ch: "19", nodeId: "19-3", group: "PKU · MSUD 종합",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 22~31p",
     q: "아미노산 대사 이상 질환에 대한 설명으로 옳은 것은?\nㄱ. PKU는 페닐알라닌이 티로신으로 전환되지 못해 발생한다.\nㄴ. MSUD에서는 글리신과 알라닌이 혈중에 축적된다.\nㄷ. PKU 환자는 티로신 섭취를 완전히 금지해야 한다.",
     choices: ["ㄱ", "ㄴ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ"],

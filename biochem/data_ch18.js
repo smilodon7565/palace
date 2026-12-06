@@ -67,7 +67,7 @@ window.BIOCHEM_CH18_QUESTIONS = [
   {
     id: "B18-24-30", code: "24-30", ch: "18", nodeId: "18-2", group: "β-산화 4단계 · 전자전달계 연계",
     kind: "mc", tier: "past", freq: 2, ppt: "18-1 31~35p",
-    q: "지방산 β-산화 4단계 중 미토콘드리아 전자전달계의 Ubiquinone(Q)에 직접(ETF 경유) 전자를 전달하는 분자(FADH₂)를 생성하는 단계는?",
+    q: "지방산 β-산화 4단계 중 미토콘드리아 전자전달계의 Ubiquinone(Q)으로 ETF → ETF:Q oxidoreductase를 거쳐 전자를 전달하는 분자(FADH₂)를 생성하는 단계는?",
     choices: [
       "① 1단계: Acyl-CoA dehydrogenase (탈수소)",
       "② 2단계: Enoyl-CoA hydratase (수화)",
@@ -173,7 +173,7 @@ window.BIOCHEM_CH18_QUESTIONS = [
     related: ["25-46", "24-29"]
   },
   {
-    id: "B18-25-46", code: "25-46", ch: "18", nodeId: "18-3", group: "콜레스테롤 생합성 · 핵수용체",
+    id: "B18-25-46", modified: true, code: "25-46", ch: "18", nodeId: "18-3", group: "콜레스테롤 생합성 · 핵수용체",
     kind: "mc", multi: true, tier: "past", freq: 2, ppt: "18-1 53~55p · 18-2 22p",
     q: "콜레스테롤 생합성 및 대사에 대한 옳은 설명을 모두 고르시오.",
     choices: [
@@ -203,7 +203,7 @@ window.BIOCHEM_CH18_QUESTIONS = [
     related: ["24-34", "25-48"]
   },
   {
-    id: "B18-24-34", code: "24-34", ch: "18", nodeId: "18-3", group: "지단백질 수송 방향",
+    id: "B18-24-34", modified: true, code: "24-34", ch: "18", nodeId: "18-3", group: "지단백질 수송 방향",
     kind: "mc", tier: "past", freq: 2, ppt: "18-2 13~18p",
     q: "지단백질의 지질 흐름에 대한 설명으로 옳은 것은?\nㄱ. Chylomicron은 간에서 합성되어 말초로 콜레스테롤을 보낸다.\nㄴ. HDL은 말초 조직의 과잉 콜레스테롤을 간으로 역수송한다.\nㄷ. VLDL은 밀도가 가장 높고 입자 크기가 가장 작다.",
     choices: ["ㄱ", "ㄴ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ"],
@@ -221,7 +221,7 @@ window.BIOCHEM_CH18_QUESTIONS = [
     related: ["24-34", "신규-18-1"]
   },
   {
-    id: "B18-24-28", code: "24-28", ch: "18", nodeId: "18-4", group: "Linoleate → 아이코사노이드",
+    id: "B18-24-28", modified: true, code: "24-28", ch: "18", nodeId: "18-4", group: "Linoleate → 아이코사노이드",
     kind: "mc", tier: "past", freq: 2, ppt: "18-1 21p · 18-2 26~30p", noAnsTrap: true,
     q: "다음 중 필수지방산 Linoleate에서 출발하지 않는 물질은?",
     choices: [
@@ -322,13 +322,13 @@ window.BIOCHEM_CH18_QUESTIONS = [
     kind: "mc", tier: "lecture_new", freq: 1, ppt: "18-2 22~24p · 11-3 강의",
     q: "[강의 신규 예상] 11-3 강의에서 그림을 잘 기억하라고 강조한 스테로이드 호르몬 합성 경로로 옳은 것은?",
     choices: [
-      "콜레스테롤 → 프레그네놀론(Pregnenolone) → 프로게스테론(Progesterone) → 코르티코이드·성호르몬",
+      "콜레스테롤 → 프레그네놀론(Pregnenolone) 이후 프로게스테론(코르티코이드 가지) 및 17-OH-프레그네놀론→DHEA(성호르몬 가지)로 분기",
       "아라키돈산 → 프레그네놀론 → 콜레스테롤 → 에스트로겐",
       "프로게스테론 → 스쿠알렌 → 콜레스테롤 → 알도스테론",
       "리놀레이트 → 메발로네이트 → 코르티솔"
     ],
     ans: 0, ansText: "①",
-    explain: "11-3 강의(52:43)에서 \"중간체는 다 프로게스테론이고 프레그네놀론, 콜레스테롤부터 만들어진다\"고 직접 강조했습니다.",
+    explain: "11-3 강의(52:43)에서 콜레스테롤 → **프레그네놀론(Pregnenolone)**을 거쳐 스테로이드 호르몬이 합성됨을 강조했습니다. 세부적으로는 프로게스테론을 거치는 코르티코이드 가지와 17-OH-프레그네놀론 → DHEA로 가는 성호르몬 가지로 분기합니다.",
     related: ["24-31", "25-46"]
   }
 ];
