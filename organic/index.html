@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
-<title>유기약화학2 기말 학습앱 (22~26, 30장)</title>
+<title>유기약화학2 기말 학습앱 (22~27, 30장)</title>
 <style>
   :root {
     --bg: #f7f8fc;
@@ -473,11 +473,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=38"></script>
+<script src="organic_data.js?v=39"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=38";
+const IMG_VER = "?v=39";
 
 let state = loadState();
 let currentTab = "study";
@@ -1512,8 +1512,8 @@ function renderPractice(el) {
   const img = src => `<img src="${imgUrl(src)}" alt="교재 연습 ${pracId}" loading="lazy" onclick="openZoom(this.src)" style="display:block;width:100%;height:auto;cursor:zoom-in;border-radius:8px;" />`;
   let html = `<div class="card" style="background:#f8f9ff;">
     <h3 style="margin:0 0 4px;font-size:16px;">📚 교재 연습 (기출 아님)</h3>
-    <div style="font-size:13px;color:var(--muted);">친구 정리본(교재 기반)에서 기출 표시 문제와 27장을 뺀 ${ORGANIC_DATA.practice.length}문제입니다. <b>기출(3. 백지 인출)을 먼저</b> 끝내세요. 해설은 전부 검산하지는 않았고, 일부 그림은 EtO⁻의 음전하 표시가 빠져 있습니다.</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${chip("all", "전체")}${["22","23","24","25","26","30"].map(c => chip(c, c + "장")).join("")}
+    <div style="font-size:13px;color:var(--muted);">친구 정리본(교재 기반)에서 기출 표시 문제(기출 카드와 중복)를 뺀 ${ORGANIC_DATA.practice.length}문제입니다. <b>기출(3. 백지 인출)을 먼저</b> 끝내세요. 27장(지질)은 개념 카드 없이 연습 문제 9개만 있습니다. 해설은 전부 검산하지는 않았고, 일부 그림은 EtO⁻의 음전하 표시가 빠져 있습니다.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${chip("all", "전체")}${["22","23","24","25","26","27","30"].map(c => chip(c, c + "장")).join("")}
       <button class="chip ${pracWeakOnly ? 'active' : ''}" onclick="setPracFilter('${pracCh}', ${!pracWeakOnly})">헷갈림·못 푼 것만</button></div>
     ${pracSet ? `<div style="margin-top:8px;font-size:13px;"><b>${pracSet.name}</b> 연습만 보는 중 · <button class="btn btn-sm" onclick="setPracFilter('all', false)">전체 보기</button> <button class="btn btn-sm" onclick="setTab('study')">공부 자료로</button></div>` : ''}
   </div>`;
