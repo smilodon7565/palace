@@ -735,14 +735,14 @@ const ORGANIC_DATA = {
       qImg: "img/q_2025_7.png",
       qText: "dimethyl malonate로부터 cyclohexanecarbaldehyde를 합성하는 다단계 시약과 메커니즘을 그리시오.",
       hint: "Br(CH₂)₅Br로 2회 알킬화 → H₃O⁺, 가열(탈카복실화)로 6원환 카복실산을 만든 뒤, 알코올 환원 → PCC 산화를 거치세요.",
-      answerSummary: "1. NaOCH₃ (2당량), Br(CH₂)₅Br  2. H₃O⁺, 가열  3. LiAlH₄ 후 H₃O⁺  4. PCC, CH₂Cl₂",
+      answerSummary: "1. NaOCH₃ (2당량, 최신 해설집은 NaOEt로 표기), Br(CH₂)₅Br  2. H₃O⁺, 가열  3. LiAlH₄ 후 H₃O⁺  4. PCC, CH₂Cl₂",
       keySteps: [
         "NaOCH₃ + Br(CH₂)₅Br로 2회 SN2 알킬화 → 6원환 다이에스터",
         "H₃O⁺, 가열: 에스터 가수분해 → 1,1-다이카복실산 → 6원 고리 TS 탈카복실화(−CO₂) → cyclohexanecarboxylic acid",
         "LiAlH₄ 환원(1차 알코올) → PCC(CH₂Cl₂)로 알데하이드 산화 (대안: 산→산염화물→LiAlH(O-t-Bu)₃)"
       ],
       mechImg: "img/m_2025_7.png",
-      traps: "⚠️ 복원본 생성물이 –CHO로 그려졌으나 맥머리 22-7 전형적 생성물은 –COOH(복원 시 O 누락 오기 가능성)임. –CHO가 맞다면 3·4단계 환원-산화를 꼭 붙여야 함.",
+      traps: "염기 표기: dimethyl malonate에는 메톡사이드(NaOCH₃)를 맞춰 쓰는 것이 원칙이지만, 어차피 2단계에서 에스터를 가수분해·탈카복실화하므로 NaOEt로 써도 최종 생성물은 같습니다(친구 최신 해설집은 NaOEt). 수업 필기에 적힌 쪽을 따르세요.  ⚠️ 복원본 생성물이 –CHO로 그려졌으나 맥머리 22-7 전형적 생성물은 –COOH(복원 시 O 누락 오기 가능성)임. –CHO가 맞다면 3·4단계 환원-산화를 꼭 붙여야 함.",
       checkItems: ["Br(CH₂)₅Br 2회 알킬화", "6원 고리 TS 탈카복실화", "LiAlH₄ → PCC (또는 DIBAH 대안)"]
     },
     {
