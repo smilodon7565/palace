@@ -356,6 +356,8 @@
   .mol-row { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:6px 0 2px; }
   .mol { display:inline-flex; flex-direction:column; align-items:center; font-size:11.5px; color:var(--muted); font-weight:400; }
   .mol img { max-height:120px; max-width:230px; }
+  .chk-opt .mol-row { display:inline-flex; vertical-align:middle; margin:0 0 0 14px; }
+  .chk-opt .mol img { max-height:82px; max-width:190px; }
   .st { display:inline-block; font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 9px; }
   .st-new { background:#e6e4dd; color:#5f6470; }
   .st-ok { background:#d5ebda; color:#2f6a42; }
@@ -478,11 +480,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=45"></script>
+<script src="organic_data.js?v=46"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=45";
+const IMG_VER = "?v=46";
 
 let state = loadState();
 let currentTab = "study";
