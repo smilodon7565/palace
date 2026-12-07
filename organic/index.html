@@ -480,11 +480,11 @@
   </div>
 </div>
 
-<script src="organic_data.js?v=46"></script>
+<script src="organic_data.js?v=47"></script>
 <script>
 const STORAGE_KEY = "org_chem2_v1_state";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
-const IMG_VER = "?v=46";
+const IMG_VER = "?v=47";
 
 let state = loadState();
 let currentTab = "study";
@@ -1153,9 +1153,10 @@ function renderMech(q, key) {
   const xid = q.id + "x";
   const extra = ORGANIC_DATA.steps[xid] ? `<div style="font-weight:800;font-size:13.5px;margin-top:12px;">🔬 3·4단계 자세히: LiAlH₄ 환원 → PCC 산화 (알데하이드까지 갈 때)</div><div class="step-box mech-x" id="step_x_${key}">${stepInner(xid, "step_x_" + key)}</div>` : "";
   const full = q.mechImg ? `<div class="img-box" onclick="openZoom('${imgUrl(q.mechImg)}')" style="margin-top:10px;"><img src="${imgUrl(q.mechImg)}" alt="메커니즘" /><div class="img-cap">🔍 전체 메커니즘 확대 보기</div></div>` : '';
-  if (!ORGANIC_DATA.steps[q.id]) return full + extra;
+  const order = q.orderImg ? `<div style="font-weight:800;font-size:13.5px;margin-top:10px;">🧭 한눈에 보는 순서 (중간체 이름까지)</div><div class="img-box" onclick="openZoom('${imgUrl(q.orderImg)}')" style="margin-top:6px;"><img src="${imgUrl(q.orderImg)}" alt="간단한 메커니즘 순서" /><div class="img-cap">🔍 확대 · 이 순서를 먼저 외우고 아래 화살표 그림으로</div></div><div style="font-weight:800;font-size:13.5px;margin-top:12px;">⚗️ 자세한 메커니즘 (전자 이동 화살표)</div>` : '';
+  if (!ORGANIC_DATA.steps[q.id]) return order + full + extra;
   const boxId = `step_${key}`;
-  return `<div class="step-box" id="${boxId}">${stepInner(q.id, boxId)}</div>
+  return `${order}<div class="step-box" id="${boxId}">${stepInner(q.id, boxId)}</div>
     <details style="margin-top:8px;"><summary style="cursor:pointer;font-size:13px;">전체 그림 한 번에 보기</summary>${full}</details>${extra}`;
 }
 
