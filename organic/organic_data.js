@@ -1225,7 +1225,7 @@ const ORGANIC_DATA = {
         "아마이드: N 비공유전자쌍이 C=O로 공명 → 거의 염기성 없음.",
         "아릴아민: N 전자쌍이 벤젠 고리로 비편재화(알킬아민보다 약 10⁶배 약함). EWG(–NO₂)는 더 약하게, EDG(–CH₃)는 더 강하게."
       ],
-      mechImg: null,
+      mechImg: "img/m_exp_7.svg",
       traps: "비교 기준은 짝산(암모늄 이온)의 pKa: 클수록 강한 염기 (cyclohexylamine ≈ 10.6, aniline ≈ 4.6).",
       checkItems: ["아마이드 최소 염기성", "아릴아민 EWG < 무치환 < EDG", "알킬아민 최대 염기성"]
     },
