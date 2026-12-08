@@ -269,6 +269,34 @@ button{cursor:pointer}
 .story-diagram{margin:0 0 16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;color:#0f172a}
 .story-diagram svg{display:block;width:100%;max-width:600px;height:auto;margin:auto}
 .story-diagram figcaption{padding:4px 8px;font-size:13px;line-height:1.65}
+.mnemo-fig svg{max-width:680px}
+.mnemo-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 6px 6px;font-size:14px}
+.mnemo-fig .mn-lbl{cursor:pointer}
+.mnemo-fig .mn-q{display:none}
+.mnemo-fig.hide-names .mn-lbl:not(.shown) .mn-name{visibility:hidden}
+.mnemo-fig.hide-names .mn-lbl:not(.shown) .mn-q{display:inline}
+.mnemo-fig figcaption p{margin:6px 0}
+.mnemo-src{color:#64748b;font-size:12px}
+.mn-card{margin:10px 0 16px;padding:10px 12px;border:1px solid #fcd34d;border-radius:10px;background:#fffbeb;color:#0f172a}
+.mn-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.mn-scene{margin:8px 0;font-size:14.5px;line-height:1.7;background:#fff;border-radius:8px;padding:8px 10px;border-left:4px solid #f59e0b}
+.mn-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 8px}
+.mn-chip{display:inline-flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;font-size:13px;line-height:1.3;min-width:58px;text-align:center}
+.mn-chip .mn-ic{font-size:18px}.mn-chip small{color:#1d4ed8;font-size:11px}
+.mn-arrow{color:#94a3b8;font-weight:700}
+.mn-rows{display:grid;gap:6px}
+.mn-row{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:8px;padding:6px 8px;background:#fff;border-radius:8px;border:1px solid #f1f5f9;font-size:13.5px;line-height:1.55}
+.mn-name b{display:block;font-size:14.5px}.mn-en{display:block;color:#1d4ed8;font-style:italic;font-size:13px}
+.mn-qm{display:none;color:#94a3b8;font-size:12.5px}
+.mn-kind{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;margin-right:2px;vertical-align:1px}
+.mk-root{background:#dcfce7;color:#166534}.mk-sound{background:#ffedd5;color:#9a3412}.mk-scene{background:#dbeafe;color:#1e40af}
+.mn-quiz .mn-row{cursor:pointer}
+.mn-quiz .mn-row:not(.shown) .mn-hide{display:none}
+.mn-quiz .mn-scene,.mn-quiz .mn-path{display:none}
+.mn-quiz .mn-chip b.mn-hide{display:none}.mn-quiz .mn-chip small.mn-hide{display:none}
+.mn-quiz .mn-row:not(.shown) .mn-qm{display:block}
+@media (max-width:560px){.mn-row{grid-template-columns:1fr}}
+
 .story-location,.story-follow,.story-predict{margin:0 0 14px;padding:10px 12px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fafc;color:#1e293b}
 .story-follow,.story-predict{margin:14px 0 0}
 .story-location p,.story-follow p,.story-predict p{margin:4px 0 0;font-size:14px;line-height:1.7;overflow-wrap:break-word}
@@ -332,13 +360,14 @@ button{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1315"></script>
-<script src="data_story_materials.js?v=2026.12.08-1315"></script>
-<script src="data_terms.js?v=2026.12.08-1315"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1315"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1315"></script>
-<script src="data_ch22.js?v=2026.12.08-1315"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1315"></script>
+<script src="data_core.js?v=2026.12.08-1340"></script>
+<script src="data_story_materials.js?v=2026.12.08-1340"></script>
+<script src="data_terms.js?v=2026.12.08-1340"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1340"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1340"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1340"></script>
+<script src="data_ch22.js?v=2026.12.08-1340"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1340"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1199,6 +1228,8 @@ function renderStory(node) {
       return body
         ? `<section class="story-step" id="story-step-${index + 1}">
             <h4>${esc(title)}</h4><p class="story-p">${studyText(body, node.id)}</p>
+            ${STEP_MNEMONICS[node.id]?.[index + 1] ? STEP_MNEMONICS[node.id][index + 1]() : ""}
+            ${renderMnemonicCard(node.id, index + 1)}
             ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(figure => renderStoryFigure(figure, node.id)).join("")}
           </section>`
         : `<p class="story-p">${studyText(title, node.id)}</p>`;
@@ -1259,6 +1290,92 @@ function renderStoryNotes(materials) {
     </details>`).join("")}
   </details>`;
 }
+
+
+// 단락별 연상 카드 (data_mnemonics.js)
+const MN_KIND = { "어원": "mk-root", "소리": "mk-sound", "장면": "mk-scene" };
+function renderMnemonicCard(nodeId, stepNo) {
+  const m = (window.ANAT_MNEMONICS || {})[nodeId]?.[stepNo];
+  if (!m) return "";
+  const path = m.p ? `<div class="mn-path">${m.p.map(([icon, ko, en]) => `<span class="mn-chip"><span class="mn-ic" aria-hidden="true">${esc(icon)}</span><b class="mn-hide">${esc(ko)}</b>${en ? `<small class="mn-hide" lang="en">${esc(en)}</small>` : ""}</span>`).join('<span class="mn-arrow" aria-hidden="true">→</span>')}</div>` : "";
+  return `<div class="mn-card">
+    <div class="mn-head"><strong>🧠 연상으로 외우기</strong>
+      <button type="button" class="btn-xs" onclick="const c=this.closest('.mn-card');c.classList.toggle('mn-quiz');c.querySelectorAll('.mn-row.shown').forEach(r=>r.classList.remove('shown'));this.textContent=c.classList.contains('mn-quiz')?'이름 모두 보이기':'이름 가리고 맞히기'">이름 가리고 맞히기</button>
+    </div>
+    <p class="mn-scene"><span aria-hidden="true">🎬</span> ${esc(m.s)}</p>
+    ${path}
+    <div class="mn-rows">${m.t.map(([ko, en, hook, kind]) => `<div class="mn-row" onclick="if(this.closest('.mn-quiz'))this.classList.toggle('shown')">
+      <div class="mn-name"><b class="mn-hide">${esc(ko)}</b><span class="mn-hide mn-en" lang="en">${esc(en)}</span><span class="mn-qm">? 눌러서 확인</span></div>
+      <div class="mn-hook"><span class="mn-kind ${MN_KIND[kind] || ""}">${esc(kind)}</span> ${esc(hook)}</div>
+    </div>`).join("")}</div>
+  </div>`;
+}
+// 단락 연상 그림: 위의 구역 (17-6 · 1단락)
+function renderStomachMnemonic() {
+  const label = (n, x, y, w, h, ko, en, mn, mn2, stack) => `
+    <g class="mn-lbl" tabindex="0" role="button" aria-label="${n}번 이름 보기" onclick="this.classList.toggle('shown')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('shown')}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="${x + 15}" cy="${y + 19}" r="10" fill="#0f172a"/><text x="${x + 15}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${n}</text>
+      <text class="mn-q" x="${x + w / 2 + 8}" y="${y + h / 2 + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">?</text>
+      <g class="mn-name">
+        ${stack
+          ? `<text x="${x + 32}" y="${y + 24}" font-size="17" font-weight="700" fill="#0f172a">${ko}</text><text x="${x + 32}" y="${y + 42}" font-size="14" font-weight="600" font-style="italic" fill="#1d4ed8" lang="en">${en}</text>`
+          : `<text x="${x + 32}" y="${y + 24}" font-size="17" font-weight="700" fill="#0f172a">${ko} <tspan font-size="14" font-weight="600" font-style="italic" fill="#1d4ed8" lang="en">${en}</tspan></text>`}
+        <text x="${x + 10}" y="${y + (stack ? 62 : 45)}" font-size="13" fill="#9a3412">${mn}</text>
+        ${mn2 ? `<text x="${x + 10}" y="${y + (stack ? 80 : 63)}" font-size="12" fill="#64748b">${mn2}</text>` : ""}
+      </g>
+    </g>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#0f172a" stroke="#fff" stroke-width="2"/>`;
+  const lead = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#475569" stroke-width="1.5" fill="none"/>`;
+  const outline = "M304 0L314 90C322 150 318 205 285 222C255 236 225 226 205 224L185 222C150 220 120 235 115 270L115 350L148 350L148 285C150 268 165 258 185 256L205 258C225 290 260 318 305 322C370 328 440 300 458 240C478 180 476 100 452 60C425 18 352 28 338 88L330 0Z";
+  return `<figure class="story-diagram mnemo-fig" id="mnemo-17-6-1">
+    <div class="mnemo-bar"><strong>🧠 연상 그림 · 위의 구역</strong>
+      <button type="button" class="btn-xs" onclick="const f=this.closest('figure');f.classList.toggle('hide-names');f.querySelectorAll('.mn-lbl.shown').forEach(g=>g.classList.remove('shown'));this.textContent=f.classList.contains('hide-names')?'이름 모두 보이기':'이름 가리고 맞히기'">이름 가리고 맞히기</button>
+    </div>
+    <svg viewBox="0 0 680 412" role="img" aria-labelledby="stomach-mn-title stomach-mn-desc">
+      <title id="stomach-mn-title">위의 구역과 연상: 식도, 위바닥, 몸통, 유문동, 유문, 십이지장</title>
+      <desc id="stomach-mn-desc">식도가 위쪽에서 들어오고, 그 오른쪽 위에 불룩 솟은 부분이 위바닥입니다. 가운데 넓은 부분이 몸통, 왼쪽 아래 출구 앞 넓은 구간이 유문동, 좁은 출구가 유문이며, 그 다음 아래로 꺾이는 관이 십이지장입니다.</desc>
+      <defs><clipPath id="stomach-mn-clip"><path d="${outline}"/></clipPath></defs>
+      <g transform="translate(40 16)">
+        <g clip-path="url(#stomach-mn-clip)">
+          <rect x="290" y="-5" width="50" height="97" fill="#fde68a"/>
+          <polygon points="338,-5 500,-5 500,92 338,92" fill="#fca5a5"/>
+          <polygon points="300,92 500,92 500,360 333,360 285,222 310,150" fill="#fecdd3"/>
+          <polygon points="150,170 300,170 285,222 333,360 150,360" fill="#fdba74"/>
+          <rect x="90" y="200" width="98" height="160" fill="#bbf7d0"/>
+          <path d="M338 92H470M285 222L333 330" stroke="#7f1d1d" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+        </g>
+        <path d="${outline}" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="188" y="218" width="15" height="42" rx="4" fill="#7f1d1d"/>
+        <g font-size="13" fill="#7f1d1d" opacity=".75" text-anchor="middle" aria-hidden="true">
+          <text x="320" y="-4" font-size="11">↓ 음식</text>
+          <text x="372" y="80">🔐</text>
+          <text x="398" y="230">🍲</text>
+          <text x="262" y="262" font-size="16">🕳️</text>
+          <text x="131" y="330" font-size="12">✋</text>
+        </g>
+      </g>
+      ${lead(244, 41, 358, 56)}${dot(360, 56)}
+      ${lead(528, 52, 444, 70)}${dot(442, 72)}
+      ${lead(528, 214, 452, 214)}${dot(450, 214)}
+      ${lead(318, 352, 290, 300)}${dot(290, 298)}
+      ${lead(214, 188, 236, 236)}${dot(236, 238)}
+      ${lead(147, 334, 170, 334)}${dot(172, 334)}
+      ${label(1, 8, 8, 236, 58, "식도", "esophagus", "음식을 '나르는' 관 (그리스어 뜻)", "")}
+      ${label(2, 528, 4, 148, 78, "위바닥", "fundus", "🔐 꼭대기 금고", "fundus = 라틴어 '바닥'")}
+      ${label(3, 528, 180, 148, 58, "몸통", "body", "🍲 음식이 머무는 곳", "")}
+      ${label(4, 300, 352, 230, 58, "유문동", "pyloric antrum", "🕳️ antrum = 동굴 · 출구 앞 동굴", "")}
+      ${label(5, 8, 140, 206, 76, "유문", "pylorus", "💂 pylorus = 문지기 · 동굴 끝 문", "괄약근(검은 띠)이 문을 여닫음")}
+      ${label(6, 8, 296, 139, 92, "십이지장", "duodenum", "✋ 손가락 12개 길이", "소장의 첫 구간", true)}
+    </svg>
+    <figcaption>
+      <p><strong>한 줄로 외우기</strong> 음식을 <b>나르는 관</b>(식도 esophagus)으로 내려와 → 옆 꼭대기에 <b>거꾸로 매달린 금고</b>(위바닥 fundus)를 지나 → <b>넓은 몸통</b>(body)에 머물다가 → 출구 앞 <b>동굴</b>(유문동 pyloric antrum)로 들어가면 → 동굴 끝 <b>문지기</b>(유문 pylorus)가 문을 열어 → <b>손가락 12개</b> 길이 복도(십이지장 duodenum)로 나간다.</p>
+      <p><strong>왜 꼭대기가 '바닥'?</strong> fundus는 라틴어로 '바닥'입니다. 속이 빈 장기에서는 출구에서 가장 먼 안쪽 끝을 이렇게 부르기 때문에, 위에서는 출구(유문)의 반대편인 꼭대기가 위바닥이 됩니다. <b>동굴(유문동) 다음에 문지기(유문)</b> 순서로 기억하면 유문동과 유문이 헷갈리지 않습니다.</p>
+      <p class="mnemo-src">그림은 구역 위치를 보여 주는 단순화 도식입니다(직접 작성). 점선은 구역 경계, 숫자는 음식이 지나가는 순서와 위바닥입니다. 가린 뒤 각 상자를 눌러 하나씩 확인하세요.</p>
+    </figcaption>
+  </figure>`;
+}
+const STEP_MNEMONICS = { "17-6": { 1: renderStomachMnemonic } };
 
 function renderVillusDiagram() {
   return `<figure class="story-diagram">
