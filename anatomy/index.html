@@ -445,19 +445,19 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-2227"></script>
-<script src="data_story_materials.js?v=2026.12.08-2227"></script>
-<script src="data_terms.js?v=2026.12.08-2227"></script>
-<script src="data_mnemonics.js?v=2026.12.08-2227"></script>
-<script src="data_figures.js?v=2026.12.08-2227"></script>
-<script src="data_etym.js?v=2026.12.08-2227"></script>
-<script src="data_concepts.js?v=2026.12.08-2227"></script>
-<script src="data_deep.js?v=2026.12.08-2227"></script>
-<script src="data_defs.js?v=2026.12.08-2227"></script>
-<script src="data_ch17_18.js?v=2026.12.08-2227"></script>
-<script src="data_ch20_21.js?v=2026.12.08-2227"></script>
-<script src="data_ch22.js?v=2026.12.08-2227"></script>
-<script src="data_expected_essays.js?v=2026.12.08-2227"></script>
+<script src="data_core.js?v=2026.12.08-2322"></script>
+<script src="data_story_materials.js?v=2026.12.08-2322"></script>
+<script src="data_terms.js?v=2026.12.08-2322"></script>
+<script src="data_mnemonics.js?v=2026.12.08-2322"></script>
+<script src="data_figures.js?v=2026.12.08-2322"></script>
+<script src="data_etym.js?v=2026.12.08-2322"></script>
+<script src="data_concepts.js?v=2026.12.08-2322"></script>
+<script src="data_deep.js?v=2026.12.08-2322"></script>
+<script src="data_defs.js?v=2026.12.08-2322"></script>
+<script src="data_ch17_18.js?v=2026.12.08-2322"></script>
+<script src="data_ch20_21.js?v=2026.12.08-2322"></script>
+<script src="data_ch22.js?v=2026.12.08-2322"></script>
+<script src="data_expected_essays.js?v=2026.12.08-2322"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1643,6 +1643,7 @@ function mnMask(text, item) {
   [...words].filter(w => w.length >= 2).sort((a, b) => b.length - a.length).forEach(w => { t = t.replace(new RegExp(mnEscRe(w), "gi"), "▢▢"); });
   return t.replace(/▢▢(\s*[(（]\s*▢▢\s*[)）])+/g, "▢▢").replace(/(▢▢){2,}/g, "▢▢");
 }
+const MN_CTX_RE = /^(이|그|저)(\s|것|들|런|렇|러|래|곳|때|와|에|는|로|후|를)|^(여기|거기|이곳|또한|또|반면|따라서|그래서|그러면|그러나|하지만|그런데|즉|결국|이처럼|이렇게|그 결과|덕분에|대신|한편)/;
 function mnCloze(item) {
   const node = NODE_BY_ID[item.nodeId]; const st = node?.story?.[item.step - 1];
   const body = st && st.split("\n")[1]; if (!body) return "";
@@ -1652,11 +1653,17 @@ function mnCloze(item) {
   const ns = v => String(v || "").toLowerCase().replace(/\s+/g, "");
   const fulls = [...(item.kos || [item.ko]), ...String(item.en || "").split(",")]
     .map(v => ns(String(v).replace(/\s*[(（][^)）]*[)）]\s*/g, ""))).filter(v => v.length >= 2);
-  const hit = sents.find(x => fulls.some(f => ns(x).includes(f)));
-  if (!hit) return "";
-  const masked = mnMask(hit, item);
+  const hi = sents.findIndex(x => fulls.some(f => ns(x).includes(f)));
+  if (hi < 0) return "";
+  // '이 세포들', '그래서'처럼 앞 문장을 가리키면 앞 문장(최대 2개)을 함께 보여 줌
+  let from = hi;
+  while (from > 0 && hi - from < 2 && MN_CTX_RE.test(sents[from].trim())) from--;
+  // 빈칸 바로 뒤 괄호는 답의 다른 이름이라 함께 가림: ▢▢(타액 아밀라아제) → ▢▢
+  const masked = mnMask(sents.slice(from, hi + 1).join(" "), item).replace(/▢▢\s*[(（][^)）]*[)）]/g, "▢▢");
   const rest = masked.replace(/▢▢/g, "").replace(/\s+/g, "");
   // 가린 뒤에도 답 글자가 남거나, 빈칸만 남아 단서가 없으면 쓰지 않음
+  // '부▢▢'처럼 단어 일부만 가려져 남은 글자가 답을 알려 주면 쓰지 않음
+  if (/[가-힣A-Za-z]▢▢/.test(masked)) return "";
   if (!masked.includes("▢▢") || rest.length < 12 || cores.some(c => masked.toLowerCase().includes(c))) return "";
   return masked;
 }
