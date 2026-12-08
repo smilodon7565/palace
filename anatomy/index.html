@@ -360,14 +360,15 @@ button{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1340"></script>
-<script src="data_story_materials.js?v=2026.12.08-1340"></script>
-<script src="data_terms.js?v=2026.12.08-1340"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1340"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1340"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1340"></script>
-<script src="data_ch22.js?v=2026.12.08-1340"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1340"></script>
+<script src="data_core.js?v=2026.12.08-1349"></script>
+<script src="data_story_materials.js?v=2026.12.08-1349"></script>
+<script src="data_terms.js?v=2026.12.08-1349"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1349"></script>
+<script src="data_figures.js?v=2026.12.08-1349"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1349"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1349"></script>
+<script src="data_ch22.js?v=2026.12.08-1349"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1349"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1228,7 +1229,7 @@ function renderStory(node) {
       return body
         ? `<section class="story-step" id="story-step-${index + 1}">
             <h4>${esc(title)}</h4><p class="story-p">${studyText(body, node.id)}</p>
-            ${STEP_MNEMONICS[node.id]?.[index + 1] ? STEP_MNEMONICS[node.id][index + 1]() : ""}
+            ${renderStepFigure(node.id, index + 1)}
             ${renderMnemonicCard(node.id, index + 1)}
             ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(figure => renderStoryFigure(figure, node.id)).join("")}
           </section>`
@@ -1376,6 +1377,81 @@ function renderStomachMnemonic() {
   </figure>`;
 }
 const STEP_MNEMONICS = { "17-6": { 1: renderStomachMnemonic } };
+// 단락 라벨 그림 엔진 (data_figures.js의 ANAT_FIGS를 그림)
+function mnTextW(s, fs) {
+  let w = 0;
+  for (const ch of String(s || "")) {
+    const c = ch.codePointAt(0);
+    if (c >= 0x1F000 || (c >= 0x2600 && c <= 0x27BF)) w += fs * 1.25;
+    else if (c >= 0x2E80) w += fs * 1.0;
+    else if (c >= 0x2190 && c <= 0x21FF) w += fs * 1.0;
+    else if (/[A-Z]/.test(ch)) w += fs * 0.68;
+    else if (/[ilj.,'·()\[\]:;!|⁺⁻₂₃₄²]/.test(ch) || ch === " ") w += fs * 0.32;
+    else w += fs * 0.58;
+  }
+  return w;
+}
+function renderMnFigure(f, key) {
+  const H = f.h || 420, W = 680;
+  const labels = f.labels.map(L => {
+    const [n, row, ko, en, mn, mn2, dx, dy, opt = {}] = L;
+    const stack = !!opt.stack;
+    const l1 = stack ? Math.max(mnTextW(ko, 17), mnTextW(en, 14)) : mnTextW(ko, 17) + 7 + mnTextW(en, 14);
+    const w = Math.ceil(Math.max(34 + l1, 12 + mnTextW(mn, 13), mn2 ? 12 + mnTextW(mn2, 12) : 0) + 12);
+    const h = stack ? (mn2 ? 92 : 74) : (mn2 ? 76 : 58);
+    return { n, row, ko, en, mn, mn2, dx, dy, stack, w, h, x: opt.x, y: opt.y };
+  });
+  ["t", "b"].forEach(r => {
+    const rowL = labels.filter(l => l.row === r).sort((a, b) => a.dx - b.dx);
+    rowL.forEach(l => { l.x = l.x ?? Math.round(l.dx - l.w / 2); l.y = r === "t" ? 4 : H - l.h - 4; });
+    for (let i = 0; i < rowL.length; i++) {
+      const min = i ? rowL[i - 1].x + rowL[i - 1].w + 8 : 4;
+      rowL[i].x = Math.max(rowL[i].x, min);
+    }
+    for (let i = rowL.length - 1; i >= 0; i--) {
+      const max = i < rowL.length - 1 ? rowL[i + 1].x - rowL[i].w - 8 : W - rowL[i].w - 4;
+      rowL[i].x = Math.min(rowL[i].x, max);
+    }
+  });
+  labels.forEach(l => { if (l.row === "r") l.x = l.x ?? W - l.w - 4; if (l.row === "l") l.x = l.x ?? 4; });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lead = labels.map(l => {
+    const px = clamp(l.dx, l.x, l.x + l.w), py = clamp(l.dy, l.y, l.y + l.h);
+    return `<path d="M${px} ${py}L${l.dx} ${l.dy}" stroke="#475569" stroke-width="1.4" fill="none"/><circle cx="${l.dx}" cy="${l.dy}" r="4.5" fill="#0f172a" stroke="#fff" stroke-width="2"/>`;
+  }).join("");
+  const box = labels.map(l => {
+    const { x, y, w, h, n } = l;
+    const name = l.stack
+      ? `<text x="${x + 32}" y="${y + 24}" font-size="17" font-weight="700" fill="#0f172a">${l.ko}</text><text x="${x + 32}" y="${y + 43}" font-size="14" font-weight="600" font-style="italic" fill="#1d4ed8" lang="en">${l.en}</text>`
+      : `<text x="${x + 32}" y="${y + 24}" font-size="17" font-weight="700" fill="#0f172a">${l.ko} <tspan font-size="14" font-weight="600" font-style="italic" fill="#1d4ed8" lang="en">${l.en}</tspan></text>`;
+    const my = y + (l.stack ? 63 : 45);
+    return `<g class="mn-lbl" tabindex="0" role="button" aria-label="${n}번 이름 보기" onclick="this.classList.toggle('shown')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('shown')}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="${x + 15}" cy="${y + 19}" r="10" fill="#0f172a"/><text x="${x + 15}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${n}</text>
+      <text class="mn-q" x="${x + w / 2 + 8}" y="${y + h / 2 + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">?</text>
+      <g class="mn-name">${name}
+        <text x="${x + 10}" y="${my}" font-size="13" fill="#9a3412">${l.mn}</text>
+        ${l.mn2 ? `<text x="${x + 10}" y="${my + 18}" font-size="12" fill="#64748b">${l.mn2}</text>` : ""}
+      </g></g>`;
+  }).join("");
+  const mk = (id, c) => `<marker id="mnf-${key}-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="${c}"/></marker>`;
+  const art = f.art.replace(/ARR_(\w+)/g, `mnf-${key}-$1`);
+  return `<figure class="story-diagram mnemo-fig" id="mnf-${key}">
+    <div class="mnemo-bar"><strong>🧠 연상 그림 · ${f.title}</strong>
+      <button type="button" class="btn-xs" onclick="const g=this.closest('figure');g.classList.toggle('hide-names');g.querySelectorAll('.mn-lbl.shown').forEach(x=>x.classList.remove('shown'));this.textContent=g.classList.contains('hide-names')?'이름 모두 보이기':'이름 가리고 맞히기'">이름 가리고 맞히기</button>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f.title}: ${f.labels.map(l => l[2]).join(", ")}">
+      <defs>${mk("dark", "#334155")}${mk("red", "#be123c")}${mk("blue", "#1d4ed8")}${mk("green", "#15803d")}${mk("amber", "#b45309")}${mk("purple", "#7e22ce")}</defs>
+      ${art}${lead}${box}
+    </svg>
+    ${f.cap ? `<figcaption>${f.cap.map(p => `<p>${p}</p>`).join("")}<p class="mnemo-src">위치를 보여 주는 단순화 도식입니다(직접 작성). 가린 뒤 상자를 눌러 하나씩 확인하세요.</p></figcaption>` : ""}
+  </figure>`;
+}
+function renderStepFigure(nodeId, stepNo) {
+  if (STEP_MNEMONICS[nodeId]?.[stepNo]) return STEP_MNEMONICS[nodeId][stepNo]();
+  const f = (window.ANAT_FIGS || {})[nodeId]?.[stepNo];
+  return f ? renderMnFigure(f, `${nodeId}-${stepNo}`) : "";
+}
 
 function renderVillusDiagram() {
   return `<figure class="story-diagram">

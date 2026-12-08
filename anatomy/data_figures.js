@@ -1,0 +1,371 @@
+// 해부생리학2 — 단락별 라벨 그림 (직접 작성한 단순화 도식)
+// ANAT_FIGS[주제id][단락번호] = { title, h, art(SVG 조각), labels: [[번호, 줄(t|b|l|r), 한글, 영어, 연상, 보조, 점x, 점y, {stack, x, y}]], cap: [문단] }
+window.ANAT_FIGS = window.ANAT_FIGS || {};
+Object.assign(window.ANAT_FIGS, {
+  "17-6": {
+    3: {
+      title: "벽세포의 앞문과 뒷문", h: 470,
+      art: `
+        <rect x="20" y="100" width="170" height="260" rx="10" fill="#fef9c3"/>
+        <text x="105" y="124" text-anchor="middle" font-size="14" fill="#713f12">위 안(내강)</text>
+        <text x="96" y="262" text-anchor="middle" font-size="30" font-weight="800" fill="#be123c">HCl</text>
+        <rect x="470" y="100" width="190" height="260" rx="10" fill="#fee2e2"/>
+        <text x="565" y="124" text-anchor="middle" font-size="14" fill="#7f1d1d">조직액·혈액 쪽</text>
+        <path d="M485 320H645" stroke="#fca5a5" stroke-width="26" stroke-linecap="round"/>
+        <text x="565" y="325" text-anchor="middle" font-size="13" fill="#7f1d1d">모세혈관</text>
+        <text x="600" y="210" text-anchor="middle" font-size="26">🌊</text>
+        <rect x="200" y="100" width="260" height="260" rx="30" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+        <text x="330" y="186" text-anchor="middle" font-size="24">🏭</text>
+        <text x="330" y="214" text-anchor="middle" font-size="14" fill="#831843">CO₂ + H₂O</text>
+        <text x="330" y="234" text-anchor="middle" font-size="14" fill="#831843">→ H⁺ + HCO₃⁻</text>
+        <circle cx="200" cy="170" r="14" fill="#be123c"/><circle cx="200" cy="300" r="10" fill="#15803d"/><circle cx="460" cy="237" r="14" fill="#1d4ed8"/>
+        <path d="M232 160H164" stroke="#be123c" stroke-width="2.5" marker-end="url(#ARR_red)"/><text x="160" y="152" font-size="14" font-weight="700" fill="#be123c" text-anchor="end">H⁺</text>
+        <path d="M164 184H232" stroke="#334155" stroke-width="2.5" marker-end="url(#ARR_dark)"/><text x="160" y="200" font-size="14" font-weight="700" fill="#334155" text-anchor="end">K⁺</text>
+        <path d="M232 300H164" stroke="#15803d" stroke-width="2.5" marker-end="url(#ARR_green)"/><text x="160" y="296" font-size="14" font-weight="700" fill="#15803d" text-anchor="end">Cl⁻</text>
+        <path d="M428 226H508" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ARR_blue)"/><text x="512" y="222" font-size="14" font-weight="700" fill="#1d4ed8">HCO₃⁻</text>
+        <path d="M508 250H428" stroke="#15803d" stroke-width="2.5" marker-end="url(#ARR_green)"/><text x="512" y="262" font-size="14" font-weight="700" fill="#15803d">Cl⁻</text>
+        <path d="M424 252C380 280 300 300 236 300" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>`,
+      labels: [
+        [1, "t", "내강막", "apical", "위 안을 보는 앞문", "", 200, 112],
+        [2, "t", "양성자 펌프", "H⁺/K⁺-ATPase", "H⁺ 내보내고 K⁺ 들임", "", 200, 170],
+        [3, "t", "탄산탈수효소", "CA", "carbonic anhydrase", "", 330, 196],
+        [4, "b", "기저외측막", "basolateral", "혈액 쪽 뒷문", "", 460, 340],
+        [5, "b", "교환체", "Cl⁻/HCO₃⁻", "HCO₃⁻는 혈액으로", "", 460, 237],
+        [6, "b", "알칼리 조수", "alkaline tide", "식후 혈액에 HCO₃⁻ 밀물", "", 600, 200]
+      ],
+      cap: ["<b>앞문(위 안)</b>으로는 H⁺와 Cl⁻가 나가 HCl이 되고, <b>뒷문(혈액)</b>으로는 HCO₃⁻가 나가 식후 '알칼리 밀물'이 된다. 펌프 이름 순서대로 <b>H⁺가 나가고 K⁺가 들어온다</b>."]
+    }
+  },
+  "18-1": {
+    2: {
+      title: "배고픔 편지와 배부름 편지", h: 460,
+      art: `
+        <circle cx="340" cy="160" r="62" fill="#ede9fe" stroke="#7e22ce" stroke-width="3"/>
+        <text x="340" y="130" text-anchor="middle" font-size="13" fill="#581c87">뇌</text>
+        <ellipse cx="340" cy="184" rx="26" ry="13" fill="#c4b5fd"/>
+        <path d="M324 192Q340 176 356 192" stroke="#6b21a8" stroke-width="3" fill="none"/>
+        <text x="408" y="160" font-size="13" fill="#6b21a8">NPY: "Why 배고파?"</text>
+        <ellipse cx="160" cy="320" rx="58" ry="34" fill="#fecdd3" stroke="#9f1239" stroke-width="2.5"/>
+        <text x="160" y="326" text-anchor="middle" font-size="15" fill="#9f1239">위 😫</text>
+        <ellipse cx="340" cy="340" rx="64" ry="20" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+        <text x="340" y="345" text-anchor="middle" font-size="13" fill="#9a3412">췌장 β세포</text>
+        <g fill="#fde68a" stroke="#ca8a04" stroke-width="1.5"><circle cx="500" cy="310" r="20"/><circle cx="536" cy="304" r="20"/><circle cx="518" cy="336" r="20"/><circle cx="552" cy="336" r="18"/></g>
+        <text x="526" y="374" text-anchor="middle" font-size="13" fill="#854d0e">지방조직</text>
+        <path d="M196 292C230 240 270 210 312 196" stroke="#be123c" stroke-width="3" fill="none" marker-end="url(#ARR_red)"/>
+        <text x="214" y="236" font-size="14" font-weight="700" fill="#be123c">그렐린 ↑배고픔</text>
+        <path d="M492 288C460 240 420 210 368 196" stroke="#1d4ed8" stroke-width="3" fill="none" marker-end="url(#ARR_blue)"/>
+        <text x="440" y="236" font-size="14" font-weight="700" fill="#1d4ed8">렙틴 ↓그만</text>
+        <path d="M340 318V214" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ARR_amber)"/>
+        <text x="348" y="268" font-size="13" fill="#b45309">인슐린</text>`,
+      labels: [
+        [1, "t", "시상하부", "hypothalamus", "시상(thalamus)의 아래층", "", 316, 176],
+        [2, "t", "궁상핵 · NPY", "arcuate nucleus", "활(arc) 모양 핵 · 배고픔 신호", "", 352, 188],
+        [3, "b", "그렐린", "ghrelin", "빈 위가 '그르렁'", "", 160, 320],
+        [4, "b", "인슐린", "insulin", "췌장 섬(insula) β세포", "", 340, 340],
+        [5, "b", "렙틴", "leptin", "leptos = 날씬 → 그만 먹어", "", 526, 320]
+      ],
+      cap: ["<b>위(그렐린)</b>는 NPY를 깨우고, <b>지방(렙틴)</b>은 NPY를 재운다. 둘 다 <b>혈액</b>을 타고 오는 호르몬이고, NPY는 <b>뇌 안</b>의 신호다."]
+    },
+    3: {
+      title: "지방을 싣는 배 네 척", h: 430,
+      art: `
+        <rect x="24" y="130" width="100" height="56" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="74" y="164" text-anchor="middle" font-size="15">소장 🍽️</text>
+        <path d="M30 262C40 236 110 230 124 252C132 270 116 300 74 300C40 300 24 286 30 262Z" fill="#d6a77a" stroke="#92400e"/><text x="76" y="276" text-anchor="middle" font-size="15" fill="#451a03">간</text>
+        <rect x="470" y="300" width="180" height="52" rx="10" fill="#e0f2fe" stroke="#0369a1"/><text x="560" y="331" text-anchor="middle" font-size="14" fill="#075985">몸 세포들 🏠</text>
+        <circle cx="236" cy="158" r="50" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/><text x="236" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#b45309">TG</text>
+        <circle cx="236" cy="290" r="34" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><text x="236" y="296" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">TG</text>
+        <circle cx="400" cy="292" r="22" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/><text x="400" y="297" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">Chol</text>
+        <circle cx="560" cy="210" r="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+        <path d="M126 158H180" stroke="#b45309" stroke-width="2.5" marker-end="url(#ARR_amber)"/>
+        <path d="M126 284H196" stroke="#b45309" stroke-width="2.5" marker-end="url(#ARR_amber)"/>
+        <path d="M272 292H372" stroke="#c2410c" stroke-width="2.5" marker-end="url(#ARR_amber)"/><text x="322" y="282" text-anchor="middle" font-size="12" fill="#9a3412">TG 내리면</text>
+        <path d="M424 300C440 318 452 322 466 324" stroke="#c2410c" stroke-width="2.5" fill="none" marker-end="url(#ARR_amber)"/>
+        <path d="M548 222C520 260 500 290 500 296" stroke="#1d4ed8" stroke-width="0" fill="none"/>
+        <path d="M600 296C620 250 600 222 578 214" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ARR_blue)"/>
+        <path d="M546 216C470 230 300 230 130 266" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#ARR_blue)"/><text x="360" y="222" text-anchor="middle" font-size="12" fill="#1d4ed8">콜레스테롤을 간으로 귀가</text>`,
+      labels: [
+        [1, "t", "킬로미크론", "chylomicron", "가장 크고 가벼움 · 식사 TG", "", 236, 112],
+        [2, "t", "HDL", "high density", "H = Home · 가장 작고 무거움", "", 560, 200],
+        [3, "b", "VLDL", "very low density", "간에서 만든 TG 배", "", 236, 320],
+        [4, "b", "LDL", "low density", "L = Lay down · 세포에 Chol", "", 400, 312]
+      ],
+      cap: ["<b>클수록 가볍다</b>(TG가 많음) → 킬로미크론. <b>작을수록 무겁다</b>(단백질이 많음) → HDL. 소장 배는 킬로미크론, 간 배는 VLDL."]
+    }
+  },
+  "17-2": {
+    1: {
+      title: "간소엽 벌집: 피는 안으로, 담즙은 밖으로", h: 480,
+      art: `
+        <polygon points="470,240 405,127 275,127 210,240 275,353 405,353" fill="#fde7d4" stroke="#92400e" stroke-width="3"/>
+        <g stroke="#fca5a5" stroke-width="2" stroke-dasharray="3 4"><path d="M340 240L470 240M340 240L405 127M340 240L275 127M340 240L210 240M340 240L275 353M340 240L405 353"/></g>
+        <path d="M397 141L366 195" stroke="#be123c" stroke-width="3.5" marker-end="url(#ARR_red)"/>
+        <path d="M226 240H288" stroke="#be123c" stroke-width="3.5" marker-end="url(#ARR_red)"/>
+        <path d="M397 339L366 285" stroke="#be123c" stroke-width="3.5" marker-end="url(#ARR_red)"/>
+        <path d="M324 212L288 150" stroke="#15803d" stroke-width="3.5" marker-end="url(#ARR_green)"/>
+        <path d="M372 240H444" stroke="#15803d" stroke-width="3.5" marker-end="url(#ARR_green)"/>
+        <path d="M324 268L288 330" stroke="#15803d" stroke-width="3.5" marker-end="url(#ARR_green)"/>
+        <circle cx="340" cy="240" r="18" fill="#1e3a8a"/><text x="340" y="245" text-anchor="middle" font-size="13">🏭</text>
+        <g id="triad">
+          <circle cx="463" cy="240" r="7" fill="#7c3aed"/><circle cx="476" cy="234" r="4.5" fill="#dc2626"/><circle cx="476" cy="247" r="4.5" fill="#16a34a"/>
+          <circle cx="398" cy="127" r="7" fill="#7c3aed"/><circle cx="411" cy="121" r="4.5" fill="#dc2626"/><circle cx="411" cy="134" r="4.5" fill="#16a34a"/>
+          <circle cx="268" cy="127" r="7" fill="#7c3aed"/><circle cx="281" cy="121" r="4.5" fill="#dc2626"/><circle cx="281" cy="134" r="4.5" fill="#16a34a"/>
+          <circle cx="203" cy="240" r="7" fill="#7c3aed"/><circle cx="216" cy="234" r="4.5" fill="#dc2626"/><circle cx="216" cy="247" r="4.5" fill="#16a34a"/>
+          <circle cx="268" cy="353" r="7" fill="#7c3aed"/><circle cx="281" cy="347" r="4.5" fill="#dc2626"/><circle cx="281" cy="360" r="4.5" fill="#16a34a"/>
+          <circle cx="398" cy="353" r="7" fill="#7c3aed"/><circle cx="411" cy="347" r="4.5" fill="#dc2626"/><circle cx="411" cy="360" r="4.5" fill="#16a34a"/>
+        </g>
+        <text x="236" y="206" font-size="12" font-weight="700" fill="#b45309">zone 1 산소↑</text>
+        <text x="340" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">zone 3 산소↓</text>
+        <g font-size="12"><text x="520" y="150" fill="#be123c">━ 피: 모서리 → 중심</text><text x="520" y="170" fill="#15803d">━ 담즙: 중심 → 모서리</text></g>`,
+      labels: [
+        [1, "t", "간문맥", "portal vein", "porta = 문 · 영양 혈액 입구", "", 398, 127],
+        [2, "t", "간동맥", "hepatic artery", "산소 혈액", "", 281, 121],
+        [3, "t", "담관", "bile duct", "담즙 출구 (모서리)", "", 476, 247],
+        [4, "b", "동모양혈관", "sinusoid", "sinus(굴) 골목 · 두 피가 섞임", "", 304, 240],
+        [5, "b", "중심정맥", "central vein", "가운데 굴뚝", "", 352, 252],
+        [6, "b", "1구역 · 3구역", "zones", "문 앞 산소↑ · 중심 산소↓", "", 252, 210]
+      ],
+      cap: ["모서리마다 <b>삼총사</b>(보라 간문맥 · 빨강 간동맥 · 초록 담관). <b>피는 모서리 → 가운데 굴뚝</b>, <b>담즙은 가운데 쪽 → 모서리 담관</b>으로 서로 반대로 달린다."]
+    },
+    4: {
+      title: "담즙과 췌장액이 십이지장에 모이는 길", h: 530,
+      art: `
+        <path d="M60 150C60 100 160 92 260 98C340 102 390 120 380 160C370 196 300 206 250 204C170 202 60 200 60 150Z" fill="#d6a77a" stroke="#92400e" stroke-width="2.5"/>
+        <text x="110" y="156" font-size="16" fill="#451a03">간 🏭</text>
+        <path d="M230 200L250 250M270 200L250 250" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 262C150 236 196 236 206 256C214 274 206 316 176 326C150 334 140 300 150 262Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+        <text x="174" y="292" text-anchor="middle" font-size="18">🛢️</text>
+        <path d="M204 258C222 252 238 252 250 250" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M250 250L284 368" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M340 300C230 296 220 440 340 440" stroke="#fde047" stroke-width="30" fill="none" stroke-linecap="round"/>
+        <path d="M300 340Q460 300 630 336Q470 390 300 404Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+        <path d="M610 344Q460 350 292 368" stroke="#b45309" stroke-width="3" stroke-dasharray="7 4" fill="none" marker-end="url(#ARR_amber)"/>
+        <text x="470" y="330" font-size="14" fill="#9a3412">췌장 🍇</text>
+        <text x="236" y="392" font-size="13" fill="#713f12">✌️</text>`,
+      labels: [
+        [1, "t", "간", "liver (hepar)", "담즙 공장", "", 250, 150],
+        [2, "t", "총담관", "common bile duct", "담즙이 내려가는 관", "", 268, 310],
+        [3, "t", "췌장", "pancreas", "pan + kreas = 온통 살", "", 500, 344],
+        [4, "b", "담낭", "gallbladder", "담즙 탱크 · CCK가 짬", "", 168, 312],
+        [5, "b", "십이지장", "duodenum", "CCK·세크레틴이 나오는 곳", "", 262, 372],
+        [6, "b", "췌관", "pancreatic duct", "췌장액이 흐르는 길", "", 450, 352]
+      ],
+      cap: ["간이 만든 담즙은 <b>담낭 탱크</b>에 모였다가, 지방이 오면 <b>CCK</b>가 탱크를 짜서 <b>총담관 → 십이지장</b>으로. 췌장액도 <b>췌관</b>을 따라 같은 자리로 들어온다."]
+    }
+  },
+  "17-4": {
+    1: {
+      title: "포도송이·소방관·섬", h: 450,
+      art: `
+        <g fill="#fdba74" stroke="#c2410c" stroke-width="2">
+          <circle cx="160" cy="200" r="26"/><circle cx="200" cy="176" r="26"/><circle cx="148" cy="248" r="26"/><circle cx="186" cy="272" r="26"/><circle cx="226" cy="218" r="26"/><circle cx="200" cy="226" r="20"/>
+        </g>
+        <g fill="#7c2d12"><circle cx="160" cy="196" r="3"/><circle cx="200" cy="170" r="3"/><circle cx="150" cy="244" r="3"/><circle cx="188" cy="268" r="3"/><circle cx="226" cy="214" r="3"/></g>
+        <text x="120" y="152" font-size="24">🍇</text>
+        <path d="M240 236H570" stroke="#bfdbfe" stroke-width="22" stroke-linecap="round"/>
+        <g fill="#60a5fa"><rect x="300" y="220" width="14" height="8"/><rect x="340" y="220" width="14" height="8"/><rect x="380" y="220" width="14" height="8"/><rect x="300" y="244" width="14" height="8"/><rect x="340" y="244" width="14" height="8"/><rect x="380" y="244" width="14" height="8"/></g>
+        <text x="360" y="208" text-anchor="middle" font-size="20">🧯</text>
+        <path d="M430 236H600" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ARR_blue)"/>
+        <text x="604" y="226" font-size="13" fill="#1e40af">십이지장으로</text><text x="604" y="244" font-size="12" fill="#1e40af">(외분비)</text>
+        <circle cx="420" cy="336" r="38" fill="#f5d0fe" stroke="#a21caf" stroke-width="2.5"/><text x="420" y="342" text-anchor="middle" font-size="20">🏝️</text>
+        <path d="M300 392H620" stroke="#fca5a5" stroke-width="16" stroke-linecap="round"/><text x="560" y="396" font-size="12" fill="#7f1d1d">혈액</text>
+        <path d="M444 366L470 386" stroke="#a21caf" stroke-width="2.5" marker-end="url(#ARR_purple)"/><text x="478" y="358" font-size="13" fill="#86198f">인슐린 → 혈액 (내분비)</text>`,
+      labels: [
+        [1, "t", "선방세포", "acinar cell", "포도송이 · 효소를 칼집째", "", 186, 196],
+        [2, "t", "관세포", "duct cell", "중탄산 소방관 ← 세크레틴", "", 360, 232],
+        [3, "t", "췌관", "pancreatic duct", "관 → 십이지장 = 외분비", "", 520, 236],
+        [4, "b", "랑게르한스섬", "islet of Langerhans", "β세포 → 인슐린은 혈액으로", "", 400, 352]
+      ],
+      cap: ["<b>관을 타고 장으로</b> = 외분비(선방세포 효소 + 관세포 중탄산). <b>관 없이 혈액으로</b> = 내분비(섬의 β세포 인슐린)."]
+    }
+  },
+  "17-1": {
+    2: {
+      title: "장세포의 당 출입문", h: 470,
+      art: `
+        <rect x="20" y="100" width="170" height="260" rx="10" fill="#fef9c3"/>
+        <text x="105" y="124" text-anchor="middle" font-size="14" fill="#713f12">장 안(내강)</text>
+        <text x="70" y="168" font-size="22">🍬</text><text x="104" y="168" font-size="22">🥛</text><text x="74" y="290" font-size="22">🍎</text>
+        <g fill="#f9a8d4"><rect x="186" y="110" width="14" height="6"/><rect x="186" y="130" width="14" height="6"/><rect x="186" y="200" width="14" height="6"/><rect x="186" y="220" width="14" height="6"/><rect x="186" y="240" width="14" height="6"/><rect x="186" y="320" width="14" height="6"/><rect x="186" y="340" width="14" height="6"/></g>
+        <rect x="200" y="100" width="250" height="260" rx="24" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="230" text-anchor="middle" font-size="14" fill="#831843">장세포 (흡수세포)</text>
+        <circle cx="200" cy="160" r="14" fill="#be123c"/><circle cx="200" cy="282" r="12" fill="#ea580c"/>
+        <circle cx="450" cy="215" r="14" fill="#1d4ed8"/><circle cx="450" cy="320" r="10" fill="#475569"/>
+        <path d="M150 152H230" stroke="#be123c" stroke-width="2.5" marker-end="url(#ARR_red)"/><text x="236" y="146" font-size="12" fill="#be123c">포도당·갈락토스 + Na⁺</text>
+        <path d="M150 282H230" stroke="#ea580c" stroke-width="2.5" marker-end="url(#ARR_amber)"/><text x="236" y="276" font-size="12" fill="#c2410c">과당 혼자</text>
+        <path d="M420 215H520" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ARR_blue)"/><text x="330" y="196" font-size="12" fill="#1d4ed8">세 당 모두 →</text>
+        <text x="470" y="334" font-size="11" fill="#334155">Na⁺/K⁺ 펌프</text>
+        <rect x="470" y="100" width="190" height="260" rx="10" fill="#fee2e2"/>
+        <path d="M570 120V340" stroke="#fca5a5" stroke-width="26" stroke-linecap="round"/>
+        <path d="M570 300V350" stroke="#be123c" stroke-width="2.5" marker-end="url(#ARR_red)"/>
+        <text x="610" y="150" font-size="13" fill="#7f1d1d">모세혈관</text>`,
+      labels: [
+        [1, "t", "SGLT1", "sodium-glucose", "S = Sodium · Na⁺와 함께 앞문", "", 200, 160],
+        [2, "t", "GLUT2", "basolateral", "두 번째(뒷)문 · 세 당 모두", "", 450, 215],
+        [3, "b", "GLUT5", "fructose", "과일(과당) 전용 앞문", "", 200, 282],
+        [4, "b", "간문맥", "hepatic portal vein", "흡수된 당 → 간으로", "", 570, 330]
+      ],
+      cap: ["<b>앞문</b>: 포도당·갈락토스 = SGLT1(Na⁺와 함께), 과당 = GLUT5. <b>뒷문</b>: 셋 다 GLUT2. 문제에 GLUT가 나오면 <b>어느 막인지</b>부터 본다."]
+    }
+  },
+  "17-3": {
+    1: {
+      title: "소화관 벽을 안에서 밖으로", h: 480,
+      art: `
+        <rect x="200" y="10" width="280" height="50" fill="#fef9c3"/><text x="340" y="42" text-anchor="middle" font-size="14" fill="#713f12">내강 (음식) 🍲</text>
+        <path d="M200 74V64Q214 48 228 64Q242 48 256 64Q270 48 284 64Q298 48 312 64Q326 48 340 64Q354 48 368 64Q382 48 396 64Q410 48 424 64Q438 48 452 64Q466 48 480 64V74Z" fill="#fda4af"/>
+        <rect x="200" y="74" width="280" height="71" fill="#fecdd3"/>
+        <rect x="200" y="145" width="280" height="13" fill="#f87171"/>
+        <rect x="200" y="158" width="280" height="92" fill="#fef3c7"/>
+        <ellipse cx="440" cy="140" rx="30" ry="42" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2"/><text x="440" y="146" text-anchor="middle" font-size="16">🔥</text>
+        <circle cx="300" cy="186" r="8" fill="#ef4444"/><circle cx="324" cy="190" r="7" fill="#3b82f6"/>
+        <path d="M222 214C260 204 300 222 340 210S420 200 470 214" stroke="#ca8a04" stroke-width="2.5" fill="none"/>
+        <g fill="#a16207"><circle cx="262" cy="208" r="5"/><circle cx="360" cy="207" r="5"/><circle cx="440" cy="206" r="5"/></g>
+        <rect x="200" y="250" width="280" height="62" fill="#fca5a5"/>
+        <g stroke="#ef4444" stroke-width="1.5"><path d="M214 254V308M232 254V308M250 254V308M268 254V308M286 254V308M304 254V308M322 254V308M340 254V308M358 254V308M376 254V308M394 254V308M412 254V308M430 254V308M448 254V308M466 254V308"/></g>
+        <rect x="200" y="312" width="280" height="10" fill="#fef3c7"/>
+        <path d="M206 317C240 311 280 323 320 316S400 310 474 318" stroke="#ca8a04" stroke-width="2.5" fill="none"/>
+        <g fill="#a16207"><circle cx="250" cy="316" r="5"/><circle cx="330" cy="316" r="5"/><circle cx="420" cy="314" r="5"/></g>
+        <rect x="200" y="322" width="280" height="50" fill="#f87171"/>
+        <g stroke="#dc2626" stroke-width="1.5"><path d="M204 332H476M204 344H476M204 356H476"/></g>
+        <rect x="200" y="372" width="280" height="16" fill="#e0f2fe" stroke="#0369a1"/>
+        <text x="340" y="414" text-anchor="middle" font-size="13" fill="#475569">↓ 바깥 (복강)</text>`,
+      labels: [
+        [1, "l", "점막", "mucosa", "젖은 벽지 (맨 안쪽)", "", 214, 68, { y: 14 }],
+        [3, "l", "점막근판", "muscularis mucosae", "점막의 얇은 근육", "", 214, 151, { stack: true, y: 104 }],
+        [5, "l", "점막하층", "submucosa", "배선층 · 혈관", "", 214, 200, { stack: true, y: 196 }],
+        [7, "l", "바깥근육층", "muscularis externa", "돌림근 + 세로근", "", 214, 300, { stack: true, y: 288 }],
+        [9, "l", "장막", "serosa", "미끈한 바깥 포장", "", 214, 380, { y: 384 }],
+        [2, "r", "고유판", "lamina propria", "'자기 층' · GALT 자리", "", 300, 112, { stack: true, y: 14 }],
+        [4, "r", "파이어판", "Peyer's patch", "회장의 모닥불 경비", "", 452, 150, { stack: true, y: 104 }],
+        [6, "r", "점막하신경총", "submucosal plexus", "Meissner · 분비 비서", "", 360, 207, { stack: true, y: 196 }],
+        [8, "r", "근육층신경총", "myenteric plexus", "Auer ≈ outer · 연동", "", 330, 316, { stack: true, y: 288 }]
+      ],
+      cap: ["안 → 밖: <b>점막(상피·고유판·점막근판) → 점막하층 → 바깥근육층(돌림·세로) → 장막</b>. 신경총 두 개: 점막하층의 <b>마이스너(분비)</b>, 근육 두 겹 사이의 <b>아우어바흐(연동)</b>."]
+    }
+  },
+  "17-7": {
+    1: {
+      title: "소장 세 구간", h: 450,
+      art: `
+        <ellipse cx="90" cy="236" rx="58" ry="40" fill="#fecdd3" stroke="#9f1239" stroke-width="2.5"/><text x="86" y="242" text-anchor="middle" font-size="15" fill="#9f1239">위</text>
+        <rect x="148" y="218" width="54" height="40" rx="8" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+        <rect x="202" y="218" width="180" height="40" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+        <g stroke="#c2410c" stroke-width="1.5"><path d="M214 220V256M226 220V256M238 220V256M250 220V256M262 220V256M274 220V256M286 220V256M298 220V256M310 220V256M322 220V256M334 220V256M346 220V256M358 220V256M370 220V256"/></g>
+        <rect x="382" y="218" width="210" height="40" rx="0" fill="#f9a8d4" stroke="#be185d" stroke-width="2"/>
+        <g fill="#a78bfa"><ellipse cx="430" cy="252" rx="12" ry="5"/><ellipse cx="470" cy="252" rx="12" ry="5"/><ellipse cx="510" cy="252" rx="12" ry="5"/><ellipse cx="550" cy="252" rx="12" ry="5"/></g>
+        <circle cx="626" cy="238" r="32" fill="#86efac" stroke="#15803d" stroke-width="2.5"/><text x="626" y="244" text-anchor="middle" font-size="13" fill="#14532d">대장</text>
+        <path d="M175 160V212" stroke="#15803d" stroke-width="2.5" marker-end="url(#ARR_green)"/><text x="150" y="150" font-size="12" fill="#15803d">담즙·췌장액</text>
+        <text x="175" y="206" text-anchor="middle" font-size="16">✌️</text>
+        <text x="292" y="206" text-anchor="middle" font-size="18">🏭</text>
+        <text x="487" y="206" text-anchor="middle" font-size="18">🌀🔥</text>
+        <path d="M575 300C575 284 578 270 585 262" stroke="#be185d" stroke-width="2" fill="none" marker-end="url(#ARR_dark)"/>
+        <text x="510" y="314" font-size="12" fill="#9d174d">B12 + 담즙염 회수</text>
+        <text x="292" y="290" text-anchor="middle" font-size="12" fill="#9a3412">약 2/5</text><text x="487" y="290" text-anchor="middle" font-size="12" fill="#9d174d">약 3/5</text>`,
+      labels: [
+        [1, "t", "십이지장", "duodenum", "duo + 10 = 12손가락", "", 175, 238],
+        [2, "t", "공장", "jejunum", "jejunus = 빈 · 흡수 공장", "", 292, 238],
+        [3, "t", "회장", "ileum", "돌창자 · 마지막 구간", "", 470, 236],
+        [4, "b", "회장 말단", "terminal ileum", "B12·담즙염 회수", "", 585, 248],
+        [5, "b", "파이어판", "Peyer's patch", "회장의 모닥불 경비", "", 430, 252],
+        [6, "b", "맹장", "cecum", "막힌 주머니 · 대장 시작", "", 626, 258]
+      ],
+      cap: ["<b>십이지장</b>(소화액 합류) → <b>공장</b>(주름·혈관 많아 흡수 활발) → <b>회장</b>(B12·담즙염 회수, 파이어판) → 대장."]
+    },
+    3: {
+      title: "융모와 숨은 골짜기(장샘)의 주민들", h: 560,
+      art: `
+        <rect x="120" y="300" width="500" height="160" fill="#ffe4e6"/>
+        <path d="M120 300H250V150C250 92 410 92 410 150V300H440L452 420C456 446 504 446 508 420L520 300H620" stroke="#be185d" stroke-width="3" fill="none"/>
+        <path d="M250 300V150C250 92 410 92 410 150V300Z" fill="#fecdd3"/>
+        <path d="M440 300L452 420C456 446 504 446 508 420L520 300Z" fill="#fff1f2"/>
+        <path d="M300 290V160C300 130 360 130 360 160V290" stroke="#ef4444" stroke-width="4" fill="none"/>
+        <path d="M330 290V150" stroke="#14b8a6" stroke-width="6"/>
+        <g fill="#fff" stroke="#be185d" stroke-width="1.5"><path d="M254 190h16v22h-16z"/><path d="M390 226h16v22h-16z"/></g>
+        <text x="262" y="205" text-anchor="middle" font-size="12">🍸</text><text x="398" y="241" text-anchor="middle" font-size="12">🍸</text>
+        <g fill="#dc2626"><circle cx="470" cy="432" r="5"/><circle cx="484" cy="434" r="5"/><circle cx="496" cy="428" r="5"/></g>
+        <g fill="#22c55e"><circle cx="458" cy="398" r="6"/><circle cx="508" cy="398" r="6"/></g>
+        <path d="M444 346l12 -8v16z" fill="#eab308"/><g fill="#eab308"><circle cx="438" cy="364" r="2"/><circle cx="432" cy="370" r="2"/></g>
+        <text x="330" y="84" text-anchor="middle" font-size="13" fill="#831843">융모 🌿</text>
+        <text x="560" y="420" font-size="14">🛡️ 🌱</text>`,
+      labels: [
+        [1, "t", "흡수세포", "enterocyte", "영양 흡수 농부", "", 252, 170],
+        [2, "t", "술잔세포", "goblet cell", "술잔 → 뮤신(점액)", "", 406, 236],
+        [3, "r", "장샘", "crypt", "kryptos = 숨은 골짜기", "", 518, 330, { y: 240 }],
+        [4, "b", "파네트세포", "Paneth cell", "바닥 경비 · 라이소자임", "", 484, 434],
+        [5, "b", "줄기세포", "stem cell", "새 상피세포 공급", "", 508, 398],
+        [6, "l", "장내분비세포", "enteroendocrine", "호르몬 우체부", "", 444, 346, { stack: true, y: 320 }]
+      ],
+      cap: ["융모 겉: <b>흡수세포</b>와 <b>술잔세포</b>. 융모 사이 골짜기(<b>장샘</b>): 바닥의 <b>파네트세포</b>(항균), 그 위 <b>줄기세포</b>(새 세포), 벽의 <b>장내분비세포</b>(호르몬)."]
+    }
+  },
+  "17-5": {
+    1: {
+      title: "침샘 두 곳과 식도 문", h: 470,
+      art: `
+        <circle cx="250" cy="160" r="80" fill="#ffedd5" stroke="#9a3412" stroke-width="2.5"/>
+        <ellipse cx="332" cy="160" rx="12" ry="24" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <circle cx="214" cy="132" r="5" fill="#451a03"/>
+        <path d="M172 196Q194 208 218 202" stroke="#9a3412" stroke-width="2.5" fill="none"/>
+        <ellipse cx="214" cy="214" rx="30" ry="9" fill="#fca5a5"/>
+        <ellipse cx="306" cy="172" rx="15" ry="26" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <ellipse cx="216" cy="230" rx="18" ry="7" fill="#6ee7b7" stroke="#047857" stroke-width="1.5"/>
+        <path d="M232 238V370M268 238V370" stroke="#9a3412" stroke-width="2.5"/>
+        <rect x="233" y="240" width="34" height="130" fill="#fecaca"/>
+        <path d="M250 260V340" stroke="#be123c" stroke-width="2.5" marker-end="url(#ARR_red)"/>
+        <rect x="226" y="364" width="48" height="12" rx="5" fill="#7f1d1d"/>
+        <ellipse cx="290" cy="410" rx="64" ry="30" fill="#fecdd3" stroke="#9f1239" stroke-width="2.5"/><text x="300" y="416" text-anchor="middle" font-size="14" fill="#9f1239">위</text>
+        <text x="352" y="156" font-size="18">👂</text>`,
+      labels: [
+        [1, "t", "귀밑샘", "parotid gland", "귀(ot) 옆 · 묽은 침 + 아밀라아제", "", 306, 172],
+        [2, "t", "혀밑샘", "sublingual gland", "혀(lingua) 밑 · 점액 침", "", 210, 230],
+        [3, "r", "식도", "esophagus", "phag = 먹다 · 연동운동", "", 250, 300, { y: 262 }],
+        [4, "r", "아래식도괄약근", "LES", "sphincter = 꽉 묶는 고리", "", 274, 370, { y: 350 }]
+      ],
+      cap: ["<b>귀 옆</b> = 귀밑샘(묽은 침, 전분 자르는 아밀라아제), <b>혀 밑</b> = 혀밑샘(끈적한 점액 침). 삼킨 음식은 식도 물결을 타고 <b>아래식도괄약근</b>을 지나 위로."]
+    },
+    2: {
+      title: "대장 한 바퀴", h: 540,
+      art: `
+        <path d="M30 330C80 340 110 360 130 384" stroke="#f9a8d4" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <text x="40" y="318" font-size="12" fill="#9d174d">회장에서</text>
+        <path d="M150 380V150Q150 118 182 118H500Q532 118 532 150V350C532 400 432 380 402 402L372 432" stroke="#86efac" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M372 432L362 468" stroke="#4ade80" stroke-width="30" stroke-linecap="round"/>
+        <g stroke="#15803d" stroke-width="2"><path d="M132 200H168M132 260H168M132 320H168M240 100V136M320 100V136M400 100V136M480 100V136M514 200H550M514 270H550"/></g>
+        <circle cx="150" cy="404" r="30" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+        <path d="M138 430C122 446 132 452 114 460" stroke="#86efac" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <text x="150" y="410" text-anchor="middle" font-size="15">🚧</text>
+        <text x="150" y="262" text-anchor="middle" font-size="18">💧</text>
+        <text x="380" y="124" text-anchor="middle" font-size="18">🦠</text>
+        <text x="396" y="168" text-anchor="middle" font-size="12" fill="#14532d">발효 · 비타민 K</text>
+        <text x="200" y="270" font-size="12" fill="#14532d">물·전해질 회수</text>`,
+      labels: [
+        [1, "b", "맹장", "cecum", "caecus = 막힌 주머니", "", 168, 404],
+        [2, "b", "충수", "appendix", "append = 덧붙은 꼬리", "", 116, 458],
+        [3, "t", "대장", "large intestine", "융모 없음 · 물 짜는 탈수기", "", 300, 118],
+        [4, "t", "장내세균", "gut microbiota", "발효 + 비타민 K", "", 420, 124],
+        [5, "b", "직장", "rectum", "rectus = 곧은창자", "", 366, 450]
+      ],
+      cap: ["회장 끝 → <b>맹장</b>(막다른 주머니, 꼬리 = <b>충수</b>) → 대장 한 바퀴 → <b>직장</b>. 대장은 <b>융모·윤상주름이 없고</b>, 물과 전해질을 회수한다."]
+    },
+    3: {
+      title: "항문의 두 문", h: 440,
+      art: `
+        <path d="M280 80V300L310 380M400 80V300L370 380" stroke="#9f1239" stroke-width="3" fill="none"/>
+        <path d="M282 80H398V300L370 380H310L282 300Z" fill="#ffe4e6"/>
+        <ellipse cx="340" cy="210" rx="34" ry="44" fill="#a16207"/>
+        <path d="M296 300L318 372" stroke="#f472b6" stroke-width="14" stroke-linecap="round"/><path d="M384 300L362 372" stroke="#f472b6" stroke-width="14" stroke-linecap="round"/>
+        <g fill="#dc2626"><rect x="250" y="320" width="34" height="64" rx="8"/><rect x="396" y="320" width="34" height="64" rx="8"/></g>
+        <g stroke="#fecaca" stroke-width="2"><path d="M254 332H280M254 346H280M254 360H280M254 374H280M400 332H426M400 346H426M400 360H426M400 374H426"/></g>
+        <text x="324" y="392" font-size="14">🤖</text><text x="440" y="360" font-size="16">🔐</text>
+        <path d="M110 170C170 170 220 190 278 200" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#ARR_purple)"/>
+        <text x="60" y="160" font-size="13" fill="#6b21a8">천수(S2~S4) 부교감</text>`,
+      labels: [
+        [1, "t", "직장", "rectum", "늘어나면 배변반사 시작", "", 300, 150],
+        [2, "r", "속항문괄약근", "internal anal sphincter", "평활근 · 자동문(반사)", "", 380, 330, { stack: true, y: 190 }],
+        [3, "r", "바깥항문괄약근", "external anal sphincter", "골격근 · 내 자물쇠(의지)", "", 430, 350, { stack: true, y: 300 }],
+        [4, "l", "배변반사", "defecation reflex", "천수 부교감 → 직장 수축", "", 150, 176, { stack: true, y: 200 }]
+      ],
+      cap: ["<b>안쪽 문 = 평활근(자동, 반사로 열림)</b>, <b>바깥 문 = 골격근(내 의지로 잠금)</b>. '안은 자동문, 밖은 내 손 자물쇠'."]
+    }
+  }
+});
