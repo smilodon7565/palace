@@ -401,15 +401,15 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1401"></script>
-<script src="data_story_materials.js?v=2026.12.08-1401"></script>
-<script src="data_terms.js?v=2026.12.08-1401"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1401"></script>
-<script src="data_figures.js?v=2026.12.08-1401"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1401"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1401"></script>
-<script src="data_ch22.js?v=2026.12.08-1401"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1401"></script>
+<script src="data_core.js?v=2026.12.08-1420"></script>
+<script src="data_story_materials.js?v=2026.12.08-1420"></script>
+<script src="data_terms.js?v=2026.12.08-1420"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1420"></script>
+<script src="data_figures.js?v=2026.12.08-1420"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1420"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1420"></script>
+<script src="data_ch22.js?v=2026.12.08-1420"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1420"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1401,6 +1401,29 @@ function mnAllItems() {
     const m = M[nodeId][step];
     (m.t || []).forEach(([ko, en, hook, kind], i) => MN_ITEMS.push({ id: `mn:${nodeId}:${step}:${i}`, nodeId, step: +step, ko, en, hook, kind, scene: m.s }));
   }));
+  // 족보 한영 용어 중 연상 카드에 없는 것도 같은 문제 은행에 넣음 (그 용어가 나오는 단락에 붙임)
+  const T = window.ANAT_TERMS || {};
+  Object.keys(T).forEach(nodeId => {
+    const have = new Set(MN_ITEMS.filter(x => x.nodeId === nodeId).flatMap(x => [...mnVariants(x.ko), ...mnVariants(x.en)]));
+    const MM = (window.ANAT_MNEMONICS || {})[nodeId] || {};
+    const story = (NODE_BY_ID[nodeId]?.story || []).map((st, k) => {
+      const m = MM[k + 1];
+      return ((st.split("\n")[1] || "") + " " + (st.split("\n")[1] ? st.split("\n")[0] : "") + " " + (m ? m.s + " " + m.t.flat().join(" ") : "")).toLowerCase();
+    });
+    const storyNS = story.map(b => b.replace(/\s+/g, ""));
+    T[nodeId].forEach(([koRaw, enRaw], i) => {
+      const kos = koRaw.split("/").map(v => v.trim()).filter(Boolean);
+      const ens = enRaw.split(",").map(v => v.trim()).filter(Boolean);
+      const alts = [...kos.flatMap(mnVariants), ...ens.flatMap(mnVariants)];
+      if (alts.some(v => have.has(v))) return;
+      const words = [...kos, ...ens].map(w => w.toLowerCase()).filter(w => w.length >= 2);
+      let step = story.findIndex(b => words.some(w => b.includes(w))) + 1;
+      if (!step) step = storyNS.findIndex(b => words.some(w => b.includes(w.replace(/\s+/g, "")))) + 1; // 띄어쓰기만 다른 경우
+      const noStep = !step;
+      if (noStep) step = story.reduce((last, b, k) => b ? k + 1 : last, 1); // 본문에 없으면 주제 마지막 단락에 붙임
+      MN_ITEMS.push({ id: `tm:${nodeId}:${i}`, nodeId, step, ko: kos.join(" / "), en: enRaw, kos, alts, hook: "", kind: "족보", scene: "", src: "족보", noStep });
+    });
+  });
   return MN_ITEMS;
 }
 function mnItemsOf(nodeId, step) { return mnAllItems().filter(x => x.nodeId === nodeId && (step == null || x.step === step)); }
@@ -1446,7 +1469,7 @@ function mnEscRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 function mnMask(text, item) {
   let t = String(text || "");
   const words = new Set();
-  [item.ko, item.en].forEach(w => {
+  [item.ko, item.en, ...(item.kos || []), ...(item.alts ? item.en.split(",") : [])].forEach(w => {
     const raw = String(w || "").trim(); if (!raw) return;
     words.add(raw); words.add(raw.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim());
     (raw.match(/[(（]([^)）]+)[)）]/g) || []).forEach(p => words.add(p.slice(1, -1).trim()));
@@ -1457,10 +1480,11 @@ function mnMask(text, item) {
 function mnCloze(item) {
   const node = NODE_BY_ID[item.nodeId]; const st = node?.story?.[item.step - 1];
   const body = st && st.split("\n")[1]; if (!body) return "";
-  const base = String(item.ko).replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim();
-  if (base.length < 2) return "";
+  const bases = (item.kos || [item.ko]).map(k => String(k).replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim()).filter(b => b.length >= 2);
+  const ens = (item.alts ? item.en.split(",") : [item.en]).map(e => String(e || "").trim().toLowerCase()).filter(e => e.length >= 2);
+  if (!bases.length && !ens.length) return "";
   const sents = body.replace(/\*\*/g, "").split(/(?<=다\.|[.!?])\s+/);
-  const hit = sents.find(x => x.includes(base) || (item.en && x.toLowerCase().includes(String(item.en).toLowerCase())));
+  const hit = sents.find(x => bases.some(b => x.includes(b)) || ens.some(e => x.toLowerCase().includes(e)));
   if (!hit) return "";
   const masked = mnMask(hit, item);
   return masked.includes("▢▢") ? masked : "";
@@ -1478,10 +1502,12 @@ function mnMakeQ(item) {
   const pool = types.length > 1 ? types.filter(t => t !== r?.lt) : types;
   const type = pool[Math.floor(Math.random() * pool.length)];
   if (r) r.lt = type;
-  const tag = `${NODE_BY_ID[item.nodeId]?.name || item.nodeId} · ${item.step}단락`;
-  if (type === "ko2en") return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: mnVariants(item.en), want: "영어" };
-  if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en, targets: mnVariants(item.ko), want: "한글" };
-  if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어는?", prompt: cl, targets: [...mnVariants(item.ko), ...mnVariants(item.en)], want: "한글 또는 영어" };
+  const tag = `${NODE_BY_ID[item.nodeId]?.name || item.nodeId} · ${item.noStep ? "족보 용어" : item.step + "단락"}${item.src ? " · 족보" : ""}`;
+  const koT = item.alts ? item.kos.flatMap(mnVariants) : mnVariants(item.ko);
+  const enT = item.alts ? item.en.split(",").map(v => v.trim()).flatMap(mnVariants) : mnVariants(item.en);
+  if (type === "ko2en") return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: enT, want: "영어" };
+  if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en, targets: koT, want: "한글" };
+  if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어는?", prompt: cl, targets: [...koT, ...enT], want: "한글 또는 영어" };
   return { type: "hook", tag, label: "이 연상이 가리키는 용어는?", prompt: hookMasked, targets: [...mnVariants(item.ko), ...mnVariants(item.en)], want: "한글 또는 영어" };
 }
 let mnq = null;
@@ -1557,8 +1583,8 @@ function mnSubmit(idk) {
     <div class="mnq-res ${m > 0 ? "ok" : "bad"}">
       <b>${m === 2 ? "⭕ 정답" : m === 1 ? "⭕ 정답 (오타 허용)" : idk ? "🤔 모르겠음" : "❌ 다시 보기"}</b> ${typed && m !== 2 ? `<span class="mnq-typed">입력: ${esc(typed)}</span>` : ""}
       <div class="mnq-ans"><b>${esc(item.ko)}</b> <i lang="en">${esc(item.en)}</i></div>
-      <div class="mnq-hook"><span class="mn-kind ${MN_KIND[item.kind] || ""}">${esc(item.kind)}</span> ${esc(item.hook)}</div>
-      ${m > 0 ? "" : `<div class="mnq-scene">🎬 ${esc(item.scene)}</div>`}
+      ${item.hook ? `<div class="mnq-hook"><span class="mn-kind ${MN_KIND[item.kind] || ""}">${esc(item.kind)}</span> ${esc(item.hook)}</div>` : `<div class="mnq-hook"><span class="mn-kind mk-scene">족보 용어</span> ${item.noStep ? "본문에는 직접 안 나오는 족보 용어" : `${item.step}단락 본문에 나오는 용어`}</div>`}
+      ${m > 0 || !item.scene ? "" : `<div class="mnq-scene">🎬 ${esc(item.scene)}</div>`}
       <div class="mnq-next">${next}</div>
       <div class="mnq-btns"><button type="button" class="btn btn-soft" id="mnqNextBtn" onclick="mnq.i++;mnNext()">다음 (Enter)</button>
       ${m > 0 ? "" : `<button type="button" class="btn" onclick="mnOverride(${before})">맞은 걸로 처리</button>`}</div>
