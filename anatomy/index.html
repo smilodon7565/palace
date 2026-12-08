@@ -228,6 +228,8 @@ button{cursor:pointer}
 .zoom-box img{max-width:94vw;max-height:80vh;border-radius:10px;background:#fff;box-shadow:0 12px 36px rgba(0,0,0,.45)}
 .zoom-bar{display:flex;align-items:center;gap:12px;color:#fff;font-size:13.5px;font-weight:700}
 .zoom-close{padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-weight:700}
+.zoom-box:has(.zoom-description:not([hidden])) img{max-height:62vh}
+.zoom-description{margin:0;max-width:70ch;max-height:18vh;overflow:auto;color:#fff;font-size:14px;line-height:1.7}
 
 /* Story Flow Explanation */
 .story-box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:15px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
@@ -246,6 +248,23 @@ button{cursor:pointer}
 .story-predict details{margin-top:8px}
 .story-predict summary{font-size:14px;font-weight:600;cursor:pointer}
 .story-predict .story-answer{margin-top:8px;padding-top:8px;border-top:1px solid #dbe4ee}
+.story-figure,.story-reference,.story-notes{margin:12px 0;padding:10px;border:1px solid #dbe4ee;border-radius:9px;background:#f8fafc;color:#1e293b}
+.story-reference summary,.story-notes summary,.story-source-section summary{cursor:pointer;font-size:14px;font-weight:700;line-height:1.5}
+.story-reference .story-figure{margin-bottom:0;padding:0;border:0}
+.story-figure>button{cursor:zoom-in;display:block;width:100%;padding:0;border:0;border-radius:7px;background:white;color:#1e293b}
+.story-figure img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain}
+.story-figure figcaption,.story-notes p,.story-source-section p{font-size:14px;line-height:1.75;overflow-wrap:break-word}
+.story-figure figcaption p,.story-notes p,.story-source-section p{margin:6px 0}
+.story-figure figcaption{margin:6px 0 0}
+.story-figure a{color:#075985}
+.story-figure small,.story-source-location{display:block;font-size:12px;color:#475569}
+.story-source-section{margin-top:8px;padding:8px;border-top:1px solid #dbe4ee;background:#fff}
+.story-source-section h5{margin:13px 0 4px;font-size:14px}
+.story-source-table{max-width:100%;overflow:auto}
+.story-source-table table{width:100%;border-collapse:collapse;font-size:13px}
+.story-source-table th,.story-source-table td{border:1px solid #dbe4ee;padding:5px 8px;text-align:left;vertical-align:top}
+.story-source-table th{background:#eaf1f8}
+.concept-grid>div{min-width:0}
 </style>
 </head>
 <body>
@@ -274,17 +293,19 @@ button{cursor:pointer}
   <div class="sticky-in" id="sticky-in"></div>
 </div>
 
-<div class="zoom-modal" id="zoom-modal" onclick="if(event.target===this) closeZoom()">
+<div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-label="학습 그림 확대" onclick="if(event.target===this) closeZoom()">
   <div class="zoom-box">
-    <img id="zoom-img" src="" alt="강의 슬라이드 확대">
+    <img id="zoom-img" alt="">
     <div class="zoom-bar">
       <span id="zoom-cap"></span>
       <button class="zoom-close" onclick="closeZoom()">✕ 닫기</button>
     </div>
+    <p id="zoom-description" class="zoom-description" hidden></p>
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1159"></script>
+<script src="data_core.js"></script>
+<script src="data_story_materials.js"></script>
 <script src="data_ch17_18.js"></script>
 <script src="data_ch20_21.js"></script>
 <script src="data_ch22.js"></script>
@@ -293,6 +314,7 @@ button{cursor:pointer}
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
 const STORY_GUIDES = window.ANAT_STORY_GUIDES || {};
+const STORY_MATERIALS = window.ANAT_STORY_MATERIALS || {};
 const NODE_BY_ID = Object.fromEntries(MAP_NODES.map(n => [n.id, n]));
 const NODE_FIGS = window.ANAT_NODE_FIGS || {};
 const MEMBRANE_DRILL = window.ANAT_MEMBRANE_DRILL || [];
@@ -761,13 +783,17 @@ function renderFigsHtml(nodeId, title = "🖼️ 강의 슬라이드 그림 (탭
     </div>
   </div>`;
 }
-function openZoom(src, cap) {
+function openZoom(src, cap, description = "") {
   const m = document.getElementById("zoom-modal");
   const img = document.getElementById("zoom-img");
   const c = document.getElementById("zoom-cap");
   if (!m || !img || !c) return;
   img.src = src;
+  img.alt = cap || "확대한 학습 그림";
   c.textContent = cap || "";
+  const detail = document.getElementById("zoom-description");
+  detail.textContent = description;
+  detail.hidden = !description;
   m.classList.add("open");
 }
 function closeZoom() {
@@ -959,6 +985,7 @@ function renderMapTab() {
 
 function renderStory(node) {
   const guide = STORY_GUIDES[node.id];
+  const materials = STORY_MATERIALS[node.id];
   const diagram = {
     "17-1": renderVillusDiagram,
     "20-3": renderAdhDiagram,
@@ -967,10 +994,13 @@ function renderStory(node) {
   return `
     ${guide ? `<div class="story-location"><strong>먼저 위치 잡기</strong><p>${hlTerms(guide.location)}</p></div>` : ""}
     ${diagram ? diagram() : ""}
-    ${node.story.map(step => {
+    ${node.story.map((step, index) => {
       const [title, body] = step.split("\n");
       return body
-        ? `<section class="story-step"><h4>${esc(title)}</h4><p class="story-p">${hlTerms(body)}</p></section>`
+        ? `<section class="story-step">
+            <h4>${esc(title)}</h4><p class="story-p">${hlTerms(body)}</p>
+            ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(renderStoryFigure).join("")}
+          </section>`
         : `<p class="story-p">${hlTerms(title)}</p>`;
     }).join("")}
     ${guide ? `
@@ -984,7 +1014,50 @@ function renderStory(node) {
         </details>
       </div>
     ` : ""}
+    ${materials ? renderStoryNotes(materials) : ""}
   `;
+}
+
+function renderStoryFigure(figure) {
+  const title = esc(figure.title);
+  const source = figure.lecture
+    ? `<button class="btn-xs" type="button" data-src="${esc(figure.lecture)}" data-caption="${title}" onclick="openZoom(this.dataset.src,this.dataset.caption)">강의 슬라이드 전체 보기</button>`
+    : `<small><a href="${esc(figure.source)}" target="_blank" rel="noopener noreferrer">원본 그림</a> · ${esc(figure.artist)}
+        · <a href="${esc(figure.licenseURL)}" target="_blank" rel="noopener noreferrer">${esc(figure.license)}</a>
+        ${figure.changes ? ` · ${esc(figure.changes)}` : ""}</small>`;
+  const panel = `<figure class="story-figure">
+    <button type="button" aria-label="${title} 확대" data-src="${esc(figure.file)}" data-caption="${title}" data-description="${esc(figure.description)}" onclick="openZoom(this.dataset.src,this.dataset.caption,this.dataset.description)">
+      <img src="${esc(figure.file)}" alt="${title}" loading="lazy" decoding="async">
+      <span class="fig-cap">${title}</span>
+    </button>
+    <figcaption><p>${hlTerms(figure.description)}</p>${source}</figcaption>
+  </figure>`;
+  return figure.lecture
+    ? panel
+    : `<details class="story-reference"><summary>인터넷 도식 · ${title}</summary>${panel}</details>`;
+}
+
+function renderStoryNotes(materials) {
+  return `<details class="story-notes">
+    <summary>첨부 서술 정리 · ${materials.notes.length}개 절</summary>
+    <p>${hlTerms(materials.bridge)}</p>
+    ${materials.notes.map(note => `<details class="story-source-section">
+      <summary>${note.number}. ${esc(note.title)}</summary>
+      <div class="story-source-location">${note.chapter}장 서술 정리 PDF ${note.first}${note.last !== note.first ? `–${note.last}` : ""}쪽 · 강의 PPT ${esc(note.slide)}</div>
+      ${note.blocks.map(block => {
+        if (Array.isArray(block)) {
+          const [head, ...rows] = block;
+          return `<div class="story-source-table"><table>
+            <thead><tr>${head.map(value => `<th scope="col">${esc(value)}</th>`).join("")}</tr></thead>
+            <tbody>${rows.map(row => `<tr>${row.map(value => `<td>${hlTerms(value)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>`;
+        }
+        return block.startsWith("■") || block === "족보 포인트"
+          ? `<h5>${esc(block.replace(/^■\s*/, ""))}</h5>`
+          : `<p>${hlTerms(block)}</p>`;
+      }).join("")}
+    </details>`).join("")}
+  </details>`;
 }
 
 function renderVillusDiagram() {

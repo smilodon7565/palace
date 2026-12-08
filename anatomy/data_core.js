@@ -651,7 +651,7 @@ window.ANAT_NODE_FIGS = {
     { file: "img/17_2_p22.webp", cap: "17-2 22p · 소장 장샘 상피 4종 세포" }
   ],
   "17-5": [
-    { file: "img/17_2_p36.webp", cap: "17-2 36p · 대장 구조 & 충수(Appendix)" }
+    { file: "img/17_2_p36.webp", cap: "17-2 36p · 대장 벽 구조와 세로근 띠" }
   ],
   "20-4": [
     { file: "img/20_1_p18.webp", cap: "20-1 18p · 신장 혈관 & 겉질(80%)/속질곁(20%) 네프론" }
@@ -683,7 +683,7 @@ window.ANAT_NODE_FIGS = {
   ],
   "22-1": [
     { file: "img/22_1_p18.webp", cap: "22-1 18p · 정자형성 단계·염색체(2n,4C→n,C)" },
-    { file: "img/22_1_p27.webp", cap: "22-1 27p · 남성 호르몬 조절·음성되먹임" }
+    { file: "img/22_1_p27.webp", cap: "22-1 27p · 테스토스테론의 작용" }
   ],
   "22-2": [
     { file: "img/22_1_p42.webp", cap: "22-1 42p · 남성 부속샘 해부 (정낭·전립샘·쿠퍼샘)" },
