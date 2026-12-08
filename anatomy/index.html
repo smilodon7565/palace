@@ -396,6 +396,14 @@ body.mnq-open{overflow:hidden}
 .story-source-table th,.story-source-table td{border:1px solid #dbe4ee;padding:5px 8px;text-align:left;vertical-align:top}
 .story-source-table th{background:#eaf1f8}
 .concept-grid>div{min-width:0}
+.qdone-card{text-align:center;padding:22px 16px}
+.qdone-title{font-size:19px;font-weight:900;margin-bottom:14px}
+.qdone-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.qdone-stat{min-width:84px;padding:10px 12px;border-radius:12px;background:var(--bg2,#f3f4f6);display:flex;flex-direction:column;gap:2px}
+.qdone-stat b{font-size:24px}.qdone-stat span{font-size:12.5px;color:var(--muted)}
+.qdone-stat.ok b{color:#16a34a}.qdone-stat.wrong b{color:#dc2626}.qdone-stat.due b{color:#d97706}
+.qdone-note{font-size:13.5px;color:var(--muted);margin:6px 0 14px}
+.qdone-card .btn-row{justify-content:center}
 </style>
 </head>
 <body>
@@ -436,18 +444,18 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1758"></script>
-<script src="data_story_materials.js?v=2026.12.08-1758"></script>
-<script src="data_terms.js?v=2026.12.08-1758"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1758"></script>
-<script src="data_figures.js?v=2026.12.08-1758"></script>
-<script src="data_etym.js?v=2026.12.08-1758"></script>
-<script src="data_concepts.js?v=2026.12.08-1758"></script>
-<script src="data_defs.js?v=2026.12.08-1758"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1758"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1758"></script>
-<script src="data_ch22.js?v=2026.12.08-1758"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1758"></script>
+<script src="data_core.js?v=2026.12.08-1826"></script>
+<script src="data_story_materials.js?v=2026.12.08-1826"></script>
+<script src="data_terms.js?v=2026.12.08-1826"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1826"></script>
+<script src="data_figures.js?v=2026.12.08-1826"></script>
+<script src="data_etym.js?v=2026.12.08-1826"></script>
+<script src="data_concepts.js?v=2026.12.08-1826"></script>
+<script src="data_defs.js?v=2026.12.08-1826"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1826"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1826"></script>
+<script src="data_ch22.js?v=2026.12.08-1826"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1826"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -2661,6 +2669,7 @@ function renderQuizTab() {
     document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다. 필터를 바꿔보세요.</div>`;
     return;
   }
+  if (ui.qDone) { renderQuizDone(list, filterHtml, isRev); return; }
   const q = list[ui.qIdx];
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const st = getQStatus(x.id);
@@ -2751,11 +2760,55 @@ function renderQuizTab() {
   showStickyBar(`
     <button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button>
     <span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span>
-    <button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>
+    <button class="btn btn-primary" onclick="moveQuiz(1)">${ui.qIdx===list.length-1?"마치기 ✓":"다음 →"}</button>
   `);
 }
+function renderQuizDone(list, filterHtml, isRev) {
+  const cnt = { ok: 0, wrong: 0, due: 0, unsolved: 0 };
+  list.forEach(x => { if (!x.ungradable) cnt[getQStatus(x.id)]++; });
+  const graded = list.filter(x => !x.ungradable).length;
+  const wrongIds = list.filter(x => !x.ungradable && getQStatus(x.id) === "wrong").map(x => x.id);
+  const node = ui.qNode && NODE_BY_ID[ui.qNode];
+  const oi = node ? STUDY_ORDER.indexOf(ui.qNode) : -1;
+  const nextId = oi >= 0 && oi < STUDY_ORDER.length - 1 ? STUDY_ORDER[oi + 1] : null;
+  const title = isRev ? "집중 복습" : node ? node.name : "이 문제 묶음";
+  ui.qDoneWrongIds = wrongIds;
+  const strip = `<div class="q-strip">${list.map((x, i) => `<button class="q-dot ${getQStatus(x.id)}" onclick="ui.qDone=false;ui.qIdx=${i};resetQView();render()" title="${esc(x.code)}">${esc(x.code)}</button>`).join("")}</div>`;
+  document.getElementById("app").innerHTML = filterHtml + strip + `
+  <div class="q-card qdone-card">
+    <div class="qdone-title">🎉 ${esc(title)} — ${list.length}문제 다 풀었어요</div>
+    <div class="qdone-stats">
+      <div class="qdone-stat ok"><b>${cnt.ok}</b><span>✅ 맞힘</span></div>
+      <div class="qdone-stat wrong"><b>${cnt.wrong}</b><span>❌ 틀림</span></div>
+      ${cnt.due ? `<div class="qdone-stat due"><b>${cnt.due}</b><span>🟧 복습 때 됨</span></div>` : ""}
+      ${cnt.unsolved ? `<div class="qdone-stat"><b>${cnt.unsolved}</b><span>⬜ 건너뜀</span></div>` : ""}
+    </div>
+    <p class="qdone-note">${wrongIds.length ? `틀린 ${wrongIds.length}문제는 복습 일정에 올라가 있어요. 지금 한 번 더 풀어 두면 좋아요.` : graded ? "틀린 문제 없이 끝냈어요." : ""} 위 번호를 누르면 그 문제로 돌아갑니다.</p>
+    <div class="btn-row">
+      ${wrongIds.length ? `<button class="btn btn-primary" id="qDoneMain" onclick="quizRetryWrong()">❌ 틀린 ${wrongIds.length}문제만 다시 풀기</button>` : ""}
+      <button class="btn ${wrongIds.length ? "" : "btn-primary"}" ${wrongIds.length ? "" : 'id="qDoneMain"'} onclick="ui.qDone=false;ui.qIdx=0;resetQView();render();window.scrollTo({top:0})">🔄 처음부터 다시</button>
+      ${isRev ? `<button class="btn" onclick="ui.qDone=false;ui.reviewQueue=null;ui.tab='review';render()">복습 스케줄로 돌아가기</button>`
+        : node ? `<button class="btn" onclick="ui.qDone=false;setTab('map');selectMapTopic('${node.id}')">🗺️ 이 주제 공부로 돌아가기</button>
+          ${nextId ? `<button class="btn" onclick="ui.qDone=false;setTab('map');selectMapTopic('${nextId}')">➡️ 다음 주제: ${esc(NODE_BY_ID[nextId]?.name || nextId)}</button>` : ""}` : ""}
+    </div>
+  </div>`;
+  showStickyBar(`
+    <button class="btn" onclick="moveQuiz(-1)">← 마지막 문제</button>
+    <span style="font-size:12.5px;color:var(--muted);font-weight:700">완료 · ${cnt.ok}/${graded} 맞힘</span>
+    <span></span>
+  `);
+  setTimeout(() => { const b = document.getElementById("qDoneMain"); if (b) b.focus(); }, 0);
+}
+function quizRetryWrong() {
+  const ids = (ui.qDoneWrongIds || []).slice();
+  if (!ids.length) return;
+  ui.qDone = false;
+  if (ui.reviewQueue) ui.reviewQueue = ids; else ui.qSnapIds = ids;
+  ui.qIdx = 0; resetQView(); render();
+  window.scrollTo({ top: 0 });
+}
 
-function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; }
+function resetQView() { ui.qDone = false; ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; }
 function answerMC(qid, idx) {
   const q = Q_BY_ID[qid];
   ui.qPicked = idx;
@@ -2779,7 +2832,16 @@ function selfGradeQ(qid, qual) {
 function moveQuiz(delta) {
   const list = getQuizList();
   if (!list.length) return;
-  ui.qIdx = (ui.qIdx + delta + list.length) % list.length;
+  if (ui.qDone) {
+    if (delta < 0) { ui.qDone = false; ui.qIdx = list.length - 1; resetQView(); render(); }
+    return;
+  }
+  if (ui.qIdx + delta >= list.length) {
+    resetQView(); ui.qDone = true; render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  ui.qIdx = Math.max(0, ui.qIdx + delta);
   resetQView();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3159,12 +3221,13 @@ document.addEventListener("keydown", e => {
   if (ui.tab === "quiz") {
     if (e.key === "ArrowRight") moveQuiz(1);
     else if (e.key === "ArrowLeft") moveQuiz(-1);
+    else if (ui.qDone) return;
     else if (/^[1-5]$/.test(e.key) && !ui.qRevealed) {
       const list = getQuizList();
       const q = list[ui.qIdx];
       const idx = Number(e.key) - 1;
       if (q && q.kind === "mc" && !q.ungradable && idx < (q.choices || []).length) answerMC(q.id, idx);
-    } else if (e.key === " " && !ui.qRevealed) {
+    } else if (e.key === " " && !ui.qRevealed && !ui.qDone) {
       e.preventDefault();
       const list = getQuizList();
       const q = list[ui.qIdx];
