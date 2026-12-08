@@ -436,18 +436,18 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1756"></script>
-<script src="data_story_materials.js?v=2026.12.08-1756"></script>
-<script src="data_terms.js?v=2026.12.08-1756"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1756"></script>
-<script src="data_figures.js?v=2026.12.08-1756"></script>
-<script src="data_etym.js?v=2026.12.08-1756"></script>
-<script src="data_concepts.js?v=2026.12.08-1756"></script>
-<script src="data_defs.js?v=2026.12.08-1756"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1756"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1756"></script>
-<script src="data_ch22.js?v=2026.12.08-1756"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1756"></script>
+<script src="data_core.js?v=2026.12.08-1758"></script>
+<script src="data_story_materials.js?v=2026.12.08-1758"></script>
+<script src="data_terms.js?v=2026.12.08-1758"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1758"></script>
+<script src="data_figures.js?v=2026.12.08-1758"></script>
+<script src="data_etym.js?v=2026.12.08-1758"></script>
+<script src="data_concepts.js?v=2026.12.08-1758"></script>
+<script src="data_defs.js?v=2026.12.08-1758"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1758"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1758"></script>
+<script src="data_ch22.js?v=2026.12.08-1758"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1758"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1391,6 +1391,16 @@ function renderStoryNotes(materials) {
 
 // 단락별 연상 카드 (data_mnemonics.js)
 const MN_KIND = { "어원": "mk-root", "소리": "mk-sound", "장면": "mk-scene" };
+// 카드 줄도 퀴즈와 같게: 두 용어가 묶인 줄(MN_FIX)은 한 줄에 하나씩 나눠 보여 줌 (데이터·문제 id는 그대로)
+function mnCardRows(rows) {
+  return rows.flatMap(([ko, en, hook, kind]) => {
+    const fx = MN_FIX[ko]; if (!fx) return [[ko, en, hook, kind]];
+    return fx.map(([k, e, ka = []]) => {
+      const alias = ka.find(a => !mnNorm(k).includes(mnNorm(a)));
+      return [alias ? `${k}(${alias})` : k, e, hook, kind];
+    });
+  });
+}
 function renderMnemonicCard(nodeId, stepNo) {
   const m = (window.ANAT_MNEMONICS || {})[nodeId]?.[stepNo];
   if (!m) return "";
@@ -1401,7 +1411,7 @@ function renderMnemonicCard(nodeId, stepNo) {
     </div>
     <p class="mn-scene"><span aria-hidden="true">🎬</span> ${esc(m.s)}</p>
     ${path}
-    <div class="mn-rows">${m.t.map(([ko, en, hook, kind]) => `<div class="mn-row" onclick="if(this.closest('.mn-quiz'))this.classList.toggle('shown')">
+    <div class="mn-rows">${mnCardRows(m.t).map(([ko, en, hook, kind]) => `<div class="mn-row" onclick="if(this.closest('.mn-quiz'))this.classList.toggle('shown')">
       <div class="mn-name"><b class="mn-hide">${esc(ko)}</b><span class="mn-hide mn-en" lang="en">${esc(en)}</span><span class="mn-qm">? 눌러서 확인</span></div>
       <div class="mn-hook"><span class="mn-kind ${MN_KIND[kind] || ""}">${esc(kind)}</span> ${esc(hook)}${etymHtml(en, "mn-hide")}</div>
     </div>`).join("")}</div>

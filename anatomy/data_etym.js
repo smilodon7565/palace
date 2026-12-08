@@ -434,5 +434,7 @@ window.ANAT_ETYM = Object.assign(window.ANAT_ETYM || {}, {
   "heme iron": "그 haima(피) → heme | 헴 철 = 헤모글로빈·고기 속 헴에 든 철",
   "ferrous iron": "라 ferrum(철) + -ous(낮은 산화수) → 2가 철 | 2가 철 이온(Fe²⁺) = 전자 2개를 잃은 철",
   "fat-soluble vitamin": "라 solvere(녹이다) + vita(생명) + amine | 지용성(脂溶性) = 脂 기름 지 + 溶 녹을 용 + 性 성질 → A·D·E·K",
-  "aqp-3·4": "aquaporin = 라 aqua(물) + 그 poros(통로), 3·4번 | 아쿠아포린-3·4 = 기저외측막에 늘 있는 물 출구"
+  "aqp-3·4": "aquaporin = 라 aqua(물) + 그 poros(통로), 3·4번 | 아쿠아포린-3·4 = 기저외측막에 늘 있는 물 출구",
+  "liver": "고대 영어 lifer ← '살다(live)'와 같은 뿌리로 보는 설 / 그 hēpar → hepatic | 간(肝) = 月(肉 몸) + 干 → 몸의 줄기 장기",
+  "kidney": "중세 영어 kidenei(어원 불확실) / 라 ren → renal, 그 nephros → nephro- | 콩팥 = 콩 모양 + 팥 색 · 신장(腎臟) = 腎 콩팥 신 + 臟 오장 장"
 });
