@@ -445,19 +445,19 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1840"></script>
-<script src="data_story_materials.js?v=2026.12.08-1840"></script>
-<script src="data_terms.js?v=2026.12.08-1840"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1840"></script>
-<script src="data_figures.js?v=2026.12.08-1840"></script>
-<script src="data_etym.js?v=2026.12.08-1840"></script>
-<script src="data_concepts.js?v=2026.12.08-1840"></script>
-<script src="data_deep.js?v=2026.12.08-1840"></script>
-<script src="data_defs.js?v=2026.12.08-1840"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1840"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1840"></script>
-<script src="data_ch22.js?v=2026.12.08-1840"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1840"></script>
+<script src="data_core.js?v=2026.12.08-1901"></script>
+<script src="data_story_materials.js?v=2026.12.08-1901"></script>
+<script src="data_terms.js?v=2026.12.08-1901"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1901"></script>
+<script src="data_figures.js?v=2026.12.08-1901"></script>
+<script src="data_etym.js?v=2026.12.08-1901"></script>
+<script src="data_concepts.js?v=2026.12.08-1901"></script>
+<script src="data_deep.js?v=2026.12.08-1901"></script>
+<script src="data_defs.js?v=2026.12.08-1901"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1901"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1901"></script>
+<script src="data_ch22.js?v=2026.12.08-1901"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1901"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1488,6 +1488,34 @@ function etymHtml(en, cls = "") {
   const [a, b] = e.split(" | ");
   return `<div class="mn-ety ${cls}"><span class="ety-en"><b>영</b> ${esc(a)}</span>${b ? `<span class="ety-ko"><b>한</b> ${esc(b)}</span>` : ""}</div>`;
 }
+// 약자로 된 용어의 한글 이름 (단답에서 함께 정답 처리)
+const MN_KO_NAME = {
+  "CCK": ["콜레시스토키닌", "담낭수축호르몬"],
+  "NPY": ["뉴로펩타이드 Y", "뉴로펩티드 Y", "신경펩타이드 Y", "신경펩티드 Y"],
+  "VLDL": ["초저밀도지단백", "초저밀도 지질단백질", "초저밀도 지단백질"],
+  "LDL": ["저밀도지단백", "저밀도 지질단백질", "저밀도 지단백질"],
+  "HDL": ["고밀도지단백", "고밀도 지질단백질", "고밀도 지단백질"],
+  "GIP": ["위억제펩타이드", "위억제펩티드", "포도당의존성 인슐린분비 펩타이드", "포도당의존성 인슐린분비 펩티드"],
+  "SGLT1": ["나트륨-포도당 공동수송체 1", "나트륨 포도당 공동수송체1"],
+  "SGLT": ["나트륨-포도당 공동수송체", "나트륨 포도당 공동수송체"],
+  "GLUT5": ["포도당수송체 5", "포도당 수송체5"],
+  "GLUT2": ["포도당수송체 2", "포도당 수송체2"],
+  "GALT": ["장관연관림프조직", "장연관림프조직", "장관 관련 림프조직", "창자연관림프조직"],
+  "ACE": ["안지오텐신전환효소", "앤지오텐신전환효소", "안지오텐신 변환효소"],
+  "ANP": ["심방나트륨이뇨펩타이드", "심방나트륨이뇨펩티드", "심방성 나트륨이뇨 펩타이드", "심방성 나트륨이뇨 펩티드"],
+  "BNP": ["뇌나트륨이뇨펩타이드", "뇌나트륨이뇨펩티드", "B형 나트륨이뇨펩타이드", "B형 나트륨이뇨펩티드"],
+  "NKCC2": ["나트륨-칼륨-염소 공동수송체", "Na-K-2Cl 공동수송체", "나트륨칼륨염소공동수송체 2"],
+  "ADH": ["항이뇨호르몬", "바소프레신", "항이뇨 호르몬"],
+  "cAMP": ["고리형 AMP", "고리형 아데노신 일인산", "고리형아데노신일인산", "환상 AMP"],
+  "H⁺-ATPase": ["양성자 펌프", "수소이온 펌프", "수소 펌프", "H+ ATPase", "H ATPase"],
+  "AE1": ["음이온교환체 1", "음이온 교환체1", "음이온교환체"],
+  "ABP": ["안드로겐결합단백질", "안드로겐 결합 단백질", "안드로겐결합단백"],
+  "DHT": ["다이하이드로테스토스테론", "디하이드로테스토스테론", "디히드로테스토스테론"],
+  "PSA": ["전립샘특이항원", "전립선특이항원", "전립샘 특이 항원", "전립선 특이 항원"],
+  "PDE5": ["포스포다이에스터레이스 5", "포스포디에스테라제 5", "포스포디에스터라제 5", "인산디에스테르분해효소 5"],
+  "hCG": ["사람융모생식샘자극호르몬", "사람 융모성 생식샘자극호르몬", "인간융모성성선자극호르몬", "인간 융모성 생식선 자극 호르몬", "융모성 생식샘자극호르몬", "융모성 성선자극호르몬"],
+  "DHEA": ["디하이드로에피안드로스테론", "다이하이드로에피안드로스테론", "디히드로에피안드로스테론"]
+};
 function mnAllItems() {
   if (MN_ITEMS) return MN_ITEMS;
   MN_ITEMS = [];
@@ -1720,9 +1748,12 @@ function mnMakeQ(item) {
   const pool = types.length > 1 ? types.filter(t => t !== r?.lt) : types;
   const type = pool[Math.floor(Math.random() * pool.length)];
   if (r) r.lt = type;
-  const koT = item.alts ? item.kos.flatMap(mnVariants) : mnVariants(item.ko);
+  const koT = [...(item.alts ? item.kos.flatMap(mnVariants) : mnVariants(item.ko)), ...(MN_KO_NAME[item.ko] || []).flatMap(mnVariants)];
+  const abbr = !/[가-힣]/.test(item.ko);
   const enT = item.alts ? item.en.split(",").map(v => v.trim()).flatMap(mnVariants) : mnVariants(item.en);
-  if (type === "ko2en") return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: enT, want: "영어" };
+  if (type === "ko2en" && !abbr) return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: enT, want: "영어" };
+  if (type === "en2ko" && abbr) return { type, tag, label: "약자 또는 한글 이름은?", prompt: item.en.split(",")[0].trim(), targets: koT, want: "약자나 한글" };
+  if (type === "ko2en" && abbr) return { type, tag, label: "영어 전체 이름은?", prompt: item.ko, targets: enT, want: "영어" };
   if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en.split(",")[0].trim(), targets: koT, want: "한글" };
   if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어 하나는?", prompt: cl, targets: [...koT, ...enT], want: "한글 또는 영어" };
   return { type, tag, label: "한글 이름은?", prompt: item.en || item.ko, targets: koT, want: "한글" };
