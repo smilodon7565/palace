@@ -290,6 +290,10 @@ button{cursor:pointer}
 .mn-qm{display:none;color:#94a3b8;font-size:12.5px}
 .mn-kind{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;margin-right:2px;vertical-align:1px}
 .mk-root{background:#dcfce7;color:#166534}.mk-sound{background:#ffedd5;color:#9a3412}.mk-scene{background:#dbeafe;color:#1e40af}
+.mn-ety{margin-top:4px;padding:4px 7px;border-radius:6px;background:#f1f5f9;font-size:12.5px;line-height:1.55;color:#334155}
+.mn-ety span{display:block}.mn-ety b{display:inline-block;min-width:16px;margin-right:3px;font-size:11px;color:#fff;background:#64748b;border-radius:4px;text-align:center}
+.mn-ety .ety-ko b{background:#b45309}
+.ety-td .mn-ety{margin:0;background:none;padding:0}
 .mn-quiz .mn-row{cursor:pointer}
 .mn-quiz .mn-row:not(.shown) .mn-hide{display:none}
 .mn-quiz .mn-scene,.mn-quiz .mn-path{display:none}
@@ -401,15 +405,16 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1420"></script>
-<script src="data_story_materials.js?v=2026.12.08-1420"></script>
-<script src="data_terms.js?v=2026.12.08-1420"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1420"></script>
-<script src="data_figures.js?v=2026.12.08-1420"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1420"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1420"></script>
-<script src="data_ch22.js?v=2026.12.08-1420"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1420"></script>
+<script src="data_core.js?v=2026.12.08-1426"></script>
+<script src="data_story_materials.js?v=2026.12.08-1426"></script>
+<script src="data_terms.js?v=2026.12.08-1426"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1426"></script>
+<script src="data_figures.js?v=2026.12.08-1426"></script>
+<script src="data_etym.js?v=2026.12.08-1426"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1426"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1426"></script>
+<script src="data_ch22.js?v=2026.12.08-1426"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1426"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1265,8 +1270,8 @@ function renderStory(node) {
     ${guide ? `<div class="story-location"><strong>먼저 위치 잡기</strong><p>${studyText(guide.location, node.id)}</p></div>` : ""}
     ${terms.length ? `<details class="story-notes">
       <summary>족보 한영 용어 · ${terms.length}개</summary>
-      <div class="story-source-table"><table><thead><tr><th scope="col">한글</th><th scope="col">영어</th></tr></thead>
-      <tbody>${terms.map(term => `<tr><td>${esc(term.ko.join(" · "))}</td><td lang="en">${esc(term.en.join(" / "))}</td></tr>`).join("")}</tbody></table></div>
+      <div class="story-source-table"><table><thead><tr><th scope="col">한글</th><th scope="col">영어</th><th scope="col">어원</th></tr></thead>
+      <tbody>${terms.map(term => `<tr><td>${esc(term.ko.join(" · "))}</td><td lang="en">${esc(term.en.join(" / "))}</td><td class="ety-td">${etymHtml(term.en.join(", "))}</td></tr>`).join("")}</tbody></table></div>
       <div class="btn-row"><button type="button" class="btn btn-soft" onclick="openTermDrill('${node.id}')">이 주제부터 용어 풀기</button></div>
     </details>` : ""}
     ${diagram ? foldBox(`${node.id}:dia`, "🖼️ 주제 전체 그림", diagram()) : ""}
@@ -1364,7 +1369,7 @@ function renderMnemonicCard(nodeId, stepNo) {
     ${path}
     <div class="mn-rows">${m.t.map(([ko, en, hook, kind]) => `<div class="mn-row" onclick="if(this.closest('.mn-quiz'))this.classList.toggle('shown')">
       <div class="mn-name"><b class="mn-hide">${esc(ko)}</b><span class="mn-hide mn-en" lang="en">${esc(en)}</span><span class="mn-qm">? 눌러서 확인</span></div>
-      <div class="mn-hook"><span class="mn-kind ${MN_KIND[kind] || ""}">${esc(kind)}</span> ${esc(hook)}</div>
+      <div class="mn-hook"><span class="mn-kind ${MN_KIND[kind] || ""}">${esc(kind)}</span> ${esc(hook)}${etymHtml(en, "mn-hide")}</div>
     </div>`).join("")}</div>
   </div>`;
 }
@@ -1393,6 +1398,17 @@ function stepGist(body) {
 const MN_INT = [60e3, 5 * 60e3, 20 * 60e3, 3600e3, 4 * 3600e3, 12 * 3600e3, 24 * 3600e3, 72 * 3600e3];
 const MN_INT_TXT = ["1분", "5분", "20분", "1시간", "4시간", "12시간", "1일", "3일"];
 var MN_ITEMS = null;
+var MN_ETYM = null;
+function mnEtym(en) {
+  if (!MN_ETYM) { MN_ETYM = new Map(); Object.entries(window.ANAT_ETYM || {}).forEach(([k, v]) => MN_ETYM.set(mnNorm(k), v)); }
+  const raw = String(en || "");
+  return MN_ETYM.get(mnNorm(raw)) || MN_ETYM.get(mnNorm(raw.split(",")[0])) || "";
+}
+function etymHtml(en, cls = "") {
+  const e = mnEtym(en); if (!e) return "";
+  const [a, b] = e.split(" | ");
+  return `<div class="mn-ety ${cls}"><span class="ety-en"><b>영</b> ${esc(a)}</span>${b ? `<span class="ety-ko"><b>한</b> ${esc(b)}</span>` : ""}</div>`;
+}
 function mnAllItems() {
   if (MN_ITEMS) return MN_ITEMS;
   MN_ITEMS = [];
@@ -1584,6 +1600,7 @@ function mnSubmit(idk) {
       <b>${m === 2 ? "⭕ 정답" : m === 1 ? "⭕ 정답 (오타 허용)" : idk ? "🤔 모르겠음" : "❌ 다시 보기"}</b> ${typed && m !== 2 ? `<span class="mnq-typed">입력: ${esc(typed)}</span>` : ""}
       <div class="mnq-ans"><b>${esc(item.ko)}</b> <i lang="en">${esc(item.en)}</i></div>
       ${item.hook ? `<div class="mnq-hook"><span class="mn-kind ${MN_KIND[item.kind] || ""}">${esc(item.kind)}</span> ${esc(item.hook)}</div>` : `<div class="mnq-hook"><span class="mn-kind mk-scene">족보 용어</span> ${item.noStep ? "본문에는 직접 안 나오는 족보 용어" : `${item.step}단락 본문에 나오는 용어`}</div>`}
+      ${etymHtml(item.en)}
       ${m > 0 || !item.scene ? "" : `<div class="mnq-scene">🎬 ${esc(item.scene)}</div>`}
       <div class="mnq-next">${next}</div>
       <div class="mnq-btns"><button type="button" class="btn btn-soft" id="mnqNextBtn" onclick="mnq.i++;mnNext()">다음 (Enter)</button>
