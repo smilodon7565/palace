@@ -433,17 +433,17 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1652"></script>
-<script src="data_story_materials.js?v=2026.12.08-1652"></script>
-<script src="data_terms.js?v=2026.12.08-1652"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1652"></script>
-<script src="data_figures.js?v=2026.12.08-1652"></script>
-<script src="data_etym.js?v=2026.12.08-1652"></script>
-<script src="data_concepts.js?v=2026.12.08-1652"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1652"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1652"></script>
-<script src="data_ch22.js?v=2026.12.08-1652"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1652"></script>
+<script src="data_core.js?v=2026.12.08-1701"></script>
+<script src="data_story_materials.js?v=2026.12.08-1701"></script>
+<script src="data_terms.js?v=2026.12.08-1701"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1701"></script>
+<script src="data_figures.js?v=2026.12.08-1701"></script>
+<script src="data_etym.js?v=2026.12.08-1701"></script>
+<script src="data_concepts.js?v=2026.12.08-1701"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1701"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1701"></script>
+<script src="data_ch22.js?v=2026.12.08-1701"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1701"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1795,11 +1795,14 @@ function mnOverride(beforeBox) {
 }
 function mnFinish() {
   const due = mnDueItems().length;
+  mnq.done = true;
   const upcoming = Object.values(state.mnSrs || {}).map(r => r.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
   document.getElementById("mnqBody").innerHTML = `<div class="mnq-done">
     <h3>이번 확인 끝 · ⭕ ${mnq.ok} ❌ ${mnq.bad}</h3>
     <p>${due ? `지금 바로 복습할 용어가 ${due}개 더 있어요.` : upcoming ? `다음 복습은 ${fmtLeft(upcoming)} — 화면 오른쪽 아래 🧠 버튼에 숫자가 뜨면 누르세요.` : ""}</p>
-    <div class="mnq-btns">${due ? `<button type="button" class="btn btn-soft" onclick="startMnQuiz('due')">🧠 이어서 복습 ${due}</button>` : ""}<button type="button" class="btn" onclick="closeMnQuiz()">닫기</button></div></div>`;
+    <div class="mnq-btns">${due ? `<button type="button" class="btn btn-soft" id="mnqGoBtn" onclick="startMnQuiz('due')">🧠 이어서 복습 ${due} (Enter)</button>` : ""}<button type="button" class="btn" id="mnqCloseBtn" onclick="closeMnQuiz()">닫기${due ? "" : " (Enter)"}</button></div></div>`;
+  setTimeout(() => (document.getElementById("mnqGoBtn") || document.getElementById("mnqCloseBtn"))?.focus(), 30);
+  mnDash();
 }
 function closeMnQuiz() {
   document.getElementById("mnQuiz").hidden = true;
@@ -1823,6 +1826,7 @@ function mnUpdateFab() {
 document.addEventListener("keydown", e => {
   if (!mnq) return;
   if (e.key === "Escape") closeMnQuiz();
+  else if (mnq.done) { if (e.key === "Enter") { e.preventDefault(); const b = document.getElementById("mnqGoBtn") || document.getElementById("mnqCloseBtn"); if (b && !e.repeat) b.click(); } }
   else if (!mnq.answered && mnq.cur?.q?.choices && /^[1-4]$/.test(e.key) && +e.key <= mnq.cur.q.choices.length) { e.preventDefault(); mnPick(+e.key - 1); }
   else if (!mnq.answered && mnq.cur?.q?.type === "ox" && /^[oOxX]$/.test(e.key)) { e.preventDefault(); mnPick(/[oO]/.test(e.key) ? 0 : 1); }
   else if (e.key === "Enter" && mnq.answered && document.activeElement?.id !== "mnqNextBtn" && !e.target.closest?.("button")) { e.preventDefault(); mnq.i++; mnNext(); }
