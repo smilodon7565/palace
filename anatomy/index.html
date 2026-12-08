@@ -340,6 +340,7 @@ details.story-step[open] .ss-gist{display:none}
 .mnq-done h3{margin:6px 0}
 body.mnq-open{overflow:hidden}
 #mnQuiz{grid-template-columns:minmax(0,1fr)}
+.ss-due{color:#dc2626;font-weight:700}
 .mnq-wrap{min-width:0;justify-self:center;display:flex;gap:12px;align-items:flex-start;width:min(1020px,100%);max-height:94vh}
 .mnq-wrap .mnq-card{flex:1 1 600px;min-width:0}
 .mnq-dash{flex:0 0 330px;max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:14px 16px;color:#0f172a;font-size:13px;box-sizing:border-box}
@@ -433,17 +434,17 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1701"></script>
-<script src="data_story_materials.js?v=2026.12.08-1701"></script>
-<script src="data_terms.js?v=2026.12.08-1701"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1701"></script>
-<script src="data_figures.js?v=2026.12.08-1701"></script>
-<script src="data_etym.js?v=2026.12.08-1701"></script>
-<script src="data_concepts.js?v=2026.12.08-1701"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1701"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1701"></script>
-<script src="data_ch22.js?v=2026.12.08-1701"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1701"></script>
+<script src="data_core.js?v=2026.12.08-1707"></script>
+<script src="data_story_materials.js?v=2026.12.08-1707"></script>
+<script src="data_terms.js?v=2026.12.08-1707"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1707"></script>
+<script src="data_figures.js?v=2026.12.08-1707"></script>
+<script src="data_etym.js?v=2026.12.08-1707"></script>
+<script src="data_concepts.js?v=2026.12.08-1707"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1707"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1707"></script>
+<script src="data_ch22.js?v=2026.12.08-1707"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1707"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1507,10 +1508,15 @@ function mnItemsOf(nodeId, step) { return mnAllItems().filter(x => x.nodeId === 
 function mnSrsOf(id) { return (state.mnSrs || {})[id]; }
 function mnDueItems(now = Date.now()) { return mnAllItems().filter(x => { const r = mnSrsOf(x.id); return r && r.due <= now; }); }
 function mnStepBadge(items) {
-  const got = items.filter(x => (mnSrsOf(x.id)?.box || 0) >= 2).length;
-  const started = items.some(x => mnSrsOf(x.id));
+  // 한 번이라도 맞힌 문제 = 푼 것. 다 맞히면 '완료', 복습 때가 된 문제는 따로 표시
+  const now = Date.now();
+  const got = items.filter(x => { const r = mnSrsOf(x.id); return r && ((r.ok || 0) > 0 || (r.box || 0) > 0); }).length;
+  const due = items.filter(x => { const r = mnSrsOf(x.id); return r && r.last && r.due <= now; }).length;
+  const started = items.some(x => mnSrsOf(x.id)?.last);
   if (!started) return `<span class="ss-q" title="확인 문제 아직 안 품">✅0/${items.length}</span>`;
-  return `<span class="ss-q ${got === items.length ? "ok" : ""}" title="20분 이상 간격으로 맞힌 용어 / 전체">✅${got}/${items.length}</span>`;
+  const rv = due ? ` <span class="ss-due" title="복습할 때가 된 문제">🔁${due}</span>` : "";
+  if (got === items.length) return `<span class="ss-q ok" title="모든 문제를 맞힘 · 이후는 복습 주기로 다시 나옴">✅ 완료${rv}</span>`;
+  return `<span class="ss-q" title="맞힌 문제 / 전체">✅${got}/${items.length}${rv}</span>`;
 }
 function mnNorm(s) { return String(s || "").toLowerCase().normalize("NFC").replace(/[\s\-–·・/,.'’()（）\[\]{}~:;!?"]/g, ""); }
 function mnVariants(s) {
@@ -1679,10 +1685,10 @@ function mnApply(item, correct, isIdk, typed, isOverride) {
 function mnRequeue(item, ok) {
   if (ok) mnq.ok++; else {
     mnq.bad++;
-    if ((mnq.retry[item.id] || 0) < 2) { mnq.retry[item.id] = (mnq.retry[item.id] || 0) + 1; mnq.queue.splice(Math.min(mnq.queue.length, mnq.i + 4), 0, item); }
+    if ((mnq.retry[item.id] || 0) < 8) { /* 맞힐 때까지 몇 문제 뒤에 다시 냄 */ mnq.retry[item.id] = (mnq.retry[item.id] || 0) + 1; mnq.queue.splice(Math.min(mnq.queue.length, mnq.i + 4), 0, item); }
   }
 }
-function mnNextTxt(r, ok) { return ok ? `다음 복습: ${MN_INT_TXT[Math.max(0, r.box - 1)]} 뒤 (${r.box}단계)` : "틀린 문제는 몇 문제 뒤에 다시 나와요 · 복습 단계 처음부터"; }
+function mnNextTxt(r, ok) { return ok ? `다음 복습: ${MN_INT_TXT[Math.max(0, r.box - 1)]} 뒤 (${r.box}단계)` : "맞힐 때까지 몇 문제 뒤에 다시 나와요 · 복습 단계 처음부터"; }
 function mnPick(k) {
   if (!mnq || mnq.answered) return;
   const { item, q } = mnq.cur;
