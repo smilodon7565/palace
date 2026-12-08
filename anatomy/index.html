@@ -339,6 +339,34 @@ details.story-step[open] .ss-gist{display:none}
 .mnq-next{font-size:12.5px;color:#64748b;margin-top:6px}
 .mnq-done h3{margin:6px 0}
 body.mnq-open{overflow:hidden}
+#mnQuiz{grid-template-columns:minmax(0,1fr)}
+.mnq-wrap{min-width:0;justify-self:center;display:flex;gap:12px;align-items:flex-start;width:min(1020px,100%);max-height:94vh}
+.mnq-wrap .mnq-card{flex:1 1 600px;min-width:0}
+.mnq-dash{flex:0 0 330px;max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:14px 16px;color:#0f172a;font-size:13px;box-sizing:border-box}
+.mnq-dash h4{margin:0 0 8px;font-size:15px}
+.mnq-dash .dg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mnq-dash .dg div{background:#f8fafc;border-radius:8px;padding:6px 8px}.mnq-dash .dg b{display:block;font-size:18px}.mnq-dash small{color:#64748b;font-size:11.5px}
+.mnq-dash .dsec{margin:12px 0 5px;font-weight:700;font-size:12.5px}
+.mnq-dash .dbar{display:flex;align-items:center;gap:6px;margin:3px 0}.mnq-dash .dbar>span{width:30px}
+.mnq-dash .dbar i{flex:1;height:10px;background:#e2e8f0;border-radius:5px;display:flex;overflow:hidden}
+.mnq-dash em{display:inline-block;background:#16a34a}.mnq-dash em.s{background:#fbbf24}
+.mnq-dash .dbar em{height:100%}.mnq-dash .dleg{font-size:11px;color:#64748b}.mnq-dash .dleg em{width:9px;height:9px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+.mnq-dash .dbox{display:flex;gap:3px;align-items:flex-end;height:92px}
+.mnq-dash .dbox div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px}
+.mnq-dash .dbox i{width:100%;background:#6366f1;border-radius:3px 3px 0 0;min-height:2px}.mnq-dash .dbox i.z{background:#ef4444}
+.mnq-dash .dbox small{font-size:9.5px;white-space:nowrap;letter-spacing:-.3px}.mnq-dash .dbox div{min-width:0}
+.mnq-dash .dcur{background:#eef2ff;border-radius:8px;padding:6px 8px}
+.mnq-dash .dup{margin:0;padding-left:0;list-style:none}.mnq-dash .dup li{display:flex;gap:8px;padding:2px 0;border-bottom:1px dashed #e2e8f0}
+.mnq-dash .dup li span{flex:0 0 62px;color:#4f46e5;font-weight:600}
+.mnq-dash .dmore{font-size:11.5px;color:#64748b;margin-top:4px}
+.mnq-dash .dnode{margin-top:10px}.mnq-dash .dnode summary{cursor:pointer;font-weight:700;font-size:12.5px}.mnq-dash .dnode div{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
+.mnq-ch{display:grid;gap:8px;margin-top:10px}.mnq-ch.ox{grid-template-columns:1fr 1fr}
+.mnq-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:16px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;background:#fff;cursor:pointer;color:#0f172a;line-height:1.45}
+.mnq-opt span{flex:0 0 22px;height:22px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.mnq-ch.ox .mnq-opt{justify-content:center;font-size:22px;font-weight:700}
+.mnq-opt:hover:not(:disabled),.mnq-opt:focus-visible{border-color:#6366f1}
+.mnq-opt.right{border-color:#16a34a;background:#f0fdf4}.mnq-opt.wrong{border-color:#ef4444;background:#fef2f2}.mnq-opt:disabled{cursor:default}
+@media (max-width:900px){#mnQuiz{place-items:start center;overflow:auto}.mnq-wrap{flex-direction:column;max-height:none;align-items:stretch}.mnq-wrap .mnq-card,.mnq-dash{flex:none;max-height:none;width:100%}}
 #mnToast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:90;background:#0f172a;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;max-width:90vw}
 
 
@@ -405,16 +433,17 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1426"></script>
-<script src="data_story_materials.js?v=2026.12.08-1426"></script>
-<script src="data_terms.js?v=2026.12.08-1426"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1426"></script>
-<script src="data_figures.js?v=2026.12.08-1426"></script>
-<script src="data_etym.js?v=2026.12.08-1426"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1426"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1426"></script>
-<script src="data_ch22.js?v=2026.12.08-1426"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1426"></script>
+<script src="data_core.js?v=2026.12.08-1652"></script>
+<script src="data_story_materials.js?v=2026.12.08-1652"></script>
+<script src="data_terms.js?v=2026.12.08-1652"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1652"></script>
+<script src="data_figures.js?v=2026.12.08-1652"></script>
+<script src="data_etym.js?v=2026.12.08-1652"></script>
+<script src="data_concepts.js?v=2026.12.08-1652"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1652"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1652"></script>
+<script src="data_ch22.js?v=2026.12.08-1652"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1652"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1293,7 +1322,7 @@ function renderStory(node) {
             ${fig ? foldBox(`${key}:fig`, "🖼️ 위치 그림 (번호 눌러 이름 확인)", fig) : ""}
             ${card ? foldBox(`${key}:mn`, "🧠 연상으로 외우기", card) : ""}
             ${extra ? foldBox(`${key}:ex`, "📎 강의 그림", extra) : ""}
-            ${items.length ? `<div class="mnq-row"><button type="button" class="btn btn-soft mnq-go" onclick="startMnQuiz('step','${node.id}',${no})">✅ 이 단락 확인 문제 (${items.length}개 + 앞 단락 복습)</button></div>` : ""}
+            ${items.length ? `<div class="mnq-row"><button type="button" class="btn btn-soft mnq-go" onclick="startMnQuiz('step','${node.id}',${no})">✅ 이 단락 확인 문제 (용어 ${items.filter(x => !x.cq).length} · 개념 ${items.filter(x => x.cq).length} + 앞 단락 복습)</button></div>` : ""}
           </div>
         </details>`;
     }).join("")}
@@ -1398,6 +1427,25 @@ function stepGist(body) {
 const MN_INT = [60e3, 5 * 60e3, 20 * 60e3, 3600e3, 4 * 3600e3, 12 * 3600e3, 24 * 3600e3, 72 * 3600e3];
 const MN_INT_TXT = ["1분", "5분", "20분", "1시간", "4시간", "12시간", "1일", "3일"];
 var MN_ITEMS = null;
+// 한 칸에 두 개념이 묶여 단답으로 답하기 애매한 연상 용어: 낱말로 쪼개거나(별칭 포함) 개념문제로 옮김(null)
+// [한글, 영어, 한글 별칭[], 영어 별칭[]]
+const MN_FIX = {
+  "펩시노겐 → 펩신": [["펩시노겐", "pepsinogen"], ["펩신", "pepsin"]],
+  "트립시노겐 → 트립신": [["트립시노겐", "trypsinogen"], ["트립신", "trypsin"]],
+  "G세포·가스트린": [["G세포", "G cell"], ["가스트린", "gastrin"]],
+  "D세포·소마토스타틴": [["D세포", "D cell"], ["소마토스타틴", "somatostatin"]],
+  "점액·중탄산 장벽": [["점액", "mucus"], ["중탄산 이온", "bicarbonate", ["중탄산"], ["HCO₃⁻", "HCO3-"]]],
+  "크기·밀도": [["크기", "size"], ["밀도", "density"]],
+  "다이·트라이펩타이드": [["다이펩타이드", "dipeptide"], ["트라이펩타이드", "tripeptide"]],
+  "인산·암모니아 완충": [["인산 완충", "phosphate buffer", ["인산"], ["phosphate"]], ["암모니아 완충", "ammonia buffer", ["암모니아"], ["ammonia"]]],
+  "헴 철 · Fe²⁺": [["헴 철", "heme iron", ["헴철"]], ["2가 철 이온", "ferrous iron", ["Fe²⁺", "Fe2+", "2가 철"], ["ferrous", "Fe²⁺", "Fe2+"]]],
+  "간": [["간", "liver", [], ["hepatic"]]],
+  "콩팥(신장)": [["콩팥", "kidney", ["신장"], ["renal", "nephro-"]]],
+  "지용성 비타민": [["지용성 비타민", "fat-soluble vitamin", [], ["fat-soluble vitamins"]]],
+  "아쿠아포린-3·4": [["아쿠아포린-3·4", "AQP-3·4", ["아쿠아포린 3·4"], ["aquaporin-3·4", "AQP-3, AQP-4"]]],
+  "HCO₃⁻ : CO₂ = 20 : 1": null, "세포외 주요 이온": null, "세포내 주요 이온": null,
+  "LH → 레이디히세포": null, "FSH → 세르톨리세포": null, "테스토스테론 경로": null
+};
 var MN_ETYM = null;
 function mnEtym(en) {
   if (!MN_ETYM) { MN_ETYM = new Map(); Object.entries(window.ANAT_ETYM || {}).forEach(([k, v]) => MN_ETYM.set(mnNorm(k), v)); }
@@ -1415,7 +1463,15 @@ function mnAllItems() {
   const M = window.ANAT_MNEMONICS || {};
   Object.keys(M).forEach(nodeId => Object.keys(M[nodeId]).forEach(step => {
     const m = M[nodeId][step];
-    (m.t || []).forEach(([ko, en, hook, kind], i) => MN_ITEMS.push({ id: `mn:${nodeId}:${step}:${i}`, nodeId, step: +step, ko, en, hook, kind, scene: m.s }));
+    (m.t || []).forEach(([ko, en, hook, kind], i) => {
+      const base = { nodeId, step: +step, hook, kind, scene: m.s };
+      if (!(ko in MN_FIX)) return MN_ITEMS.push({ ...base, id: `mn:${nodeId}:${step}:${i}`, ko, en });
+      const fx = MN_FIX[ko]; if (!fx) return; // 용어가 아니라 개념 → 개념문제로 옮김
+      fx.forEach(([k, e, ka = [], ea = []], j) => MN_ITEMS.push({
+        ...base, id: fx.length > 1 ? `mn:${nodeId}:${step}:${i}.${j}` : `mn:${nodeId}:${step}:${i}`,
+        ko: k, en: [e, ...ea].join(", "), kos: [k, ...ka], alts: true
+      }));
+    });
   }));
   // 족보 한영 용어 중 연상 카드에 없는 것도 같은 문제 은행에 넣음 (그 용어가 나오는 단락에 붙임)
   const T = window.ANAT_TERMS || {};
@@ -1440,6 +1496,11 @@ function mnAllItems() {
       MN_ITEMS.push({ id: `tm:${nodeId}:${i}`, nodeId, step, ko: kos.join(" / "), en: enRaw, kos, alts, hook: "", kind: "족보", scene: "", src: "족보", noStep });
     });
   });
+  // 단락별 개념 확인 문제 (4지선다 · OX)
+  const C = window.ANAT_CONCEPTS || {};
+  Object.keys(C).forEach(nodeId => Object.keys(C[nodeId]).forEach(step => C[nodeId][step].forEach((c, i) => {
+    MN_ITEMS.push({ id: `cq:${nodeId}:${step}:${i}`, nodeId, step: +step, cq: { t: c[0], q: c[1], c: c[2], why: c[3] || "" }, ko: c[1], en: "", hook: "", kind: "개념", scene: "" });
+  })));
   return MN_ITEMS;
 }
 function mnItemsOf(nodeId, step) { return mnAllItems().filter(x => x.nodeId === nodeId && (step == null || x.step === step)); }
@@ -1482,49 +1543,71 @@ function mnMatch(input, targets) {
   return 0;
 }
 function mnEscRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+const MN_STOP = new Set(["cell", "cells", "gland", "duct", "membrane", "system", "factor", "type", "with", "from", "into", "layer", "tube", "acid", "barrier"]);
+// 답의 핵심 글자: 한글은 '세포·샘·관…' 꼬리를 뗀 어간, 영어는 4글자 이상 낱말
+function mnCores(item) {
+  const out = new Set();
+  (item.kos || [item.ko]).forEach(k => {
+    const b = String(k || "").replace(/\s*[(（][^)）]*[)）]\s*/g, "").replace(/\s+/g, "");
+    if (b.length >= 2) out.add(b.toLowerCase());
+    const st = b.replace(/(세포|샘|관|막|층|호르몬|효소|인자|신경총|동맥|정맥|이온|주머니)$/, "");
+    if (st.length >= 2) out.add(st.toLowerCase());
+  });
+  String(item.en || "").toLowerCase().split(/[^a-z0-9]+/).forEach(w => { if (w.length >= 4 && !MN_STOP.has(w)) out.add(w); });
+  return [...out];
+}
 function mnMask(text, item) {
   let t = String(text || "");
-  const words = new Set();
+  const words = new Set(mnCores(item));
   [item.ko, item.en, ...(item.kos || []), ...(item.alts ? item.en.split(",") : [])].forEach(w => {
     const raw = String(w || "").trim(); if (!raw) return;
     words.add(raw); words.add(raw.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim());
     (raw.match(/[(（]([^)）]+)[)）]/g) || []).forEach(p => words.add(p.slice(1, -1).trim()));
   });
   [...words].filter(w => w.length >= 2).sort((a, b) => b.length - a.length).forEach(w => { t = t.replace(new RegExp(mnEscRe(w), "gi"), "▢▢"); });
-  return t;
+  return t.replace(/▢▢(\s*[(（]\s*▢▢\s*[)）])+/g, "▢▢").replace(/(▢▢){2,}/g, "▢▢");
 }
 function mnCloze(item) {
   const node = NODE_BY_ID[item.nodeId]; const st = node?.story?.[item.step - 1];
   const body = st && st.split("\n")[1]; if (!body) return "";
-  const bases = (item.kos || [item.ko]).map(k => String(k).replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim()).filter(b => b.length >= 2);
-  const ens = (item.alts ? item.en.split(",") : [item.en]).map(e => String(e || "").trim().toLowerCase()).filter(e => e.length >= 2);
-  if (!bases.length && !ens.length) return "";
+  const cores = mnCores(item); if (!cores.length) return "";
   const sents = body.replace(/\*\*/g, "").split(/(?<=다\.|[.!?])\s+/);
-  const hit = sents.find(x => bases.some(b => x.includes(b)) || ens.some(e => x.toLowerCase().includes(e)));
+  const hit = sents.find(x => cores.some(c => x.toLowerCase().includes(c)));
   if (!hit) return "";
   const masked = mnMask(hit, item);
-  return masked.includes("▢▢") ? masked : "";
+  const rest = masked.replace(/▢▢/g, "").replace(/\s+/g, "");
+  // 가린 뒤에도 답 글자가 남거나, 빈칸만 남아 단서가 없으면 쓰지 않음
+  if (!masked.includes("▢▢") || rest.length < 12 || cores.some(c => masked.toLowerCase().includes(c))) return "";
+  return masked;
+}
+function mnTag(item) {
+  return `${NODE_BY_ID[item.nodeId]?.name || item.nodeId} · ${item.noStep ? "족보 용어" : item.step + "단락"}${item.src ? " · 족보" : ""}${item.cq ? " · 개념" : ""}`;
 }
 function mnMakeQ(item) {
-  const r = mnSrsOf(item.id); const box = r?.box || 0;
+  const r = mnSrsOf(item.id);
+  const tag = mnTag(item);
+  if (item.cq) {
+    const c = item.cq;
+    if (c.t === "ox") return { type: "ox", tag, label: "맞으면 O, 틀리면 X", prompt: c.q, choices: ["O", "X"], ans: c.c ? 0 : 1 };
+    const order = c.c.map((_, k) => k);
+    for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+    return { type: "mc", tag, label: "개념 확인 — 고르세요", prompt: c.q, choices: order.map(k => c.c[k]), ans: order.indexOf(0) };
+  }
   const hasEn = item.en && mnNorm(item.en) !== mnNorm(item.ko) && /[a-z]/i.test(item.en);
+  // 연상 문장을 보여 주는 문제는 답을 거의 알려 줘서 뺌. 이름 ↔ 이름, 본문 빈칸만 단답으로 묻기
   const types = [];
-  const hookMasked = mnMask(item.hook, item);
-  if (hookMasked.replace(/▢▢/g, "").trim().length > 6) types.push("hook");
   const cl = mnCloze(item); if (cl) types.push("cloze");
   if (hasEn) types.push("ko2en", "en2ko");
-  if (!types.length) types.push("hook");
-  // 같은 용어도 매번 다른 방향으로 묻기 (지난번 유형은 가능하면 피함)
+  if (!types.length) types.push("cloze0");
   const pool = types.length > 1 ? types.filter(t => t !== r?.lt) : types;
   const type = pool[Math.floor(Math.random() * pool.length)];
   if (r) r.lt = type;
-  const tag = `${NODE_BY_ID[item.nodeId]?.name || item.nodeId} · ${item.noStep ? "족보 용어" : item.step + "단락"}${item.src ? " · 족보" : ""}`;
   const koT = item.alts ? item.kos.flatMap(mnVariants) : mnVariants(item.ko);
   const enT = item.alts ? item.en.split(",").map(v => v.trim()).flatMap(mnVariants) : mnVariants(item.en);
   if (type === "ko2en") return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: enT, want: "영어" };
-  if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en, targets: koT, want: "한글" };
-  if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어는?", prompt: cl, targets: [...koT, ...enT], want: "한글 또는 영어" };
-  return { type: "hook", tag, label: "이 연상이 가리키는 용어는?", prompt: hookMasked, targets: [...mnVariants(item.ko), ...mnVariants(item.en)], want: "한글 또는 영어" };
+  if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en.split(",")[0].trim(), targets: koT, want: "한글" };
+  if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어 하나는?", prompt: cl, targets: [...koT, ...enT], want: "한글 또는 영어" };
+  return { type, tag, label: "한글 이름은?", prompt: item.en || item.ko, targets: koT, want: "한글" };
 }
 let mnq = null;
 function startMnQuiz(mode, nodeId, step) {
@@ -1555,16 +1638,27 @@ function mnNext() {
   mnq.cur = { item, q: mnMakeQ(item) };
   mnq.answered = false;
   const q = mnq.cur.q;
-  document.getElementById("mnqBody").innerHTML = `
-    <div class="mnq-top"><span>${mnq.i + 1} / ${mnq.queue.length}</span><span>⭕ ${mnq.ok} · ❌ ${mnq.bad}</span><span class="mnq-tag">${esc(q.tag)}</span></div>
-    <p class="mnq-label">${esc(q.label)} <small>(${q.want}로 입력)</small></p>
-    <div class="mnq-prompt">${esc(q.prompt)}</div>
-    <form onsubmit="event.preventDefault();mnSubmit(false)" autocomplete="off">
-      <input id="mnqIn" class="mnq-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.want} 용어 입력 후 Enter" enterkeyhint="done">
-      <div class="mnq-btns"><button type="submit" class="btn btn-soft">확인</button><button type="button" class="btn" onclick="mnSubmit(true)">모르겠음</button></div>
-    </form>
-    <div id="mnqRes"></div>`;
-  setTimeout(() => document.getElementById("mnqIn")?.focus(), 30);
+  const head = `<div class="mnq-top"><span>${mnq.i + 1} / ${mnq.queue.length}</span><span>⭕ ${mnq.ok} · ❌ ${mnq.bad}</span><span class="mnq-tag">${esc(q.tag)}</span></div>`;
+  if (q.choices) {
+    document.getElementById("mnqBody").innerHTML = `${head}
+      <p class="mnq-label">${esc(q.label)} <small>(숫자 키 ${q.type === "ox" ? "1=O 2=X" : "1~4"})</small></p>
+      <div class="mnq-prompt">${esc(q.prompt)}</div>
+      <div class="mnq-ch ${q.type}">${q.choices.map((c, k) => `<button type="button" class="mnq-opt" data-k="${k}" onclick="mnPick(${k})"><span>${k + 1}</span>${esc(c)}</button>`).join("")}</div>
+      <div class="mnq-btns"><button type="button" class="btn" onclick="mnPick(-1)">모르겠음</button></div>
+      <div id="mnqRes"></div>`;
+    setTimeout(() => document.querySelector(".mnq-opt")?.focus({ preventScroll: true }), 30);
+  } else {
+    document.getElementById("mnqBody").innerHTML = `${head}
+      <p class="mnq-label">${esc(q.label)} <small>(${q.want}로 입력)</small></p>
+      <div class="mnq-prompt">${esc(q.prompt)}</div>
+      <form onsubmit="event.preventDefault();mnSubmit(false)" autocomplete="off">
+        <input id="mnqIn" class="mnq-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.want} 용어 입력 후 Enter" enterkeyhint="done">
+        <div class="mnq-btns"><button type="submit" class="btn btn-soft">확인</button><button type="button" class="btn" onclick="mnSubmit(true)">모르겠음</button></div>
+      </form>
+      <div id="mnqRes"></div>`;
+    setTimeout(() => document.getElementById("mnqIn")?.focus(), 30);
+  }
+  mnDash();
 }
 function mnApply(item, correct, isIdk, typed, isOverride) {
   const now = Date.now();
@@ -1572,14 +1666,45 @@ function mnApply(item, correct, isIdk, typed, isOverride) {
   if (correct) { r.box = Math.min(MN_INT.length, r.box + 1); r.due = now + MN_INT[r.box - 1]; }
   else { r.prevBox = r.box; r.box = 0; r.wrong = (r.wrong || 0) + 1; r.due = now + 30e3; }
   r.last = now;
+  r.n = (r.n || 0) + 1; if (correct) r.ok = (r.ok || 0) + 1;
   state.mnSrs[item.id] = r;
   state.logs.push({
-    ts: new Date(now).toISOString(), type: "mnemonic", topicId: item.nodeId,
+    ts: new Date(now).toISOString(), type: item.cq ? "concept" : "mnemonic", topicId: item.nodeId,
     topicTitle: NODE_BY_ID[item.nodeId]?.name || item.nodeId, quizIdx: item.step, qid: item.id,
     selected: isOverride ? `(맞은 걸로 처리) ${typed}` : typed, isCorrect: !!correct, isIdk: !!isIdk
   });
   saveState();
   return r;
+}
+function mnRequeue(item, ok) {
+  if (ok) mnq.ok++; else {
+    mnq.bad++;
+    if ((mnq.retry[item.id] || 0) < 2) { mnq.retry[item.id] = (mnq.retry[item.id] || 0) + 1; mnq.queue.splice(Math.min(mnq.queue.length, mnq.i + 4), 0, item); }
+  }
+}
+function mnNextTxt(r, ok) { return ok ? `다음 복습: ${MN_INT_TXT[Math.max(0, r.box - 1)]} 뒤 (${r.box}단계)` : "틀린 문제는 몇 문제 뒤에 다시 나와요 · 복습 단계 처음부터"; }
+function mnPick(k) {
+  if (!mnq || mnq.answered) return;
+  const { item, q } = mnq.cur;
+  const ok = k === q.ans, idk = k < 0;
+  mnq.answered = true;
+  const r = mnApply(item, ok, idk, idk ? "" : q.choices[k], false);
+  mnRequeue(item, ok);
+  document.querySelectorAll(".mnq-opt").forEach(b => {
+    const j = +b.dataset.k; b.disabled = true;
+    if (j === q.ans) b.classList.add("right"); else if (j === k) b.classList.add("wrong");
+  });
+  const c = item.cq;
+  document.getElementById("mnqRes").innerHTML = `
+    <div class="mnq-res ${ok ? "ok" : "bad"}">
+      <b>${ok ? "⭕ 정답" : idk ? "🤔 모르겠음" : "❌ 다시 보기"}</b>
+      <div class="mnq-ans"><b>${esc(c.t === "ox" ? (c.c ? "O (맞는 문장)" : "X (틀린 문장)") : c.c[0])}</b></div>
+      ${c.why ? `<div class="mnq-hook">💡 ${esc(c.why)}</div>` : ""}
+      <div class="mnq-next">${mnNextTxt(r, ok)}</div>
+      <div class="mnq-btns"><button type="button" class="btn btn-soft" id="mnqNextBtn" onclick="mnq.i++;mnNext()">다음 (Enter)</button></div>
+    </div>`;
+  setTimeout(() => document.getElementById("mnqNextBtn")?.focus(), 30);
+  mnDash();
 }
 function mnSubmit(idk) {
   if (!mnq || mnq.answered) return;
@@ -1590,11 +1715,7 @@ function mnSubmit(idk) {
   mnq.answered = true;
   const before = mnSrsOf(item.id)?.box || 0;
   const r = mnApply(item, m > 0, idk, typed, false);
-  if (m > 0) mnq.ok++; else {
-    mnq.bad++;
-    if ((mnq.retry[item.id] || 0) < 2) { mnq.retry[item.id] = (mnq.retry[item.id] || 0) + 1; mnq.queue.splice(Math.min(mnq.queue.length, mnq.i + 4), 0, item); }
-  }
-  const next = m > 0 ? `다음 복습: ${MN_INT_TXT[Math.max(0, r.box - 1)]} 뒤` : "틀린 용어는 몇 문제 뒤에 다시 나와요";
+  mnRequeue(item, m > 0);
   document.getElementById("mnqRes").innerHTML = `
     <div class="mnq-res ${m > 0 ? "ok" : "bad"}">
       <b>${m === 2 ? "⭕ 정답" : m === 1 ? "⭕ 정답 (오타 허용)" : idk ? "🤔 모르겠음" : "❌ 다시 보기"}</b> ${typed && m !== 2 ? `<span class="mnq-typed">입력: ${esc(typed)}</span>` : ""}
@@ -1602,12 +1723,64 @@ function mnSubmit(idk) {
       ${item.hook ? `<div class="mnq-hook"><span class="mn-kind ${MN_KIND[item.kind] || ""}">${esc(item.kind)}</span> ${esc(item.hook)}</div>` : `<div class="mnq-hook"><span class="mn-kind mk-scene">족보 용어</span> ${item.noStep ? "본문에는 직접 안 나오는 족보 용어" : `${item.step}단락 본문에 나오는 용어`}</div>`}
       ${etymHtml(item.en)}
       ${m > 0 || !item.scene ? "" : `<div class="mnq-scene">🎬 ${esc(item.scene)}</div>`}
-      <div class="mnq-next">${next}</div>
+      <div class="mnq-next">${mnNextTxt(r, m > 0)}</div>
       <div class="mnq-btns"><button type="button" class="btn btn-soft" id="mnqNextBtn" onclick="mnq.i++;mnNext()">다음 (Enter)</button>
       ${m > 0 ? "" : `<button type="button" class="btn" onclick="mnOverride(${before})">맞은 걸로 처리</button>`}</div>
     </div>`;
   document.getElementById("mnqIn").disabled = true;
   setTimeout(() => document.getElementById("mnqNextBtn")?.focus(), 30);
+  mnDash();
+}
+function mnAgo(ts) {
+  const d = ts - Date.now(); if (d <= 0) return "지금";
+  const m = Math.round(d / 60000); if (m < 1) return "1분 안";
+  if (m < 60) return `${m}분 뒤`;
+  const h = m / 60; if (h < 24) return `${h.toFixed(h < 10 ? 1 : 0).replace(/\.0$/, "")}시간 뒤`;
+  return `${(h / 24).toFixed(1).replace(/\.0$/, "")}일 뒤`;
+}
+// 풀이 화면 옆 현황판
+function mnDash() {
+  const el = document.getElementById("mnqDash"); if (!el || !mnq) return;
+  const now = Date.now(), all = mnAllItems(), S = state.mnSrs || {};
+  const terms = all.filter(x => !x.cq), cons = all.filter(x => x.cq);
+  const seen = x => S[x.id] && (S[x.id].last || 0) > 0;
+  const mast = x => (S[x.id]?.box || 0) >= 3;
+  const logs = (state.logs || []).filter(l => l.type === "mnemonic" || l.type === "concept");
+  const okAll = logs.filter(l => l.isCorrect).length;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const lt = logs.filter(l => Date.parse(l.ts) >= today.getTime()), okT = lt.filter(l => l.isCorrect).length;
+  const done = mnq.ok + mnq.bad;
+  const boxes = Array(MN_INT.length + 1).fill(0);
+  all.forEach(x => { const r = S[x.id]; if (r && r.last) boxes[r.box || 0]++; });
+  const maxB = Math.max(1, ...boxes);
+  const due = all.filter(x => seen(x) && S[x.id].due <= now).length, fresh = all.filter(x => S[x.id] && !seen(x)).length;
+  const up = all.filter(x => S[x.id] && S[x.id].last && S[x.id].due > now).sort((a, b) => S[a.id].due - S[b.id].due);
+  const nm = x => x.cq ? "개념: " + x.cq.q : x.ko;
+  const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+  const cur = mnq.cur?.item, cr = cur && S[cur.id];
+  const nodes = [...new Set(all.map(x => x.nodeId))].filter(id => all.some(x => x.nodeId === id && seen(x)));
+  el.innerHTML = `
+    <h4>📊 현황판</h4>
+    <div class="dg">
+      <div><b>${done}</b><small>이번 판 푼 문제 (${mnq.queue.length}개 중)</small></div>
+      <div><b>${pct(mnq.ok, done)}</b><small>이번 판 정답률 ⭕${mnq.ok} ❌${mnq.bad}</small></div>
+      <div><b>${lt.length}</b><small>오늘 푼 문제 · 정답 ${pct(okT, lt.length)}</small></div>
+      <div><b>${logs.length}</b><small>누적 풀이 · 정답 ${pct(okAll, logs.length)}</small></div>
+    </div>
+    <div class="dsec">문제은행 진도 <small>(20분 간격 이상 맞힘 = 익힘)</small></div>
+    <div class="dbar"><span>용어</span><i><em style="width:${terms.filter(mast).length / terms.length * 100}%"></em><em class="s" style="width:${terms.filter(x => seen(x) && !mast(x)).length / terms.length * 100}%"></em></i><small>${terms.filter(mast).length}/${terms.filter(seen).length}/${terms.length}</small></div>
+    <div class="dbar"><span>개념</span><i><em style="width:${cons.filter(mast).length / cons.length * 100}%"></em><em class="s" style="width:${cons.filter(x => seen(x) && !mast(x)).length / cons.length * 100}%"></em></i><small>${cons.filter(mast).length}/${cons.filter(seen).length}/${cons.length}</small></div>
+    <div class="dleg"><em></em>익힘 <em class="s"></em>푸는 중 · 숫자 = 익힘/시작/전체</div>
+    <div class="dsec">복습 주기별 문제 수</div>
+    <div class="dbox">${boxes.map((n, b) => `<div title="${b ? MN_INT_TXT[b - 1] + " 간격" : "틀림·새로"}"><i style="height:${n / maxB * 100}%" class="${b ? "" : "z"}"></i><b>${n}</b><small>${b ? MN_INT_TXT[b - 1] : "틀림"}</small></div>`).join("")}</div>
+    ${cur ? `<div class="dsec">지금 문제</div><div class="dcur">${cr && cr.last ? `${cr.box || 0}단계 · 푼 ${cr.n || 1}번 · 틀린 ${cr.wrong || 0}번 · 마지막 ${new Date(cr.last).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}` : "처음 보는 문제"}</div>` : ""}
+    <div class="dsec">다음 복습 일정 <small>지금 복습할 것 ${due}개${fresh ? ` · 새로 볼 것 ${fresh}개` : ""}</small></div>
+    <ol class="dup">${up.slice(0, 6).map(x => `<li><span>${mnAgo(S[x.id].due)}</span>${esc(nm(x)).slice(0, 34)}</li>`).join("") || "<li>아직 없음</li>"}</ol>
+    ${up.length > 6 ? `<div class="dmore">1시간 안 ${up.filter(x => S[x.id].due - now < 3600e3).length}개 · 오늘 안 ${up.filter(x => S[x.id].due - now < 864e5).length}개 · 전체 예약 ${up.length}개</div>` : ""}
+    ${nodes.length ? `<details class="dnode"><summary>주제별 정답률</summary>${nodes.map(id => {
+      const L = logs.filter(l => l.topicId === id), its = all.filter(x => x.nodeId === id);
+      return `<div><span>${esc(NODE_BY_ID[id]?.name || id)}</span><small>${its.filter(mast).length}/${its.length} 익힘 · 정답 ${pct(L.filter(l => l.isCorrect).length, L.length)}</small></div>`;
+    }).join("")}</details>` : ""}`;
 }
 function mnOverride(beforeBox) {
   const { item } = mnq.cur;
@@ -1650,6 +1823,8 @@ function mnUpdateFab() {
 document.addEventListener("keydown", e => {
   if (!mnq) return;
   if (e.key === "Escape") closeMnQuiz();
+  else if (!mnq.answered && mnq.cur?.q?.choices && /^[1-4]$/.test(e.key) && +e.key <= mnq.cur.q.choices.length) { e.preventDefault(); mnPick(+e.key - 1); }
+  else if (!mnq.answered && mnq.cur?.q?.type === "ox" && /^[oOxX]$/.test(e.key)) { e.preventDefault(); mnPick(/[oO]/.test(e.key) ? 0 : 1); }
   else if (e.key === "Enter" && mnq.answered && document.activeElement?.id !== "mnqNextBtn" && !e.target.closest?.("button")) { e.preventDefault(); mnq.i++; mnNext(); }
 });
 setInterval(mnUpdateFab, 20000);
@@ -2920,7 +3095,7 @@ render();
 scheduleSync(false);
 </script>
 <button type="button" id="mnFab" hidden onclick="startMnQuiz('due')" title="짧은 주기 누적 복습">🧠 복습</button>
-<div id="mnQuiz" hidden role="dialog" aria-modal="true" aria-label="연상 용어 확인 문제" onclick="if(event.target===this)closeMnQuiz()"><div class="mnq-card"><button type="button" class="mnq-x" onclick="closeMnQuiz()" aria-label="닫기">×</button><div id="mnqBody"></div></div></div>
+<div id="mnQuiz" hidden role="dialog" aria-modal="true" aria-label="연상 용어 확인 문제" onclick="if(event.target===this)closeMnQuiz()"><div class="mnq-wrap"><div class="mnq-card"><button type="button" class="mnq-x" onclick="closeMnQuiz()" aria-label="닫기">×</button><div id="mnqBody"></div></div><aside id="mnqDash" class="mnq-dash" aria-label="학습 현황"></aside></div></div>
 <div id="mnToast" hidden></div>
 </body>
 </html>

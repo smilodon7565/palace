@@ -424,4 +424,15 @@ window.ANAT_ETYM = Object.assign(window.ANAT_ETYM || {}, {
   "oral contraceptive": "라 os(입) + contra(반대) + conceptio(임신) | 경구피임약(經口避妊藥) = 經 지날 + 口 입 + 避妊 임신을 피함",
   "progestin": "pro(위하여) + gestation(임신) + -in → 합성 프로게스테론 | 프로게스틴 (합성 황체호르몬)",
   "vasectomy": "라 vas(관 → 정관) + 그 ektomē(잘라냄) | 정관절제술(精管切除術) = 切 끊을 + 除 덜 제 + 術 꾀 술"
+  ,"mucus": "라 mucus = 콧물·점액 | 점액(粘液) = 粘 끈끈할 점 + 液 진액 액",
+  "size": "고프랑스어 sise(정해진 양) | 크기 = 순우리말 '크다'의 명사형",
+  "density": "라 densitas(빽빽함) ← densus(촘촘한) | 밀도(密度) = 密 빽빽할 밀 + 度 정도 도",
+  "dipeptide": "그 di(둘) + peptos(소화된) | 다이펩타이드 = 아미노산 2개 사슬",
+  "tripeptide": "그 tri(셋) + peptos(소화된) | 트라이펩타이드 = 아미노산 3개 사슬",
+  "phosphate buffer": "그 phōsphoros(빛을 나르는) + 독 Puffer(충격 완화) | 인산(燐酸) 완충(緩衝) = 緩 느릴 완 + 衝 부딪칠 충",
+  "ammonia buffer": "Ammon 신전 근처에서 나던 소금(염화암모늄) | 암모니아 완충(緩衝) = 부딪침을 누그러뜨림",
+  "heme iron": "그 haima(피) → heme | 헴 철 = 헤모글로빈·고기 속 헴에 든 철",
+  "ferrous iron": "라 ferrum(철) + -ous(낮은 산화수) → 2가 철 | 2가 철 이온(Fe²⁺) = 전자 2개를 잃은 철",
+  "fat-soluble vitamin": "라 solvere(녹이다) + vita(생명) + amine | 지용성(脂溶性) = 脂 기름 지 + 溶 녹을 용 + 性 성질 → A·D·E·K",
+  "aqp-3·4": "aquaporin = 라 aqua(물) + 그 poros(통로), 3·4번 | 아쿠아포린-3·4 = 기저외측막에 늘 있는 물 출구"
 });
