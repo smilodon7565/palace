@@ -436,18 +436,18 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1750"></script>
-<script src="data_story_materials.js?v=2026.12.08-1750"></script>
-<script src="data_terms.js?v=2026.12.08-1750"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1750"></script>
-<script src="data_figures.js?v=2026.12.08-1750"></script>
-<script src="data_etym.js?v=2026.12.08-1750"></script>
-<script src="data_concepts.js?v=2026.12.08-1750"></script>
-<script src="data_defs.js?v=2026.12.08-1750"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1750"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1750"></script>
-<script src="data_ch22.js?v=2026.12.08-1750"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1750"></script>
+<script src="data_core.js?v=2026.12.08-1756"></script>
+<script src="data_story_materials.js?v=2026.12.08-1756"></script>
+<script src="data_terms.js?v=2026.12.08-1756"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1756"></script>
+<script src="data_figures.js?v=2026.12.08-1756"></script>
+<script src="data_etym.js?v=2026.12.08-1756"></script>
+<script src="data_concepts.js?v=2026.12.08-1756"></script>
+<script src="data_defs.js?v=2026.12.08-1756"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1756"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1756"></script>
+<script src="data_ch22.js?v=2026.12.08-1756"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1756"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1474,7 +1474,9 @@ function mnAllItems() {
     const m = M[nodeId][step];
     (m.t || []).forEach(([ko, en, hook, kind], i) => {
       const base = { nodeId, step: +step, hook, kind, scene: m.s };
-      if (!(ko in MN_FIX)) return MN_ITEMS.push({ ...base, id: `mn:${nodeId}:${step}:${i}`, ko, en });
+      if (!(ko in MN_FIX)) return MN_ITEMS.push(/,/.test(en) // 영어 별칭(예: cholecystokinin, CCK)은 하나만 써도 정답
+        ? { ...base, id: `mn:${nodeId}:${step}:${i}`, ko, en, kos: [ko], alts: true }
+        : { ...base, id: `mn:${nodeId}:${step}:${i}`, ko, en });
       const fx = MN_FIX[ko]; if (!fx) return; // 용어가 아니라 개념 → 개념문제로 옮김
       fx.forEach(([k, e, ka = [], ea = []], j) => MN_ITEMS.push({
         ...base, id: fx.length > 1 ? `mn:${nodeId}:${step}:${i}.${j}` : `mn:${nodeId}:${step}:${i}`,

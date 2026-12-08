@@ -119,7 +119,7 @@ Object.assign(window.ANAT_FIGS, {
       labels: [
         [1, "t", "간문맥", "portal vein", "porta = 문 · 영양 혈액 입구", "", 398, 127],
         [2, "t", "간동맥", "hepatic artery", "산소 혈액", "", 281, 121],
-        [3, "t", "담관", "bile duct", "담즙 출구 (모서리)", "", 476, 247],
+        [3, "t", "담관", "bile duct", "담즙 출구 · 모서리 세 관 = 간 삼조", "", 476, 247],
         [4, "b", "동모양혈관", "sinusoid", "sinus(굴) 골목 · 두 피가 섞임", "", 304, 240],
         [5, "b", "중심정맥", "central vein", "가운데 굴뚝", "", 352, 252],
         [6, "b", "1구역 · 3구역", "zones", "문 앞 산소↑ · 중심 산소↓", "", 252, 210]
@@ -172,7 +172,7 @@ Object.assign(window.ANAT_FIGS, {
       labels: [
         [1, "t", "선방세포", "acinar cell", "포도송이 · 효소를 칼집째", "", 186, 196],
         [2, "t", "관세포", "duct cell", "중탄산 소방관 ← 세크레틴", "", 360, 232],
-        [3, "t", "췌관", "pancreatic duct", "관 → 십이지장 = 외분비", "", 520, 236],
+        [3, "t", "췌관", "pancreatic duct", "췌장(이자)의 관 → 십이지장 = 외분비", "", 520, 236],
         [4, "b", "랑게르한스섬", "islet of Langerhans", "β세포 → 인슐린은 혈액으로", "", 400, 352]
       ],
       cap: ["<b>관을 타고 장으로</b> = 외분비(선방세포 효소 + 관세포 중탄산). <b>관 없이 혈액으로</b> = 내분비(섬의 β세포 인슐린)."]
@@ -199,9 +199,9 @@ Object.assign(window.ANAT_FIGS, {
         <path d="M570 300V350" stroke="#be123c" stroke-width="2.5" marker-end="url(#ARR_red)"/>
         <text x="610" y="150" font-size="13" fill="#7f1d1d">모세혈관</text>`,
       labels: [
-        [1, "t", "SGLT1", "sodium-glucose", "S = Sodium · Na⁺와 함께 앞문", "", 200, 160],
+        [1, "t", "SGLT1", "sodium-glucose", "S = Sodium · Na⁺와 함께 앞문 = 공동수송", "", 200, 160],
         [2, "t", "GLUT2", "basolateral", "두 번째(뒷)문 · 세 당 모두", "", 450, 215],
-        [3, "b", "GLUT5", "fructose", "과일(과당) 전용 앞문", "", 200, 282],
+        [3, "b", "GLUT5", "fructose", "과일(과당) 전용 앞문 = 촉진확산", "", 200, 282],
         [4, "b", "간문맥", "hepatic portal vein", "흡수된 당 → 간으로", "", 570, 330]
       ],
       cap: ["<b>앞문</b>: 포도당·갈락토스 = SGLT1(Na⁺와 함께), 과당 = GLUT5. <b>뒷문</b>: 셋 다 GLUT2. 문제에 GLUT가 나오면 <b>어느 막인지</b>부터 본다."]
@@ -234,7 +234,7 @@ Object.assign(window.ANAT_FIGS, {
         [3, "l", "점막근판", "muscularis mucosae", "점막의 얇은 근육", "", 214, 151, { stack: true, y: 104 }],
         [5, "l", "점막하층", "submucosa", "배선층 · 혈관", "", 214, 200, { stack: true, y: 196 }],
         [7, "l", "바깥근육층", "muscularis externa", "돌림근 + 세로근", "", 214, 300, { stack: true, y: 288 }],
-        [9, "l", "장막", "serosa", "미끈한 바깥 포장", "", 214, 380, { y: 384 }],
+        [9, "l", "장막 / 외막", "serosa / adventitia", "미끈한 바깥 포장 · 복막 없는 식도는 외막", "", 214, 380, { y: 384 }],
         [2, "r", "고유판", "lamina propria", "'자기 층' · GALT 자리", "", 300, 112, { stack: true, y: 14 }],
         [4, "r", "파이어판", "Peyer's patch", "회장의 모닥불 경비", "", 452, 150, { stack: true, y: 104 }],
         [6, "r", "점막하신경총", "submucosal plexus", "Meissner · 분비 비서", "", 360, 207, { stack: true, y: 196 }],
@@ -262,9 +262,9 @@ Object.assign(window.ANAT_FIGS, {
         <text x="510" y="314" font-size="12" fill="#9d174d">B12 + 담즙염 회수</text>
         <text x="292" y="290" text-anchor="middle" font-size="12" fill="#9a3412">약 2/5</text><text x="487" y="290" text-anchor="middle" font-size="12" fill="#9d174d">약 3/5</text>`,
       labels: [
-        [1, "t", "십이지장", "duodenum", "duo + 10 = 12손가락", "", 175, 238],
+        [1, "t", "십이지장", "duodenum", "duo + 10 = 12손가락 · 근위부(위 쪽)", "", 175, 238],
         [2, "t", "공장", "jejunum", "jejunus = 빈 · 흡수 공장", "", 292, 238],
-        [3, "t", "회장", "ileum", "돌창자 · 마지막 구간", "", 470, 236],
+        [3, "t", "회장", "ileum", "돌창자 · 원위부(대장 쪽)", "", 470, 236],
         [4, "b", "회장 말단", "terminal ileum", "B12·담즙염 회수", "", 585, 248],
         [5, "b", "파이어판", "Peyer's patch", "회장의 모닥불 경비", "", 430, 252],
         [6, "b", "맹장", "cecum", "막힌 주머니 · 대장 시작", "", 626, 258]
@@ -386,7 +386,7 @@ Object.assign(window.ANAT_FIGS, {
         <text x="560" y="200" font-size="13" fill="#475569">위쪽에 간이 있어</text><text x="560" y="218" font-size="13" fill="#475569">오른쪽 콩팥이</text><text x="560" y="236" font-size="13" fill="#475569">조금 더 아래</text>`,
       labels: [
         [1, "t", "겉질(피질)", "cortex", "나무껍질 · 사구체가 사는 곳", "", 458, 240],
-        [2, "t", "속질 · 피라미드", "medulla · pyramid", "골수 · 삼각김밥", "", 372, 226],
+        [2, "t", "속질 · 신장 피라미드", "medulla · renal pyramid", "골수 · 삼각김밥", "", 372, 226],
         [3, "b", "콩팥깔때기", "renal pelvis", "pelvis = 대야 · 소변 깔때기", "", 274, 240],
         [4, "b", "요관", "ureter", "콩팥 → 방광", "", 232, 380],
         [5, "b", "콩팥동맥 · 정맥", "renal artery · vein", "ren = 콩팥", "", 130, 214]
@@ -441,9 +441,9 @@ Object.assign(window.ANAT_FIGS, {
         <path d="M480 150V198" stroke="#1d4ed8" stroke-width="5" marker-end="url(#ARR_blue)"/><text x="488" y="176" font-size="20" font-weight="800" fill="#1d4ed8">15</text>
         <text x="340" y="296" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">55 − 30 − 15 = 10 mmHg</text>`,
       labels: [
-        [1, "t", "사구체 정수압", "glomerular hydrostatic", "55 · 아빠가 밀어냄", "", 230, 186, { stack: true }],
-        [2, "t", "교질삼투압", "oncotic pressure", "30 · 단백질 엄마가 붙잡음", "", 360, 186, { stack: true }],
-        [3, "t", "주머니 정수압", "capsular hydrostatic", "15 · 이미 찬 컵이 막음", "", 480, 186, { stack: true }],
+        [1, "t", "사구체 정수압(사구체 혈압)", "glomerular hydrostatic", "55 · 아빠가 밀어냄", "", 230, 186, { stack: true }],
+        [2, "t", "혈장 교질삼투압", "oncotic pressure", "30 · 단백질 엄마가 붙잡음", "", 360, 186, { stack: true }],
+        [3, "t", "보우만주머니 압력(정수압)", "capsular hydrostatic", "15 · 이미 찬 컵이 막음", "", 480, 186, { stack: true }],
         [4, "b", "순여과압", "net filtration pressure", "남는 힘 10 → 여과", "", 340, 306]
       ],
       cap: ["밀어내는 힘 <b>55</b>(혈압) − 붙잡는 힘 <b>30</b>(혈장 단백질) − 막는 힘 <b>15</b>(주머니 압력) = <b>10</b>. 단백질↓ → 여과↑, 요로 막힘(주머니 압력↑) → 여과↓."]
@@ -529,7 +529,7 @@ Object.assign(window.ANAT_FIGS, {
         [1, "t", "SGLT", "sodium-glucose", "S = Sodium · 포도당 회수", "", 80, 144],
         [2, "t", "NKCC2", "Na-K-2Cl", "이름 = 승객 Na 1·K 1·Cl 2", "", 340, 144],
         [3, "t", "AQP-2", "aquaporin-2", "ADH가 다는 물 문", "", 500, 144],
-        [4, "b", "근위세뇨관", "PCT", "대형 마트 회수 센터", "", 125, 200],
+        [4, "b", "근위세뇨관", "PCT", "대형 마트 회수 센터 · 물 문 아쿠아포린-1 · Na⁺/H⁺ 교환체(NHE3)", "", 125, 200],
         [5, "b", "굵은 상행지", "TAL", "소금 계단 (furosemide 표적)", "", 300, 200],
         [6, "b", "주세포", "principal cell", "소금·물 담당 주 직원", "", 555, 200]
       ],
@@ -787,8 +787,8 @@ Object.assign(window.ANAT_FIGS, {
         <path d="M560 200C500 230 400 250 300 260" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-end="url(#ARR_purple)"/>
         <text x="196" y="290" font-size="15">🎈</text><text x="96" y="360" font-size="15">🌱</text>`,
       labels: [
-        [1, "t", "수정 (팽대부)", "fertilization", "넓은 플라스크에서 만남", "", 574, 188],
-        [2, "t", "분할", "cleavage", "cleave = 쪼개며 이동", "", 430, 238],
+        [1, "t", "수정 (팽대부)", "fertilization", "만나면 수정란(접합자)", "", 574, 188],
+        [2, "t", "난할", "cleavage", "쪼개며 이동 → 상실배", "", 430, 238],
         [3, "t", "포배", "blastocyst", "속 빈 싹 주머니", "", 176, 316],
         [4, "b", "영양막", "trophoblast", "trophe = 영양 · 태반·hCG", "", 184, 330],
         [5, "b", "착상", "implantation", "자궁벽에 뿌리 심기", "", 120, 330]

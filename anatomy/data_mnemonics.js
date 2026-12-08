@@ -782,3 +782,121 @@ Object.assign(window.ANAT_MNEMONICS, {
     }
   }
 });
+
+// ── 보충: 문제(족보 용어)에는 나오지만 카드에 없던 용어 76개 (2026-12-08). 기존 줄 번호는 그대로 두고 끝에 붙임
+(function (M, add) {
+  Object.entries(add).forEach(([n, steps]) => Object.entries(steps).forEach(([st, rows]) => {
+    M[n] ||= {}; M[n][st] ||= { s: "", t: [] }; M[n][st].t.push(...rows);
+  }));
+})(window.ANAT_MNEMONICS, {
+  "17-3": {
+    1: [["내강", "lumen", "라 lumen = 빛·창 → 관 속 '빈 공간'. 內 안 + 腔 빈 속 → 음식이 흐르는 길", "어원"]],
+    3: [["돌림근층", "circular muscle layer", "circulus = 고리 → 관을 고리처럼 '돌려' 감아 조이는 층(안쪽)", "어원"],
+        ["세로근층", "longitudinal muscle layer", "longus = 긴 → 관을 따라 '세로'로 길게 뻗어 줄이는 층(바깥쪽)", "어원"]]
+  },
+  "17-5": {
+    1: [["식도", "esophagus", "그 oisein(나르다) + phagein(먹다) → 먹은 것을 나르는 관", "어원"],
+        ["삼킴(연하)", "deglutition", "라 de(아래로) + glutire(꿀꺽 삼키다) → 꿀꺽 아래로. 嚥 삼킬 연 + 下 아래", "어원"]],
+    2: [["대장", "large intestine", "large = 굵은 + intestinum(안쪽의 것) → 굵은 창자. 물 회수 공장", "어원"]]
+  },
+  "17-6": {
+    2: [["위샘(위선)", "gastric gland", "그 gastēr(위) + 라 glans(도토리 → 샘) → 위 벽에 파인 도토리 구멍. 벽세포·주세포의 집", "어원"]],
+    4: [["히스타민", "histamine", "그 histos(조직) + amine → '조직 아민'. 벽세포 H2 버튼을 눌러 산 대포를 키우는 증폭기(ECL세포)", "어원"],
+        ["위점막 장벽", "gastric mucosal barrier", "점액 + HCO₃⁻ + 밀착연접 + 산이 안 새는 막 = 4겹 성벽", "장면"]],
+    5: [["위 배출", "gastric emptying", "empty = 비우다 → 위를 비워 십이지장으로 넘김. 십이지장이 브레이크", "어원"]]
+  },
+  "17-4": {
+    3: [["선방세포", "acinar cell", "라 acinus = 포도알 → 포도송이 끝 알 하나하나가 효소 공장", "어원"],
+        ["콜레시스토키닌", "cholecystokinin, CCK", "chole(담즙) + kystis(주머니) + kinein(움직이다) → '쓸개주머니를 움직이는 것'", "어원"]],
+    4: [["카르복시펩티다아제(카르복시펩티데이스)", "carboxypeptidase", "carboxy(-COOH 끝) + peptide + -ase → 사슬 '꼬리(C말단)'부터 하나씩 떼는 가위", "어원"]]
+  },
+  "17-2": {
+    1: [["간소엽", "hepatic lobule", "lobulus = 작은 엽(조각) → 간을 이루는 작은 육각형 조각", "어원"]],
+    2: [["담즙", "bile", "膽 쓸개 + 汁 즙 → 쓸개즙. 라 bilis", "어원"]],
+    4: [["담즙산", "bile acid", "담즙 + 산 → 콜레스테롤로 만든 세제 원료. 아미노산을 달면 담즙염", "어원"]]
+  },
+  "17-7": {
+    1: [["원위부", "distal region", "dis(떨어져) + stare(서다) → 기준(위)에서 '먼' 쪽. 遠 멀 원", "어원"],
+        ["근위부", "proximal region", "proximus = 가장 가까운 → 기준(위)에 '가까운' 쪽. 近 가까울 근", "어원"]],
+    2: [["유미관(암죽관)", "lacteal", "라 lac = 젖 → 지방이 실려 '젖빛'으로 보이는 림프관. 乳 젖 + 糜 죽", "어원"]],
+    3: [["뮤신", "mucin", "라 mucus(점액) + -in → 물을 만나 점액이 되는 단백질", "어원"]]
+  },
+  "17-1": {
+    2: [["포도당", "glucose", "그 glykys = 달다 → 단 당. 葡萄(포도)에서 처음 얻은 당", "어원"],
+        ["젖당(유당)", "lactose", "lac(젖) + -ose(당) → 젖 속 당 = 포도당 + 갈락토스", "어원"],
+        ["락타아제(락테이스)", "lactase", "lact(젖당) + -ase(효소) → 젖당 자르는 가위(미세융모에 있음)", "어원"],
+        ["공동수송", "cotransport, symport", "co/sym = 함께 → 두 물질이 '같은 방향'으로 함께 타는 회전문(SGLT)", "어원"],
+        ["촉진확산", "facilitated diffusion", "facilis = 쉬운 → 운반체가 '쉽게' 해 줄 뿐, 에너지 없이 농도 따라(GLUT)", "어원"]],
+    4: [["중성지방(트리글리세리드)", "triglyceride, TG", "tri(3) + glyceride → 글리세롤에 지방산 3개. 전하가 없어 '중성'", "어원"],
+        ["유리지방산", "free fatty acid", "free = 자유로운 → 글리세롤에서 풀려난 낱개 지방산. 遊離 떨어져 놂", "어원"]]
+  },
+  "20-2": {
+    1: [["교질삼투압", "colloid osmotic pressure", "그 kolla(아교) → 아교 같은 단백질이 물을 붙잡는 힘(30). 膠 아교 교", "어원"],
+        ["사구체 혈압", "glomerular blood hydrostatic pressure, GBHP", "hydro(물) + static(서 있는) → 혈관 속 물이 미는 힘(55)", "어원"],
+        ["발세포(족세포)", "podocyte", "그 pous/podos(발) + kytos(세포) → 발가락으로 혈관을 감싼 세포. 발가락 틈이 거름망", "어원"]],
+    3: [["세관사구체 되먹임", "tubuloglomerular feedback, TGF", "tubulo(세관) → glomerular(사구체)로 신호가 '되돌아' 감 → 치밀반이 들세동맥을 조임", "어원"]],
+    4: [["안지오텐신 I", "angiotensin I, Ang I", "angeion(혈관) + tensio(긴장) → '혈관 조이개' 1번 = 아직 약한 예비형. ACE가 2번으로", "어원"],
+        ["레닌-안지오텐신-알도스테론계", "renin-angiotensin-aldosterone system, RAAS", "ren(콩팥)에서 출발 → 혈관 조이개 → 부신 소금 호르몬. 혈압 올리는 릴레이", "어원"]]
+  },
+  "20-1": {
+    1: [["세뇨관 분비", "tubular secretion", "secernere = 따로 떼어 내다 → 혈액 쪽 물질을 관 안으로 '따로 내보냄'", "어원"]],
+    3: [["수송 최대치", "transport maximum, Tm", "수송체 좌석이 꽉 차는 한계. 넘으면 포도당이 소변으로 샘", "장면"]],
+    4: [["헨리고리(헨레고리)", "loop of Henle", "독일 해부학자 Henle의 이름 + loop(고리) → 속질로 내려갔다 올라오는 U자", "어원"]],
+    5: [["원위세뇨관", "distal convoluted tubule, DCT", "distal(먼) + convolutus(꼬인) → 사구체에서 '먼' 쪽 꼬인 관", "어원"],
+        ["집합관", "collecting duct", "collect = 모으다 → 여러 네프론의 액체를 '모으는' 관. ADH·알도스테론 최종 조정", "어원"]]
+  },
+  "20-3": {
+    2: [["요소", "urea", "그 ouron(오줌) → '오줌 물질'. 단백질의 질소 쓰레기, 일부는 재순환", "어원"]],
+    6: [["요산", "uric acid", "ouron(오줌) + acid → 오줌 속 산. 퓨린(핵산) 쓰레기", "어원"],
+        ["배뇨", "micturition", "라 micturire(오줌 누고 싶어 하다) → 소변 내보내기. 排 밀어낼 배 + 尿 오줌 뇨", "어원"],
+        ["방광", "urinary bladder", "膀胱 오줌보 → 소변 저장 주머니. bladder = 부푼 주머니", "어원"]]
+  },
+  "21-1": {
+    2: [["A형 삽입세포", "type A intercalated cell, alpha intercalated cell", "A = Acid 내보내기 → 내강 H⁺ 펌프, 혈액 쪽 AE1. 산증 때 일함", "소리"],
+        ["B형 삽입세포", "type B intercalated cell, beta intercalated cell", "B = Base(염기) 내보내기 → 내강 펜드린으로 HCO₃⁻ 배출. 알칼리증 때 일함", "소리"]],
+    4: [["호흡성 산증", "respiratory acidosis", "숨(CO₂)이 원인 + pH↓. 숨을 못 쉬어 CO₂가 쌓임 → 콩팥이 보상", "장면"],
+        ["호흡성 알칼리증", "respiratory alkalosis", "숨이 원인 + pH↑. 과호흡으로 CO₂가 빠짐 → 콩팥이 보상", "장면"],
+        ["대사성 산증", "metabolic acidosis", "HCO₃⁻가 원인 + pH↓(설사로 HCO₃⁻ 잃음 등) → 숨을 더 쉬어 보상", "장면"],
+        ["대사성 알칼리증", "metabolic alkalosis", "HCO₃⁻가 원인 + pH↑(구토로 산 잃음 등) → 숨을 줄여 보상", "장면"]]
+  },
+  "21-2": {
+    3: [["고장성", "hypertonic", "hyper(위·넘침) + tonos(긴장) → 바깥이 '더 진함' → 세포 쭈그러듦. 高 높을 고", "어원"],
+        ["저장성", "hypotonic", "hypo(아래·모자람) → 바깥이 '더 묽음' → 세포가 부풂. 低 낮을 저", "어원"],
+        ["등장성", "isotonic", "iso(같은) → 안과 밖이 '같은' 진하기 → 변화 없음. 等 같을 등", "어원"]]
+  },
+  "22-1": {
+    1: [["정자형성", "spermatogenesis", "sperma(씨) + genesis(생겨남) → 정조세포에서 정자가 '생겨나는' 전 과정", "어원"]],
+    2: [["상동염색체", "homologous chromosome", "homo(같은) + logos(비율·말) → 모양·유전자 자리가 '같은' 엄마·아빠 염색체 한 쌍", "어원"]],
+    3: [["세포질 다리", "cytoplasmic bridge", "분열 뒤에도 끊어지지 않고 이어진 세포질 통로 → 형제 정자세포를 잇는 다리", "장면"]],
+    4: [["여포자극호르몬(난포자극호르몬)", "follicle-stimulating hormone, FSH", "follicle(작은 주머니 = 여포)을 자극 → 남자에선 세르톨리(관 안) 담당", "어원"],
+        ["황체형성호르몬", "luteinizing hormone, LH", "luteus(노란) → 노란 몸(황체)을 만듦 → 남자에선 레이디히(관 밖) 담당", "어원"],
+        ["테스토스테론", "testosterone", "testis(고환) + ster(ol) + -one → 고환 스테로이드. 레이디히세포가 만듦", "어원"]]
+  },
+  "22-2": {
+    3: [["구연산", "citric acid", "라 citrus(레몬) → 레몬산. 枸櫞 레몬 → 전립샘액 성분", "어원"]],
+    4: [["cGMP(고리형 구아노신 일인산)", "cyclic guanosine monophosphate, cGMP", "cyclic(고리) + guanosine + 인산 1개 → NO가 늘리는 '이완' 신호. PDE5가 지움", "어원"],
+        ["실데나필", "sildenafil", "PDE5를 막아 cGMP가 오래 남게 → 이완(발기) 지속", "장면"]]
+  },
+  "22-3": {
+    1: [["배란", "ovulation", "라 ovum(알) → 알을 내보냄. 排 밀어낼 배 + 卵 알 란", "어원"]],
+    2: [["에스트로겐", "estrogen", "그 oistros(발정·열광) + -gen(만드는 것) → 발정을 일으키는 호르몬", "어원"]],
+    3: [["여포기(난포기)", "follicular phase", "follicle(여포)이 자라는 시기 = 배란 전, E2↑", "어원"],
+        ["황체기", "luteal phase", "luteus(노란) 몸(황체)이 일하는 시기 = 배란 후, P4↑", "어원"],
+        ["자궁내막", "endometrium", "endo(안) + mētra(자궁) → 자궁 안쪽 막. 기능층 + 기저층", "어원"],
+        ["릴랙신", "relaxin", "relax(느슨하게) + -in → 골반 인대·자궁경부를 느슨하게", "어원"]],
+    5: [["자궁근층", "myometrium", "myo(근육) + mētra(자궁) → 자궁 근육층. 분만 때 수축", "어원"]]
+  },
+  "22-4": {
+    1: [["수정란(접합자)", "zygote", "그 zygōtos = 짝지은 → 정자 + 난자가 합쳐진 첫 세포", "어원"],
+        ["상실배", "morula", "라 morum(뽕나무 열매·오디) → 오디처럼 뭉친 세포 덩어리. 桑 뽕나무 상 + 實 열매", "어원"]],
+    3: [["우심방", "right atrium", "라 atrium = 현관 → 심장의 오른쪽 '현관'. 하대정맥 피가 들어옴", "어원"]],
+    4: [["좌심방", "left atrium", "왼쪽 현관 → 태아에서는 난원공으로 우심방 피를 받음", "어원"]],
+    5: [["분만", "parturition", "라 parturire(낳으려 하다) → 아기 낳기. 分 나눌 + 娩 낳을 만", "어원"]]
+  },
+  "22-5": {
+    1: [["유선(유방샘)", "mammary gland", "라 mamma(젖가슴) + glans(샘) → 젖을 만드는 샘. 乳 젖 + 腺 샘", "어원"]],
+    2: [["뇌하수체 전엽", "anterior pituitary, adenohypophysis", "anterior(앞) + pituita(점액) → 앞쪽 엽. 프로락틴·LH·FSH 공장", "어원"],
+        ["폐포 상피세포", "alveolar epithelial cell", "alveolus(작은 우묵한 곳) → 젖 주머니 안쪽 세포. 프로락틴 받아 젖 생산", "어원"]],
+    3: [["경구피임약", "oral contraceptive", "os/oris(입) + contra(반대) + concipere(임신) → 입으로 먹는 임신 방지약", "어원"]]
+  }
+});
