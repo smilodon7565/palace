@@ -50,7 +50,20 @@ button{cursor:pointer}
 .study-route h3{margin:0 0 7px;font-size:13px;color:#334155}
 .route-flow,.route-branches,.route-branch{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
 .route-item{display:inline-flex;gap:6px;align-items:center}
-.route-item .fbtn,.route-branch .fbtn{margin:0;padding:6px 9px;min-height:35px;white-space:normal;text-align:left}
+.route-item .fbtn,.route-branch .fbtn{margin:0;padding:6px 9px;min-height:35px;white-space:normal;text-align:left;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.route-item .fbtn.r-done,.route-branch .fbtn.r-done{border-color:#99f6e4;background:var(--ok-bg);color:#065f46}
+.route-item .fbtn.r-done.active,.route-branch .fbtn.r-done.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.route-tag{font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:999px;line-height:1.25}
+.route-tag.hot{background:#fee2e2;color:#b91c1c}
+.route-tag.wr{background:#dcfce7;color:#15803d}
+.route-tag.err{background:#fecaca;color:#991b1b}
+.route-tag.mk-o{background:#d1fae5;color:#065f46}
+.route-tag.mk-t{background:#fef3c7;color:#92400e}
+.route-tag.mk-x{background:#fee2e2;color:#b91c1c}
+.fbtn.active .route-tag{background:rgba(255,255,255,.22);color:#fff}
+.route-legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.node-footer-nav{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.short-mine-box{margin-bottom:10px;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;font-size:13.5px;line-height:1.55}
 .route-arrow{color:#334155;font-weight:700}
 .route-branches{margin:8px 0;padding:7px 9px;border-left:3px solid #0891b2;background:#ecfeff;color:#164e63;font-size:13px}
 .route-branch{gap:5px}
@@ -191,8 +204,9 @@ button{cursor:pointer}
 .drill-intro-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .drill-intro-title{font-size:14px;font-weight:800;color:#1e1b4b}
 .drill-intro-sub{margin:4px 0 8px;font-size:13px;color:#334155;line-height:1.55}
-.drill-intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-@media(max-width:760px){.drill-intro-grid{grid-template-columns:1fr}}
+.drill-intro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+@media(max-width:960px){.drill-intro-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.drill-intro-grid{grid-template-columns:1fr}}
 .drill-intro-item{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:#334155}
 .drill-intro-item b{display:block;font-size:13px;color:#0f172a;margin-bottom:2px}
 .drill-intro-tip{font-size:12.5px;color:#1e3a8a;background:rgba(59,91,219,.08);padding:6px 10px;border-radius:8px;line-height:1.5}
@@ -291,6 +305,7 @@ button{cursor:pointer}
     </div>
     <div class="stats-mini" id="header-stats"></div>
     <div class="top-actions">
+      <button class="btn-xs" onclick="toggleBilingual()" id="bilingual-btn" title="본문·해설 한영 용어 병기 전환">🌐 한영 ON</button>
       <button class="btn-xs" onclick="toggleFinalNight()" id="night-btn" title="시험 전날 밤 전 문항 복습 모드">🌙 전날 밤</button>
       <button class="btn-xs" onclick="exportStudyData()">📤 내보내기</button>
       <button class="btn-xs" onclick="document.getElementById('import-file').click()">📥 불러오기</button>
@@ -317,13 +332,13 @@ button{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1242"></script>
-<script src="data_story_materials.js?v=2026.12.08-1242"></script>
-<script src="data_terms.js?v=2026.12.08-1242"></script>
-<script src="data_ch17_18.js"></script>
-<script src="data_ch20_21.js"></script>
-<script src="data_ch22.js"></script>
-<script src="data_expected_essays.js"></script>
+<script src="data_core.js?v=2026.12.08-1315"></script>
+<script src="data_story_materials.js?v=2026.12.08-1315"></script>
+<script src="data_terms.js?v=2026.12.08-1315"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1315"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1315"></script>
+<script src="data_ch22.js?v=2026.12.08-1315"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1315"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -355,6 +370,8 @@ const ALL_QUESTIONS = [
   ...(window.ANAT_EXPECTED_ESSAYS || []),
   ...(window.ANAT_LECTURE_NEW_QUESTIONS || [])
 ];
+const GRADABLE_QUESTIONS = ALL_QUESTIONS.filter(q => !q.ungradable);
+const STUDY_ORDER = ["17-5","17-6","17-7","17-1","17-2","17-4","17-3","18-1","20-4","20-2","20-1","20-3","21-2","21-1","22-1","22-2","22-3","22-4","22-5"];
 const Q_BY_ID = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
 const Q_BY_CODE = Object.fromEntries(ALL_QUESTIONS.map(q => [q.code, q]));
 
@@ -669,14 +686,19 @@ let ui = {
   selNode: "17-1",
   mapCollapsed: true,
   routeStep: 0,
+  compactNode: false,     // 10초 압축 보기 (D-1 막판 회독용)
+  showBilingual: true,    // 한영 용어 병기 ON/OFF
   maskSummary: false,
   // Drill
-  drillSub: "membrane",   // membrane | order | compare
+  drillSub: "membrane",   // membrane | order | compare | terms
   drillCh: "all",         // all | 17 | 18 | 20 | 21 | 22
   drillGuideCollapsed: false,
   termIdx: 0,
   termDirection: "en",
   termPicked: null,
+  termOnlyWrong: false,
+  termShuffled: false,
+  termShuffleSeed: [],
   memIdx: 0,
   memOnlyWrong: false,
   memPicked: null,
@@ -695,6 +717,7 @@ let ui = {
   qIdx: 0,
   qPicked: null,
   qRevealed: false,
+  qShortDraft: {},        // { [qid]: string } 단답형 입력 답안 보존
   lastUndo: null,
   // Essay (서술형 37문항)
   eCh: "all",
@@ -717,6 +740,7 @@ let ui = {
   mockQs: [],
   mockIdx: 0,
   mockAns: {},
+  mockSubjGraded: {},     // { [qid]: 'perfect'|'fuzzy'|'wrong' }
   mockStart: 0,
   mockTimerId: null,
   mockFinished: false
@@ -737,28 +761,49 @@ function makeTermLookup(terms) {
   }
   return lookup;
 }
+function toggleBilingual() {
+  ui.showBilingual = !ui.showBilingual;
+  render();
+}
 function bilingualText(raw, nodeId) {
   const text = String(raw ?? "");
-  if (!TERM_PATTERN) return text;
+  if (!TERM_PATTERN || !ui.showBilingual) return text;
+  const normApos = s => s.toLowerCase().replace(/[’‘`]/g, "'");
   const seen = new Set();
-  return text.replace(TERM_PATTERN, (match, offset) => {
-    const key = match.toLowerCase();
-    const {term, side} = TERM_LOOKUP[nodeId]?.get(key) || COMMON_TERMS.get(key);
+  const re = new RegExp(TERM_PATTERN.source, "gi");
+  let out = "", last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    const match = m[0];
+    const offset = m.index;
     const end = offset + match.length;
+    const key = match.toLowerCase();
+    const entry = TERM_LOOKUP[nodeId]?.get(key) || COMMON_TERMS.get(key);
+    if (!entry) continue;
+    const { term, side } = entry;
     const before = text[offset - 1] || "";
     const after = text[end] || "";
-    if (side === "en" && /[a-z0-9]/i.test(before + after)) return match;
-    if (side === "en" && key === "no" && match !== "NO") return match;
+    if (side === "en" && /[a-z0-9]/i.test(before + after)) continue;
+    if (side === "en" && key === "no" && match !== "NO") continue;
     if (side === "ko" && (/[가-힣]/.test(before) ||
-        (/[가-힣]/.test(after) && !/^(은|는|이|가|을|를|에|로|의|와|과|도|만|보다|처럼|에서|께|까지|부터|라고|이라|입니다|이다|이며|이고)/.test(text.slice(end))))) return match;
-    if (text.lastIndexOf("(", offset - 1) > text.lastIndexOf(")", offset - 1)) return match;
-    if (seen.has(term)) return match;
+        (/[가-힣]/.test(after) && !/^(은|는|이|가|을|를|에|로|의|와|과|도|만|보다|처럼|에서|께|까지|부터|라고|이라|입니다|이다|이며|이고)/.test(text.slice(end))))) continue;
+    if (text.lastIndexOf("(", offset - 1) > text.lastIndexOf(")", offset - 1)) continue;
+    if (seen.has(term)) continue;
     seen.add(term);
     const equivalents = term[side === "ko" ? "en" : "ko"];
-    const existing = text.slice(end).match(/^\s*\(([^()]*)\)/)?.[1]?.toLowerCase();
-    if (existing && equivalents.some(alias => existing.includes(alias.toLowerCase()) || alias.toLowerCase().startsWith(existing + " "))) return match;
-    return `${match} (${side === "ko" ? equivalents.join(", ") : equivalents[0]})`;
-  });
+    const eqText = side === "ko" ? equivalents.join(", ") : equivalents[0];
+    const existingMatch = text.slice(end).match(/^(\s*)\(([^()]*)\)/);
+    if (existingMatch) {
+      const existingNorm = normApos(existingMatch[2]);
+      if (equivalents.some(alias => existingNorm.includes(normApos(alias)) || normApos(alias).startsWith(existingNorm + " "))) continue;
+      out += text.slice(last, offset) + `${match}${existingMatch[1]}(${existingMatch[2]} · ${eqText})`;
+      last = end + existingMatch[0].length;
+      re.lastIndex = last;
+      continue;
+    }
+    out += text.slice(last, offset) + `${match} (${eqText})`;
+    last = end;
+  }
+  return out + text.slice(last);
 }
 function studyText(raw, nodeId) {
   return hlTerms(bilingualText(raw, nodeId));
@@ -896,13 +941,15 @@ function updateHeader() {
   }
   const nb = document.getElementById("night-btn");
   if (nb) nb.textContent = nightOn ? "🌙 전날 밤 ON" : "🌙 전날 밤";
+  const bb = document.getElementById("bilingual-btn");
+  if (bb) bb.textContent = ui.showBilingual ? "🌐 한영 ON" : "🌐 한영 OFF";
   const hs = document.getElementById("header-stats");
   if (hs) {
-    hs.innerHTML = `<span>풀이 <b>${solved}/${ALL_QUESTIONS.length}</b></span><span>복습 필요 <b style="color:${due?'var(--bad)':'var(--ok)'}">${due}</b></span><span>서술형 <b>${essaySolved}/37</b></span>`;
+    hs.innerHTML = `<span>풀이 <b>${solved}/${GRADABLE_QUESTIONS.length}</b></span><span>복습 필요 <b style="color:${due?'var(--bad)':'var(--ok)'}">${due}</b></span><span>서술형 <b>${essaySolved}/37</b></span>`;
   }
   const tabs = [
     { id: "map", label: "🗺️ 경로 지도", badge: "19" },
-    { id: "drill", label: "⚡ 빠른 드릴", badge: "18·6·8" },
+    { id: "drill", label: "⚡ 빠른 드릴", badge: `${MEMBRANE_DRILL.length}·${ORDER_DRILLS.length}·${COMPARE_GROUPS.length}·${TERM_DRILLS.length}` },
     { id: "quiz", label: "🎯 족보 실전", badge: String(ALL_QUESTIONS.filter(q => q.kind !== "essay").length) },
     { id: "essay", label: "✍️ 서술형 백지", badge: "37" },
     { id: "review", label: "🔁 복습·모의", badge: String(due) }
@@ -967,12 +1014,17 @@ function jumpNodeToQuiz(nodeId, kind) {
 function renderMapTab() {
   const n = NODE_BY_ID[ui.selNode] || MAP_NODES[0];
   const nodeQs = ALL_QUESTIONS.filter(q => q.nodeId === n.id);
+  const nodeGradable = nodeQs.filter(q => !q.ungradable);
   const mcShortCnt = nodeQs.filter(q => q.kind !== "essay").length;
   const essayCnt = nodeQs.filter(q => q.kind === "essay").length;
-  const solvedCnt = nodeQs.filter(q => state.solvedExam[q.id]).length;
-  const wrongCnt = nodeQs.filter(q => getQStatus(q.id) === "wrong").length;
+  const solvedCnt = nodeGradable.filter(q => state.solvedExam[q.id]).length;
+  const ungradableCnt = nodeQs.length - nodeGradable.length;
+  const wrongCnt = nodeGradable.filter(q => getQStatus(q.id) === "wrong").length;
   const mark = state.nodeMarks[n.id] || "";
   const figs = NODE_FIGS[n.id] || [];
+  const orderIdx = STUDY_ORDER.indexOf(n.id);
+  const prevNode = orderIdx > 0 ? NODE_BY_ID[STUDY_ORDER[orderIdx - 1]] : null;
+  const nextNode = orderIdx >= 0 && orderIdx < STUDY_ORDER.length - 1 ? NODE_BY_ID[STUDY_ORDER[orderIdx + 1]] : null;
 
   const html = `
   <div class="card map-card">
@@ -999,9 +1051,10 @@ function renderMapTab() {
           ${n.wr ? `<span class="badge b-new">✎ 서술형 출제</span>` : ""}
         </div>
         <h2 class="node-title">${esc(n.name)}</h2>
-        <div class="node-meta">풀이 진행 <b>${solvedCnt}/${nodeQs.length}</b>${wrongCnt ? ` · <b style="color:var(--bad)">오답 ${wrongCnt}</b>` : ""}</div>
+        <div class="node-meta">풀이 진행 <b>${solvedCnt}/${nodeGradable.length}</b>${ungradableCnt ? ` (학습용 +${ungradableCnt})` : ""}${wrongCnt ? ` · <b style="color:var(--bad)">오답 ${wrongCnt}</b>` : ""}</div>
       </div>
       <div class="btn-row" style="margin-top:0">
+        <button class="btn ${ui.compactNode ? "btn-warn" : ""}" onclick="ui.compactNode=!ui.compactNode;renderMapTab()" title="스토리·슬라이드를 접고 결론·함정·핵심요약만 빠르게 회독">${ui.compactNode ? "📖 전체 스토리 보기" : "⚡ 10초 압축 보기"}</button>
         <button class="btn btn-primary" onclick="jumpNodeToQuiz('${n.id}','quiz')">🎯 이 주제 문제 풀기 (${mcShortCnt})</button>
         ${essayCnt ? `<button class="btn btn-soft" onclick="jumpNodeToQuiz('${n.id}','essay')">✍️ 서술형 백지 (${essayCnt})</button>` : ""}
       </div>
@@ -1012,12 +1065,12 @@ function renderMapTab() {
       <div class="tldr-text">${studyText(n.big, n.id)}</div>
     </div>
 
-    <div class="concept-grid">
+    <div class="${ui.compactNode ? "" : "concept-grid"}" style="${ui.compactNode ? "margin-top:16px" : ""}">
       <div>
         ${n.lecQuote ? `<div class="lec-box">🎙️ <b>교수님 강의 포인트:</b> ${hlTerms(n.lecQuote)}</div>` : ""}
         ${n.warn ? `<div class="warn-box">⚠️ <b>족보 함정·오답 주의:</b> ${hlTerms(n.warn)}</div>` : ""}
 
-        ${n.story && n.story.length ? `
+        ${!ui.compactNode && n.story && n.story.length ? `
         <div class="sec-head">
           <h3>🧭 스토리로 흐름 이해하기</h3>
         </div>
@@ -1042,9 +1095,15 @@ function renderMapTab() {
         </div>
       </div>
 
-      <div>
+      ${ui.compactNode ? "" : `<div>
         ${figs.length ? renderFigsHtml(n.id, `🖼️ 핵심 강의 슬라이드 (${figs.length}장 · 탭하면 전체 확대)`, true) : `<div class="card empty">이 주제는 왼쪽 핵심 정리로 충분합니다.</div>`}
-      </div>
+      </div>`}
+    </div>
+
+    <div class="node-footer-nav">
+      ${prevNode ? `<button class="btn" onclick="selectMapTopic('${prevNode.id}')">← 이전: ${esc(prevNode.ch)}장 ${esc(prevNode.name)}</button>` : `<span></span>`}
+      <button class="btn btn-soft" onclick="jumpNodeToQuiz('${n.id}','quiz')">🎯 이 주제 문제 풀기 (${mcShortCnt})</button>
+      ${nextNode ? `<button class="btn btn-primary" onclick="selectMapTopic('${nextNode.id}')">다음: ${esc(nextNode.ch)}장 ${esc(nextNode.name)} →</button>` : `<span></span>`}
     </div>
   </section>`;
   document.getElementById("app").innerHTML = html;
@@ -1061,15 +1120,32 @@ function selectMapTopic(nodeId, step = 0) {
 
 function renderStudyRoutes(selectedId) {
   const button = (id, label = NODE_BY_ID[id].name, step = 0) => {
+    const node = NODE_BY_ID[id];
     const active = id === selectedId && (step === 0 || step === (ui.routeStep || 1));
-    return `<button type="button" class="fbtn${active ? " active" : ""}" data-node="${id}"
-      ${active ? 'aria-current="true"' : ""} onclick="selectMapTopic('${id}', ${step})">${esc(label)}</button>`;
+    const nodeGradable = GRADABLE_QUESTIONS.filter(q => q.nodeId === id);
+    const done = nodeGradable.length > 0 && nodeGradable.every(q => state.solvedExam[q.id]);
+    const wrong = nodeGradable.filter(q => getQStatus(q.id) === "wrong").length;
+    const mk = state.nodeMarks[id];
+    const tags = [
+      node.yrs >= 5 ? `<span class="route-tag hot" title="6년 중 ${node.yrs}년 출제">★${node.yrs}</span>` : "",
+      node.wr ? `<span class="route-tag wr" title="서술형 출제">✎</span>` : "",
+      wrong ? `<span class="route-tag err" title="오답 ${wrong}문항">오답${wrong}</span>` : "",
+      mk ? `<span class="route-tag ${mk==="○"?"mk-o":mk==="△"?"mk-t":"mk-x"}" title="이해도 표시">${mk}</span>` : ""
+    ].filter(Boolean).join("");
+    return `<button type="button" class="fbtn${done ? " r-done" : ""}${active ? " active" : ""}" data-node="${id}"
+      ${active ? 'aria-current="true"' : ""} onclick="selectMapTopic('${id}', ${step})">${done ? "✓ " : ""}${esc(label)}${tags}</button>`;
   };
   const flow = (...topics) => `<div class="route-flow">${topics.map((topic, index) =>
     `<span class="route-item">${index ? '<span class="route-arrow" aria-hidden="true">→</span>' : ""}${button(...topic)}</span>`
   ).join("")}</div>`;
 
-  return `<nav class="study-routes" aria-label="장별 학습 경로">
+  return `<div class="route-legend">
+    <span><b style="color:#b91c1c">★5·6</b> 매년 출제 단골</span>
+    <span><b style="color:#15803d">✎</b> 서술형 출제</span>
+    <span><b style="color:var(--ok)">✓ 초록</b> 문제 완료</span>
+    <span><b>○ / △ / ✕</b> 이해도 마크</span>
+  </div>
+  <nav class="study-routes" aria-label="장별 학습 경로">
     <section class="study-route">
       <h3>17장 · 음식이 지나는 순서</h3>
       ${flow(["17-5","입·식도",1], ["17-6","위"], ["17-7","십이지장·소장 구역"], ["17-1","소장 흡수"], ["17-5","대장",2])}
@@ -1342,7 +1418,7 @@ function drawBodyMap() {
   MAP_NODES.forEach(n => {
     const g = el("g", { class: "m-node" + (ui.selNode === n.id ? " sel" : ""), tabindex: 0 });
     const r = 13 + n.yrs * 3;
-    const nodeQs = ALL_QUESTIONS.filter(q => q.nodeId === n.id);
+    const nodeQs = GRADABLE_QUESTIONS.filter(q => q.nodeId === n.id);
     const allDone = nodeQs.length && nodeQs.every(q => state.solvedExam[q.id]);
     if (allDone) el("circle", { cx: n.x, cy: n.y, r: r + 5, fill: "none", stroke: "#0f766e", "stroke-width": 2.5 }, g);
     el("circle", { cx: n.x, cy: n.y, r, fill: fill(n.yrs), class: "c", stroke: "#fff", "stroke-width": 2 }, g);
@@ -1372,7 +1448,39 @@ function getCompareList() {
   return ui.drillCh === "all" ? COMPARE_GROUPS : COMPARE_GROUPS.filter(x => x.ch === ui.drillCh);
 }
 function getTermDrillList() {
-  return ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(term => term.ch === ui.drillCh);
+  const base = ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(term => term.ch === ui.drillCh);
+  const ordered = (ui.termShuffled && ui.termShuffleSeed.length)
+    ? ui.termShuffleSeed.map(id => base.find(t => t.id === id)).filter(Boolean)
+    : base;
+  return ui.termOnlyWrong ? ordered.filter(isTermWrong) : ordered;
+}
+function isTermWrong(term) {
+  const rec = state.qSrs[`${term.id}-${ui.termDirection}`];
+  return !!(rec && (rec.lastWrong || rec.level === 0));
+}
+function toggleTermShuffle() {
+  ui.termShuffled = !ui.termShuffled;
+  if (ui.termShuffled) {
+    const base = ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(t => t.ch === ui.drillCh);
+    const ids = base.map(t => t.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    ui.termShuffleSeed = ids;
+  } else {
+    ui.termShuffleSeed = [];
+  }
+  ui.termIdx = 0;
+  ui.termPicked = null;
+  render();
+}
+function moveTerm(delta) {
+  const list = getTermDrillList();
+  if (!list.length) return;
+  ui.termIdx = (ui.termIdx + delta + list.length) % list.length;
+  ui.termPicked = null;
+  render();
 }
 function setDrillCh(ch) {
   ui.drillCh = ch;
@@ -1385,6 +1493,8 @@ function setDrillCh(ch) {
   ui.ordResult = null;
   ui.termIdx = 0;
   ui.termPicked = null;
+  ui.termShuffled = false;
+  ui.termShuffleSeed = [];
   render();
 }
 function initOrderDrill(idx) {
@@ -1413,8 +1523,12 @@ function initOrderDrill(idx) {
 function openTermDrill(nodeId) {
   ui.drillSub = "terms";
   ui.drillCh = NODE_BY_ID[nodeId].ch;
+  ui.termOnlyWrong = false;
+  ui.termShuffled = false;
+  ui.termShuffleSeed = [];
   ui.termIdx = Math.max(0, getTermDrillList().findIndex(term => term.nodeId === nodeId));
   ui.termPicked = null;
+  ui.termLastObj = null;
   setTab("drill");
 }
 
@@ -1449,27 +1563,46 @@ function submitTermWord(answer) {
 
 function finishTermAttempt(term, selected, correct) {
   ui.termPicked = selected;
+  ui.termLastObj = term;
   recordAttempt({ ...term, id: `${term.id}-${ui.termDirection}`, tier: "terminology" },
     correct, false, selected);
   render();
 }
 
 function renderTermDrill(list) {
-  if (!list.length) return `<div class="card empty">이 장에는 등록된 한영 용어 문제가 없습니다.</div>`;
-  const term = list[ui.termIdx];
+  const baseList = ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(t => t.ch === ui.drillCh);
+  const wrongCnt = baseList.filter(isTermWrong).length;
   const englishPrompt = ui.termDirection === "en";
   const writing = ui.termDirection === "write";
-  const choices = termChoices(term);
-  const answered = ui.termPicked !== null;
-  const correct = answered && (writing ? matchesEnglishTerm(term, ui.termPicked) : choices[ui.termPicked].id === term.id);
-  return `
+  const ctrlBar = `
     <div class="fbar">
-      <button class="fbtn ${englishPrompt ? "active" : ""}" onclick="ui.termDirection='en';ui.termPicked=null;render()">영어 → 한글</button>
-      <button class="fbtn ${ui.termDirection === "ko" ? "active" : ""}" onclick="ui.termDirection='ko';ui.termPicked=null;render()">한글 → 영어 고르기</button>
-      <button class="fbtn ${writing ? "active" : ""}" onclick="ui.termDirection='write';ui.termPicked=null;render()">영어 직접 쓰기</button>
-    </div>
+      <button class="fbtn ${englishPrompt ? "active" : ""}" onclick="ui.termDirection='en';ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">영어 → 한글</button>
+      <button class="fbtn ${ui.termDirection === "ko" ? "active" : ""}" onclick="ui.termDirection='ko';ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">한글 → 영어 고르기</button>
+      <button class="fbtn ${writing ? "active" : ""}" onclick="ui.termDirection='write';ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">영어 직접 쓰기</button>
+      <span class="fsep"></span>
+      <button class="fbtn ${!ui.termOnlyWrong ? "active" : ""}" onclick="ui.termOnlyWrong=false;ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">전체 (${baseList.length})</button>
+      <button class="fbtn ${ui.termOnlyWrong ? "active" : ""}" onclick="ui.termOnlyWrong=true;ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">🟥 틀린 것만 (${wrongCnt})</button>
+      <button class="fbtn ${ui.termShuffled ? "active" : ""}" onclick="toggleTermShuffle()">${ui.termShuffled ? "🔀 셔플 ON" : "🔀 셔플"}</button>
+    </div>`;
+
+  const answered = ui.termPicked !== null;
+  if (!list.length && !(answered && ui.termLastObj)) {
+    return ctrlBar + (ui.termOnlyWrong
+      ? `<div class="card empty">🎉 현재 방향에서 틀린 용어가 없습니다!<div class="btn-row" style="justify-content:center"><button class="btn btn-primary" onclick="ui.termOnlyWrong=false;ui.termIdx=0;ui.termPicked=null;ui.termLastObj=null;render()">전체 ${baseList.length}개 풀기</button></div></div>`
+      : `<div class="card empty">이 장에는 등록된 한영 용어 문제가 없습니다.</div>`);
+  }
+  if (ui.termIdx >= list.length) ui.termIdx = 0;
+  const term = (answered && ui.termLastObj) ? ui.termLastObj : list[ui.termIdx];
+  const choices = termChoices(term);
+  const correct = answered && (writing ? matchesEnglishTerm(term, ui.termPicked) : choices[ui.termPicked]?.id === term.id);
+  const nextAction = `ui.termPicked=null;ui.termLastObj=null;${ui.termOnlyWrong && correct ? "ui.termIdx=0;" : `ui.termIdx=(ui.termIdx+1)%Math.max(1,${list.length});`}render()`;
+  return `
+    ${ctrlBar}
     <div class="q-card">
-      <div class="q-head"><span class="badge b-freq2">${term.ch}장 · 족보 한영 용어</span><span>${ui.termIdx+1} / ${list.length}</span></div>
+      <div class="q-head">
+        <span class="badge b-freq2">${term.ch}장 · ${esc(NODE_BY_ID[term.nodeId]?.name || "족보 한영 용어")}</span>
+        <span style="font-size:12.5px;color:var(--muted)">${Math.min(ui.termIdx + 1, Math.max(1, list.length))} / ${Math.max(1, list.length)}${!writing ? " · 숫자키 1~4" : ""}</span>
+      </div>
       <p class="q-stem" ${englishPrompt ? 'lang="en"' : ""}>${esc(englishPrompt ? term.en.join(" / ") : term.ko[0])}</p>
       ${writing ? (answered ? `<p class="story-p">내 답 <span lang="en">${esc(ui.termPicked)}</span></p>`
         : `<form onsubmit="event.preventDefault();submitTermWord(this.elements.termWord.value)">
@@ -1481,9 +1614,14 @@ function renderTermDrill(list) {
           <span class="choice-num">${index+1}.</span><span ${englishPrompt ? "" : 'lang="en"'}>${esc(englishPrompt ? choice.ko[0] : choice.en.join(" / "))}</span>
         </button>`;
       }).join("")}</div>`}
-      ${answered ? `<div class="ans-box"><div class="ans-title">${correct ? "정답" : "다시 확인"} · ${esc(term.ko.join(" / "))}</div>
-        <div class="ans-explain" lang="en">${esc(term.en.join(" / "))}</div></div>
-        <div class="btn-row"><button class="btn btn-primary" onclick="ui.termIdx=(ui.termIdx+1)%${list.length};ui.termPicked=null;render()">다음 용어</button></div>` : ""}
+      ${answered ? `<div class="ans-box"><div class="ans-title" style="color:${correct ? "var(--ok)" : "var(--bad)"}">${correct ? "✅ 정답!" : "❌ 다시 확인 (틀린 것만에 등록됨)"} · ${esc(term.ko.join(" / "))}</div>
+        <div class="ans-explain" lang="en">${esc(term.en.join(" / "))}</div></div>` : ""}
+      <div class="btn-row">
+        <button class="btn" onclick="ui.termLastObj=null;moveTerm(-1)">← 이전</button>
+        ${answered
+          ? `<button class="btn btn-primary" onclick="${nextAction}">다음 용어 →</button>`
+          : `<button class="btn" onclick="ui.termLastObj=null;moveTerm(1)">건너뛰기 →</button>`}
+      </div>
     </div>`;
 }
 
@@ -1493,6 +1631,7 @@ function renderDrillTab() {
   const ordChList = getOrderDrillList();
   const cmpChList = getCompareList();
   const termChList = getTermDrillList();
+  const termChAllCnt = (ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(t => t.ch === ui.drillCh)).length;
   const chCounts = (arr, c) => c === "all" ? arr.length : arr.filter(x => x.ch === c).length;
   const activeArr = { membrane: MEMBRANE_DRILL, order: ORDER_DRILLS, compare: COMPARE_GROUPS, terms: TERM_DRILLS }[sub];
   const chBar = `
@@ -1628,7 +1767,7 @@ function renderDrillTab() {
         <div class="drill-intro-item"><b>📍 막 위치·부위 (18)</b>내강막 vs 기저외측막, 소장 막 vs 췌장액, 포막 vs 과립세포처럼 위치를 바꿔 내는 단골 함정 2지선다 훈련 (틀린 것만 재풀이 가능)</div>
         <div class="drill-intro-item"><b>🔢 탭 순서 배열 (6)</b>태아 산소 농도, 소화관 4층, 네프론·RAAS·정자 경로 등 시험에 순서대로 나오는 단계를 카드로 톡톡 눌러 맞추는 훈련</div>
         <div class="drill-intro-item"><b>🧩 묶음 비교 암기 (8)</b>A/B형 삽입세포, 위 분비세포, 남성 부속샘 등 헷갈리는 개념 표를 <b>🙈 가리고 떠올리기</b>로 빈칸 암기하는 훈련</div>
-        <div class="drill-intro-item"><b>족보 한영 용어 (${TERM_DRILLS.length})</b>한글·영어 짝을 고르거나, 한글을 보고 영어 답을 직접 써 보세요.</div>
+        <div class="drill-intro-item"><b>🔤 족보 한영 용어 (${TERM_DRILLS.length})</b>한글·영어 짝 고르기, 영어 직접 쓰기, 셔플·틀린 용어만 모아 반복하는 훈련</div>
       </div>
       <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 경로 지도에서 한 단원 개념을 읽은 직후, 아래 단원 버튼으로 <b>그 단원 빠른 드릴만 1~2분 훑고</b> 🎯 족보 실전으로 넘어가면 함정에 덜 걸립니다.</div>
     </div>`;
@@ -1639,7 +1778,7 @@ function renderDrillTab() {
       <button class="tab-btn ${sub==="membrane"?"active":""}" onclick="ui.drillSub='membrane';render()">📍 막 위치·부위 (${memChList.length})</button>
       <button class="tab-btn ${sub==="order"?"active":""}" onclick="if(ui.drillSub!=='order'){ui.drillSub='order';initOrderDrill(0);}render()">🔢 탭 순서 배열 (${ordChList.length})</button>
       <button class="tab-btn ${sub==="compare"?"active":""}" onclick="ui.drillSub='compare';render()">🧩 묶음 비교 암기 (${cmpChList.length})</button>
-      <button class="tab-btn ${sub==="terms"?"active":""}" onclick="ui.drillSub='terms';render()">족보 한영 용어 (${termChList.length})</button>
+      <button class="tab-btn ${sub==="terms"?"active":""}" onclick="ui.drillSub='terms';render()">🔤 족보 한영 용어 (${termChAllCnt})</button>
     </div>
     ${chBar}
     ${body}`;
@@ -1745,8 +1884,9 @@ function renderQuizTab() {
       <button class="btn" onclick="idkQuiz('${q.id}')">🤷 모르겠음 (바로 오답·복습)</button>
     </div>` : ""}`;
   } else {
+    const shortVal = ui.qShortDraft[q.id] || "";
     interactHtml = !ui.qRevealed ? `
-      <input type="text" class="scratch" style="min-height:42px" placeholder="정답을 떠올리거나 입력해 보세요 (Enter로 정답 확인)" onkeydown="if(event.key==='Enter'){ui.qRevealed=true;render();}">
+      <input type="text" class="scratch" style="min-height:42px" value="${esc(shortVal)}" placeholder="정답을 떠올리거나 입력해 보세요 (Enter로 정답 확인)" oninput="ui.qShortDraft['${q.id}']=this.value" onkeydown="if(event.key==='Enter'){ui.qRevealed=true;render();}">
       <div class="btn-row">
         <button class="btn btn-primary" onclick="ui.qRevealed=true;render()">👀 정답·해설 확인</button>
         <button class="btn" onclick="idkQuiz('${q.id}')">🤷 모르겠음 (바로 오답·복습)</button>
@@ -1757,8 +1897,10 @@ function renderQuizTab() {
   if (ui.qRevealed) {
     const showSelfGrade = !q.ungradable && ((q.kind === "short") || (ui.qPicked === "self"));
     const canUndo = !q.ungradable && ui.lastUndo && ui.lastUndo.qid === q.id && !showSelfGrade;
+    const myShort = q.kind === "short" ? String(ui.qShortDraft[q.id] || "").trim() : "";
     ansHtml = `
     <div class="ans-box">
+      ${myShort ? `<div class="short-mine-box">📝 <b>내가 입력한 답:</b> ${esc(myShort)}</div>` : ""}
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
         <div class="ans-title" style="font-size:16px;margin-bottom:0">✅ 정답: ${studyText(q.ansText, q.nodeId)}</div>
         ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()" title="실수로 잘못 눌렀을 때 기록 취소">↩ 방금 답 되돌리기</button>` : ""}
@@ -1989,7 +2131,7 @@ function renderReviewTab() {
 
     body = `
     <div class="sched-grid">
-      <div class="stat-box"><div class="k">누적 풀이</div><div class="v">${items.length} / ${ALL_QUESTIONS.length}</div></div>
+      <div class="stat-box"><div class="k">누적 풀이</div><div class="v">${items.length} / ${GRADABLE_QUESTIONS.length}</div></div>
       <div class="stat-box"><div class="k">🔴 지금 복습 필요</div><div class="v" style="color:var(--bad)">${dueCnt}</div></div>
       <div class="stat-box"><div class="k">🟥 Lv.0 오답</div><div class="v" style="color:var(--bad)">${lvlCnt[0]}</div></div>
       <div class="stat-box"><div class="k">🏆 Lv.4 마스터</div><div class="v" style="color:var(--ok)">${lvlCnt[4]}</div></div>
@@ -2028,7 +2170,7 @@ function renderReviewTab() {
   }
   document.getElementById("app").innerHTML = `
     <div class="subtabs">
-      <button class="tab-btn ${sub==="schedule"?"active":""}" onclick="ui.revSub='schedule';render()">📅 D-3 복습 스케줄</button>
+      <button class="tab-btn ${sub==="schedule"?"active":""}" onclick="ui.revSub='schedule';render()">📅 복습 스케줄</button>
       <button class="tab-btn ${sub==="mock"?"active":""}" onclick="ui.revSub='mock';render()">⏱️ 실전 모의시험 (28문항)</button>
     </div>
     ${body}`;
@@ -2049,15 +2191,23 @@ function startEssayReviewQueue(ids) {
   ui.tab = "essay"; ui.eIdx = 0; ui.eRevealed = false; ui.eChecks = {}; render();
 }
 
+function stopMockTimer() {
+  if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
+}
+function closeMockExam() {
+  stopMockTimer();
+  ui.mockActive = false;
+  render();
+}
 function startMockExam() {
   const pick = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
   const mc = pick(ALL_QUESTIONS.filter(q => q.kind === "mc" && !q.ungradable), 18);
   const sh = pick(ALL_QUESTIONS.filter(q => q.kind === "short" && !q.ungradable), 6);
   const es = pick(ALL_QUESTIONS.filter(q => q.kind === "essay"), 4);
   ui.mockQs = [...mc, ...sh, ...es];
-  ui.mockIdx = 0; ui.mockAns = {}; ui.mockStart = Date.now();
+  ui.mockIdx = 0; ui.mockAns = {}; ui.mockSubjGraded = {}; ui.mockStart = Date.now();
   ui.mockActive = true; ui.mockFinished = false;
-  if (ui.mockTimerId) clearInterval(ui.mockTimerId);
+  stopMockTimer();
   ui.mockTimerId = setInterval(() => {
     const el = document.getElementById("mock-timer");
     if (!el) return;
@@ -2069,15 +2219,29 @@ function startMockExam() {
 
 function finishMockExam() {
   if (ui.mockFinished) return;
-  if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
+  stopMockTimer();
   ui.mockFinished = true;
-  // 객관식 오답을 SRS에 반영
+  // 객관식(미응답 포함)을 SRS에 반영
   ui.mockQs.forEach(q => {
-    if (q.kind === "mc" && typeof ui.mockAns[q.id] === "number") {
-      const ok = Array.isArray(q.ans) ? q.ans.includes(ui.mockAns[q.id]) : q.ans === ui.mockAns[q.id];
-      recordAttempt(q, ok, false, ui.mockAns[q.id], ok ? "perfect" : "wrong");
+    if (q.kind === "mc") {
+      const picked = ui.mockAns[q.id];
+      if (typeof picked === "number") {
+        const ok = Array.isArray(q.ans) ? q.ans.includes(picked) : q.ans === picked;
+        recordAttempt(q, ok, false, picked, ok ? "perfect" : "wrong");
+      } else {
+        recordAttempt(q, false, true, -1, "wrong");
+      }
     }
   });
+  render();
+}
+
+function gradeMockSubj(qid, qual) {
+  if (ui.mockSubjGraded[qid]) return;
+  const q = Q_BY_ID[qid];
+  if (!q) return;
+  ui.mockSubjGraded[qid] = qual;
+  recordAttempt(q, qual !== "wrong", false, qual === "wrong" ? -1 : 0, qual);
   render();
 }
 
@@ -2085,7 +2249,7 @@ function renderMockBody() {
   if (!ui.mockActive) {
     return `<div class="card empty">
       <h2 style="margin-top:0">⏱️ 해부생리학2 실전 모의시험</h2>
-      <p>실제 한용현 교수님 기말고사 구성(<b>객관식 18 + 단답 6 + 서술형 4 = 총 28문항</b>)을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 객관식 오답은 자동으로 D-3 복습 스케줄에 등록됩니다.</p>
+      <p>실제 한용현 교수님 기말고사 구성(<b>객관식 18 + 단답 6 + 서술형 4 = 총 28문항</b>)을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 객관식 오답·미응답은 자동으로 복습 스케줄에 등록되며, 단답·서술형도 결과 화면에서 바로 자가채점할 수 있습니다.</p>
       <button class="btn btn-primary" onclick="startMockExam()">🚀 모의시험 시작하기</button>
     </div>`;
   }
@@ -2098,27 +2262,36 @@ function renderMockBody() {
     const elapsed = Math.floor((Date.now() - ui.mockStart) / 1000);
     return `<div class="card">
       <h2 style="margin-top:0">📊 모의시험 결과 (소요 ${Math.floor(elapsed/60)}분 ${elapsed%60}초)</h2>
-      <p><b>객관식 점수: ${right} / ${mcs.length}</b> (단답 6 · 서술형 4는 아래에서 정답 확인)</p>
+      <p><b>객관식 점수: ${right} / ${mcs.length}</b> (단답 6 · 서술형 4는 아래에서 정답 확인 후 바로 자가채점하세요)</p>
       <div class="btn-row" style="margin-bottom:14px">
         <button class="btn btn-primary" onclick="startMockExam()">↻ 새 모의시험 뽑기</button>
-        <button class="btn" onclick="ui.mockActive=false;render()">닫기</button>
+        <button class="btn" onclick="closeMockExam()">닫기</button>
       </div>
       <div class="sched-list">
         ${ui.mockQs.map((q, i) => {
           const p = ui.mockAns[q.id];
           const ok = q.kind === "mc" && typeof p === "number" && (Array.isArray(q.ans) ? q.ans.includes(p) : q.ans === p);
           const written = q.kind !== "mc" ? String(p || "").trim() : "";
+          const graded = ui.mockSubjGraded[q.id];
+          const gradeLabel = graded === "perfect" ? "✅ 맞힘 반영됨" : graded === "fuzzy" ? "🤔 헷갈림(2h) 반영됨" : graded === "wrong" ? "❌ 오답 복습 반영됨" : "";
           return `<div class="sched-row" style="flex-direction:column;align-items:stretch;gap:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
               <div><b>${i+1}. [${esc(q.code)}]</b> ${esc(q.q.slice(0, 56))}...</div>
               <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-                ${q.kind==="mc" ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답":"오답"} (${esc(q.ansText)})</span>` : `<span class="badge b-exp">${kindLabel(q.kind)}</span>`}
+                ${q.kind==="mc" ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답":(typeof p==="number"?"오답":"미응답")} (${esc(q.ansText)})</span>` : `<span class="badge b-exp">${kindLabel(q.kind)}</span>`}
                 <button class="btn-xs" onclick="jumpToCode('${esc(q.code)}')">해설 →</button>
               </div>
             </div>
-            ${q.kind !== "mc" ? `<div style="font-size:12.5px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;line-height:1.5">
+            ${q.kind !== "mc" ? `<div style="font-size:12.5px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.5">
               <div><b>내 답안:</b> ${written ? esc(written).replace(/\n/g,"<br>") : `<span style="color:var(--muted)">(미작성)</span>`}</div>
               <div style="margin-top:4px;color:var(--ok)"><b>모범 핵심:</b> ${studyText(q.ansText, q.nodeId)}</div>
+              <div class="btn-row" style="margin-top:8px">
+                ${graded
+                  ? `<span class="badge ${graded==="wrong"?"b-srs-due":"b-srs-ok"}">${gradeLabel}</span>`
+                  : `<button class="btn-xs" style="color:var(--ok);border-color:#99f6e4" onclick="gradeMockSubj('${q.id}','perfect')">✅ 맞힘</button>
+                     <button class="btn-xs" style="color:var(--warn);border-color:#fde68a" onclick="gradeMockSubj('${q.id}','fuzzy')">🤔 헷갈림</button>
+                     <button class="btn-xs" style="color:var(--bad);border-color:#fecaca" onclick="gradeMockSubj('${q.id}','wrong')">❌ 틀림 (복습 등록)</button>`}
+              </div>
             </div>` : ""}
           </div>`;
         }).join("")}
@@ -2182,11 +2355,22 @@ document.addEventListener("keydown", e => {
   if (ui.tab === "quiz") {
     if (e.key === "ArrowRight") moveQuiz(1);
     else if (e.key === "ArrowLeft") moveQuiz(-1);
-    else if (e.key === " " && !ui.qRevealed) {
+    else if (/^[1-5]$/.test(e.key) && !ui.qRevealed) {
+      const list = getQuizList();
+      const q = list[ui.qIdx];
+      const idx = Number(e.key) - 1;
+      if (q && q.kind === "mc" && !q.ungradable && idx < (q.choices || []).length) answerMC(q.id, idx);
+    } else if (e.key === " " && !ui.qRevealed) {
       e.preventDefault();
       const list = getQuizList();
       const q = list[ui.qIdx];
       if (q) revealQuizSelf(q.id);
+    }
+  } else if (ui.tab === "drill" && ui.drillSub === "terms") {
+    if (e.key === "ArrowRight") { ui.termLastObj = null; moveTerm(1); }
+    else if (e.key === "ArrowLeft") { ui.termLastObj = null; moveTerm(-1); }
+    else if (/^[1-4]$/.test(e.key) && ui.termDirection !== "write" && ui.termPicked === null) {
+      pickTermChoice(Number(e.key) - 1);
     }
   } else if (ui.tab === "essay") {
     if (e.key === "ArrowRight") moveEssay(1);
