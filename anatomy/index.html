@@ -434,17 +434,17 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1733"></script>
-<script src="data_story_materials.js?v=2026.12.08-1733"></script>
-<script src="data_terms.js?v=2026.12.08-1733"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1733"></script>
-<script src="data_figures.js?v=2026.12.08-1733"></script>
-<script src="data_etym.js?v=2026.12.08-1733"></script>
-<script src="data_concepts.js?v=2026.12.08-1733"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1733"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1733"></script>
-<script src="data_ch22.js?v=2026.12.08-1733"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1733"></script>
+<script src="data_core.js?v=2026.12.08-1739"></script>
+<script src="data_story_materials.js?v=2026.12.08-1739"></script>
+<script src="data_terms.js?v=2026.12.08-1739"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1739"></script>
+<script src="data_figures.js?v=2026.12.08-1739"></script>
+<script src="data_etym.js?v=2026.12.08-1739"></script>
+<script src="data_concepts.js?v=2026.12.08-1739"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1739"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1739"></script>
+<script src="data_ch22.js?v=2026.12.08-1739"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1739"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1443,6 +1443,10 @@ const MN_FIX = {
   "간": [["간", "liver", [], ["hepatic"]]],
   "콩팥(신장)": [["콩팥", "kidney", ["신장"], ["renal", "nephro-"]]],
   "지용성 비타민": [["지용성 비타민", "fat-soluble vitamin", [], ["fat-soluble vitamins"]]],
+  "완충": [["완충계", "buffer system", ["완충"], ["buffer"]]],
+  "음성/양성 피드백": [["음성 피드백", "negative feedback", ["음성되먹임", "음성 되먹임", "음성피드백"]], ["양성 피드백", "positive feedback", ["양성되먹임", "양성 되먹임", "양성피드백"]]],
+  "호흡성 불균형": null, "대사성 불균형": null, // 족보의 호흡성·대사성 산증/알칼리증 4개 용어와 개념문제로 대신함
+  "위몸통": [["위몸통", "body", ["위체부", "몸통"], ["body of stomach"]]],
   "아쿠아포린-3·4": [["아쿠아포린-3·4", "AQP-3·4", ["아쿠아포린 3·4"], ["aquaporin-3·4", "AQP-3, AQP-4"]]],
   "HCO₃⁻ : CO₂ = 20 : 1": null, "세포외 주요 이온": null, "세포내 주요 이온": null,
   "LH → 레이디히세포": null, "FSH → 세르톨리세포": null, "테스토스테론 경로": null
@@ -1528,7 +1532,8 @@ function mnVariants(s) {
     out.add(raw.replace(/[(（][^)）]*[)）]/, inner).replace(/\s+/g, " ")); // 괄호를 풀어 이어 쓴 형태
     out.add(raw.replace(/\S+\s*[(（]([^)）]+)[)）]/, "$1").replace(/\s+/g, " ").trim()); // 앞말 대신 괄호 속 말
   });
-  raw.split(/\s*[\/=]\s*/).forEach(v => v && v !== raw && out.add(v)); // A / B 같은 별칭
+  // A / B 같은 별칭. 단 Na⁺/K⁺ 같은 이온 표기는 나누지 않음 ('Na'만 써도 정답이 되는 것 방지)
+  if (!/[⁺⁻]/.test(raw)) raw.split(/\s*[\/=]\s*/).forEach(v => v && v !== raw && mnNorm(v).length >= 2 && out.add(v));
   return [...out].map(mnNorm).filter(v => v.length);
 }
 function mnLev(a, b) {
@@ -1866,8 +1871,8 @@ function renderStomachMnemonic() {
       <button type="button" class="btn-xs" onclick="const f=this.closest('figure');f.classList.toggle('hide-names');f.querySelectorAll('.mn-lbl.shown').forEach(g=>g.classList.remove('shown'));this.textContent=f.classList.contains('hide-names')?'이름 모두 보이기':'이름 가리고 맞히기'">이름 가리고 맞히기</button>
     </div>
     <svg viewBox="0 0 680 412" role="img" aria-labelledby="stomach-mn-title stomach-mn-desc">
-      <title id="stomach-mn-title">위의 구역과 연상: 식도, 위바닥, 몸통, 유문동, 유문, 십이지장</title>
-      <desc id="stomach-mn-desc">식도가 위쪽에서 들어오고, 그 오른쪽 위에 불룩 솟은 부분이 위바닥입니다. 가운데 넓은 부분이 몸통, 왼쪽 아래 출구 앞 넓은 구간이 유문동, 좁은 출구가 유문이며, 그 다음 아래로 꺾이는 관이 십이지장입니다.</desc>
+      <title id="stomach-mn-title">위의 구역과 연상: 식도, 위바닥, 위몸통, 유문동, 유문, 십이지장</title>
+      <desc id="stomach-mn-desc">식도가 위쪽에서 들어오고, 그 오른쪽 위에 불룩 솟은 부분이 위바닥입니다. 가운데 넓은 부분이 위몸통, 왼쪽 아래 출구 앞 넓은 구간이 유문동, 좁은 출구가 유문이며, 그 다음 아래로 꺾이는 관이 십이지장입니다.</desc>
       <defs><clipPath id="stomach-mn-clip"><path d="${outline}"/></clipPath></defs>
       <g transform="translate(40 16)">
         <g clip-path="url(#stomach-mn-clip)">
@@ -1896,13 +1901,13 @@ function renderStomachMnemonic() {
       ${lead(147, 334, 170, 334)}${dot(172, 334)}
       ${label(1, 8, 8, 236, 58, "식도", "esophagus", "음식을 '나르는' 관 (그리스어 뜻)", "")}
       ${label(2, 528, 4, 148, 78, "위바닥", "fundus", "🔐 꼭대기 금고", "fundus = 라틴어 '바닥'")}
-      ${label(3, 528, 180, 148, 58, "몸통", "body", "🍲 음식이 머무는 곳", "")}
+      ${label(3, 528, 180, 148, 58, "위몸통", "body", "🍲 음식이 머무는 곳", "")}
       ${label(4, 300, 352, 230, 58, "유문동", "pyloric antrum", "🕳️ antrum = 동굴 · 출구 앞 동굴", "")}
       ${label(5, 8, 140, 206, 76, "유문", "pylorus", "💂 pylorus = 문지기 · 동굴 끝 문", "괄약근(검은 띠)이 문을 여닫음")}
       ${label(6, 8, 296, 139, 92, "십이지장", "duodenum", "✋ 손가락 12개 길이", "소장의 첫 구간", true)}
     </svg>
     <figcaption>
-      <p><strong>한 줄로 외우기</strong> 음식을 <b>나르는 관</b>(식도 esophagus)으로 내려와 → 옆 꼭대기에 <b>거꾸로 매달린 금고</b>(위바닥 fundus)를 지나 → <b>넓은 몸통</b>(body)에 머물다가 → 출구 앞 <b>동굴</b>(유문동 pyloric antrum)로 들어가면 → 동굴 끝 <b>문지기</b>(유문 pylorus)가 문을 열어 → <b>손가락 12개</b> 길이 복도(십이지장 duodenum)로 나간다.</p>
+      <p><strong>한 줄로 외우기</strong> 음식을 <b>나르는 관</b>(식도 esophagus)으로 내려와 → 옆 꼭대기에 <b>거꾸로 매달린 금고</b>(위바닥 fundus)를 지나 → <b>넓은 위몸통</b>(body)에 머물다가 → 출구 앞 <b>동굴</b>(유문동 pyloric antrum)로 들어가면 → 동굴 끝 <b>문지기</b>(유문 pylorus)가 문을 열어 → <b>손가락 12개</b> 길이 복도(십이지장 duodenum)로 나간다.</p>
       <p><strong>왜 꼭대기가 '바닥'?</strong> fundus는 라틴어로 '바닥'입니다. 속이 빈 장기에서는 출구에서 가장 먼 안쪽 끝을 이렇게 부르기 때문에, 위에서는 출구(유문)의 반대편인 꼭대기가 위바닥이 됩니다. <b>동굴(유문동) 다음에 문지기(유문)</b> 순서로 기억하면 유문동과 유문이 헷갈리지 않습니다.</p>
       <p class="mnemo-src">그림은 구역 위치를 보여 주는 단순화 도식입니다(직접 작성). 점선은 구역 경계, 숫자는 음식이 지나가는 순서와 위바닥입니다. 가린 뒤 각 상자를 눌러 하나씩 확인하세요.</p>
     </figcaption>
