@@ -434,17 +434,17 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1707"></script>
-<script src="data_story_materials.js?v=2026.12.08-1707"></script>
-<script src="data_terms.js?v=2026.12.08-1707"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1707"></script>
-<script src="data_figures.js?v=2026.12.08-1707"></script>
-<script src="data_etym.js?v=2026.12.08-1707"></script>
-<script src="data_concepts.js?v=2026.12.08-1707"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1707"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1707"></script>
-<script src="data_ch22.js?v=2026.12.08-1707"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1707"></script>
+<script src="data_core.js?v=2026.12.08-1714"></script>
+<script src="data_story_materials.js?v=2026.12.08-1714"></script>
+<script src="data_terms.js?v=2026.12.08-1714"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1714"></script>
+<script src="data_figures.js?v=2026.12.08-1714"></script>
+<script src="data_etym.js?v=2026.12.08-1714"></script>
+<script src="data_concepts.js?v=2026.12.08-1714"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1714"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1714"></script>
+<script src="data_ch22.js?v=2026.12.08-1714"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1714"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -1578,7 +1578,11 @@ function mnCloze(item) {
   const body = st && st.split("\n")[1]; if (!body) return "";
   const cores = mnCores(item); if (!cores.length) return "";
   const sents = body.replace(/\*\*/g, "").split(/(?<=다\.|[.!?])\s+/);
-  const hit = sents.find(x => cores.some(c => x.toLowerCase().includes(c)));
+  // 빈칸에 들어갈 말이 정답 용어 전체여야 함 (어간만 있는 문장 제외: '내강막' 문제에 '내강' 문장 X)
+  const ns = v => String(v || "").toLowerCase().replace(/\s+/g, "");
+  const fulls = [...(item.kos || [item.ko]), ...String(item.en || "").split(",")]
+    .map(v => ns(String(v).replace(/\s*[(（][^)）]*[)）]\s*/g, ""))).filter(v => v.length >= 2);
+  const hit = sents.find(x => fulls.some(f => ns(x).includes(f)));
   if (!hit) return "";
   const masked = mnMask(hit, item);
   const rest = masked.replace(/▢▢/g, "").replace(/\s+/g, "");
