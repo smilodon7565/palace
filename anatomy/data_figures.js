@@ -369,3 +369,240 @@ Object.assign(window.ANAT_FIGS, {
     }
   }
 });
+Object.assign(window.ANAT_FIGS, {
+  "20-4": {
+    1: {
+      title: "콩팥 단면: 껍질과 속살", h: 470,
+      art: `
+        <path d="M100 214H250" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+        <path d="M100 256H246" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+        <path d="M330 100C450 100 480 180 470 240C460 300 450 380 330 380C220 380 190 330 220 290C240 265 250 255 250 240C250 225 240 215 220 190C190 150 220 100 330 100Z" fill="#e7b98c" stroke="#92400e" stroke-width="3"/>
+        <g fill="#f2a37a" stroke="#c2410c" stroke-width="1.5">
+          <path d="M330 128L410 146L300 218Z"/><path d="M440 196L446 268L306 240Z"/><path d="M420 318L356 350L300 262Z"/><path d="M262 120L318 124L286 206Z"/>
+        </g>
+        <path d="M304 230L272 206L252 228V256L272 272L304 252Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <path d="M262 262C250 300 236 340 226 420" stroke="#fde047" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <text x="380" y="122" font-size="18">🌳</text><text x="356" y="250" font-size="16">🦴</text>
+        <text x="560" y="200" font-size="13" fill="#475569">위쪽에 간이 있어</text><text x="560" y="218" font-size="13" fill="#475569">오른쪽 콩팥이</text><text x="560" y="236" font-size="13" fill="#475569">조금 더 아래</text>`,
+      labels: [
+        [1, "t", "겉질(피질)", "cortex", "나무껍질 · 사구체가 사는 곳", "", 458, 240],
+        [2, "t", "속질 · 피라미드", "medulla · pyramid", "골수 · 삼각김밥", "", 372, 226],
+        [3, "b", "콩팥깔때기", "renal pelvis", "pelvis = 대야 · 소변 깔때기", "", 274, 240],
+        [4, "b", "요관", "ureter", "콩팥 → 방광", "", 232, 380],
+        [5, "b", "콩팥동맥 · 정맥", "renal artery · vein", "ren = 콩팥", "", 130, 214]
+      ],
+      cap: ["바깥 <b>겉질(나무껍질)</b>에 사구체, 안쪽 <b>속질(골수)</b>에 삼각김밥 피라미드와 긴 관. 소변은 <b>콩팥깔때기 → 요관</b>으로 나간다."]
+    },
+    2: {
+      title: "네프론 한 바퀴: 피의 길과 여과액의 길", h: 560,
+      art: `
+        <rect x="20" y="90" width="640" height="160" fill="#fef3e2"/><rect x="20" y="250" width="640" height="225" fill="#fde2e4"/>
+        <text x="30" y="110" font-size="13" fill="#92400e">겉질</text><text x="30" y="270" font-size="13" fill="#9f1239">속질</text>
+        <path d="M40 152H142" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="175" cy="165" r="22" fill="#fecaca" stroke="#dc2626" stroke-width="3"/>
+        <path d="M160 160c10 -14 24 6 14 14s-20 -2 -8 -12 22 8 18 14" stroke="#b91c1c" stroke-width="2" fill="none"/>
+        <path d="M150 148A34 34 0 1 1 150 182" stroke="#0369a1" stroke-width="4" fill="none"/>
+        <path d="M150 178C190 210 240 200 262 214L268 440" stroke="#b91c1c" stroke-width="4" fill="none"/>
+        <path d="M268 440Q276 462 286 440L290 240" stroke="#2563eb" stroke-width="4" fill="none"/>
+        <path d="M208 172C240 146 250 200 270 168S300 138 310 180S318 228 314 252V430" stroke="#0369a1" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M314 430Q330 462 346 430V254C346 220 210 220 166 196" stroke="#0369a1" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M166 196C210 236 380 236 420 196S470 150 500 190" stroke="#0369a1" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M500 104V470" stroke="#a16207" stroke-width="14" stroke-linecap="round"/>
+        <path d="M500 470V500" stroke="#a16207" stroke-width="2.5" marker-end="url(#ARR_amber)"/>
+        <path d="M314 320V370" stroke="#e0f2fe" stroke-width="2" marker-end="url(#ARR_blue)"/>
+        <path d="M346 380V330" stroke="#e0f2fe" stroke-width="2" marker-end="url(#ARR_blue)"/>
+        <text x="380" y="300" font-size="13" fill="#1e3a8a">↓ 물만 새는 미끄럼틀</text><text x="380" y="320" font-size="13" fill="#1e3a8a">↑ 소금만 퍼내는 계단</text>
+        <text x="400" y="470" font-size="12" fill="#713f12">→ 콩팥깔때기</text>`,
+      labels: [
+        [1, "t", "들세동맥", "afferent", "A = Arrive · 들어오는 길", "", 100, 152],
+        [2, "t", "사구체", "glomerulus", "털실 뭉치 = 토리", "", 175, 165],
+        [3, "t", "보우만주머니", "Bowman's capsule", "털실을 받치는 컵", "", 209, 150],
+        [4, "r", "근위세뇨관", "PCT", "가까운 구불길", "", 290, 150, { stack: true, y: 92 }],
+        [5, "r", "원위세뇨관", "DCT", "먼 구불길", "", 450, 168, { stack: true, y: 190 }],
+        [9, "r", "집합관", "collecting duct", "모으는 큰 관", "", 500, 360, { stack: true, y: 330 }],
+        [6, "b", "날세동맥", "efferent", "E = Exit · 나가는 길", "", 232, 204],
+        [7, "b", "헨리고리", "loop of Henle", "U턴 미끄럼틀", "", 330, 452],
+        [8, "b", "직혈관", "vasa recta", "곧은(recta) 사다리 혈관", "", 277, 452]
+      ],
+      cap: ["<b>피</b>: 들세동맥 → 사구체 → 날세동맥 → 직혈관·세관주위모세혈관. <b>여과액</b>: 보우만주머니 → 근위 → 헨리고리 → 원위 → 집합관. 원위세뇨관이 <b>자기 사구체 옆으로 되돌아오는</b> 점을 기억 (→ 토리곁장치)."]
+    }
+  },
+  "20-2": {
+    1: {
+      title: "줄다리기 55 − 30 − 15 = 10", h: 420,
+      art: `
+        <rect x="80" y="110" width="520" height="200" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <text x="96" y="132" font-size="13" fill="#075985">보우만주머니 공간 🥤</text>
+        <rect x="100" y="200" width="480" height="60" rx="30" fill="#fecaca" stroke="#dc2626" stroke-width="3"/>
+        <text x="560" y="236" text-anchor="end" font-size="13" fill="#7f1d1d">사구체 모세혈관</text>
+        <g fill="#7e22ce"><circle cx="340" cy="230" r="6"/><circle cx="380" cy="240" r="6"/><circle cx="420" cy="226" r="6"/></g>
+        <path d="M230 222V150" stroke="#dc2626" stroke-width="5" marker-end="url(#ARR_red)"/><text x="238" y="176" font-size="20" font-weight="800" fill="#dc2626">55 👨</text>
+        <path d="M360 150V198" stroke="#7e22ce" stroke-width="5" marker-end="url(#ARR_purple)"/><text x="368" y="176" font-size="20" font-weight="800" fill="#7e22ce">30 👩</text>
+        <path d="M480 150V198" stroke="#1d4ed8" stroke-width="5" marker-end="url(#ARR_blue)"/><text x="488" y="176" font-size="20" font-weight="800" fill="#1d4ed8">15</text>
+        <text x="340" y="296" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">55 − 30 − 15 = 10 mmHg</text>`,
+      labels: [
+        [1, "t", "사구체 정수압", "glomerular hydrostatic", "55 · 아빠가 밀어냄", "", 230, 186, { stack: true }],
+        [2, "t", "교질삼투압", "oncotic pressure", "30 · 단백질 엄마가 붙잡음", "", 360, 186, { stack: true }],
+        [3, "t", "주머니 정수압", "capsular hydrostatic", "15 · 이미 찬 컵이 막음", "", 480, 186, { stack: true }],
+        [4, "b", "순여과압", "net filtration pressure", "남는 힘 10 → 여과", "", 340, 306]
+      ],
+      cap: ["밀어내는 힘 <b>55</b>(혈압) − 붙잡는 힘 <b>30</b>(혈장 단백질) − 막는 힘 <b>15</b>(주머니 압력) = <b>10</b>. 단백질↓ → 여과↑, 요로 막힘(주머니 압력↑) → 여과↓."]
+    },
+    3: {
+      title: "토리곁장치: 관과 혈관이 만나는 자리", h: 460,
+      art: `
+        <circle cx="190" cy="236" r="82" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+        <circle cx="190" cy="236" r="58" fill="#fecaca" stroke="#dc2626" stroke-width="3"/>
+        <text x="190" y="242" text-anchor="middle" font-size="14" fill="#7f1d1d">사구체</text>
+        <path d="M540 110L282 218" stroke="#dc2626" stroke-width="22" stroke-linecap="round"/>
+        <path d="M282 252L540 360" stroke="#b91c1c" stroke-width="15" stroke-linecap="round"/>
+        <rect x="324" y="110" width="44" height="260" rx="20" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M346 360V130" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ARR_blue)"/>
+        <rect x="326" y="210" width="12" height="56" fill="#1e3a8a"/>
+        <g fill="#f0abfc" stroke="#86198f"><circle cx="314" cy="204" r="9"/><circle cx="402" cy="168" r="9"/><circle cx="430" cy="156" r="9"/></g>
+        <text x="300" y="300" font-size="18">🧂</text><text x="410" y="140" font-size="16">✂️</text>
+        <text x="556" y="104" font-size="12" fill="#7f1d1d">혈액 들어옴</text><text x="556" y="380" font-size="12" fill="#7f1d1d">혈액 나감</text>`,
+      labels: [
+        [1, "t", "들세동맥", "afferent", "A = Arrive", "", 480, 136],
+        [2, "t", "과립세포", "granular cell", "레닌 알갱이 창고 ✂️", "", 402, 168],
+        [6, "t", "토리곁장치", "JGA", "juxta = 곁 · 만남 장소", "", 300, 232],
+        [3, "r", "치밀반", "macula densa", "빽빽한 점 · NaCl 센서", "", 332, 240, { stack: true, y: 200 }],
+        [4, "b", "날세동맥", "efferent", "E = Exit", "", 480, 334],
+        [5, "b", "사구체", "glomerulus", "토리(실뭉치)", "", 190, 270]
+      ],
+      cap: ["되돌아온 관 벽의 <b>치밀반</b>(NaCl 센서)이 맞은편 <b>들세동맥 벽의 과립세포</b>(레닌 창고)와 마주 본다. 이 만남 자리 = <b>토리곁장치(JGA)</b>."]
+    },
+    4: {
+      title: "RAAS 장기 지도", h: 470,
+      art: `
+        <ellipse cx="300" cy="150" rx="44" ry="58" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/><ellipse cx="400" cy="150" rx="44" ry="58" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+        <text x="350" y="104" text-anchor="middle" font-size="13" fill="#9d174d">폐</text>
+        <path d="M80 260C80 220 200 210 230 240C250 262 230 300 170 304C110 308 80 296 80 260Z" fill="#d6a77a" stroke="#92400e" stroke-width="2"/><text x="150" y="266" text-anchor="middle" font-size="14" fill="#451a03">간</text>
+        <path d="M330 300C370 300 384 330 376 356C368 384 330 390 312 372C300 360 312 346 312 334C312 320 300 304 330 300Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+        <path d="M318 302L338 272L360 300Z" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+        <text x="344" y="350" text-anchor="middle" font-size="12" fill="#881337">콩팥</text>
+        <rect x="500" y="300" width="140" height="34" rx="17" fill="#fecaca" stroke="#dc2626" stroke-width="2"/><text x="570" y="322" text-anchor="middle" font-size="13" fill="#7f1d1d">혈관 꽉 🩸</text>
+        <text x="560" y="160" text-anchor="middle" font-size="34">🧠</text><text x="560" y="190" text-anchor="middle" font-size="12" fill="#334155">갈증 · ADH</text>
+        <path d="M222 270C260 300 280 320 304 330" stroke="#92400e" stroke-width="2.5" fill="none" marker-end="url(#ARR_amber)"/>
+        <text x="186" y="330" font-size="12" fill="#92400e">재료 → ✂️레닌 = Ⅰ</text>
+        <path d="M320 296C300 260 300 230 310 208" stroke="#be185d" stroke-width="2.5" fill="none" marker-end="url(#ARR_red)"/>
+        <text x="196" y="226" font-size="12" fill="#be185d">Ⅰ → ✂️ACE = Ⅱ</text>
+        <path d="M440 170C480 170 510 166 530 164" stroke="#7e22ce" stroke-width="2.5" marker-end="url(#ARR_purple)"/>
+        <path d="M430 196C480 250 510 280 530 296" stroke="#7e22ce" stroke-width="2.5" fill="none" marker-end="url(#ARR_purple)"/>
+        <path d="M400 210C400 250 380 270 362 282" stroke="#7e22ce" stroke-width="2.5" fill="none" marker-end="url(#ARR_purple)"/>
+        <text x="446" y="236" font-size="13" font-weight="700" fill="#7e22ce">Ⅱ</text>`,
+      labels: [
+        [1, "t", "안지오텐시노겐", "angiotensinogen", "간이 만든 재료(-gen)", "", 150, 250, { stack: true }],
+        [2, "t", "ACE", "converting enzyme", "폐 혈관 가위 → Ⅱ", "", 300, 160, { stack: true }],
+        [3, "t", "안지오텐신 Ⅱ", "angiotensin II", "혈관 꽉·갈증·ADH·알도", "", 450, 230, { stack: true }],
+        [4, "b", "레닌", "renin", "ren = 콩팥의 가위", "", 340, 320],
+        [5, "b", "알도스테론", "aldosterone", "부신 모자 → Na⁺ 붙잡기", "", 340, 286],
+        [6, "b", "혈관 수축", "vasoconstriction", "혈압↑", "", 570, 318]
+      ],
+      cap: ["<b>간</b>(재료 안지오텐시노겐) → <b>콩팥</b>(레닌 가위 → Ⅰ) → <b>폐</b>(ACE 가위 → Ⅱ) → Ⅱ가 <b>혈관 수축 · 뇌(갈증·ADH) · 부신겉질(알도스테론)</b>."]
+    }
+  },
+  "20-1": {
+    3: {
+      title: "세뇨관 구간별 출입문", h: 470,
+      art: `
+        <g font-size="13">
+          <rect x="30" y="110" width="190" height="34" fill="#fef9c3"/><rect x="245" y="110" width="190" height="34" fill="#fef9c3"/><rect x="460" y="110" width="190" height="34" fill="#fef9c3"/>
+          <text x="125" y="132" text-anchor="middle" fill="#713f12">관 안(여과액)</text><text x="340" y="132" text-anchor="middle" fill="#713f12">관 안</text><text x="555" y="132" text-anchor="middle" fill="#713f12">관 안</text>
+          <rect x="30" y="144" width="190" height="140" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+          <rect x="245" y="144" width="190" height="140" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+          <rect x="460" y="144" width="190" height="140" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+          <rect x="30" y="284" width="620" height="30" fill="#fee2e2"/><text x="340" y="304" text-anchor="middle" fill="#7f1d1d">혈액 쪽</text>
+          <text x="125" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">2/3 대량 회수 🛒</text>
+          <text x="340" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">물 ✕ · 소금만 ⬆️</text>
+          <text x="340" y="250" text-anchor="middle" fill="#9a3412">→ 관 속 묽어짐</text>
+          <text x="555" y="226" text-anchor="middle" font-size="13" fill="#075985">알도 → Na⁺ 들임</text><text x="555" y="246" text-anchor="middle" fill="#075985">K⁺ 내보냄 · ADH → 물</text>
+        </g>
+        <circle cx="80" cy="144" r="11" fill="#be123c"/><circle cx="125" cy="144" r="9" fill="#15803d"/><circle cx="175" cy="144" r="10" fill="#2563eb"/>
+        <path d="M80 120V170" stroke="#be123c" stroke-width="2" marker-end="url(#ARR_red)"/>
+        <circle cx="340" cy="144" r="12" fill="#ea580c"/><path d="M340 118V172" stroke="#ea580c" stroke-width="2" marker-end="url(#ARR_amber)"/>
+        <circle cx="500" cy="144" r="10" fill="#2563eb"/><circle cx="560" cy="144" r="9" fill="#be123c"/><circle cx="610" cy="144" r="9" fill="#7e22ce"/>
+        <path d="M560 120V170" stroke="#be123c" stroke-width="2" marker-end="url(#ARR_red)"/><path d="M610 170V120" stroke="#7e22ce" stroke-width="2" marker-end="url(#ARR_purple)"/>
+        <g fill="#475569"><circle cx="125" cy="284" r="8"/><circle cx="340" cy="284" r="8"/><circle cx="555" cy="284" r="8"/></g>
+        <text x="40" y="340" font-size="12" fill="#475569">● 회색 = 바닥(기저외측)의 Na⁺/K⁺ 펌프: 모든 구간의 엔진</text>`,
+      labels: [
+        [1, "t", "SGLT", "sodium-glucose", "S = Sodium · 포도당 회수", "", 80, 144],
+        [2, "t", "NKCC2", "Na-K-2Cl", "이름 = 승객 Na 1·K 1·Cl 2", "", 340, 144],
+        [3, "t", "AQP-2", "aquaporin-2", "ADH가 다는 물 문", "", 500, 144],
+        [4, "b", "근위세뇨관", "PCT", "대형 마트 회수 센터", "", 125, 200],
+        [5, "b", "굵은 상행지", "TAL", "소금 계단 (furosemide 표적)", "", 300, 200],
+        [6, "b", "주세포", "principal cell", "소금·물 담당 주 직원", "", 555, 200]
+      ],
+      cap: ["<b>근위</b>: SGLT·Na⁺/H⁺ 교환·AQP-1로 2/3 회수. <b>굵은 상행지</b>: NKCC2, 물은 못 지나감 → 묽어짐. <b>집합관 주세포</b>: 알도스테론(Na⁺↑ K⁺ 분비), ADH(AQP-2)."]
+    }
+  },
+  "20-3": {
+    6: {
+      title: "소변이 나가는 길", h: 500,
+      art: `
+        <path d="M150 90C210 90 240 130 236 170C232 210 210 240 160 240C110 240 90 210 96 170C102 130 110 90 150 90Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>
+        <path d="M530 90C470 90 440 130 444 170C448 210 470 240 520 240C570 240 590 210 584 170C578 130 570 90 530 90Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>
+        <path d="M206 150L234 162L206 184Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/><path d="M474 150L446 162L474 184Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+        <path d="M222 176C260 230 290 300 318 340" stroke="#fde047" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M458 176C420 230 390 300 362 340" stroke="#fde047" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M290 340C290 320 390 320 390 340C396 380 370 396 340 396C310 396 284 380 290 340Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+        <path d="M340 396V420" stroke="#eab308" stroke-width="9" stroke-linecap="round"/>
+        <text x="300" y="250" font-size="16">🚇</text><text x="372" y="250" font-size="16">🚇</text><text x="340" y="370" text-anchor="middle" font-size="18">🪣</text>
+        <text x="560" y="300" font-size="12" fill="#475569">노란색 = 유로빌린</text>`,
+      labels: [
+        [1, "t", "콩팥깔때기", "renal pelvis", "pelvis = 대야 · 깔때기", "", 222, 164],
+        [2, "t", "요관", "ureter", "콩팥→방광 · 긴 터(널) 2개", "", 444, 200],
+        [3, "b", "방광", "urinary bladder", "물탱크", "", 300, 360],
+        [4, "b", "요도", "urethra", "방광 → 몸 밖 · 1개", "", 340, 416]
+      ],
+      cap: ["<b>콩팥깔때기 → 요관(2개, 긴 터널) → 방광(탱크) → 요도(1개, 배출구)</b>. ureTER는 '터널', urethra는 '밖으로'."]
+    }
+  },
+  "21-1": {
+    3: {
+      title: "삽입세포 A형 vs B형 (거울상)", h: 470,
+      art: `
+        <rect x="30" y="100" width="620" height="40" fill="#fef9c3"/><text x="340" y="126" text-anchor="middle" font-size="13" fill="#713f12">관 안 → 소변 쪽</text>
+        <rect x="30" y="300" width="620" height="40" fill="#fee2e2"/><text x="340" y="326" text-anchor="middle" font-size="13" fill="#7f1d1d">혈액 쪽</text>
+        <rect x="50" y="140" width="250" height="160" rx="16" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>
+        <rect x="380" y="140" width="250" height="160" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="175" y="214" text-anchor="middle" font-size="22" font-weight="800" fill="#be185d">A = Acid 버림</text>
+        <text x="505" y="214" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">B = Base 버림</text>
+        <text x="175" y="240" text-anchor="middle" font-size="12" fill="#831843">산이 많을 때</text><text x="505" y="240" text-anchor="middle" font-size="12" fill="#1e3a8a">염기가 많을 때</text>
+        <circle cx="140" cy="140" r="13" fill="#be123c"/><path d="M140 160V108" stroke="#be123c" stroke-width="3" marker-end="url(#ARR_red)"/><text x="150" y="168" font-size="14" font-weight="700" fill="#be123c">H⁺</text>
+        <circle cx="140" cy="300" r="13" fill="#1d4ed8"/><path d="M130 284V332" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ARR_blue)"/><text x="150" y="290" font-size="13" font-weight="700" fill="#1d4ed8">HCO₃⁻ ↓</text><path d="M152 332V284" stroke="#15803d" stroke-width="2" marker-end="url(#ARR_green)"/>
+        <circle cx="470" cy="140" r="13" fill="#1d4ed8"/><path d="M470 160V108" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ARR_blue)"/><text x="480" y="168" font-size="13" font-weight="700" fill="#1d4ed8">HCO₃⁻</text><path d="M456 108V160" stroke="#15803d" stroke-width="2" marker-end="url(#ARR_green)"/>
+        <circle cx="470" cy="300" r="13" fill="#be123c"/><path d="M470 284V332" stroke="#be123c" stroke-width="3" marker-end="url(#ARR_red)"/><text x="480" y="290" font-size="14" font-weight="700" fill="#be123c">H⁺ ↓</text>
+        <text x="40" y="364" font-size="12" fill="#15803d">초록 화살표 = Cl⁻ (맞바꾸는 짝)</text>`,
+      labels: [
+        [1, "t", "H⁺ 펌프(A)", "H⁺-ATPase", "A 앞문 · H⁺를 소변으로", "", 140, 140],
+        [2, "t", "펜드린", "pendrin", "B 앞문 · 펜으로 HCO₃⁻ 내보냄", "", 470, 140],
+        [3, "b", "AE1", "anion exchanger 1", "A 뒷문 · HCO₃⁻는 혈액으로", "", 140, 300],
+        [4, "b", "H⁺ 펌프(B)", "basolateral", "B 뒷문 · H⁺는 혈액으로", "", 470, 300]
+      ],
+      cap: ["A형과 B형은 <b>거울에 비친 모양</b>: A는 H⁺를 소변 쪽(앞문), HCO₃⁻를 혈액 쪽(AE1). B는 HCO₃⁻를 소변 쪽(펜드린), H⁺를 혈액 쪽."]
+    }
+  },
+  "21-2": {
+    1: {
+      title: "몸의 물 42L 나누기", h: 420,
+      art: `
+        <text x="340" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">총체액 약 42L (70kg 예) 🪣</text>
+        <path d="M40 132H640" stroke="#334155" stroke-width="2"/><path d="M40 126V138M640 126V138" stroke="#334155" stroke-width="2"/>
+        <rect x="40" y="150" width="400" height="130" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+        <rect x="440" y="150" width="150" height="130" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+        <rect x="590" y="150" width="50" height="130" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+        <path d="M440 144V286" stroke="#0f172a" stroke-width="5" stroke-dasharray="8 5"/><path d="M590 144V286" stroke="#7f1d1d" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <text x="240" y="208" text-anchor="middle" font-size="20" font-weight="800" fill="#1e3a8a">28L (2/3)</text><text x="240" y="236" text-anchor="middle" font-size="15" fill="#1e3a8a">K⁺ 🍌 · 단백질⁻</text>
+        <text x="540" y="208" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d">14L (1/3)</text><text x="540" y="236" text-anchor="middle" font-size="15" fill="#14532d">Na⁺ 🧂 · Cl⁻</text>
+        <text x="440" y="310" text-anchor="middle" font-size="12" fill="#0f172a">세포막</text><text x="600" y="310" text-anchor="middle" font-size="12" fill="#7f1d1d">혈관벽</text>`,
+      labels: [
+        [1, "t", "세포내액", "ICF", "intra = 안 · 28L", "", 200, 170],
+        [2, "t", "세포외액", "ECF", "extra = 밖 · 14L", "", 540, 170],
+        [3, "b", "간질액", "interstitial fluid", "inter = 세포 '사이' 고인 물", "", 500, 262],
+        [4, "b", "혈장", "plasma", "혈관 파이프 안", "", 615, 262]
+      ],
+      cap: ["<b>세포 안 2/3(28L)</b> · <b>세포 밖 1/3(14L)</b>, 세포 밖은 다시 <b>간질액</b>(세포 사이)과 <b>혈장</b>(혈관 안). 숫자는 70kg 성인의 강의 예시."]
+    }
+  }
+});
