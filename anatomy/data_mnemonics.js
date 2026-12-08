@@ -30,7 +30,7 @@ Object.assign(window.ANAT_MNEMONICS, {
       t: [
         ["내강막", "apical(luminal) membrane", "내강 = 음식이 든 빈 공간 쪽 문", "장면"],
         ["기저외측막", "basolateral membrane", "basal = 바닥 + lateral = 옆 → 혈액 쪽 바닥·옆 문", "어원"],
-        ["양성자 펌프", "H⁺/K⁺-ATPase", "ATP 동전 회전문: H⁺ 나가고 K⁺ 들어옴 (PPI 오메프라졸이 막는 곳)", "장면"],
+        ["양성자 펌프", "H⁺/K⁺-ATPase", "ATP 동전 회전문: H⁺ 나가고 K⁺ 들어옴 (PPI = 양성자펌프억제제, 오메프라졸이 막는 곳)", "장면"],
         ["탄산탈수효소", "carbonic anhydrase", "an-hydr = 물을 빼는 → CO₂+H₂O ⇄ H⁺+HCO₃⁻ 공장", "어원"],
         ["알칼리 조수", "alkaline tide", "tide = 밀물 → 식후 혈액에 HCO₃⁻ 밀물", "어원"]
       ]
