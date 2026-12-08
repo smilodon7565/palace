@@ -22,7 +22,7 @@ window.ANAT_MAP_NODES = [
     ]
   },
   {
-    id: "18-1", ch: "18", area: "digest", name: "18장 식욕·지단백", yrs: 4, lec: 1, wr: 0, x: 52, y: 210,
+    id: "18-1", ch: "18", area: "digest", name: "식욕·지단백", yrs: 4, lec: 1, wr: 0, x: 52, y: 210,
     big: "그렐린(위)=NPY↑ 식욕증진, 렙틴(지방)=NPY↓ 식욕억제, HDL=가장 작음",
     keys: ["NPY(시상하부 궁상핵)", "그렐린↑ vs 렙틴↓", "HDL=단백질↑·역수송", "BMI 공식 암기 불필요"],
     lecQuote: "11-4: 식욕조절 호르몬 표 \"외우기에는 딱 봐도 문제 내기가 좋아 보이죠\"",
@@ -133,7 +133,7 @@ window.ANAT_MAP_NODES = [
     ]
   },
   {
-    id: "17-5", ch: "17", area: "digest", name: "대장·구강·식도", yrs: 5, lec: 0, wr: 0, x: 155, y: 525,
+    id: "17-5", ch: "17", area: "digest", name: "구강·식도·대장", yrs: 5, lec: 0, wr: 0, x: 155, y: 525,
     big: "대장은 융모·윤상주름 없음, 장내세균이 Vit K·B12 생성, 외항문괄약근=수의",
     keys: ["충수(appendix)=맹장염", "외항문=골격근·수의", "침 아밀라아제=중성", "귀밑샘=장액성"],
     lecQuote: "10-28·11-4: 침 HCO₃⁻ 완충·귀밑샘 장액성, 대장 물 90% 흡수·배변반사",

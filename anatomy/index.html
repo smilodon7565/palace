@@ -44,6 +44,19 @@ button{cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
 .map-card{padding:14px 16px;margin-bottom:14px}
 .map-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.study-map-title{margin:0;color:#0f172a;font-size:16px}
+.study-routes{display:grid;gap:10px}
+.study-route{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f8fafc}
+.study-route h3{margin:0 0 7px;font-size:13px;color:#334155}
+.route-flow,.route-branches,.route-branch{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+.route-item{display:inline-flex;gap:6px;align-items:center}
+.route-item .fbtn,.route-branch .fbtn{margin:0;padding:6px 9px;min-height:35px;white-space:normal;text-align:left}
+.route-arrow{color:#334155;font-weight:700}
+.route-branches{margin:8px 0;padding:7px 9px;border-left:3px solid #0891b2;background:#ecfeff;color:#164e63;font-size:13px}
+.route-branch{gap:5px}
+.route-label{font-size:12px;color:#475569;font-weight:700}
+.route-subgroup+.route-subgroup{margin-top:6px}
+.story-step{scroll-margin-top:84px}
 .map-svg{width:100%;max-height:430px;height:auto;display:block;margin:0 auto}
 .concept-card{padding:22px 24px}
 .concept-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;margin-top:16px}
@@ -304,8 +317,9 @@ button{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1226"></script>
-<script src="data_story_materials.js?v=2026.12.08-1226"></script>
+<script src="data_core.js"></script>
+<script src="data_story_materials.js"></script>
+<script src="data_terms.js"></script>
 <script src="data_ch17_18.js"></script>
 <script src="data_ch20_21.js"></script>
 <script src="data_ch22.js"></script>
@@ -316,6 +330,19 @@ const MAP_NODES = window.ANAT_MAP_NODES || [];
 const STORY_GUIDES = window.ANAT_STORY_GUIDES || {};
 const STORY_MATERIALS = window.ANAT_STORY_MATERIALS || {};
 const NODE_BY_ID = Object.fromEntries(MAP_NODES.map(n => [n.id, n]));
+const TERMS_BY_NODE = Object.fromEntries(Object.entries(window.ANAT_TERMS || {}).map(([nodeId, list]) => [
+  nodeId, list.map(([ko, en]) => ({ nodeId, ko: ko.split("/"), en: en.split(", ") }))
+]));
+const TERM_DRILLS = Object.values(TERMS_BY_NODE).flat().map((term, quizIdx) => ({
+  ...term, quizIdx, ch: NODE_BY_ID[term.nodeId].ch,
+  id: `term-${term.nodeId}-${term.en[0].toLowerCase().replace(/[^\p{L}0-9]+/gu, "-").replace(/-$/, "")}`
+}));
+const TERM_LOOKUP = Object.fromEntries(Object.entries(TERMS_BY_NODE).map(([nodeId, terms]) => [
+  nodeId, makeTermLookup(terms)
+]));
+const COMMON_TERMS = makeTermLookup(Object.values(TERMS_BY_NODE).flat());
+const TERM_PATTERN = COMMON_TERMS.size ? new RegExp([...COMMON_TERMS.keys()].sort((a,b) => b.length-a.length)
+  .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi") : null;
 const NODE_FIGS = window.ANAT_NODE_FIGS || {};
 const MEMBRANE_DRILL = window.ANAT_MEMBRANE_DRILL || [];
 const ORDER_DRILLS = window.ANAT_ORDER_DRILLS || [];
@@ -573,9 +600,11 @@ function getDueQuestions() {
 function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
   const now = Date.now();
   const prev = state.qSrs[q.id] ? Object.assign({}, state.qSrs[q.id]) : null;
-  const prevSolved = !!state.solvedExam[q.id];
-  const prevComp = !!state.completed[q.nodeId];
-  ui.lastUndo = { qid: q.id, prevSrs: prev, prevSolved, prevComp, nodeId: q.nodeId, prevLogLen: state.logs.length };
+  const termPractice = q.tier === "terminology";
+  ui.lastUndo = termPractice ? null : {
+    qid: q.id, prevSrs: prev, prevSolved: !!state.solvedExam[q.id], prevComp: !!state.completed[q.nodeId],
+    nodeId: q.nodeId, prevLogLen: state.logs.length
+  };
 
   const base = prev || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: false, lastReview: 0 };
   let nextLevel = base.level;
@@ -602,21 +631,21 @@ function recordAttempt(q, isCorrect, isIdk, selected, gradeQuality) {
     lastWrong,
     lastReview: now
   };
-  state.solvedExam[q.id] = true;
   state.logs.push({
     ts: new Date(now).toISOString(),
     type: q.kind === "essay" ? "exam" : (q.tier === "past" ? "exam" : "basic"),
     topicId: q.nodeId,
     topicTitle: (NODE_BY_ID[q.nodeId] && NODE_BY_ID[q.nodeId].name) || q.group,
-    quizIdx: ALL_QUESTIONS.indexOf(q),
+    quizIdx: termPractice ? q.quizIdx : ALL_QUESTIONS.indexOf(q),
     qid: q.id,
     selected: selected,
     isCorrect: !!isCorrect,
     isIdk: !!isIdk
   });
-  const nodeQs = ALL_QUESTIONS.filter(x => x.nodeId === q.nodeId && !x.ungradable);
-  if (nodeQs.length && nodeQs.every(x => state.solvedExam[x.id])) {
-    state.completed[q.nodeId] = true;
+  if (!termPractice) {
+    state.solvedExam[q.id] = true;
+    const nodeQs = ALL_QUESTIONS.filter(x => x.nodeId === q.nodeId && !x.ungradable);
+    if (nodeQs.length && nodeQs.every(x => state.solvedExam[x.id])) state.completed[q.nodeId] = true;
   }
   saveState();
 }
@@ -638,12 +667,16 @@ function undoLastAnswer() {
 let ui = {
   tab: "map",             // map | drill | quiz | essay | review
   selNode: "17-1",
-  mapCollapsed: false,
+  mapCollapsed: true,
+  routeStep: 0,
   maskSummary: false,
   // Drill
   drillSub: "membrane",   // membrane | order | compare
   drillCh: "all",         // all | 17 | 18 | 20 | 21 | 22
   drillGuideCollapsed: false,
+  termIdx: 0,
+  termDirection: "en",
+  termPicked: null,
   memIdx: 0,
   memOnlyWrong: false,
   memPicked: null,
@@ -692,6 +725,44 @@ let ui = {
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 }
+function makeTermLookup(terms) {
+  const lookup = new Map();
+  for (const term of terms) {
+    for (const side of ["ko", "en"]) {
+      for (const alias of term[side]) {
+        const key = alias.toLowerCase();
+        if (!lookup.has(key)) lookup.set(key, { term, side });
+      }
+    }
+  }
+  return lookup;
+}
+function bilingualText(raw, nodeId) {
+  const text = String(raw ?? "");
+  if (!TERM_PATTERN) return text;
+  const seen = new Set();
+  return text.replace(TERM_PATTERN, (match, offset) => {
+    const key = match.toLowerCase();
+    const {term, side} = TERM_LOOKUP[nodeId]?.get(key) || COMMON_TERMS.get(key);
+    const end = offset + match.length;
+    const before = text[offset - 1] || "";
+    const after = text[end] || "";
+    if (side === "en" && /[a-z0-9]/i.test(before + after)) return match;
+    if (side === "en" && key === "no" && match !== "NO") return match;
+    if (side === "ko" && (/[가-힣]/.test(before) ||
+        (/[가-힣]/.test(after) && !/^(은|는|이|가|을|를|에|로|의|와|과|도|만|보다|처럼|에서|께|까지|부터|라고|이라|입니다|이다|이며|이고)/.test(text.slice(end))))) return match;
+    if (text.lastIndexOf("(", offset - 1) > text.lastIndexOf(")", offset - 1)) return match;
+    if (seen.has(term)) return match;
+    seen.add(term);
+    const equivalents = term[side === "ko" ? "en" : "ko"];
+    const existing = text.slice(end).match(/^\s*\(([^()]*)\)/)?.[1]?.toLowerCase();
+    if (existing && equivalents.some(alias => existing.includes(alias.toLowerCase()) || alias.toLowerCase().startsWith(existing + " "))) return match;
+    return `${match} (${side === "ko" ? equivalents.join(", ") : equivalents[0]})`;
+  });
+}
+function studyText(raw, nodeId) {
+  return hlTerms(bilingualText(raw, nodeId));
+}
 function fmtLeft(ts) {
   if (!ts) return "지금 바로";
   const diff = ts - Date.now();
@@ -735,7 +806,7 @@ function hlTerms(raw) {
   s = s.replace(/→|↔/g, m => `<span class="hl-arr">${m}</span>`);
   return s;
 }
-function renderSummaryBlocks(lines) {
+function renderSummaryBlocks(lines, nodeId) {
   return `<div class="summary-blocks">${(lines || []).map(line => {
     const idx = line.indexOf(":");
     let title = "", body = line;
@@ -746,28 +817,28 @@ function renderSummaryBlocks(lines) {
     // '/'로 구분된 항목이 2개 이상이면 깔끔한 불릿 리스트로 줄바꿈!
     const parts = body.split(/\s+\/\s+/).map(x => x.trim()).filter(Boolean);
     const bodyHtml = parts.length >= 2
-      ? `<ul class="sum-ul">${parts.map(p => `<li><span class="mask-txt" onclick="this.classList.toggle('peek')">${hlTerms(p)}</span></li>`).join("")}</ul>`
-      : `<div class="sum-body"><span class="mask-txt" onclick="this.classList.toggle('peek')">${hlTerms(body)}</span></div>`;
-    return `<div class="sum-block">${title ? `<div class="sum-title">${esc(title)}</div>` : ""}${bodyHtml}</div>`;
+      ? `<ul class="sum-ul">${parts.map(p => `<li><span class="mask-txt" onclick="this.classList.toggle('peek')">${studyText(p, nodeId)}</span></li>`).join("")}</ul>`
+      : `<div class="sum-body"><span class="mask-txt" onclick="this.classList.toggle('peek')">${studyText(body, nodeId)}</span></div>`;
+    return `<div class="sum-block">${title ? `<div class="sum-title">${studyText(title, nodeId)}</div>` : ""}${bodyHtml}</div>`;
   }).join("")}</div>`;
 }
-function formatRichExplain(text) {
+function formatRichExplain(text, nodeId) {
   if (!text) return "";
   const lines = String(text).split("\n").map(l => l.trim()).filter(Boolean);
   return `<div class="exp-wrap">${lines.map(line => {
     if (/^[○◯]/.test(line)) {
-      return `<div class="exp-opt ok"><span class="exp-ico">○</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+      return `<div class="exp-opt ok"><span class="exp-ico">○</span><div>${studyText(line.slice(1).trim(), nodeId)}</div></div>`;
     }
     if (/^[✕✖×]/.test(line)) {
-      return `<div class="exp-opt bad"><span class="exp-ico">✕</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+      return `<div class="exp-opt bad"><span class="exp-ico">✕</span><div>${studyText(line.slice(1).trim(), nodeId)}</div></div>`;
     }
     if (/^△/.test(line)) {
-      return `<div class="exp-opt mid"><span class="exp-ico">△</span><div>${hlTerms(line.slice(1).trim())}</div></div>`;
+      return `<div class="exp-opt mid"><span class="exp-ico">△</span><div>${studyText(line.slice(1).trim(), nodeId)}</div></div>`;
     }
     if (/^[①②③④⑤⑥⑦]/.test(line)) {
-      return `<div class="exp-step">${hlTerms(line)}</div>`;
+      return `<div class="exp-step">${studyText(line, nodeId)}</div>`;
     }
-    return `<div class="exp-note">${hlTerms(line)}</div>`;
+    return `<div class="exp-note">${studyText(line, nodeId)}</div>`;
   }).join("")}</div>`;
 }
 function renderFigsHtml(nodeId, title = "🖼️ 강의 슬라이드 그림 (탭하면 전체 확대)", stack = false) {
@@ -906,19 +977,16 @@ function renderMapTab() {
   const html = `
   <div class="card map-card">
     <div class="map-header">
-      <div class="map-legend">
+      ${ui.mapCollapsed ? `<h2 class="study-map-title">장별 학습 경로</h2>` : `<div class="map-legend">
         <span><b>6</b> 매년</span>
         <span><b>5</b> 거의 매년</span>
         <span><b>4·3</b> 자주</span>
         <span>✔ 교수님 강조</span>
         <span>✎ 서술형</span>
-      </div>
-      <button class="btn-xs" onclick="ui.mapCollapsed=!ui.mapCollapsed;renderMapTab()">${ui.mapCollapsed ? "🗺️ 몸속 지도 펼치기" : "▲ 지도 접고 개념만 크게 보기"}</button>
+      </div>`}
+      <button class="btn-xs" aria-expanded="${!ui.mapCollapsed}" onclick="ui.mapCollapsed=!ui.mapCollapsed;renderMapTab()">${ui.mapCollapsed ? "🗺️ 몸속 지도 펼치기" : "장별 학습 경로 보기"}</button>
     </div>
-    ${ui.mapCollapsed ? `
-      <div class="fbar" style="margin-bottom:0">
-        ${MAP_NODES.map(x => `<button class="fbtn ${x.id===n.id?"active":""}" onclick="ui.selNode='${x.id}';renderMapTab()">${x.ch}장·${esc(x.name)}</button>`).join("")}
-      </div>` : `<svg id="body-svg" class="map-svg" viewBox="0 0 960 585" role="img" aria-label="해부생리학2 몸속 경로 출제 지도"></svg>`}
+    ${ui.mapCollapsed ? renderStudyRoutes(n.id) : `<svg id="body-svg" class="map-svg" viewBox="0 0 960 585" role="img" aria-label="해부생리학2 몸속 경로 출제 지도"></svg>`}
   </div>
 
   <section class="card concept-card" id="concept-detail">
@@ -941,7 +1009,7 @@ function renderMapTab() {
 
     <div class="tldr-box">
       <div class="tldr-label">📌 한 줄 결론으로 시작하기</div>
-      <div class="tldr-text">${hlTerms(n.big)}</div>
+      <div class="tldr-text">${studyText(n.big, n.id)}</div>
     </div>
 
     <div class="concept-grid">
@@ -962,7 +1030,7 @@ function renderMapTab() {
           <button class="btn-xs" onclick="ui.maskSummary=!ui.maskSummary;renderMapTab()">${ui.maskSummary ? "👀 전체 보이기" : "🙈 가리고 떠올리기"}</button>
         </div>
         <div class="${ui.maskSummary ? "masked" : ""}">
-          ${renderSummaryBlocks(n.summary)}
+          ${renderSummaryBlocks(n.summary, n.id)}
         </div>
 
         <div class="end-summary">
@@ -983,34 +1051,90 @@ function renderMapTab() {
   if (!ui.mapCollapsed) drawBodyMap();
 }
 
+function selectMapTopic(nodeId, step = 0) {
+  ui.selNode = nodeId;
+  ui.routeStep = step;
+  renderMapTab();
+  const target = document.getElementById(step ? `story-step-${step}` : "concept-detail");
+  target?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+}
+
+function renderStudyRoutes(selectedId) {
+  const button = (id, label = NODE_BY_ID[id].name, step = 0) => {
+    const active = id === selectedId && (step === 0 || step === (ui.routeStep || 1));
+    return `<button type="button" class="fbtn${active ? " active" : ""}" data-node="${id}"
+      ${active ? 'aria-current="true"' : ""} onclick="selectMapTopic('${id}', ${step})">${esc(label)}</button>`;
+  };
+  const flow = (...topics) => `<div class="route-flow">${topics.map((topic, index) =>
+    `<span class="route-item">${index ? '<span class="route-arrow" aria-hidden="true">→</span>' : ""}${button(...topic)}</span>`
+  ).join("")}</div>`;
+
+  return `<nav class="study-routes" aria-label="장별 학습 경로">
+    <section class="study-route">
+      <h3>17장 · 음식이 지나는 순서</h3>
+      ${flow(["17-5","입·식도",1], ["17-6","위"], ["17-7","십이지장·소장 구역"], ["17-1","소장 흡수"], ["17-5","대장",2])}
+      <div class="route-branches">
+        <strong>십이지장으로 들어오는 소화액</strong>
+        <span class="route-branch">${button("17-2", "간·담낭")} <span>— 담즙 <span class="route-arrow">→</span> 십이지장</span></span>
+        <span class="route-branch">${button("17-4", "췌장")} <span>— 췌장액 <span class="route-arrow">→</span> 십이지장</span></span>
+      </div>
+      ${flow(["17-3","소화관 전체의 벽 구조·GALT"])}
+    </section>
+    <section class="study-route">
+      <h3>18장 · 영양과 대사</h3>
+      ${flow(["18-1"])}
+    </section>
+    <section class="study-route">
+      <h3>20장 · 소변이 만들어지는 흐름</h3>
+      ${flow(["20-4","콩팥 구조·혈류"], ["20-2","사구체 여과·조절"], ["20-1"], ["20-3","소변 농축·ADH"])}
+    </section>
+    <section class="study-route">
+      <h3>21장 · 체액과 pH 조절</h3>
+      ${flow(["21-2"], ["21-1"])}
+    </section>
+    <section class="study-route">
+      <h3>22장 · 생식계</h3>
+      <div class="route-subgroup"><span class="route-label">남성</span>${flow(["22-1"], ["22-2"])}</div>
+      <div class="route-subgroup"><span class="route-label">여성·임신</span>${flow(["22-3"], ["22-4"], ["22-5"])}</div>
+    </section>
+  </nav>`;
+}
+
 function renderStory(node) {
   const guide = STORY_GUIDES[node.id];
   const materials = STORY_MATERIALS[node.id];
+  const terms = TERMS_BY_NODE[node.id] || [];
   const diagram = {
     "17-1": renderVillusDiagram,
     "20-3": renderAdhDiagram,
     "22-4": renderFetalDiagram
   }[node.id];
   return `
-    ${guide ? `<div class="story-location"><strong>먼저 위치 잡기</strong><p>${hlTerms(guide.location)}</p></div>` : ""}
+    ${guide ? `<div class="story-location"><strong>먼저 위치 잡기</strong><p>${studyText(guide.location, node.id)}</p></div>` : ""}
+    ${terms.length ? `<details class="story-notes">
+      <summary>족보 한영 용어 · ${terms.length}개</summary>
+      <div class="story-source-table"><table><thead><tr><th scope="col">한글</th><th scope="col">영어</th></tr></thead>
+      <tbody>${terms.map(term => `<tr><td>${esc(term.ko.join(" · "))}</td><td lang="en">${esc(term.en.join(" / "))}</td></tr>`).join("")}</tbody></table></div>
+      <div class="btn-row"><button type="button" class="btn btn-soft" onclick="openTermDrill('${node.id}')">이 주제부터 용어 풀기</button></div>
+    </details>` : ""}
     ${diagram ? diagram() : ""}
     ${node.story.map((step, index) => {
       const [title, body] = step.split("\n");
       return body
-        ? `<section class="story-step">
-            <h4>${esc(title)}</h4><p class="story-p">${hlTerms(body)}</p>
-            ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(renderStoryFigure).join("")}
+        ? `<section class="story-step" id="story-step-${index + 1}">
+            <h4>${esc(title)}</h4><p class="story-p">${studyText(body, node.id)}</p>
+            ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(figure => renderStoryFigure(figure, node.id)).join("")}
           </section>`
-        : `<p class="story-p">${hlTerms(title)}</p>`;
+        : `<p class="story-p">${studyText(title, node.id)}</p>`;
     }).join("")}
     ${guide ? `
-      <div class="story-follow"><strong>하나만 따라가기</strong><p>${hlTerms(guide.follow)}</p></div>
+      <div class="story-follow"><strong>하나만 따라가기</strong><p>${studyText(guide.follow, node.id)}</p></div>
       <div class="story-predict">
         <strong>조건을 바꿔 보기</strong>
         <p>${hlTerms(guide.question)}</p>
         <details>
           <summary>예상한 뒤 해설 보기</summary>
-          <p class="story-answer">${hlTerms(guide.answer)}</p>
+          <p class="story-answer">${studyText(guide.answer, node.id)}</p>
         </details>
       </div>
     ` : ""}
@@ -1018,7 +1142,7 @@ function renderStory(node) {
   `;
 }
 
-function renderStoryFigure(figure) {
+function renderStoryFigure(figure, nodeId) {
   const title = esc(figure.title);
   const source = figure.lecture
     ? `<button class="btn-xs" type="button" data-src="${esc(figure.lecture)}" data-caption="${title}" onclick="openZoom(this.dataset.src,this.dataset.caption)">강의 슬라이드 전체 보기</button>`
@@ -1026,11 +1150,11 @@ function renderStoryFigure(figure) {
         · <a href="${esc(figure.licenseURL)}" target="_blank" rel="noopener noreferrer">${esc(figure.license)}</a>
         ${figure.changes ? ` · ${esc(figure.changes)}` : ""}</small>`;
   const panel = `<figure class="story-figure">
-    <button type="button" aria-label="${title} 확대" data-src="${esc(figure.file)}" data-caption="${title}" data-description="${esc(figure.description)}" onclick="openZoom(this.dataset.src,this.dataset.caption,this.dataset.description)">
+    <button type="button" aria-label="${title} 확대" data-src="${esc(figure.file)}" data-caption="${title}" data-description="${esc(bilingualText(figure.description, nodeId))}" onclick="openZoom(this.dataset.src,this.dataset.caption,this.dataset.description)">
       <img src="${esc(figure.file)}" alt="${title}" loading="lazy" decoding="async">
       <span class="fig-cap">${title}</span>
     </button>
-    <figcaption><p>${hlTerms(figure.description)}</p>${source}</figcaption>
+    <figcaption><p>${studyText(figure.description, nodeId)}</p>${source}</figcaption>
   </figure>`;
   return figure.lecture
     ? panel
@@ -1233,12 +1357,7 @@ function drawBodyMap() {
       const st = txt(n.x + r * 0.78, n.y - r * 0.78, mk, "m-st", g);
       st.setAttribute("fill", mk === "○" ? "#0f766e" : mk === "△" ? "#d97706" : "#c92a2a");
     }
-    g.addEventListener("click", () => {
-      ui.selNode = n.id;
-      renderMapTab();
-      const det = document.getElementById("concept-detail");
-      if (det && det.scrollIntoView) det.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    g.addEventListener("click", () => selectMapTopic(n.id));
   });
 }
 
@@ -1252,6 +1371,9 @@ function getOrderDrillList() {
 function getCompareList() {
   return ui.drillCh === "all" ? COMPARE_GROUPS : COMPARE_GROUPS.filter(x => x.ch === ui.drillCh);
 }
+function getTermDrillList() {
+  return ui.drillCh === "all" ? TERM_DRILLS : TERM_DRILLS.filter(term => term.ch === ui.drillCh);
+}
 function setDrillCh(ch) {
   ui.drillCh = ch;
   ui.memIdx = 0;
@@ -1261,6 +1383,8 @@ function setDrillCh(ch) {
   ui.ordPool = [];
   ui.ordPicked = [];
   ui.ordResult = null;
+  ui.termIdx = 0;
+  ui.termPicked = null;
   render();
 }
 function initOrderDrill(idx) {
@@ -1286,13 +1410,91 @@ function initOrderDrill(idx) {
   ui.ordResult = null;
 }
 
+function openTermDrill(nodeId) {
+  ui.drillSub = "terms";
+  ui.drillCh = NODE_BY_ID[nodeId].ch;
+  ui.termIdx = Math.max(0, getTermDrillList().findIndex(term => term.nodeId === nodeId));
+  ui.termPicked = null;
+  setTab("drill");
+}
+
+function termChoices(term) {
+  const similar = TERM_DRILLS.filter(item => item.nodeId === term.nodeId && item.id !== term.id);
+  const first = term.quizIdx % similar.length;
+  const items = [term, ...[0, 1, 2].map(offset => similar[(first + offset) % similar.length])];
+  const rotate = term.quizIdx % items.length;
+  return items.slice(rotate).concat(items.slice(0, rotate));
+}
+
+function pickTermChoice(index) {
+  if (ui.termPicked !== null) return;
+  const term = getTermDrillList()[ui.termIdx];
+  if (!term) return;
+  const choice = termChoices(term)[index];
+  if (!choice) return;
+  finishTermAttempt(term, index, choice.id === term.id);
+}
+
+function matchesEnglishTerm(term, answer) {
+  const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const key = normalize(answer);
+  return !!key && term.en.some(alias => normalize(alias) === key);
+}
+
+function submitTermWord(answer) {
+  if (ui.termDirection !== "write" || ui.termPicked !== null || !answer.trim()) return;
+  const term = getTermDrillList()[ui.termIdx];
+  if (term) finishTermAttempt(term, answer.trim(), matchesEnglishTerm(term, answer));
+}
+
+function finishTermAttempt(term, selected, correct) {
+  ui.termPicked = selected;
+  recordAttempt({ ...term, id: `${term.id}-${ui.termDirection}`, tier: "terminology" },
+    correct, false, selected);
+  render();
+}
+
+function renderTermDrill(list) {
+  if (!list.length) return `<div class="card empty">이 장에는 등록된 한영 용어 문제가 없습니다.</div>`;
+  const term = list[ui.termIdx];
+  const englishPrompt = ui.termDirection === "en";
+  const writing = ui.termDirection === "write";
+  const choices = termChoices(term);
+  const answered = ui.termPicked !== null;
+  const correct = answered && (writing ? matchesEnglishTerm(term, ui.termPicked) : choices[ui.termPicked].id === term.id);
+  return `
+    <div class="fbar">
+      <button class="fbtn ${englishPrompt ? "active" : ""}" onclick="ui.termDirection='en';ui.termPicked=null;render()">영어 → 한글</button>
+      <button class="fbtn ${ui.termDirection === "ko" ? "active" : ""}" onclick="ui.termDirection='ko';ui.termPicked=null;render()">한글 → 영어 고르기</button>
+      <button class="fbtn ${writing ? "active" : ""}" onclick="ui.termDirection='write';ui.termPicked=null;render()">영어 직접 쓰기</button>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span class="badge b-freq2">${term.ch}장 · 족보 한영 용어</span><span>${ui.termIdx+1} / ${list.length}</span></div>
+      <p class="q-stem" ${englishPrompt ? 'lang="en"' : ""}>${esc(englishPrompt ? term.en.join(" / ") : term.ko[0])}</p>
+      ${writing ? (answered ? `<p class="story-p">내 답 <span lang="en">${esc(ui.termPicked)}</span></p>`
+        : `<form onsubmit="event.preventDefault();submitTermWord(this.elements.termWord.value)">
+          <input class="scratch" style="min-height:42px" name="termWord" lang="en" aria-label="영어 답 입력" placeholder="영어 답 입력" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <div class="btn-row"><button class="btn btn-primary" type="submit">정답 확인</button></div>
+        </form>`) : `<div class="choice-list">${choices.map((choice, index) => {
+        const status = !answered ? "" : (choice.id === term.id ? " correct" : (ui.termPicked === index ? " wrong" : ""));
+        return `<button class="choice-btn${status}" ${answered ? "disabled" : ""} onclick="pickTermChoice(${index})">
+          <span class="choice-num">${index+1}.</span><span ${englishPrompt ? "" : 'lang="en"'}>${esc(englishPrompt ? choice.ko[0] : choice.en.join(" / "))}</span>
+        </button>`;
+      }).join("")}</div>`}
+      ${answered ? `<div class="ans-box"><div class="ans-title">${correct ? "정답" : "다시 확인"} · ${esc(term.ko.join(" / "))}</div>
+        <div class="ans-explain" lang="en">${esc(term.en.join(" / "))}</div></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="ui.termIdx=(ui.termIdx+1)%${list.length};ui.termPicked=null;render()">다음 용어</button></div>` : ""}
+    </div>`;
+}
+
 function renderDrillTab() {
   const sub = ui.drillSub;
   const memChList = getMembraneList();
   const ordChList = getOrderDrillList();
   const cmpChList = getCompareList();
+  const termChList = getTermDrillList();
   const chCounts = (arr, c) => c === "all" ? arr.length : arr.filter(x => x.ch === c).length;
-  const activeArr = sub === "membrane" ? MEMBRANE_DRILL : (sub === "order" ? ORDER_DRILLS : COMPARE_GROUPS);
+  const activeArr = { membrane: MEMBRANE_DRILL, order: ORDER_DRILLS, compare: COMPARE_GROUPS, terms: TERM_DRILLS }[sub];
   const chBar = `
     <div class="fbar">
       ${["all","17","18","20","21","22"].map(c => {
@@ -1303,7 +1505,9 @@ function renderDrillTab() {
     </div>`;
 
   let body = "";
-  if (sub === "membrane") {
+  if (sub === "terms") {
+    body = renderTermDrill(termChList);
+  } else if (sub === "membrane") {
     const wrongInCh = memChList.filter(x => state.drillWrong[x.id]);
     const list = ui.memOnlyWrong ? wrongInCh : memChList;
     if (!memChList.length) {
@@ -1424,6 +1628,7 @@ function renderDrillTab() {
         <div class="drill-intro-item"><b>📍 막 위치·부위 (18)</b>내강막 vs 기저외측막, 소장 막 vs 췌장액, 포막 vs 과립세포처럼 위치를 바꿔 내는 단골 함정 2지선다 훈련 (틀린 것만 재풀이 가능)</div>
         <div class="drill-intro-item"><b>🔢 탭 순서 배열 (6)</b>태아 산소 농도, 소화관 4층, 네프론·RAAS·정자 경로 등 시험에 순서대로 나오는 단계를 카드로 톡톡 눌러 맞추는 훈련</div>
         <div class="drill-intro-item"><b>🧩 묶음 비교 암기 (8)</b>A/B형 삽입세포, 위 분비세포, 남성 부속샘 등 헷갈리는 개념 표를 <b>🙈 가리고 떠올리기</b>로 빈칸 암기하는 훈련</div>
+        <div class="drill-intro-item"><b>족보 한영 용어 (${TERM_DRILLS.length})</b>한글·영어 짝을 고르거나, 한글을 보고 영어 답을 직접 써 보세요.</div>
       </div>
       <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 경로 지도에서 한 단원 개념을 읽은 직후, 아래 단원 버튼으로 <b>그 단원 빠른 드릴만 1~2분 훑고</b> 🎯 족보 실전으로 넘어가면 함정에 덜 걸립니다.</div>
     </div>`;
@@ -1434,6 +1639,7 @@ function renderDrillTab() {
       <button class="tab-btn ${sub==="membrane"?"active":""}" onclick="ui.drillSub='membrane';render()">📍 막 위치·부위 (${memChList.length})</button>
       <button class="tab-btn ${sub==="order"?"active":""}" onclick="if(ui.drillSub!=='order'){ui.drillSub='order';initOrderDrill(0);}render()">🔢 탭 순서 배열 (${ordChList.length})</button>
       <button class="tab-btn ${sub==="compare"?"active":""}" onclick="ui.drillSub='compare';render()">🧩 묶음 비교 암기 (${cmpChList.length})</button>
+      <button class="tab-btn ${sub==="terms"?"active":""}" onclick="ui.drillSub='terms';render()">족보 한영 용어 (${termChList.length})</button>
     </div>
     ${chBar}
     ${body}`;
@@ -1554,11 +1760,11 @@ function renderQuizTab() {
     ansHtml = `
     <div class="ans-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-        <div class="ans-title" style="font-size:16px;margin-bottom:0">✅ 정답: ${esc(q.ansText)}</div>
+        <div class="ans-title" style="font-size:16px;margin-bottom:0">✅ 정답: ${studyText(q.ansText, q.nodeId)}</div>
         ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()" title="실수로 잘못 눌렀을 때 기록 취소">↩ 방금 답 되돌리기</button>` : ""}
       </div>
       ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
-      ${formatRichExplain(q.explain)}
+      ${formatRichExplain(q.explain, q.nodeId)}
       ${q.checks ? `<div class="end-summary" style="margin-top:12px"><div class="end-summary-title">🔑 핵심 키워드 마무리</div><div class="pills">${q.checks.map(k => `<span class="pill">✔ ${esc(k)}</span>`).join("")}</div></div>` : ""}
       ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 슬라이드 (탭하면 전체 확대)")}
       ${showSelfGrade ? `
@@ -1711,18 +1917,18 @@ function renderEssayTab() {
         ${prevMissed.length ? `<div class="warn-box">⚠️ <b>지난번에 놓친 채점 포인트 (${prevMissed.length}개):</b><br>${prevMissed.map(idx => checks[idx] ? "• " + esc(checks[idx]) : "").filter(Boolean).join("<br>")}</div>` : ""}
         <div class="tldr-box" style="margin-top:0;margin-bottom:12px">
           <div class="tldr-label">📌 한 줄 모범답안 뼈대</div>
-          <div class="tldr-text" style="font-size:14.5px">${hlTerms(q.ansText)}</div>
+          <div class="tldr-text" style="font-size:14.5px">${studyText(q.ansText, q.nodeId)}</div>
         </div>
         <div class="ans-title">✅ 채점 포인트 체크 (${checkedCnt}/${checks.length}개 포함)</div>
         <div class="check-list">
           ${checks.map((ck, i) => `
             <label class="check-item ${ui.eChecks[i]?"checked":""}">
               <input type="checkbox" ${ui.eChecks[i]?"checked":""} onchange="ui.eChecks[${i}]=this.checked;render()">
-              <span>${prevMissed.includes(i) ? `<b style="color:var(--bad)">[지난번 누락]</b> ` : ""}${hlTerms(ck)}</span>
+              <span>${prevMissed.includes(i) ? `<b style="color:var(--bad)">[지난번 누락]</b> ` : ""}${studyText(ck, q.nodeId)}</span>
             </label>`).join("")}
         </div>
         <div style="font-weight:800;font-size:14px;margin:12px 0 6px;color:var(--primary)">📖 단계별 모범답안</div>
-        ${formatRichExplain(q.explain)}
+        ${formatRichExplain(q.explain, q.nodeId)}
         ${renderFigsHtml(q.nodeId, "🖼️ 관련 강의 슬라이드 (탭하면 전체 확대)")}
         <div class="btn-row" style="margin-top:12px">
           <button class="btn btn-ok" onclick="gradeEssay('${q.id}','perfect')">✅ 완벽히 씀</button>
@@ -1912,7 +2118,7 @@ function renderMockBody() {
             </div>
             ${q.kind !== "mc" ? `<div style="font-size:12.5px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;line-height:1.5">
               <div><b>내 답안:</b> ${written ? esc(written).replace(/\n/g,"<br>") : `<span style="color:var(--muted)">(미작성)</span>`}</div>
-              <div style="margin-top:4px;color:var(--ok)"><b>모범 핵심:</b> ${esc(q.ansText || "")}</div>
+              <div style="margin-top:4px;color:var(--ok)"><b>모범 핵심:</b> ${studyText(q.ansText, q.nodeId)}</div>
             </div>` : ""}
           </div>`;
         }).join("")}
