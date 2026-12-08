@@ -6,90 +6,463 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기말고사 밥내기</title>
 <style>
-:root{--bg:#f4f2ee;--card:#fff;--fg:#1c1b1f;--sub:#77747d;--line:#ebe8e2;--accent:#e8590c;--soft:#fff0e6}
-@media(prefers-color-scheme:dark){:root{--bg:#131316;--card:#1e1e23;--fg:#f1f0f3;--sub:#98959f;--line:#2e2d34;--accent:#ff8a4c;--soft:#3a251a}}
+:root{
+  --bg:#f4f2ee;--card:#fff;--fg:#1c1b1f;--sub:#77747d;--line:#ebe8e2;
+  --accent:#e8590c;--soft:#fff0e6;
+  --tierA-bg:#e6fcf5;--tierA-fg:#099268;
+  --tierB-bg:#e7f5ff;--tierB-fg:#1971c2;
+  --tierC-bg:#f1f3f5;--tierC-fg:#6c757d;
+  --bar:#91b8e8;--bar-hi:#4c8ce4;--mean:#e03131;--cut:#099268;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#131316;--card:#1e1e23;--fg:#f1f0f3;--sub:#98959f;--line:#2e2d34;
+    --accent:#ff8a4c;--soft:#3a251a;
+    --tierA-bg:#12332a;--tierA-fg:#38d9a9;
+    --tierB-bg:#14283d;--tierB-fg:#74c0fc;
+    --tierC-bg:#2a2a32;--tierC-fg:#a5a3ad;
+    --bar:#466996;--bar-hi:#6aa1e8;--mean:#ff6b6b;--cut:#38d9a9;
+  }
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:520px;margin:0 auto;padding:14px 12px}
+main{max-width:540px;margin:0 auto;padding:14px 12px 28px}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 h1{font-size:19px;margin:0}
 .sub{color:var(--sub);font-size:12px}
+#demo-banner{display:none;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--tierB-bg);color:var(--tierB-fg);font-size:12px;justify-content:space-between;align-items:center;gap:8px}
+#demo-banner.on{display:flex}
+#demo-banner button{border:0;background:var(--tierB-fg);color:#fff;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
 #status{margin:10px 0;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:700;text-align:center}
 #total{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
 .p{background:var(--card);border:2px solid transparent;border-radius:14px;padding:9px 2px;text-align:center}
 .p.lead{border-color:var(--accent)}
 .p strong{display:block;font-size:22px;line-height:1.2;margin-top:2px}
 .p.lead strong{color:var(--accent)}
+.p .avg-pct{display:block;font-size:10.5px;color:var(--sub);margin-top:3px}
 .box{background:var(--card);border-radius:14px;padding:2px 8px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
-th,td{padding:7px 2px;border-bottom:1px solid var(--line);height:48px}
-thead th{height:auto;font-size:13px}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line);height:50px}
+thead th{height:auto;font-size:13px;padding:8px 2px}
 tr:last-child>*{border-bottom:0}
 th:first-child{width:28%;text-align:left;font-size:13px}
-td b{display:block;font-size:15px}
-td small{color:var(--sub);font-size:11px}
+tbody tr.has-dist{cursor:pointer;transition:background .12s}
+tbody tr.has-dist:hover{background:rgba(128,128,128,.06)}
+tbody tr.active{background:rgba(232,89,12,.06)}
+.subj-name{display:flex;align-items:center;gap:4px}
+.dist-dot{font-size:10px;color:var(--sub);font-weight:500}
+td b{display:block;font-size:15px;line-height:1.2}
+td small{display:block;color:var(--sub);font-size:11px;line-height:1.25}
 td.win{background:var(--soft)}
-td.win small{color:var(--accent);font-weight:700}
+td.win small.pt{color:var(--accent);font-weight:700}
+.pct{display:inline-block;margin-top:2px;padding:1px 5px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.35}
+.pct.A{background:var(--tierA-bg);color:var(--tierA-fg)}
+.pct.B{background:var(--tierB-bg);color:var(--tierB-fg)}
+.pct.C{background:var(--tierC-bg);color:var(--tierC-fg)}
 .none{color:var(--sub);opacity:.4}
-footer{margin-top:10px;text-align:center}
+
+/* 분포 상세 카드 */
+#dist-panel{margin-top:10px;display:none}
+#dist-panel.on{display:block}
+.dist-card{background:var(--card);border-radius:14px;padding:12px}
+.dist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dist-head h2{margin:0;font-size:15px}
+.dist-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.dist-tab{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:4px 9px;font-size:11.5px;cursor:pointer}
+.dist-tab.on{background:var(--fg);color:var(--card);border-color:var(--fg);font-weight:700}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.stat{background:var(--bg);border-radius:10px;padding:7px 8px;text-align:center}
+.stat span{display:block;font-size:10.5px;color:var(--sub)}
+.stat b{display:block;font-size:13.5px;margin-top:1px}
+.chart-wrap{background:var(--bg);border-radius:10px;padding:8px 6px 4px;margin-bottom:10px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;font-size:11px;color:var(--sub);margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.legend i.line{width:12px;height:2px;border-radius:0}
+.detail-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.detail-tbl th,.detail-tbl td{padding:6px 3px;height:auto;border-bottom:1px solid var(--line)}
+.detail-tbl th:first-child,.detail-tbl td:first-child{width:auto;text-align:left}
+.detail-tbl tr:last-child>*{border-bottom:0}
+.who-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+footer{margin-top:12px;text-align:center;line-height:1.6}
+.demo-link{margin-top:6px;background:none;border:0;color:var(--sub);font-size:11.5px;text-decoration:underline;cursor:pointer;padding:2px 6px}
 </style>
 </head>
 <body>
 <main>
-<header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span></header>
-<div id="status"></div>
-<div id="total"></div>
-<div class="box"><table id="subjects"></table></div>
-<footer class="sub">1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>7과목 합계 1위가 밥 사기</footer>
+  <header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span></header>
+  <div id="demo-banner">
+    <span>미리보기 모드 (중간고사 분포 예시 · 실제 기말 성적 아님)</span>
+    <button type="button" id="exit-demo">돌아가기</button>
+  </div>
+  <div id="status"></div>
+  <div id="total"></div>
+  <div class="box"><table id="subjects"></table></div>
+
+  <section id="dist-panel">
+    <div class="dist-card">
+      <div class="dist-head">
+        <h2 id="dist-title">📊 전체 성적 분포</h2>
+        <span class="sub" id="dist-note"></span>
+      </div>
+      <div class="dist-tabs" id="dist-tabs"></div>
+      <div class="stat-grid" id="dist-stats"></div>
+      <div class="chart-wrap">
+        <div id="dist-chart"></div>
+        <div class="legend" id="dist-legend"></div>
+      </div>
+      <table class="detail-tbl" id="dist-detail"></table>
+    </div>
+  </section>
+
+  <footer class="sub">
+    1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>
+    7과목 합계 1위가 밥 사기 · 분포 등록 과목을 누르면 상세 그래프 표시
+    <div id="demo-trigger-wrap"></div>
+  </footer>
 </main>
 <script>
-// ===== 성적 입력: 여기만 고친다. 아직 모르면 null =====
+// ===== 1. 성적 입력: 여기만 고친다. 아직 모르면 null =====
 const PEOPLE = ["유현","재준","원석","혜지"];
-const SCORES = {
-  "의약품분석학":      {유현:34,재준:28,원석:32,혜지:34},
-  "생약학":            {유현:null,재준:null,원석:null,혜지:null},
-  "해부생리학":        {유현:null,재준:null,원석:null,혜지:null},
-  "바이오데이터사이언스": {유현:null,재준:null,원석:null,혜지:null},
-  "생화학":            {유현:null,재준:null,원석:null,혜지:null},
-  "약품물리화학":      {유현:null,재준:null,원석:null,혜지:null},
-  "유기화학":          {유현:null,재준:null,원석:null,혜지:null}
-};
-// ====================================================
+const COLORS = {유현:"#e8590c", 재준:"#228be6", 원석:"#12b886", 혜지:"#be4bdb"};
 
-// 동점이면 같은 등수, 해당 순위 점수를 합해 나눔 (공동 1등 2명 → (4+3)/2=3.5점). 4명 모두 입력된 과목만 점수 반영.
+const SCORES = {
+  "의약품분석학":        {유현:34,재준:28,원석:32,혜지:34},
+  "생약학":              {유현:null,재준:null,원석:null,혜지:null},
+  "해부생리학":          {유현:null,재준:null,원석:null,혜지:null},
+  "바이오데이터사이언스": {유현:null,재준:null,원석:null,혜지:null},
+  "생화학":              {유현:null,재준:null,원석:null,혜지:null},
+  "약품물리화학":        {유현:null,재준:null,원석:null,혜지:null},
+  "유기화학":            {유현:null,재준:null,원석:null,혜지:null}
+};
+
+// ===== 2. 전체 분포 입력 (익명 점수 배열만 저장 — 학번·별명 절대 금지) =====
+// 형식 A (전체 원점수 목록): { max: 100, scores: [93.94, 89.39, ...] }
+// 형식 B (요약 통계만 있을 때): { max: 100, mean: 65.68, sd: 14.2, n: 52 }
+// 아직 분포 자료가 없으면 null
+const DIST = {
+  "의약품분석학":        null,
+  "생약학":              null,
+  "해부생리학":          null,
+  "바이오데이터사이언스": null,
+  "생화학":              null,
+  "약품물리화학":        null,
+  "유기화학":            null
+};
+// =========================================================================
+
+// 중간고사 분포 구조 미리보기용 익명 예시 데이터 (실제 기말 데이터가 없을 때만 선택 가능)
+const DEMO_SCORES = {
+  "의약품분석학":        {유현:34,재준:28,원석:32,혜지:34},
+  "생약학":              {유현:78,재준:65,원석:72,혜지:82},
+  "해부생리학":          {유현:null,재준:null,원석:null,혜지:null},
+  "바이오데이터사이언스": {유현:null,재준:null,원석:null,혜지:null},
+  "생화학":              {유현:78.79,재준:68.18,원석:72.73,혜지:80.30},
+  "약품물리화학":        {유현:24,재준:18,원석:22,혜지:26},
+  "유기화학":            {유현:31,재준:25,원석:28,혜지:32.5}
+};
+const DEMO_DIST = {
+  "의약품분석학": null,
+  "생약학": {max:100, scores:[86,82,82,82,80,79,78,78,78,78,77,77,77,76,74,73,72,72,72,72,71,71,69,69,69,68,67,66,65,65,65,65,64,63,63,62,61,60,59,58,58,58,56,56,56,56,55,55,52,50,49,48,45]},
+  "해부생리학": null,
+  "바이오데이터사이언스": null,
+  "생화학": {max:100, scores:[93.94,89.39,84.85,84.85,83.33,80.30,80.30,78.79,78.79,78.79,78.79,78.79,77.27,77.27,77.27,77.27,74.24,74.24,74.24,72.73,72.73,72.73,69.70,69.70,68.18,68.18,68.18,66.67,66.67,63.64,63.64,63.64,63.64,62.12,60.61,60.61,57.58,57.58,56.06,53.03,50.00,48.48,46.97,46.97,45.45,45.45,45.45,45.45,43.94,40.91,39.39,36.36]},
+  "약품물리화학": {max:42, scores:[30,28,26,26,26,26,26,24,24,24,24,24,22,22,22,22,22,22,22,22,22,22,22,20,20,20,20,20,20,18,18,18,18,18,18,18,16,16,16,16,16,14,14,14,14,12,12,12,12,10,8]},
+  "유기화학": {max:40, scores:[38.5,35.5,35.5,35.5,35.5,32.5,32.5,32.5,31,31,31,31,29.5,29.5,29.5,29.5,28,28,28,28,26.5,26.5,26.5,26.5,26.5,26.5,26.5,26.5,26.5,25,25,25,25,25,25,25,23.5,23.5,23.5,22,22,22,22,22,22,22,20.5,20.5,20.5,19,17.5,17.5,11.5,10]}
+};
+
+const SHORT = {"의약품분석학":"의분학","해부생리학":"해부생리","바이오데이터사이언스":"바이오데이터","약품물리화학":"물리화학"};
+const $ = id => document.getElementById(id);
+
+// ===== 통계·백분위 계산 =====
+function erf(x){
+  const s = x < 0 ? -1 : 1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t) * Math.exp(-x*x);
+  return s * y;
+}
+function normalTopPct(score, mean, sd){
+  if(!sd || sd <= 0) return 50;
+  const z = (score - mean) / sd;
+  return Math.max(0.1, Math.min(99.9, (1 - 0.5 * (1 + erf(z / Math.SQRT2))) * 100));
+}
+function summarizeDist(d){
+  if(!d) return null;
+  if(Array.isArray(d.scores) && d.scores.length > 0){
+    const sorted = [...d.scores].sort((a,b) => b - a);
+    const n = sorted.length;
+    const mean = sorted.reduce((a,b) => a + b, 0) / n;
+    const median = n % 2 ? sorted[(n - 1) / 2] : (sorted[n/2 - 1] + sorted[n/2]) / 2;
+    const variance = n > 1 ? sorted.reduce((a,v) => a + (v - mean) ** 2, 0) / (n - 1) : 0;
+    const sd = Math.sqrt(variance);
+    const cut30 = sorted[Math.max(0, Math.min(n - 1, Math.ceil(n * 0.30) - 1))];
+    const cut70 = sorted[Math.max(0, Math.min(n - 1, Math.ceil(n * 0.70) - 1))];
+    return {exact:true, n, mean, median, sd, min:sorted[n-1], maxScore:sorted[0], max:d.max || null, cut30, cut70, sorted};
+  }
+  if(typeof d.mean === "number" && typeof d.sd === "number"){
+    return {
+      exact:false, n:d.n || null, mean:d.mean, median:d.median ?? d.mean, sd:d.sd,
+      min:d.min ?? null, maxScore:d.maxScore ?? null, max:d.max || null,
+      cut30:d.mean + 0.5244 * d.sd, cut70:d.mean - 0.5244 * d.sd, sorted:null
+    };
+  }
+  return null;
+}
+function evalScore(score, info){
+  if(typeof score !== "number" || !info) return null;
+  const diff = score - info.mean;
+  if(info.exact){
+    const above = info.sorted.filter(v => v > score).length;
+    const tied = info.sorted.filter(v => v === score).length;
+    const rank = above + 1;
+    const topPct = Math.min(100, (rank / info.n) * 100);
+    const tier = score >= info.cut30 ? "A" : score >= info.cut70 ? "B" : "C";
+    return {exact:true, rank, n:info.n, tied, topPct, diff, tier};
+  }
+  const topPct = normalTopPct(score, info.mean, info.sd);
+  const tier = topPct <= 30 ? "A" : topPct <= 70 ? "B" : "C";
+  return {exact:false, rank:null, n:info.n, tied:0, topPct, diff, tier};
+}
+
+// ===== 밥내기 등수 계산 (기존 규칙 유지) =====
 function rankSubject(s){
-  if(PEOPLE.some(p=>typeof s[p]!=="number")) return null;
-  const out={};
-  PEOPLE.forEach(p=>{const rank=1+PEOPLE.filter(q=>s[q]>s[p]).length; const tied=PEOPLE.filter(q=>s[q]===s[p]).length; out[p]={rank,point:5-rank-(tied-1)/2};});
+  if(PEOPLE.some(p => typeof s[p] !== "number")) return null;
+  const out = {};
+  PEOPLE.forEach(p => {
+    const rank = 1 + PEOPLE.filter(q => s[q] > s[p]).length;
+    const tied = PEOPLE.filter(q => s[q] === s[p]).length;
+    out[p] = {rank, point: 5 - rank - (tied - 1) / 2};
+  });
   return out;
 }
 function totals(scores){
-  const sum=Object.fromEntries(PEOPLE.map(p=>[p,0])); let done=0;
-  Object.values(scores).forEach(s=>{const r=rankSubject(s); if(!r)return; done++; PEOPLE.forEach(p=>sum[p]+=r[p].point);});
-  return {sum,done};
+  const sum = Object.fromEntries(PEOPLE.map(p => [p, 0]));
+  let done = 0;
+  Object.values(scores).forEach(s => {
+    const r = rankSubject(s);
+    if(!r) return;
+    done++;
+    PEOPLE.forEach(p => sum[p] += r[p].point);
+  });
+  return {sum, done};
 }
-const {sum,done}=totals(SCORES), count=Object.keys(SCORES).length;
-const best=Math.max(...PEOPLE.map(p=>sum[p]));
-const leaders=PEOPLE.filter(p=>sum[p]===best);
-const SHORT={"의약품분석학":"의분학","해부생리학":"해부생리","바이오데이터사이언스":"바이오데이터","약품물리화학":"물리화학"};
-const $=id=>document.getElementById(id);
-$("progress").textContent=`${done}/${count} 과목 반영`;
-$("status").textContent =
-  done===0 ? "아직 확정된 과목이 없어요" :
-  done<count ? `현재 선두 ${leaders.join(" · ")}` :
-  `🎉 밥 사는 사람: ${leaders.join(" · ")}${leaders.length>1?" (동점)":""}`;
-// 카드와 표의 사람 순서를 같게 유지
-$("total").innerHTML=PEOPLE.map(p=>{
-  const lead=done&&sum[p]===best;
-  return `<div class="p${lead?" lead":""}"><span class="sub">${done?`${1+PEOPLE.filter(q=>sum[q]>sum[p]).length}위`:"-"}</span><div>${p}</div><strong>${sum[p]}</strong></div>`;
-}).join("");
-$("subjects").innerHTML=`<thead><tr><th>과목</th>${PEOPLE.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`+
-  Object.entries(SCORES).map(([name,s])=>{
-    const r=rankSubject(s);
-    return `<tr><th>${SHORT[name]||name}</th>`+PEOPLE.map(p=>
-      typeof s[p]!=="number" ? `<td class="none">–</td>` :
-      `<td class="${r&&r[p].rank===1?"win":""}"><b>${s[p]}</b>${r?`<small>+${r[p].point}점</small>`:""}</td>`).join("")+"</tr>";
-  }).join("")+"</tbody>";
+
+// ===== 히스토그램 SVG 생성 =====
+function pickStep(span){
+  const steps = [1, 2, 2.5, 5, 10, 20, 25];
+  for(const st of steps){
+    const bins = Math.ceil(span / st);
+    if(bins >= 6 && bins <= 14) return st;
+  }
+  return Math.max(1, Math.ceil(span / 10));
+}
+function renderChart(info, subjScores){
+  const W = 480, H = 195, padL = 26, padR = 14, padT = 38, padB = 26;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  if(!info.exact){
+    // 요약 통계(평균·표준편차)만 있을 때 정규분포 곡선 표시
+    const lo = info.mean - 3 * info.sd, hi = info.mean + 3 * info.sd;
+    const xOf = v => padL + Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * plotW;
+    const pts = [];
+    for(let i = 0; i <= 60; i++){
+      const v = lo + (hi - lo) * i / 60;
+      const z = (v - info.mean) / info.sd;
+      const y = padT + plotH * (1 - Math.exp(-0.5 * z * z) * 0.92);
+      pts.push(`${xOf(v).toFixed(1)},${y.toFixed(1)}`);
+    }
+    const area = `M${padL},${padT+plotH} L${pts.join(" L")} L${padL+plotW},${padT+plotH} Z`;
+    return buildSvgShell(W, H, padL, padR, padT, padB, plotW, plotH, lo, hi, xOf, info, subjScores,
+      `<path d="${area}" fill="var(--bar)" opacity=".35"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--bar-hi)" stroke-width="2"/>`, null);
+  }
+
+  const allVals = [...info.sorted, ...PEOPLE.map(p => subjScores[p]).filter(v => typeof v === "number")];
+  const minV = Math.min(...allVals), maxV = Math.max(...allVals);
+  const step = pickStep(Math.max(maxV - minV, 1));
+  const lo = Math.floor(minV / step) * step;
+  const hi = Math.ceil((maxV + 0.0001) / step) * step;
+  const nBins = Math.max(1, Math.round((hi - lo) / step));
+  const bins = Array.from({length: nBins}, (_, i) => ({a: lo + i*step, b: lo + (i+1)*step, count: 0}));
+  info.sorted.forEach(v => {
+    const idx = Math.max(0, Math.min(nBins - 1, Math.floor((v - lo) / step)));
+    bins[idx].count++;
+  });
+  const maxC = Math.max(1, ...bins.map(b => b.count));
+  const xOf = v => padL + Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * plotW;
+
+  const bars = bins.map(b => {
+    const x1 = xOf(b.a) + 1.5, x2 = xOf(b.b) - 1.5;
+    const bw = Math.max(2, x2 - x1);
+    const bh = (b.count / maxC) * plotH;
+    const y = padT + plotH - bh;
+    const lbl = b.count > 0 ? `<text x="${(x1+bw/2).toFixed(1)}" y="${(y-3).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--sub)">${b.count}</text>` : "";
+    return `<rect x="${x1.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="var(--bar)"/>${lbl}`;
+  }).join("");
+
+  return buildSvgShell(W, H, padL, padR, padT, padB, plotW, plotH, lo, hi, xOf, info, subjScores, bars, bins);
+}
+
+function buildSvgShell(W, H, padL, padR, padT, padB, plotW, plotH, lo, hi, xOf, info, subjScores, bodySvg, bins){
+  // X축 눈금
+  const ticks = bins
+    ? bins.filter((_, i) => bins.length <= 10 || i % 2 === 0).map(b => b.a).concat([hi])
+    : [lo, info.mean - info.sd, info.mean, info.mean + info.sd, hi];
+  const xAxis = `<line x1="${padL}" y1="${padT+plotH}" x2="${padL+plotW}" y2="${padT+plotH}" stroke="var(--line)" stroke-width="1"/>` +
+    ticks.map(t => `<text x="${xOf(t).toFixed(1)}" y="${padT+plotH+15}" text-anchor="middle" font-size="10" fill="var(--sub)">${Number.isInteger(t)?t:t.toFixed(1)}</text>`).join("");
+
+  // 평균 & 상위 30% 기준선
+  const mx = xOf(info.mean), c30x = xOf(info.cut30);
+  const guides =
+    `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT+plotH}" stroke="var(--mean)" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+    `<line x1="${c30x.toFixed(1)}" y1="${padT}" x2="${c30x.toFixed(1)}" y2="${padT+plotH}" stroke="var(--cut)" stroke-width="1.5" stroke-dasharray="4 2"/>`;
+
+  // 친구 4명 위치 마커 (겹침 방지를 위해 x 근접 시 세로 단차 배치)
+  const items = PEOPLE
+    .filter(p => typeof subjScores[p] === "number")
+    .map(p => ({p, val: subjScores[p], x: xOf(subjScores[p])}))
+    .sort((a,b) => a.x - b.x);
+  const rowEnds = [-999, -999, -999, -999];
+  const markers = items.map(it => {
+    let row = 0;
+    while(row < 3 && it.x - rowEnds[row] < 38) row++;
+    rowEnds[row] = it.x;
+    const ly = 11 + row * 12;
+    const col = COLORS[it.p];
+    return `<line x1="${it.x.toFixed(1)}" y1="${ly+4}" x2="${it.x.toFixed(1)}" y2="${padT+plotH}" stroke="${col}" stroke-width="1.5" opacity=".75"/>` +
+           `<circle cx="${it.x.toFixed(1)}" cy="${padT+plotH}" r="3.5" fill="${col}"/>` +
+           `<text x="${it.x.toFixed(1)}" y="${ly}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${it.p}</text>`;
+  }).join("");
+
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="성적 분포 그래프">${bodySvg}${guides}${xAxis}${markers}</svg>`;
+}
+
+// ===== 앱 상태 및 렌더링 =====
+let demoMode = new URLSearchParams(location.search).get("demo") === "1";
+let selectedSubject = null;
+
+function fmtNum(v){ return Number.isInteger(v) ? String(v) : v.toFixed(1); }
+function fmtPct(ev){ return `${ev.exact ? "" : "~"}상위 ${ev.topPct.toFixed(1)}%`; }
+
+function render(){
+  const activeScores = demoMode ? DEMO_SCORES : SCORES;
+  const activeDist = demoMode ? DEMO_DIST : DIST;
+  const distSummary = Object.fromEntries(Object.keys(activeScores).map(k => [k, summarizeDist(activeDist[k])]));
+  const distSubjects = Object.keys(activeScores).filter(k => distSummary[k]);
+  const hasRealDist = Object.values(DIST).some(Boolean);
+
+  $("demo-banner").classList.toggle("on", demoMode);
+  $("demo-trigger-wrap").innerHTML = (!demoMode && !hasRealDist)
+    ? `<button type="button" class="demo-link" id="enter-demo">📊 분포·상위% 미리보기 (중간고사 예시)</button>`
+    : "";
+  if($("enter-demo")) $("enter-demo").onclick = () => { demoMode = true; selectedSubject = null; render(); };
+
+  const {sum, done} = totals(activeScores);
+  const count = Object.keys(activeScores).length;
+  const best = Math.max(...PEOPLE.map(p => sum[p]));
+  const leaders = PEOPLE.filter(p => sum[p] === best);
+
+  $("progress").textContent = `${done}/${count} 과목 반영`;
+  $("status").textContent =
+    done === 0 ? "아직 확정된 과목이 없어요" :
+    done < count ? `현재 선두 ${leaders.join(" · ")}` :
+    `🎉 밥 사는 사람: ${leaders.join(" · ")}${leaders.length > 1 ? " (동점)" : ""}`;
+
+  // 사람별 평균 상위 % (분포 있는 과목 기준)
+  const avgTop = Object.fromEntries(PEOPLE.map(p => {
+    const pcts = distSubjects
+      .map(k => evalScore(activeScores[k][p], distSummary[k]))
+      .filter(Boolean)
+      .map(ev => ev.topPct);
+    return [p, pcts.length ? pcts.reduce((a,b) => a + b, 0) / pcts.length : null];
+  }));
+
+  $("total").innerHTML = PEOPLE.map(p => {
+    const lead = done && sum[p] === best;
+    const avgTxt = avgTop[p] !== null ? `<span class="avg-pct">평균 상위 ${avgTop[p].toFixed(1)}%</span>` : "";
+    return `<div class="p${lead ? " lead" : ""}"><span class="sub">${done ? `${1 + PEOPLE.filter(q => sum[q] > sum[p]).length}위` : "-"}</span><div>${p}</div><strong>${sum[p]}</strong>${avgTxt}</div>`;
+  }).join("");
+
+  if(distSubjects.length && (!selectedSubject || !distSummary[selectedSubject])){
+    selectedSubject = distSubjects[0];
+  } else if(!distSubjects.length){
+    selectedSubject = null;
+  }
+
+  $("subjects").innerHTML =
+    `<thead><tr><th>과목</th>${PEOPLE.map(p => `<th>${p}</th>`).join("")}</tr></thead><tbody>` +
+    Object.entries(activeScores).map(([name, s]) => {
+      const r = rankSubject(s);
+      const info = distSummary[name];
+      const cls = [info ? "has-dist" : "", selectedSubject === name ? "active" : ""].filter(Boolean).join(" ");
+      return `<tr class="${cls}" data-subj="${name}"><th><div class="subj-name"><span>${SHORT[name] || name}</span>${info ? `<span class="dist-dot">📊</span>` : ""}</div></th>` +
+        PEOPLE.map(p => {
+          if(typeof s[p] !== "number") return `<td class="none">–</td>`;
+          const ev = evalScore(s[p], info);
+          const ptHtml = r ? `<small class="pt">+${r[p].point}점</small>` : "";
+          const pctHtml = ev ? `<span class="pct ${ev.tier}">${fmtPct(ev)}</span>` : "";
+          return `<td class="${r && r[p].rank === 1 ? "win" : ""}"><b>${s[p]}</b>${ptHtml}${pctHtml}</td>`;
+        }).join("") + `</tr>`;
+    }).join("") + `</tbody>`;
+
+  document.querySelectorAll("tbody tr.has-dist").forEach(tr => {
+    tr.onclick = () => { selectedSubject = tr.dataset.subj; render(); };
+  });
+
+  // 분포 상세 패널 렌더링
+  const panel = $("dist-panel");
+  if(!selectedSubject || !distSummary[selectedSubject]){
+    panel.classList.remove("on");
+    return;
+  }
+  panel.classList.add("on");
+  const info = distSummary[selectedSubject];
+  const subjScores = activeScores[selectedSubject];
+
+  $("dist-title").textContent = `📊 ${selectedSubject} 전체 분포`;
+  $("dist-note").textContent = info.exact
+    ? `응시 ${info.n}명${info.max ? ` · ${info.max}점 만점` : ""}`
+    : `정규분포 추정${info.n ? ` · ${info.n}명` : ""}`;
+
+  $("dist-tabs").innerHTML = distSubjects.map(k =>
+    `<button type="button" class="dist-tab${k === selectedSubject ? " on" : ""}" data-tab="${k}">${SHORT[k] || k}</button>`
+  ).join("");
+  document.querySelectorAll(".dist-tab").forEach(btn => {
+    btn.onclick = () => { selectedSubject = btn.dataset.tab; render(); };
+  });
+
+  $("dist-stats").innerHTML = [
+    ["평균", fmtNum(info.mean)],
+    ["중앙값", fmtNum(info.median)],
+    ["표준편차", info.sd.toFixed(1)],
+    ["상위 30% 컷", fmtNum(info.cut30)],
+    ["상위 70% 컷", fmtNum(info.cut70)],
+    ["최저 ~ 최고", info.exact ? `${fmtNum(info.min)} ~ ${fmtNum(info.maxScore)}` : "–"]
+  ].map(([k,v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join("");
+
+  $("dist-chart").innerHTML = renderChart(info, subjScores);
+  $("dist-legend").innerHTML =
+    `<span><i class="line" style="background:var(--mean)"></i>평균 ${fmtNum(info.mean)}</span>` +
+    `<span><i class="line" style="background:var(--cut)"></i>상위 30% ${fmtNum(info.cut30)}</span>` +
+    PEOPLE.filter(p => typeof subjScores[p] === "number").map(p =>
+      `<span><i style="background:${COLORS[p]}"></i>${p} (${subjScores[p]})</span>`
+    ).join("");
+
+  $("dist-detail").innerHTML =
+    `<thead><tr><th>이름</th><th>점수</th><th>전체 석차</th><th>상위 %</th><th>평균 대비</th></tr></thead><tbody>` +
+    PEOPLE.map(p => {
+      const sc = subjScores[p];
+      if(typeof sc !== "number") return `<tr><td><span class="who-dot" style="background:${COLORS[p]}"></span>${p}</td><td colspan="4" class="none">미입력</td></tr>`;
+      const ev = evalScore(sc, info);
+      const rankTxt = ev.exact ? `${ev.rank}등/${ev.n}${ev.tied > 1 ? ` (동점 ${ev.tied})` : ""}` : "추정";
+      const diffTxt = `${ev.diff >= 0 ? "+" : ""}${ev.diff.toFixed(1)}`;
+      return `<tr><td><span class="who-dot" style="background:${COLORS[p]}"></span>${p}</td><td><b>${sc}</b></td><td>${rankTxt}</td><td><span class="pct ${ev.tier}">${fmtPct(ev)}</span></td><td>${diffTxt}</td></tr>`;
+    }).join("") + `</tbody>`;
+}
+
+$("exit-demo").onclick = () => { demoMode = false; selectedSubject = null; render(); };
+render();
 </script>
 </body>
 </html>
