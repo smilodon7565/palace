@@ -494,10 +494,10 @@ Object.assign(window.ANAT_FIGS, {
       labels: [
         [1, "t", "안지오텐시노겐", "angiotensinogen", "간이 만든 재료(-gen)", "", 150, 250, { stack: true }],
         [2, "t", "ACE", "converting enzyme", "폐 혈관 가위 → Ⅱ", "", 300, 160, { stack: true }],
-        [3, "t", "안지오텐신 Ⅱ", "angiotensin II", "혈관 꽉·갈증·ADH·알도", "", 450, 230, { stack: true }],
+        [3, "t", "안지오텐신 Ⅱ", "angiotensin II", "혈관 꽉·갈증·ADH·알도", "", 436, 200, { stack: true }],
         [4, "b", "레닌", "renin", "ren = 콩팥의 가위", "", 340, 320],
         [5, "b", "알도스테론", "aldosterone", "부신 모자 → Na⁺ 붙잡기", "", 340, 286],
-        [6, "b", "혈관 수축", "vasoconstriction", "혈압↑", "", 570, 318]
+        [6, "b", "혈관 수축", "vasoconstriction", "혈압↑", "", 506, 318]
       ],
       cap: ["<b>간</b>(재료 안지오텐시노겐) → <b>콩팥</b>(레닌 가위 → Ⅰ) → <b>폐</b>(ACE 가위 → Ⅱ) → Ⅱ가 <b>혈관 수축 · 뇌(갈증·ADH) · 부신겉질(알도스테론)</b>."]
     }
@@ -603,6 +603,221 @@ Object.assign(window.ANAT_FIGS, {
         [4, "b", "혈장", "plasma", "혈관 파이프 안", "", 615, 262]
       ],
       cap: ["<b>세포 안 2/3(28L)</b> · <b>세포 밖 1/3(14L)</b>, 세포 밖은 다시 <b>간질액</b>(세포 사이)과 <b>혈장</b>(혈관 안). 숫자는 70kg 성인의 강의 예시."]
+    }
+  }
+});
+Object.assign(window.ANAT_FIGS, {
+  "22-1": {
+    1: {
+      title: "정세관 단면: 바깥에서 안으로 자라는 정자", h: 480,
+      art: `
+        <rect x="20" y="96" width="640" height="300" rx="16" fill="#fef9c3" opacity=".5"/>
+        <circle cx="300" cy="240" r="132" fill="#fef3c7" stroke="#a16207" stroke-width="3"/>
+        <g stroke="#e5e7eb" stroke-width="18" stroke-linecap="round"><path d="M335 260L411 304M300 280V368M265 260L189 304M265 220L189 176M300 200V112M335 220L411 176"/></g>
+        <circle cx="300" cy="240" r="36" fill="#fff" stroke="#d6d3d1"/>
+        <g fill="#7c3aed"><circle cx="418" cy="240" r="8"/><circle cx="359" cy="342" r="8"/><circle cx="241" cy="342" r="8"/><circle cx="182" cy="240" r="8"/><circle cx="241" cy="138" r="8"/><circle cx="359" cy="138" r="8"/></g>
+        <g fill="#a78bfa"><circle cx="388" cy="240" r="11"/><circle cx="344" cy="316" r="11"/><circle cx="256" cy="316" r="11"/><circle cx="212" cy="240" r="11"/><circle cx="256" cy="164" r="11"/><circle cx="344" cy="164" r="11"/></g>
+        <g fill="#c4b5fd"><circle cx="348" cy="268" r="6"/><circle cx="300" cy="295" r="6"/><circle cx="252" cy="268" r="6"/><circle cx="252" cy="212" r="6"/><circle cx="300" cy="185" r="6"/><circle cx="348" cy="212" r="6"/></g>
+        <g stroke="#6d28d9" stroke-width="1.5" fill="none"><path d="M300 210q6 10 0 20M318 222q-8 8 -16 4M284 250q8 -4 14 2"/></g>
+        <g fill="#f59e0b" stroke="#b45309"><circle cx="490" cy="140" r="12"/><circle cx="512" cy="152" r="12"/><circle cx="494" cy="164" r="12"/><circle cx="480" cy="352" r="12"/><circle cx="502" cy="340" r="12"/></g>
+        <path d="M540 110C560 200 560 300 540 380" stroke="#fca5a5" stroke-width="12" fill="none"/>
+        <text x="520" y="200" font-size="18">🏭</text><text x="390" y="356" font-size="16">🧑‍🍼</text>`,
+      labels: [
+        [1, "t", "정세관", "seminiferous tubule", "씨(정자)를 나르는 국수관", "", 208, 148],
+        [2, "t", "레이디히세포", "Leydig cell", "L · 관 밖 · 테스토스테론", "", 500, 150],
+        [3, "b", "정조세포", "spermatogonium", "관 벽 바깥에서 출발", "", 359, 342],
+        [4, "b", "세르톨리세포", "Sertoli cell", "관 안 보모 기둥", "", 404, 300],
+        [5, "b", "내강", "lumen", "다 큰 정자가 나오는 곳", "", 300, 252]
+      ],
+      cap: ["관 <b>바깥 벽(정조세포) → 안쪽 내강(정자)</b>으로 자란다. 관 안에는 보모 <b>세르톨리</b>, 관 <b>밖</b> 틈에는 테스토스테론 공장 <b>레이디히</b>."]
+    },
+    4: {
+      title: "L은 L에게, S는 S에게", h: 470,
+      art: `
+        <ellipse cx="340" cy="140" rx="70" ry="34" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/><text x="340" y="146" text-anchor="middle" font-size="14" fill="#581c87">뇌하수체 전엽 🏢</text>
+        <rect x="80" y="300" width="160" height="64" rx="12" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="160" y="338" text-anchor="middle" font-size="14" fill="#78350f">관 밖 🏭</text>
+        <rect x="440" y="300" width="170" height="64" rx="12" fill="#e5e7eb" stroke="#475569" stroke-width="2"/><text x="525" y="338" text-anchor="middle" font-size="14" fill="#1f2937">관 안 🧑‍🍼 ABP</text>
+        <path d="M430 288H620V376H430Z" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="10 5"/>
+        <path d="M290 166C230 220 190 260 172 296" stroke="#b45309" stroke-width="3" fill="none" marker-end="url(#ARR_amber)"/><text x="196" y="226" font-size="16" font-weight="800" fill="#b45309">LH</text>
+        <path d="M380 168C420 220 460 260 490 296" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#ARR_dark)"/><text x="440" y="222" font-size="16" font-weight="800" fill="#334155">FSH</text>
+        <path d="M242 332H428" stroke="#be123c" stroke-width="3" marker-end="url(#ARR_red)"/>
+        <path d="M600 296C620 220 520 150 414 140" stroke="#15803d" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#ARR_green)"/><text x="570" y="200" font-size="13" fill="#15803d">FSH 그만</text>`,
+      labels: [
+        [1, "t", "뇌하수체 전엽", "anterior pituitary", "본사: LH · FSH 편지", "", 340, 120, { stack: true }],
+        [5, "t", "혈액-고환 장벽", "blood-testis barrier", "세르톨리 밀착연접 성벽", "", 470, 288, { stack: true }],
+        [4, "t", "인히빈", "inhibin", "inhibit = FSH 억제", "", 600, 240],
+        [2, "b", "레이디히세포", "Leydig cell", "LH → 테스토스테론 (L-L)", "", 160, 364],
+        [6, "b", "테스토스테론", "testosterone", "일부는 DHT로", "", 330, 332, { stack: true }],
+        [3, "b", "세르톨리세포", "Sertoli cell", "FSH (S-S) · ABP · 인히빈", "", 525, 364]
+      ],
+      cap: ["<b>LH → 레이디히</b>(관 밖, 테스토스테론), <b>FSH → 세르톨리</b>(관 안, ABP로 안드로겐 붙잡기). 세르톨리의 <b>인히빈</b>이 FSH를 끈다."]
+    }
+  },
+  "22-2": {
+    2: {
+      title: "정자 출근길과 세 주유소", h: 590,
+      art: `
+        <ellipse cx="400" cy="165" rx="70" ry="55" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/><text x="400" y="160" text-anchor="middle" font-size="14" fill="#713f12">방광 🪣</text>
+        <ellipse cx="490" cy="215" rx="16" ry="34" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/>
+        <path d="M400 220V330C400 360 430 372 470 372H640" stroke="#eab308" stroke-width="6" fill="none"/>
+        <rect x="440" y="352" width="212" height="40" rx="20" fill="#fed7aa" stroke="#c2410c" stroke-width="2" opacity=".85"/>
+        <path d="M400 332C400 360 430 372 470 372H640" stroke="#ca8a04" stroke-width="5" fill="none"/>
+        <circle cx="400" cy="262" r="28" fill="#fca5a5" stroke="#be123c" stroke-width="2.5"/><path d="M400 234V290" stroke="#ca8a04" stroke-width="5"/>
+        <circle cx="372" cy="322" r="9" fill="#86efac" stroke="#15803d" stroke-width="2"/><path d="M380 324L398 332" stroke="#15803d" stroke-width="2"/>
+        <ellipse cx="540" cy="455" rx="54" ry="44" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+        <ellipse cx="548" cy="452" rx="32" ry="24" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+        <path d="M514 428C498 440 498 468 514 478" stroke="#f472b6" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M506 446C300 440 280 300 300 160C310 90 420 80 470 110C500 130 500 200 470 236L414 258" stroke="#2563eb" stroke-width="5" fill="none" marker-end="url(#ARR_blue)"/>
+        <text x="300" y="196" font-size="16">🛤️</text><text x="510" y="200" font-size="14">⚡</text><text x="420" y="300" font-size="14">🛡️</text><text x="340" y="320" font-size="14">💡</text>`,
+      labels: [
+        [1, "t", "정관", "vas deferens", "데려가는 관 · 방광 뒤로", "", 296, 210],
+        [3, "t", "사정관", "ejaculatory duct", "정관 + 정낭 관 → 전립샘 통과", "", 442, 247],
+        [2, "t", "정낭", "seminal vesicle", "과당 에너지 + 응고", "", 490, 215],
+        [5, "b", "망울요도샘", "bulbourethral", "쿠퍼샘 · 요도 적시는 점액", "", 372, 322, { stack: true }],
+        [4, "b", "전립샘", "prostate", "앞에 선 경비 · 구연산·PSA", "", 400, 278],
+        [6, "b", "부고환", "epididymis", "고환 위 창고 · 성숙·저장", "", 506, 452],
+        [7, "r", "고환", "testis", "음낭 속 시원한 공장", "", 560, 452, { y: 262 }]
+      ],
+      cap: ["<b>고환 → 부고환(창고) → 정관(방광 뒤로) → 사정관(전립샘 관통) → 요도</b>. 주유소: <b>정낭</b>(과당·응고), <b>전립샘</b>(구연산·PSA로 다시 묽게), <b>망울요도샘</b>(점액)."]
+    },
+    4: {
+      title: "Point(부교감) and Shoot(교감)", h: 440,
+      art: `
+        <rect x="40" y="170" width="120" height="60" rx="30" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/><text x="100" y="206" text-anchor="middle" font-size="14" fill="#581c87">부교감 P 🎯</text>
+        <path d="M162 200H236" stroke="#7e22ce" stroke-width="3" marker-end="url(#ARR_purple)"/><text x="200" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">NO ☁️</text>
+        <rect x="240" y="140" width="210" height="150" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+        <text x="345" y="166" text-anchor="middle" font-size="13" fill="#831843">평활근 세포</text>
+        <text x="345" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#be185d">cGMP ↑ → 이완 😌</text>
+        <circle cx="388" cy="262" r="16" fill="#fbbf24"/><path d="M388 262L404 252V272Z" fill="#fce7f3"/><text x="420" y="268" font-size="18">💊</text>
+        <path d="M452 215H490" stroke="#be123c" stroke-width="3" marker-end="url(#ARR_red)"/>
+        <circle cx="560" cy="215" r="66" fill="#fecaca" stroke="#be123c" stroke-width="2.5"/>
+        <g fill="#dc2626"><circle cx="535" cy="195" r="12"/><circle cx="575" cy="190" r="12"/><circle cx="560" cy="230" r="13"/><circle cx="525" cy="240" r="9"/><circle cx="595" cy="238" r="10"/></g>
+        <text x="560" y="300" text-anchor="middle" font-size="12" fill="#7f1d1d">피가 차서 발기</text>
+        <rect x="470" y="320" width="190" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1"/><text x="565" y="342" text-anchor="middle" font-size="13" fill="#075985">교감 S 🔫 → 사정</text>`,
+      labels: [
+        [1, "t", "부교감신경", "parasympathetic", "P = Point (발기)", "", 150, 186],
+        [2, "t", "산화질소", "NO", "가스 신호 → cGMP↑", "", 200, 200],
+        [3, "t", "cGMP", "평활근 이완", "근육이 풀려 피가 들어옴", "", 345, 200],
+        [4, "b", "PDE5", "효소", "cGMP 분해 · 실데나필이 막음", "", 388, 262],
+        [5, "b", "해면체", "corpus cavernosum", "cavern = 동굴 스펀지", "", 560, 215],
+        [6, "b", "교감신경", "sympathetic", "S = Shoot (사정)", "", 565, 354]
+      ],
+      cap: ["<b>P</b>oint = 부교감 → NO → cGMP↑ → 평활근 이완 → 해면체에 피. <b>PDE5</b>가 cGMP를 부수고, 실데나필은 그 PDE5를 막는다. <b>S</b>hoot = 교감 → 사정."]
+    }
+  },
+  "22-3": {
+    2: {
+      title: "여포의 두 세포 릴레이", h: 470,
+      art: `
+        <circle cx="330" cy="240" r="130" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+        <circle cx="330" cy="240" r="102" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+        <g fill="#f9a8d4"><circle cx="250" cy="200" r="5"/><circle cx="262" cy="290" r="5"/><circle cx="400" cy="300" r="5"/><circle cx="410" cy="180" r="5"/><circle cx="330" cy="150" r="5"/><circle cx="330" cy="330" r="5"/></g>
+        <circle cx="340" cy="240" r="60" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+        <circle cx="362" cy="236" r="24" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+        <path d="M60 170C120 180 170 200 204 210" stroke="#b45309" stroke-width="3" fill="none" marker-end="url(#ARR_amber)"/><text x="70" y="160" font-size="17" font-weight="800" fill="#b45309">LH</text>
+        <path d="M620 190C560 200 500 210 434 220" stroke="#be185d" stroke-width="3" fill="none" marker-end="url(#ARR_red)"/><text x="590" y="180" font-size="17" font-weight="800" fill="#be185d">FSH</text>
+        <text x="214" y="236" font-size="12" fill="#78350f">콜레스테롤</text>
+        <path d="M212 262L262 268" stroke="#78350f" stroke-width="3" marker-end="url(#ARR_amber)"/><text x="196" y="290" font-size="12" font-weight="700" fill="#78350f">안드로겐</text>
+        <text x="300" y="300" font-size="18">🌸</text>
+        <path d="M300 340C280 390 250 410 220 420" stroke="#be185d" stroke-width="3" fill="none" marker-end="url(#ARR_red)"/><text x="120" y="420" font-size="14" font-weight="800" fill="#be185d">E2 →</text>`,
+      labels: [
+        [1, "t", "포막세포", "theca cell", "theke = 바깥 상자 · LH → 안드로겐", "", 330, 118],
+        [2, "t", "과립세포", "granulosa cell", "알갱이 · FSH → 향수 기계", "", 430, 200],
+        [3, "b", "아로마타아제", "aromatase", "향수(aroma) 기계 → E2", "", 300, 300],
+        [4, "b", "난모세포", "oocyte", "여포 가운데 알", "", 362, 236],
+        [5, "b", "에스트라디올", "estradiol (E2)", "가장 강한 에스트로겐", "", 240, 418]
+      ],
+      cap: ["<b>바깥 상자(포막)</b>: LH → 콜레스테롤로 안드로겐 반죽. <b>안쪽 알갱이(과립)</b>: FSH → 아로마타아제로 반죽을 E2 향수로."]
+    },
+    4: {
+      title: "난소와 난관 사이엔 다리가 없다", h: 480,
+      art: `
+        <path d="M300 250H380C400 250 400 300 380 340L360 400H320L300 340C280 300 280 250 300 250Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>
+        <text x="340" y="320" text-anchor="middle" font-size="18">🏠</text>
+        <path d="M390 262L460 245" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/><path d="M460 245L540 205" stroke="#f472b6" stroke-width="20" stroke-linecap="round"/>
+        <path d="M290 262L220 245" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/><path d="M220 245L140 205" stroke="#f472b6" stroke-width="20" stroke-linecap="round"/>
+        <g stroke="#db2777" stroke-width="3" stroke-linecap="round"><path d="M548 200l18 -16M550 206l22 -2M548 212l18 14M552 196l8 -22"/><path d="M132 200l-18 -16M130 206l-22 -2M132 212l-18 14M128 196l-8 -22"/></g>
+        <ellipse cx="566" cy="278" rx="30" ry="19" fill="#fde68a" stroke="#b45309" stroke-width="2"/><ellipse cx="114" cy="278" rx="30" ry="19" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <circle cx="586" cy="244" r="7" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/><path d="M586 236L572 214" stroke="#7c3aed" stroke-width="2" marker-end="url(#ARR_purple)"/>
+        <text x="500" y="200" font-size="16">⚗️</text><text x="470" y="270" font-size="12" fill="#9d174d">섬모 무빙워크 →</text><text x="560" y="190" font-size="15">🖐️</text>`,
+      labels: [
+        [1, "t", "난관술", "fimbriae", "술 장식 손가락이 붙잡음", "", 556, 198],
+        [2, "t", "팽대부", "ampulla", "넓은 플라스크 · 수정 장소", "", 500, 225],
+        [3, "t", "난관", "uterine tube", "섬모 + 평활근 무빙워크", "", 220, 245],
+        [4, "b", "난소", "ovary", "알 아파트", "", 566, 278],
+        [5, "b", "자궁", "uterus", "착상할 집", "", 340, 360],
+        [6, "b", "2차 난모세포", "secondary oocyte", "배란된 알", "", 586, 244, { stack: true }]
+      ],
+      cap: ["난소 표면에서 나온 2차 난모세포를 <b>난관술</b>이 붙잡아, 섬모·평활근이 자궁 쪽으로 보낸다. 수정은 흔히 넓은 <b>팽대부</b>에서."]
+    },
+    5: {
+      title: "자궁내막 윗장과 밑장", h: 440,
+      art: `
+        <rect x="80" y="100" width="520" height="40" fill="#fff1f2"/><text x="340" y="126" text-anchor="middle" font-size="13" fill="#9f1239">자궁 안 공간</text>
+        <rect x="80" y="140" width="520" height="110" fill="#fbcfe8"/>
+        <rect x="80" y="250" width="520" height="30" fill="#f9a8d4"/>
+        <rect x="80" y="280" width="520" height="60" fill="#fca5a5"/>
+        <g stroke="#dc2626" stroke-width="3" fill="none"><path d="M180 280c-12 -14 12 -22 0 -36s12 -22 0 -36 12 -22 0 -36"/><path d="M340 280c-12 -14 12 -22 0 -36s12 -22 0 -36 12 -22 0 -36"/><path d="M500 280c-12 -14 12 -22 0 -36s12 -22 0 -36 12 -22 0 -36"/></g>
+        <path d="M70 250H610" stroke="#0f172a" stroke-width="2" stroke-dasharray="8 5"/><text x="616" y="246" font-size="18">✂️</text>
+        <text x="420" y="200" font-size="13" fill="#831843">P4·E2 끊기면 ↑ 떨어짐 (월경)</text>
+        <text x="420" y="270" font-size="12" fill="#831843">남아서 다시 깔기</text>`,
+      labels: [
+        [1, "t", "기능층", "stratum functionalis", "윗장 · 월경 때 탈락", "", 250, 180, { stack: true }],
+        [2, "t", "나선동맥", "spiral artery", "꼬인 물호스 · 기능층 공급", "", 340, 196],
+        [3, "b", "기저층", "stratum basalis", "밑장 · 남아서 재생", "", 260, 265, { stack: true }],
+        [4, "b", "자궁근층", "myometrium", "자궁 근육", "", 460, 310]
+      ],
+      cap: ["황체가 시들어 <b>P4·E2가 끊기면</b> 나선동맥이 꼬여 <b>기능층(윗장)</b>이 떨어지고, <b>기저층(밑장)</b>은 남아 다음 주기에 다시 깐다."]
+    }
+  },
+  "22-4": {
+    1: {
+      title: "수정에서 착상까지", h: 520,
+      art: `
+        <path d="M120 250H260C290 250 300 320 270 380L250 430H140L110 380C80 320 90 250 120 250Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>
+        <path d="M262 262C340 250 420 240 470 228" stroke="#f472b6" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M470 228C520 216 560 196 600 176" stroke="#f472b6" stroke-width="24" fill="none" stroke-linecap="round"/>
+        <text x="574" y="194" text-anchor="middle" font-size="16">⭐</text>
+        <g fill="#fff" stroke="#7c3aed" stroke-width="2"><circle cx="520" cy="214" r="8"/></g>
+        <g fill="#fff" stroke="#7c3aed" stroke-width="1.5"><circle cx="452" cy="232" r="5"/><circle cx="460" cy="232" r="5"/></g>
+        <g fill="#fff" stroke="#7c3aed" stroke-width="1.5"><circle cx="390" cy="242" r="4"/><circle cx="398" cy="242" r="4"/><circle cx="390" cy="250" r="4"/><circle cx="398" cy="250" r="4"/></g>
+        <circle cx="320" cy="252" r="10" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.5"/>
+        <circle cx="160" cy="330" r="24" fill="#f5f3ff" stroke="#7c3aed" stroke-width="5"/><circle cx="152" cy="324" r="8" fill="#c4b5fd"/>
+        <path d="M136 330L112 330" stroke="#be185d" stroke-width="2"/>
+        <path d="M560 200C500 230 400 250 300 260" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-end="url(#ARR_purple)"/>
+        <text x="196" y="290" font-size="15">🎈</text><text x="96" y="360" font-size="15">🌱</text>`,
+      labels: [
+        [1, "t", "수정 (팽대부)", "fertilization", "넓은 플라스크에서 만남", "", 574, 188],
+        [2, "t", "분할", "cleavage", "cleave = 쪼개며 이동", "", 430, 238],
+        [3, "t", "포배", "blastocyst", "속 빈 싹 주머니", "", 176, 316],
+        [4, "b", "영양막", "trophoblast", "trophe = 영양 · 태반·hCG", "", 184, 330],
+        [5, "b", "착상", "implantation", "자궁벽에 뿌리 심기", "", 120, 330]
+      ],
+      cap: ["<b>팽대부 수정 → 난관에서 분할 → 자궁에서 포배 → 영양막이 벽에 붙어 착상</b>. 영양막이 hCG를 내고 태반이 된다."]
+    }
+  },
+  "22-5": {
+    1: {
+      title: "젖 공장: 만드는 세포와 짜는 세포", h: 470,
+      art: `
+        <circle cx="290" cy="236" r="96" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+        <circle cx="290" cy="236" r="58" fill="#fff"/>
+        <g fill="#f8fafc" stroke="#cbd5e1"><circle cx="276" cy="226" r="8"/><circle cx="300" cy="244" r="10"/><circle cx="292" cy="214" r="6"/></g>
+        <g stroke="#b45309" stroke-width="5" fill="none" stroke-linecap="round"><path d="M210 180Q190 236 214 296"/><path d="M370 180Q392 236 366 296"/><path d="M240 330Q290 346 340 330"/><path d="M240 142Q290 126 340 142"/></g>
+        <path d="M386 236H600" stroke="#fde68a" stroke-width="22" stroke-linecap="round"/>
+        <path d="M400 236H580" stroke="#a16207" stroke-width="2" marker-end="url(#ARR_amber)"/>
+        <circle cx="620" cy="236" r="18" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+        <path d="M80 120C140 140 180 160 206 176" stroke="#7e22ce" stroke-width="3" fill="none" marker-end="url(#ARR_purple)"/><text x="40" y="110" font-size="13" font-weight="700" fill="#7e22ce">프로락틴 = Produce</text>
+        <path d="M80 360C140 340 180 320 210 302" stroke="#b45309" stroke-width="3" fill="none" marker-end="url(#ARR_amber)"/><text x="40" y="384" font-size="13" font-weight="700" fill="#b45309">옥시토신 = Out</text>
+        <text x="290" y="242" text-anchor="middle" font-size="16">🥛</text>`,
+      labels: [
+        [1, "t", "폐포 상피세포", "alveolar epithelium", "요리사 · 젖을 만듦", "", 290, 150, { stack: true }],
+        [2, "t", "유선 폐포", "alveolus", "작은 빈 방 = 젖 공장", "", 290, 236],
+        [5, "t", "유두", "nipple", "유관의 끝", "", 620, 236],
+        [3, "b", "근상피세포", "myoepithelial cell", "쥐어짜는 손", "", 368, 290, { stack: true }],
+        [4, "b", "유관", "lactiferous duct", "lact + ferre = 젖 나르는 관", "", 500, 236]
+      ],
+      cap: ["<b>프로락틴(전엽) → 상피세포가 젖을 만든다(Produce)</b>. <b>옥시토신(후엽) → 근상피세포가 짜서 내보낸다(Out)</b>."]
     }
   }
 });

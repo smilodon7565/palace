@@ -296,6 +296,47 @@ button{cursor:pointer}
 .mn-quiz .mn-chip b.mn-hide{display:none}.mn-quiz .mn-chip small.mn-hide{display:none}
 .mn-quiz .mn-row:not(.shown) .mn-qm{display:block}
 @media (max-width:560px){.mn-row{grid-template-columns:1fr}}
+.ss-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 8px;font-size:13px;color:#475569}.ss-tools strong{color:#0f172a;font-size:14px}
+details.story-step{padding:0;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
+details.story-step:first-of-type{padding-top:0;border-top:1px solid var(--line)}
+details.story-step>summary{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer}
+details.story-step>summary::-webkit-details-marker{display:none}
+details.story-step[open]>summary{border-bottom:1px solid var(--line);background:#f8fafc;border-radius:10px 10px 0 0}
+.ss-no{flex:0 0 26px;height:26px;border-radius:50%;background:#0f172a;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.ss-tt{flex:1;min-width:0}.ss-tt b{display:block;font-size:15px;color:#0f172a}
+.ss-gist{display:block;font-size:13px;color:#64748b;line-height:1.5;margin-top:2px}
+details.story-step[open] .ss-gist{display:none}
+.ss-badges{flex:0 0 auto;display:flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}
+.ss-q{font-size:11.5px;padding:1px 6px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:700}.ss-q.ok{background:#dcfce7;color:#166534}
+.ss-body{padding:10px 12px 12px}
+.fold-box{margin:8px 0;border:1px solid #e2e8f0;border-radius:9px;background:#fff}
+.fold-box>summary{cursor:pointer;padding:7px 10px;font-size:13.5px;font-weight:700;color:#334155}
+.fold-box[open]>summary{border-bottom:1px solid #e2e8f0}
+.fold-in{padding:4px 8px 8px}.fold-in .mn-card{margin:6px 0 0}
+.mnq-row{margin-top:10px}
+.mnq-go{font-weight:700}
+#mnFab{position:fixed;right:16px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;background:#334155;color:#fff;box-shadow:0 6px 18px rgba(15,23,42,.25);cursor:pointer}
+#mnFab.due{background:#dc2626;animation:mnpulse 2s infinite}
+@keyframes mnpulse{50%{transform:scale(1.06)}}
+#mnQuiz{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:12px}
+#mnQuiz[hidden]{display:none}
+.mnq-card{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:16px 18px;position:relative;color:#0f172a}
+.mnq-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;cursor:pointer;color:#64748b}
+.mnq-top{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#64748b;padding-right:28px}.mnq-tag{margin-left:auto}
+.mnq-label{margin:12px 0 6px;font-weight:700}.mnq-label small{font-weight:400;color:#64748b}
+.mnq-prompt{font-size:17px;line-height:1.65;background:#f8fafc;border-left:4px solid #6366f1;border-radius:8px;padding:10px 12px;word-break:keep-all}
+.mnq-in{width:100%;box-sizing:border-box;margin-top:10px;font-size:18px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px}
+.mnq-in:focus{outline:none;border-color:#6366f1}
+.mnq-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mnq-res{margin-top:12px;padding:10px 12px;border-radius:10px;line-height:1.6}.mnq-res.ok{background:#f0fdf4;border:1px solid #86efac}.mnq-res.bad{background:#fef2f2;border:1px solid #fca5a5}
+.mnq-typed{font-size:12.5px;color:#64748b;margin-left:6px}
+.mnq-ans{font-size:18px;margin:4px 0}.mnq-ans i{color:#1d4ed8}
+.mnq-hook,.mnq-scene{font-size:14px;margin-top:4px}.mnq-scene{color:#475569}
+.mnq-next{font-size:12.5px;color:#64748b;margin-top:6px}
+.mnq-done h3{margin:6px 0}
+body.mnq-open{overflow:hidden}
+#mnToast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:90;background:#0f172a;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;max-width:90vw}
+
 
 .story-location,.story-follow,.story-predict{margin:0 0 14px;padding:10px 12px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fafc;color:#1e293b}
 .story-follow,.story-predict{margin:14px 0 0}
@@ -360,15 +401,15 @@ button{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-1352"></script>
-<script src="data_story_materials.js?v=2026.12.08-1352"></script>
-<script src="data_terms.js?v=2026.12.08-1352"></script>
-<script src="data_mnemonics.js?v=2026.12.08-1352"></script>
-<script src="data_figures.js?v=2026.12.08-1352"></script>
-<script src="data_ch17_18.js?v=2026.12.08-1352"></script>
-<script src="data_ch20_21.js?v=2026.12.08-1352"></script>
-<script src="data_ch22.js?v=2026.12.08-1352"></script>
-<script src="data_expected_essays.js?v=2026.12.08-1352"></script>
+<script src="data_core.js?v=2026.12.08-1401"></script>
+<script src="data_story_materials.js?v=2026.12.08-1401"></script>
+<script src="data_terms.js?v=2026.12.08-1401"></script>
+<script src="data_mnemonics.js?v=2026.12.08-1401"></script>
+<script src="data_figures.js?v=2026.12.08-1401"></script>
+<script src="data_ch17_18.js?v=2026.12.08-1401"></script>
+<script src="data_ch20_21.js?v=2026.12.08-1401"></script>
+<script src="data_ch22.js?v=2026.12.08-1401"></script>
+<script src="data_expected_essays.js?v=2026.12.08-1401"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -422,7 +463,8 @@ function defaultState() {
     nodeMarks: {},      // { [nodeId]: '○'|'△'|'✕' }
     drillWrong: {},     // { [drillId]: true }
     finalNight: null,   // null=자동, true=강제 ON, false=강제 OFF
-    finalNightSince: 0
+    finalNightSince: 0,
+    mnSrs: {}           // { [mn:node:step:i]: { box, due, wrong, last } } 연상 용어 짧은 주기 복습
   };
 }
 function loadState() {
@@ -564,6 +606,8 @@ function mergeStudyStates(cur, inc) {
   out.drillWrong = Object.assign({}, cur.drillWrong, inc.drillWrong);
   out.finalNight = inc.finalNight !== undefined ? inc.finalNight : cur.finalNight;
   out.finalNightSince = Math.max(cur.finalNightSince || 0, inc.finalNightSince || 0);
+  out.mnSrs = Object.assign({}, cur.mnSrs || {});
+  Object.entries(inc.mnSrs || {}).forEach(([k, b]) => { const a = out.mnSrs[k]; if (!a || (b.last || 0) >= (a.last || 0)) out.mnSrs[k] = b; });
   const allSrsKeys = new Set([...Object.keys(cur.qSrs || {}), ...Object.keys(inc.qSrs || {})]);
   allSrsKeys.forEach(k => {
     const a = (cur.qSrs || {})[k], b = (inc.qSrs || {})[k];
@@ -949,6 +993,7 @@ function closeZoom() {
 
 // ========== 5. 헤더 & 탭 ==========
 function updateHeader() {
+  if (typeof mnUpdateFab === "function") mnUpdateFab();
   const solved = Object.keys(state.solvedExam).length;
   const due = getDueQuestions().length;
   const essaySolved = ALL_QUESTIONS.filter(q => q.kind === "essay" && state.solvedExam[q.id]).length;
@@ -1143,6 +1188,7 @@ function renderMapTab() {
 function selectMapTopic(nodeId, step = 0) {
   ui.selNode = nodeId;
   ui.routeStep = step;
+  if (step) (ui.openSteps ||= new Set()).add(`${nodeId}:${step}`);
   renderMapTab();
   const target = document.getElementById(step ? `story-step-${step}` : "concept-detail");
   target?.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -1223,17 +1269,28 @@ function renderStory(node) {
       <tbody>${terms.map(term => `<tr><td>${esc(term.ko.join(" · "))}</td><td lang="en">${esc(term.en.join(" / "))}</td></tr>`).join("")}</tbody></table></div>
       <div class="btn-row"><button type="button" class="btn btn-soft" onclick="openTermDrill('${node.id}')">이 주제부터 용어 풀기</button></div>
     </details>` : ""}
-    ${diagram ? diagram() : ""}
+    ${diagram ? foldBox(`${node.id}:dia`, "🖼️ 주제 전체 그림", diagram()) : ""}
+    ${node.story.some(st => st.includes("\n")) ? `<div class="ss-tools"><strong>단락 목차</strong> <span>제목·한 줄 요약을 보고 필요한 단락만 여세요</span>
+      <button type="button" class="btn-xs" onclick="toggleAllSteps('${node.id}', true)">모두 펼치기</button>
+      <button type="button" class="btn-xs" onclick="toggleAllSteps('${node.id}', false)">모두 접기</button>
+      ${mnItemsOf(node.id).length ? `<button type="button" class="btn-xs mnq-go" onclick="startMnQuiz('node','${node.id}')">✅ 이 주제 전체 확인</button>` : ""}</div>` : ""}
     ${node.story.map((step, index) => {
       const [title, body] = step.split("\n");
-      return body
-        ? `<section class="story-step" id="story-step-${index + 1}">
-            <h4>${esc(title)}</h4><p class="story-p">${studyText(body, node.id)}</p>
-            ${renderStepFigure(node.id, index + 1)}
-            ${renderMnemonicCard(node.id, index + 1)}
-            ${(materials?.figures || []).filter(figure => figure.step === index + 1).map(figure => renderStoryFigure(figure, node.id)).join("")}
-          </section>`
-        : `<p class="story-p">${studyText(title, node.id)}</p>`;
+      const no = index + 1, key = `${node.id}:${no}`;
+      if (!body) return `<p class="story-p">${studyText(title, node.id)}</p>`;
+      const fig = renderStepFigure(node.id, no), card = renderMnemonicCard(node.id, no);
+      const extra = (materials?.figures || []).filter(figure => figure.step === no).map(figure => renderStoryFigure(figure, node.id)).join("");
+      const items = mnItemsOf(node.id, no);
+      return `<details class="story-step" id="story-step-${no}" data-key="${key}" ${isOpen(key) ? "open" : ""} ontoggle="rememberFold(this)">
+          <summary><span class="ss-no">${no}</span><span class="ss-tt"><b>${esc(title)}</b><span class="ss-gist">${esc(stepGist(body))}</span></span><span class="ss-badges">${fig || extra ? '<span title="그림 있음">🖼️</span>' : ""}${card ? '<span title="연상 있음">🧠</span>' : ""}${items.length ? mnStepBadge(items) : ""}</span></summary>
+          <div class="ss-body">
+            <p class="story-p">${studyText(body, node.id)}</p>
+            ${fig ? foldBox(`${key}:fig`, "🖼️ 위치 그림 (번호 눌러 이름 확인)", fig) : ""}
+            ${card ? foldBox(`${key}:mn`, "🧠 연상으로 외우기", card) : ""}
+            ${extra ? foldBox(`${key}:ex`, "📎 강의 그림", extra) : ""}
+            ${items.length ? `<div class="mnq-row"><button type="button" class="btn btn-soft mnq-go" onclick="startMnQuiz('step','${node.id}',${no})">✅ 이 단락 확인 문제 (${items.length}개 + 앞 단락 복습)</button></div>` : ""}
+          </div>
+        </details>`;
     }).join("")}
     ${guide ? `
       <div class="story-follow"><strong>하나만 따라가기</strong><p>${studyText(guide.follow, node.id)}</p></div>
@@ -1311,6 +1368,249 @@ function renderMnemonicCard(nodeId, stepNo) {
     </div>`).join("")}</div>
   </div>`;
 }
+// ── 단락 접기 ──
+function isOpen(key) { return !!(ui.openSteps && ui.openSteps.has(key)); }
+function rememberFold(el) {
+  const key = el.dataset.key; if (!key) return;
+  ui.openSteps ||= new Set();
+  if (el.open) ui.openSteps.add(key); else ui.openSteps.delete(key);
+}
+function foldBox(key, label, inner) {
+  return `<details class="fold-box" data-key="${key}" ${isOpen(key) ? "open" : ""} ontoggle="rememberFold(this)"><summary>${label}</summary><div class="fold-in">${inner}</div></details>`;
+}
+function toggleAllSteps(nodeId, open) {
+  document.querySelectorAll(`details.story-step[data-key^="${nodeId}:"]`).forEach(d => { d.open = open; rememberFold(d); });
+}
+function stepGist(body) {
+  const t = String(body).replace(/\*\*|__|`/g, "").replace(/\s+/g, " ").trim();
+  const sents = t.split(/(?<=[.!?])\s+/);
+  let first = sents[0] || t;
+  if (first.length < 34 && sents[1]) first += " " + sents[1]; // 너무 짧은 첫 문장은 다음 문장까지
+  return first.length > 92 ? first.slice(0, 90) + "…" : first;
+}
+
+// ── 연상 용어 짧은 주기 누적 복습 ──
+const MN_INT = [60e3, 5 * 60e3, 20 * 60e3, 3600e3, 4 * 3600e3, 12 * 3600e3, 24 * 3600e3, 72 * 3600e3];
+const MN_INT_TXT = ["1분", "5분", "20분", "1시간", "4시간", "12시간", "1일", "3일"];
+var MN_ITEMS = null;
+function mnAllItems() {
+  if (MN_ITEMS) return MN_ITEMS;
+  MN_ITEMS = [];
+  const M = window.ANAT_MNEMONICS || {};
+  Object.keys(M).forEach(nodeId => Object.keys(M[nodeId]).forEach(step => {
+    const m = M[nodeId][step];
+    (m.t || []).forEach(([ko, en, hook, kind], i) => MN_ITEMS.push({ id: `mn:${nodeId}:${step}:${i}`, nodeId, step: +step, ko, en, hook, kind, scene: m.s }));
+  }));
+  return MN_ITEMS;
+}
+function mnItemsOf(nodeId, step) { return mnAllItems().filter(x => x.nodeId === nodeId && (step == null || x.step === step)); }
+function mnSrsOf(id) { return (state.mnSrs || {})[id]; }
+function mnDueItems(now = Date.now()) { return mnAllItems().filter(x => { const r = mnSrsOf(x.id); return r && r.due <= now; }); }
+function mnStepBadge(items) {
+  const got = items.filter(x => (mnSrsOf(x.id)?.box || 0) >= 2).length;
+  const started = items.some(x => mnSrsOf(x.id));
+  if (!started) return `<span class="ss-q" title="확인 문제 아직 안 품">✅0/${items.length}</span>`;
+  return `<span class="ss-q ${got === items.length ? "ok" : ""}" title="20분 이상 간격으로 맞힌 용어 / 전체">✅${got}/${items.length}</span>`;
+}
+function mnNorm(s) { return String(s || "").toLowerCase().normalize("NFC").replace(/[\s\-–·・/,.'’()（）\[\]{}~:;!?"]/g, ""); }
+function mnVariants(s) {
+  const raw = String(s || "").trim(); if (!raw) return [];
+  const out = new Set([raw, raw.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim()]);
+  (raw.match(/[(（]([^)）]+)[)）]/g) || []).forEach(p => {
+    const inner = p.slice(1, -1).trim(); out.add(inner);
+    out.add(raw.replace(p, " ").replace(/\s+/g, " ").trim().replace(/\S+$/, w => w)); // 괄호 앞뒤 합친 형태
+    out.add(raw.replace(/[(（][^)）]*[)）]/, inner).replace(/\s+/g, " ")); // 괄호를 풀어 이어 쓴 형태
+    out.add(raw.replace(/\S+\s*[(（]([^)）]+)[)）]/, "$1").replace(/\s+/g, " ").trim()); // 앞말 대신 괄호 속 말
+  });
+  raw.split(/\s*[\/=]\s*/).forEach(v => v && v !== raw && out.add(v)); // A / B 같은 별칭
+  return [...out].map(mnNorm).filter(v => v.length);
+}
+function mnLev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function mnMatch(input, targets) {
+  const v = mnNorm(input); if (!v) return 0;
+  for (const t of targets) if (v === t) return 2;
+  for (const t of targets) {
+    const tol = /[가-힣]/.test(t) ? (t.length >= 5 ? 1 : 0) : (t.length >= 10 ? 2 : t.length >= 5 ? 1 : 0);
+    if (tol && mnLev(v, t) <= tol) return 1; // 오타 허용
+  }
+  return 0;
+}
+function mnEscRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function mnMask(text, item) {
+  let t = String(text || "");
+  const words = new Set();
+  [item.ko, item.en].forEach(w => {
+    const raw = String(w || "").trim(); if (!raw) return;
+    words.add(raw); words.add(raw.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim());
+    (raw.match(/[(（]([^)）]+)[)）]/g) || []).forEach(p => words.add(p.slice(1, -1).trim()));
+  });
+  [...words].filter(w => w.length >= 2).sort((a, b) => b.length - a.length).forEach(w => { t = t.replace(new RegExp(mnEscRe(w), "gi"), "▢▢"); });
+  return t;
+}
+function mnCloze(item) {
+  const node = NODE_BY_ID[item.nodeId]; const st = node?.story?.[item.step - 1];
+  const body = st && st.split("\n")[1]; if (!body) return "";
+  const base = String(item.ko).replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim();
+  if (base.length < 2) return "";
+  const sents = body.replace(/\*\*/g, "").split(/(?<=다\.|[.!?])\s+/);
+  const hit = sents.find(x => x.includes(base) || (item.en && x.toLowerCase().includes(String(item.en).toLowerCase())));
+  if (!hit) return "";
+  const masked = mnMask(hit, item);
+  return masked.includes("▢▢") ? masked : "";
+}
+function mnMakeQ(item) {
+  const r = mnSrsOf(item.id); const box = r?.box || 0;
+  const hasEn = item.en && mnNorm(item.en) !== mnNorm(item.ko) && /[a-z]/i.test(item.en);
+  const types = [];
+  const hookMasked = mnMask(item.hook, item);
+  if (hookMasked.replace(/▢▢/g, "").trim().length > 6) types.push("hook");
+  const cl = mnCloze(item); if (cl) types.push("cloze");
+  if (hasEn) types.push("ko2en", "en2ko");
+  if (!types.length) types.push("hook");
+  // 같은 용어도 매번 다른 방향으로 묻기 (지난번 유형은 가능하면 피함)
+  const pool = types.length > 1 ? types.filter(t => t !== r?.lt) : types;
+  const type = pool[Math.floor(Math.random() * pool.length)];
+  if (r) r.lt = type;
+  const tag = `${NODE_BY_ID[item.nodeId]?.name || item.nodeId} · ${item.step}단락`;
+  if (type === "ko2en") return { type, tag, label: "영어 이름은?", prompt: item.ko, targets: mnVariants(item.en), want: "영어" };
+  if (type === "en2ko") return { type, tag, label: "한글 이름은?", prompt: item.en, targets: mnVariants(item.ko), want: "한글" };
+  if (type === "cloze") return { type, tag, label: "본문 빈칸 — 들어갈 용어는?", prompt: cl, targets: [...mnVariants(item.ko), ...mnVariants(item.en)], want: "한글 또는 영어" };
+  return { type: "hook", tag, label: "이 연상이 가리키는 용어는?", prompt: hookMasked, targets: [...mnVariants(item.ko), ...mnVariants(item.en)], want: "한글 또는 영어" };
+}
+let mnq = null;
+function startMnQuiz(mode, nodeId, step) {
+  const now = Date.now();
+  state.mnSrs ||= {};
+  let fresh = [];
+  if (mode === "step" || mode === "node") {
+    fresh = mnItemsOf(nodeId, mode === "step" ? step : undefined);
+    fresh.forEach(x => { if (!state.mnSrs[x.id]) state.mnSrs[x.id] = { box: 0, due: now, wrong: 0, last: 0 }; });
+  }
+  const freshIds = new Set(fresh.map(x => x.id));
+  const old = mnDueItems(now).filter(x => !freshIds.has(x.id)).sort((a, b) => mnSrsOf(a.id).due - mnSrsOf(b.id).due).slice(0, mode === "due" ? 40 : 12);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const queue = [];
+  const f = shuffle([...fresh]), o = shuffle([...old]);
+  while (f.length || o.length) { if (f.length) queue.push(f.shift()); if (f.length) queue.push(f.shift()); if (o.length) queue.push(o.shift()); }
+  if (!queue.length) { mnToast(mode === "due" ? "지금 복습할 용어가 없어요. 단락의 ✅ 확인 문제부터 풀어 보세요." : "문제가 없어요."); return; }
+  saveState();
+  mnq = { queue, i: 0, cur: null, ok: 0, bad: 0, answered: false, mode, retry: {} };
+  document.getElementById("mnQuiz").hidden = false;
+  document.body.classList.add("mnq-open");
+  mnNext();
+}
+function mnNext() {
+  if (!mnq) return;
+  if (mnq.i >= mnq.queue.length) return mnFinish();
+  const item = mnq.queue[mnq.i];
+  mnq.cur = { item, q: mnMakeQ(item) };
+  mnq.answered = false;
+  const q = mnq.cur.q;
+  document.getElementById("mnqBody").innerHTML = `
+    <div class="mnq-top"><span>${mnq.i + 1} / ${mnq.queue.length}</span><span>⭕ ${mnq.ok} · ❌ ${mnq.bad}</span><span class="mnq-tag">${esc(q.tag)}</span></div>
+    <p class="mnq-label">${esc(q.label)} <small>(${q.want}로 입력)</small></p>
+    <div class="mnq-prompt">${esc(q.prompt)}</div>
+    <form onsubmit="event.preventDefault();mnSubmit(false)" autocomplete="off">
+      <input id="mnqIn" class="mnq-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.want} 용어 입력 후 Enter" enterkeyhint="done">
+      <div class="mnq-btns"><button type="submit" class="btn btn-soft">확인</button><button type="button" class="btn" onclick="mnSubmit(true)">모르겠음</button></div>
+    </form>
+    <div id="mnqRes"></div>`;
+  setTimeout(() => document.getElementById("mnqIn")?.focus(), 30);
+}
+function mnApply(item, correct, isIdk, typed, isOverride) {
+  const now = Date.now();
+  const r = state.mnSrs[item.id] || { box: 0, due: now, wrong: 0, last: 0 };
+  if (correct) { r.box = Math.min(MN_INT.length, r.box + 1); r.due = now + MN_INT[r.box - 1]; }
+  else { r.prevBox = r.box; r.box = 0; r.wrong = (r.wrong || 0) + 1; r.due = now + 30e3; }
+  r.last = now;
+  state.mnSrs[item.id] = r;
+  state.logs.push({
+    ts: new Date(now).toISOString(), type: "mnemonic", topicId: item.nodeId,
+    topicTitle: NODE_BY_ID[item.nodeId]?.name || item.nodeId, quizIdx: item.step, qid: item.id,
+    selected: isOverride ? `(맞은 걸로 처리) ${typed}` : typed, isCorrect: !!correct, isIdk: !!isIdk
+  });
+  saveState();
+  return r;
+}
+function mnSubmit(idk) {
+  if (!mnq || mnq.answered) return;
+  const { item, q } = mnq.cur;
+  const typed = idk ? "" : (document.getElementById("mnqIn")?.value || "").trim();
+  if (!idk && !typed) { document.getElementById("mnqIn")?.focus(); return; }
+  const m = idk ? 0 : mnMatch(typed, q.targets);
+  mnq.answered = true;
+  const before = mnSrsOf(item.id)?.box || 0;
+  const r = mnApply(item, m > 0, idk, typed, false);
+  if (m > 0) mnq.ok++; else {
+    mnq.bad++;
+    if ((mnq.retry[item.id] || 0) < 2) { mnq.retry[item.id] = (mnq.retry[item.id] || 0) + 1; mnq.queue.splice(Math.min(mnq.queue.length, mnq.i + 4), 0, item); }
+  }
+  const next = m > 0 ? `다음 복습: ${MN_INT_TXT[Math.max(0, r.box - 1)]} 뒤` : "틀린 용어는 몇 문제 뒤에 다시 나와요";
+  document.getElementById("mnqRes").innerHTML = `
+    <div class="mnq-res ${m > 0 ? "ok" : "bad"}">
+      <b>${m === 2 ? "⭕ 정답" : m === 1 ? "⭕ 정답 (오타 허용)" : idk ? "🤔 모르겠음" : "❌ 다시 보기"}</b> ${typed && m !== 2 ? `<span class="mnq-typed">입력: ${esc(typed)}</span>` : ""}
+      <div class="mnq-ans"><b>${esc(item.ko)}</b> <i lang="en">${esc(item.en)}</i></div>
+      <div class="mnq-hook"><span class="mn-kind ${MN_KIND[item.kind] || ""}">${esc(item.kind)}</span> ${esc(item.hook)}</div>
+      ${m > 0 ? "" : `<div class="mnq-scene">🎬 ${esc(item.scene)}</div>`}
+      <div class="mnq-next">${next}</div>
+      <div class="mnq-btns"><button type="button" class="btn btn-soft" id="mnqNextBtn" onclick="mnq.i++;mnNext()">다음 (Enter)</button>
+      ${m > 0 ? "" : `<button type="button" class="btn" onclick="mnOverride(${before})">맞은 걸로 처리</button>`}</div>
+    </div>`;
+  document.getElementById("mnqIn").disabled = true;
+  setTimeout(() => document.getElementById("mnqNextBtn")?.focus(), 30);
+}
+function mnOverride(beforeBox) {
+  const { item } = mnq.cur;
+  const r = state.mnSrs[item.id];
+  r.box = beforeBox; r.wrong = Math.max(0, (r.wrong || 1) - 1);
+  const typed = document.getElementById("mnqIn")?.value || "";
+  mnApply(item, true, false, typed, true);
+  mnq.bad--; mnq.ok++;
+  // 다시 내려고 넣은 같은 문제 빼기
+  const k = mnq.queue.indexOf(item, mnq.i + 1); if (k > -1) mnq.queue.splice(k, 1);
+  mnq.i++; mnNext();
+}
+function mnFinish() {
+  const due = mnDueItems().length;
+  const upcoming = Object.values(state.mnSrs || {}).map(r => r.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
+  document.getElementById("mnqBody").innerHTML = `<div class="mnq-done">
+    <h3>이번 확인 끝 · ⭕ ${mnq.ok} ❌ ${mnq.bad}</h3>
+    <p>${due ? `지금 바로 복습할 용어가 ${due}개 더 있어요.` : upcoming ? `다음 복습은 ${fmtLeft(upcoming)} — 화면 오른쪽 아래 🧠 버튼에 숫자가 뜨면 누르세요.` : ""}</p>
+    <div class="mnq-btns">${due ? `<button type="button" class="btn btn-soft" onclick="startMnQuiz('due')">🧠 이어서 복습 ${due}</button>` : ""}<button type="button" class="btn" onclick="closeMnQuiz()">닫기</button></div></div>`;
+}
+function closeMnQuiz() {
+  document.getElementById("mnQuiz").hidden = true;
+  document.body.classList.remove("mnq-open");
+  mnq = null;
+  mnUpdateFab();
+  if (typeof renderMapTab === "function" && document.getElementById("concept-detail")) { const y = scrollY; renderMapTab(); scrollTo(0, y); }
+}
+function mnToast(msg) {
+  const t = document.getElementById("mnToast"); if (!t) return alert(msg);
+  t.textContent = msg; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 3200);
+}
+function mnUpdateFab() {
+  const fab = document.getElementById("mnFab"); if (!fab) return;
+  const started = Object.keys(state.mnSrs || {}).length;
+  const due = mnDueItems().length;
+  fab.hidden = !started;
+  fab.classList.toggle("due", due > 0);
+  fab.innerHTML = due ? `🧠 복습 <b>${due}</b>` : `🧠 ${(() => { const u = Object.values(state.mnSrs || {}).map(r => r.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0]; return u ? fmtLeft(u) : "복습"; })()}`;
+}
+document.addEventListener("keydown", e => {
+  if (!mnq) return;
+  if (e.key === "Escape") closeMnQuiz();
+  else if (e.key === "Enter" && mnq.answered && document.activeElement?.id !== "mnqNextBtn" && !e.target.closest?.("button")) { e.preventDefault(); mnq.i++; mnNext(); }
+});
+setInterval(mnUpdateFab, 20000);
+
 // 단락 연상 그림: 위의 구역 (17-6 · 1단락)
 function renderStomachMnemonic() {
   const label = (n, x, y, w, h, ko, en, mn, mn2, stack) => `
@@ -1414,6 +1714,7 @@ function renderMnFigure(f, key) {
     }
   });
   labels.forEach(l => { if (l.row === "r") l.x = l.x ?? W - l.w - 4; if (l.row === "l") l.x = l.x ?? 4; });
+  labels.forEach(l => { l.x = Math.max(4, Math.min(W - l.w - 4, l.x)); });
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lead = labels.map(l => {
     const px = clamp(l.dx, l.x, l.x + l.w), py = clamp(l.dy, l.y, l.y + l.h);
@@ -2575,5 +2876,8 @@ document.addEventListener("keydown", e => {
 render();
 scheduleSync(false);
 </script>
+<button type="button" id="mnFab" hidden onclick="startMnQuiz('due')" title="짧은 주기 누적 복습">🧠 복습</button>
+<div id="mnQuiz" hidden role="dialog" aria-modal="true" aria-label="연상 용어 확인 문제" onclick="if(event.target===this)closeMnQuiz()"><div class="mnq-card"><button type="button" class="mnq-x" onclick="closeMnQuiz()" aria-label="닫기">×</button><div id="mnqBody"></div></div></div>
+<div id="mnToast" hidden></div>
 </body>
 </html>
