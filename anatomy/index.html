@@ -169,6 +169,16 @@ button{cursor:pointer}
 .choice-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .choice-btn{text-align:left;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;display:flex;gap:9px;align-items:flex-start;line-height:1.45;transition:.12s}
 .choice-btn:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft)}
+.choice-note{display:block;font-size:12.5px;font-weight:500;color:#374151;margin-top:3px}
+.ox-row{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;line-height:1.45}
+.ox-row.skip{opacity:.5;background:transparent}
+.ox-row.right{border-color:var(--ok);background:var(--ok-bg)}
+.ox-row.miss{border-color:var(--bad);background:#fef2f2}
+.ox-row .ox-txt{flex:1;min-width:0}
+.ox-btns{display:flex;gap:6px;flex-shrink:0}
+.ox-btn{width:44px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.ox-btn.on{border-color:var(--primary);background:var(--primary-soft)}
+.ox-note{font-size:12.5px;margin-top:4px;color:#374151}
 .choice-btn.correct{border-color:var(--ok);background:var(--ok-bg);color:#065f46;font-weight:700}
 .choice-btn.wrong{border-color:var(--bad);background:var(--bad-bg);color:#991b1b}
 .choice-num{font-weight:800;min-width:18px}
@@ -420,6 +430,7 @@ body.mnq-open{overflow:hidden}
     <div class="top-actions">
       <button class="btn-xs" onclick="toggleBilingual()" id="bilingual-btn" title="본문·해설 한영 용어 병기 전환">🌐 한영 ON</button>
       <button class="btn-xs" onclick="toggleFinalNight()" id="night-btn" title="시험 전날 밤 전 문항 복습 모드">🌙 전날 밤</button>
+      <button class="btn-xs" onclick="resetStudyProgress()" title="문제 풀이 기록을 지우고 처음부터">🔄 풀이 리셋</button>
       <button class="btn-xs" onclick="exportStudyData()">📤 내보내기</button>
       <button class="btn-xs" onclick="document.getElementById('import-file').click()">📥 불러오기</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importStudyData(event)">
@@ -445,19 +456,19 @@ body.mnq-open{overflow:hidden}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.08-2322"></script>
-<script src="data_story_materials.js?v=2026.12.08-2322"></script>
-<script src="data_terms.js?v=2026.12.08-2322"></script>
-<script src="data_mnemonics.js?v=2026.12.08-2322"></script>
-<script src="data_figures.js?v=2026.12.08-2322"></script>
-<script src="data_etym.js?v=2026.12.08-2322"></script>
-<script src="data_concepts.js?v=2026.12.08-2322"></script>
-<script src="data_deep.js?v=2026.12.08-2322"></script>
-<script src="data_defs.js?v=2026.12.08-2322"></script>
-<script src="data_ch17_18.js?v=2026.12.08-2322"></script>
-<script src="data_ch20_21.js?v=2026.12.08-2322"></script>
-<script src="data_ch22.js?v=2026.12.08-2322"></script>
-<script src="data_expected_essays.js?v=2026.12.08-2322"></script>
+<script src="data_core.js?v=2026.12.09-1043"></script>
+<script src="data_story_materials.js?v=2026.12.09-1043"></script>
+<script src="data_terms.js?v=2026.12.09-1043"></script>
+<script src="data_mnemonics.js?v=2026.12.09-1043"></script>
+<script src="data_figures.js?v=2026.12.09-1043"></script>
+<script src="data_etym.js?v=2026.12.09-1043"></script>
+<script src="data_concepts.js?v=2026.12.09-1043"></script>
+<script src="data_deep.js?v=2026.12.09-1043"></script>
+<script src="data_defs.js?v=2026.12.09-1043"></script>
+<script src="data_ch17_18.js?v=2026.12.09-1043"></script>
+<script src="data_ch20_21.js?v=2026.12.09-1043"></script>
+<script src="data_ch22.js?v=2026.12.09-1043"></script>
+<script src="data_expected_essays.js?v=2026.12.09-1043"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.ANAT_MAP_NODES || [];
@@ -2738,7 +2749,24 @@ function renderQuizTab() {
   }).join("")}</div>`;
 
   let interactHtml = "";
-  if (q.ungradable) {
+  const oxKey = oxKeyFor(q);
+  if (oxKey) {
+    const ox = ui.qOx || {};
+    interactHtml = `<div class="warn-box">✍️ <b>선지별 O/X</b> — 이 문제는 원문 선지 일부가 미복원입니다. 복원된 선지마다 <b>맞는 문장이면 O, 틀린 문장이면 X</b>를 누르세요.${q.ungradable ? " (학습용: 복습 일정·모의시험에는 넣지 않습니다)" : ""}</div>
+    <div class="choice-list">${q.choices.map((c, i) => {
+      const k = oxKey[i];
+      if (!k) return `<div class="ox-row skip"><span class="choice-num">${"①②③④⑤"[i]}</span><span class="ox-txt">${esc(c)}<div class="ox-note">미복원 — 건너뜀</div></span></div>`;
+      const mine = ox[i];
+      let cls = "ox-row", note = "";
+      if (mine) {
+        if (k[0] === "?") { note = `<div class="ox-note">⚖️ 판정 보류: ${esc(k[1])}</div>`; }
+        else if (mine === k[0]) { cls += " right"; note = `<div class="ox-note">✅ ${k[0]} 맞음 · ${esc(k[1])}</div>`; }
+        else { cls += " miss"; note = `<div class="ox-note">❌ 정답 ${k[0]} · ${esc(k[1])}</div>`; }
+      }
+      const btn = v => `<button class="ox-btn ${mine === v ? "on" : ""}" ${mine ? "disabled" : ""} onclick="answerOX('${q.id}',${i},'${v}')">${v}</button>`;
+      return `<div class="${cls}"><span class="choice-num">${"①②③④⑤"[i]}</span><span class="ox-txt">${esc(c)}${note}</span><span class="ox-btns">${btn("O")}${btn("X")}</span></div>`;
+    }).join("")}</div>`;
+  } else if (q.ungradable) {
     // 정답 선지가 미복원인 학습 전용 문항 (채점/SRS 제외)
     interactHtml = `<div class="warn-box">📚 <b>학습 전용 (채점 제외)</b> — 원문 정답 선지가 미복원 상태여서 자동 채점과 SRS 기록에서 제외했습니다. 복원된 선지의 정오와 핵심 해설을 확인하세요.</div>
     <div class="choice-list">${(q.choices || []).map((c, i) => `<div class="choice-btn" style="cursor:default;opacity:.85"><span class="choice-num">${"①②③④⑤"[i]}</span><span>${esc(c)}</span></div>`).join("")}</div>
@@ -2751,7 +2779,8 @@ function renderQuizTab() {
         if (isAns) cls += " correct";
         else if (ui.qPicked === i) cls += " wrong";
       }
-      return `<button class="${cls}" ${ui.qRevealed ? "disabled" : ""} onclick="answerMC('${q.id}',${i})"><span class="choice-num">${"①②③④⑤"[i]}</span><span>${esc(c)}</span></button>`;
+      const cn = ui.qRevealed && CHOICE_NOTES[q.id] && CHOICE_NOTES[q.id].length === q.choices.length ? CHOICE_NOTES[q.id][i] : null;
+      return `<button class="${cls}" ${ui.qRevealed ? "disabled" : ""} onclick="answerMC('${q.id}',${i})"><span class="choice-num">${"①②③④⑤"[i]}</span><span>${esc(c)}${cn ? `<span class="choice-note">${esc(cn)}</span>` : ""}</span></button>`;
     }).join("")}</div>
     ${!ui.qRevealed ? `<div class="btn-row">
       <button class="btn" onclick="revealQuizSelf('${q.id}')">👀 정답·풀이 먼저 보고 채점</button>
@@ -2869,7 +2898,146 @@ function quizRetryWrong() {
   window.scrollTo({ top: 0 });
 }
 
-function resetQView() { ui.qDone = false; ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; }
+// 객관식 선지별 한 줄 설명 (정답 확인 뒤 각 선지 아래 표시). ○ 맞는 문장 · ✕ 틀린 문장 · △ 족보 기준과 엄밀한 내용이 다름 · · 보기 설명
+const CHOICE_NOTES = {
+  "17-21-1": ["· 점막근판: 점막 바깥 경계의 얇은 평활근","○ 고유판 = GALT(장 면역세포) 자리","· 근육층신경얼기: 돌림근·세로근 사이, 운동 조절","· 장샘(crypt): 줄기세포·파네트세포 자리"],
+  "17-22-1": ["✕ 고유판에서 점막하층까지 걸쳐 있음 ('에만' X)","○ 돌림근과 세로근 사이","○ 장액 분비로 마찰 감소","○ 소장액엔 효소가 거의 없고 효소는 brush border에 붙어 있음"],
+  "17-23-1": ["○ 고유판 GALT","✕ 점막하신경얼기 = 분비. 운동은 근육층신경얼기","○ 샘은 근위부(십이지장 Brunner샘)에 많음","○ 회장 쪽으로 갈수록 장간막 지방↑","○ chylomicron → 유미관"],
+  "17-25-1": ["○ 근육층신경얼기 = 운동","✕ 가장 긴 것은 회장(3/5)","○ GALT = 점막층 고유판","○ 점막근판 = 점막과 점막하층 경계","○ 대장은 융모가 거의 없음"],
+  "17-20-11": ["✕ 순서가 거꾸로","✕ 공장·회장 순서가 바뀜","✕ 십이지장이 맨 앞","○ 십이지장 → 공장 → 회장"],
+  "17-22-2": ["○ 원위(회장)로 갈수록 융모가 짧아짐","○ 원위로 갈수록 림프조직(Peyer's patch)↑","✕ 혈관은 근위(공장)에 많아 붉음","○ 샘은 근위부에 많음"],
+  "17-20-35": ["○ 분절 = 제자리 혼합","○ 저작 = 자르고 침과 섞음","✕ 침 아밀라아제는 중성(pH 7)에서 최적","○ 연동 = 전진"],
+  "17-20-37": ["○ G세포 = 유문동(PGA)","○ 내인성 인자 → 회장 B12 흡수","○ 주세포 = 펩시노겐","✕ H⁺/K⁺-ATPase = 역수송(antiporter), symporter 아님"],
+  "17-20-38": ["○ 미주신경 ACh → 주세포·벽세포 자극","○ 점액이 산으로부터 보호","○ 소마토스타틴 → G세포 억제","✕ HCO₃⁻는 기저측으로 혈액에 (alkaline tide)"],
+  "17-21-2": ["○ 유문동 근육층이 가장 두꺼움","○ 주세포 = 펩시노겐(단백분해효소 전구체)","✕ D세포(소마토스타틴) → 위산 감소","○ 내인성 인자 → 회장 B12"],
+  "17-22-3": ["○ 연동파가 닿으면 유문괄약근이 닫히고 나머지는 되밀림","✕ 유문동은 G·D세포가 많고 벽세포는 적음","○ 부교감 ACh → 위 분비 자극","○ 산이 소마토스타틴 분비를 자극, 장·이자에서도 합성"],
+  "17-23-2": ["○ 유문샘에 G세포가 더 많음","○ 괄약근이 닫혀 배출이 일시 저해","○ 내인성 인자 = 벽세포","✕ 미주신경은 위산 '촉진'. 억제는 장위반사 + secretin·CCK","○ H⁺/K⁺-ATPase로 H⁺를 내강으로"],
+  "17-20-39": ["✕ secretin → 관세포(NaHCO₃). 선방세포는 CCK","○ 이자 lipase = 유일한 지방분해효소","○ trypsinogen → enterokinase → trypsin","○ 이자 아밀라아제 포함"],
+  "17-23-3": ["○ secretin → 관세포 → 알칼리액","✕ GIP는 소장(K세포) 분비","○ 총담관 + 이자관 → 십이지장","○ β세포 65%로 가장 많음","○ 이자 lipase 포함"],
+  "17-21-4": ["✕ 담관은 모서리 portal triad, 중심은 중심정맥","○ 요소·응고단백 합성","○ 간문맥 = 위·장·이자·비장 정맥혈","○ 담즙염 95% 회장 말단 재흡수"],
+  "17-22-5": ["○ 중심정맥 쪽 = zone 3","○ 담관·림프는 portal triad(간문맥 근처)","○ 간문맥 혈류 70%로 더 발달","✕ 소엽 중심은 중심정맥"],
+  "17-23-4": ["○ 글리코겐 저장","○ zone 1(문맥 쪽) 산소분압 최고","✕ 담즙은 zone 3 → 1 (혈액과 반대)","○ TG 합성 = zone 3(중심·간정맥 쪽)","○ 우엽 > 좌엽"],
+  "17-24-4": ["○ 혈액 저장·노화 적혈구 파괴","○ 총담관이 이자 머리를 지나 십이지장으로","✕ secretin은 간세포가 아니라 담관세포","○ 혈액 zone 1 → 3","○ 간문맥 70% > 간동맥"],
+  "17-25-4": ["○ 비장정맥 → 간문맥","○ 혈액 1→3, 담즙 3→1","✕ 당신생은 zone 1","○ 회장 말단 재흡수","○ 미셀 → 지용성 비타민(A·D·E·K) 흡수"],
+  "17-20-1": ["○ 잃어버린 약 5%만 간이 새로 합성","○ 식후 담낭 수축 → 십이지장","✕ 재흡수는 회장 말단","○ 배출 막히면 간 손상(간경화)"],
+  "17-21-7": ["· 자당 = sucrase","○ 젖당 → 포도당 + 갈락토스","· 아미노산은 효소 산물","· 펩티드 = peptidase"],
+  "17-23-5": ["· brush border","· brush border","○ 이자에서 분비, 내강에서 작용","· brush border","· brush border"],
+  "17-20-2": ["○ 장내분비세포 → CCK·secretin·GIP","○ 파네트 = lysozyme·defensin","○ 술잔세포 = mucin","○ 미세융모(brush border)","○ 넷 다 옳음"],
+  "17-20-3": ["✕ 과당 유입 = GLUT5 (GLUT2는 기저측)","○ di·tri-peptide도 세포 안에서 아미노산으로","○ 엿당 → 포도당 2","○ ferritin으로 저장"],
+  "17-22-7": ["○ maltase = brush border","○ 과당 = GLUT5","○ 헴 철로 흡수 가능","✕ 모노글리세리드 + 지방산 2 (글리세롤까지 X)"],
+  "17-20-4": ["· 오디괄약근 = 총담관 출구","· 회맹괄약근 = 회장→맹장","○ 외항문 = 골격근(수의)","· 내항문 = 평활근(불수의)"],
+  "17-21-9": ["○ 충수는 맹장에 붙음","△ 엄밀히는 틀린 문장(배변반사 = 직장 팽창·신경 반사). 족보 답은 ③","✕ 비타민은 장내세균이 생성","○ 결장 4구간"],
+  "20-23-7": ["○ 2개","✕ 세뇨관 안이 아니라 세관주위모세혈관을 거쳐 정맥","○ 헨리고리가 수질 깊이","○ 콩팥잔 → 깔때기 → 요관 → 방광","○ 하행지는 근위세뇨관과 이어짐"],
+  "20-24-7": ["○ 간 때문에 오른쪽이 아래","○ 들·날세동맥 사이","○ 사구체 = 피질","✕ 단층 '상피세포' (벽세포 X)","○ 속질곁 네프론 = 농축"],
+  "20-21-11": ["○ 발세포(podocyte) = 보우만주머니 안쪽층","· 성상세포 = 뇌(또는 간 Ito)","· 내피세포 = 혈관 쪽 층","· 평활근 = 세동맥 벽"],
+  "20-22-9": ["○ 속질곁 = 농축·수분 균형","✕ 세관 15 < 사구체 55","○ 교감 → 들세동맥 수축 → GFR↓","○ 발세포는 혈관 바깥"],
+  "20-21-13": ["○ 치밀반 = 상행지 끝","△ renin → Ang II → 세동맥 수축 → GFR↓ (족보 기준 O)","✕ NaCl 감지는 치밀반","○ RAAS → 알도스테론 → Na⁺ 재흡수↑"],
+  "20-25-9": ["○ Ang II = 세동맥 수축","○ 들세동맥 확장 → GFR·소변↑","✕ GFR↑ → renin↓","○ 설사 → 혈액 농축 → GFR↓","○ 심박출량 = 단기 조절"],
+  "20-22-11": ["○ NKCC2 = Na⁺·K⁺·2Cl⁻","✕ 소변 산성화 주역은 삽입세포 H⁺-ATPase","○ 알도스테론 → 원위·집합관 Na⁺","○ 하행지 Na⁺ 재흡수 0"],
+  "20-24-9": ["· 상행지 = NKCC2","· 근위 = 67% 대량 재흡수","△ 원위 후반부에도 있으나 강의 그림 기준은 집합관","○ 주세포 = 집합관(알도스테론·ADH 표적)","· 하행지 = 물만"],
+  "20-21-18": ["○ 300 → 1200","△ 엄밀히는 고장성 간질 → vasa recta. 족보 기준 O","○ 상행지 NaCl 재흡수","✕ cAMP (cGMP X)"],
+  "20-22-12": ["○ 후엽 → 원위·집합관","○ adenylyl cyclase → cAMP","○ 수분 과잉 → ADH 억제","✕ AQP-2는 내강막"],
+  "20-23-10": ["○ 하행지에서 삼투 평형","○ 원위·집합관 Na⁺","○ ADH 없으면 100 mOsm 희석뇨","✕ AQP-2는 내강막","○ 역류증폭으로 최대 1200 농축"],
+  "20-21-16": ["○ 질소 노폐물 3종","○ 물↑ → ADH↓ → 소변↑","✕ 노란색 = 헴 분해 urochrome","○ 냄새 = 암모니아"],
+  "21-23-11": ["○ 체내 단백질 대부분 음이온성","○ 모세혈관벽 투과도↑ → 조성 비슷","○ 간질액 80% > 혈장 20%","○ GFR↓ → 체액 보존","✕ 요붕증 = 고삼투"],
+  "21-22-14": ["○ pH 7.4","○ 대사성 산증 → 과환기 보상","○ 산증 → HCO₃⁻ 배설↓","✕ 20배"],
+  "22-20-25": ["○ 1차 정모 1 → 정자 4","○ 1차 정모 = 2n(배수체)","✕ tetrad는 1차 정모세포","○ 세포질 다리로 연결"],
+  "22-22-16": ["○ 인히빈 = FSH만 억제","✕ 2차 정모·정세포도 세포질 다리 있음","○ 5α-환원효소 → DHT, 효능 > T","○ 정세포 = n, C(반수체 단선)"],
+  "22-24-14": ["○ 2차 정모 = n, 2C","○ DHT > T","✕ 교차로 유전물질 모두 다름","○ 인히빈 → FSH 음성되먹임","○ 정자변태 때 소기관 탈락"],
+  "22-25-14": ["○ Sertoli = 혈액-고환 장벽","○ tetrad = 1차 정모","○ 2차 정모 = n, 2C","△ 골지체는 첨체를 만들고 남은 소기관은 탈락 (정답은 ⑤)","✕ 정세포는 모두 유전적으로 다름"],
+  "22-20-24": ["○ T = Leydig","✕ LH가 Leydig를 자극","○ Sertoli = FSH 작용 매개","○ T가 ABP 발현↑"],
+  "22-20-26": ["✕ 혈중 T를 감지 (족보 기준 정답 ①)","○ GnRH → LH·FSH","○ T가 궁상핵 신경 억제","△ 인히빈만 선택적(FSH). 족보 기준 O"],
+  "22-21-23": ["○ T = Leydig","○ ABP가 T 농도 유지","✕ FSH → Sertoli","○ 인히빈 → 전엽 FSH↓"],
+  "22-23-14": ["○ 2차 정모 = n, 2C","✕ ABP는 FSH(+T) → Sertoli","○ Leydig = 정세관 바깥 간질","○ T가 성장판을 닫음","○ 소기관 탈락"],
+  "22-20-20": ["○ 고환올림근 = 높이 조절","○ 수정관은 방광 뒤","✕ 부고환관 = 꼬인 단일관 (그물은 정소망)","○ 부고환 = 저장"],
+  "22-21-24": ["○ 고환올림근 = 높이 조절","○ 수정관은 방광 뒤","✕ 부고환관 = 꼬인 단일관 (그물은 정소망)","○ 부고환 = 저장"],
+  "22-23-13": ["· 사정관 = 정낭관 + 정관","· 정세관 = 정자 생성","○ 부고환 = 부동섬모·저장","· 백막 = 고환 싸개","· 요도 = 통로"],
+  "22-20-21": ["○ 구연산 → ATP 원료","○ 정낭액은 끈적함","○ 쿠퍼샘 알칼리 점액","✕ 단백분해효소(PSA)는 전립샘"],
+  "22-21-21": ["✕ 정낭 = 과당(fructose)","○ PG → 생존·운동성↑","○ 전립샘은 방광 아래","○ 쿠퍼샘 = 알칼리 점액"],
+  "22-23-15": ["○ PDE5 = cGMP 분해, 실데나필 표적","· NO 합성효소 = NO 생성","· 구아닐산 고리화효소 = cGMP 생성","· cGAS = 면역 DNA 감지 효소","· PKG = cGMP 하위 인산화효소"],
+  "22-20-28": ["✕ 전난포엔 난포동 없음","○ 황체 → 백체","○ 성숙 여포가 배란","○ 황체 = P4"],
+  "22-22-19": ["○ 동원성 여포까지 60~70일","✕ 2차 여포 안은 아직 1차 난모세포","○ 수정 때 감수 II 완료","○ 태어나기 전 다량 생성"],
+  "22-20-27": ["· 기능층 = 탈락·출혈","○ 자궁근층 = 수축만, 출혈 없음","· 내막 상피 = 탈락","· 내막샘 = 기능층과 함께 탈락"],
+  "22-20-29": ["✕ 단백질 '동화' 촉진","○ 과립세포 aromatase로 완성","○ 전엽·시상하부 되먹임","○ 황체기엔 P4 > E2"],
+  "22-20-31": ["✕ 여포기·황체기 모두 FSH 억제로 같음","○ 음성·양성 둘 다","✕ GnRH는 시상하부","✕ 감수 II 중기 정지 채 배란"],
+  "22-22-20": ["○ 고농도 E2 → GnRH·LH surge","○ P4 → FSH·LH 억제","✕ '항상' X. 중간 농도는 억제","○ P4 → 혈관·분비샘 증식(분비기)"],
+  "22-20-34": ["△ 실제로는 묽고 잘 늘어남. 족보 답은 ②","✕ 경부는 부드러워짐","○ 배란통","○ 기초체온 0.3~0.5℃↑"],
+  "22-21-28": ["○ 배꼽동맥 = 태아 → 태반","○ 난원공: 우 → 좌심방","○ 일부는 간, 일부는 정맥관 우회","✕ 폐가 우심실보다 산소분압 낮음"],
+  "22-23-17": ["○ E/P 비율↑ → 분만","○ 태아 부신피질 DHEA → 태반 E2","✕ 대부분 동맥관 → 대동맥","○ 릴랙신 = 자궁 수축 억제","○ 신장 = 중배엽"],
+  "22-24-15": ["○ 배꼽정맥 1개, 태반 → 태아","○ E/P↑ → 분만","✕ 태반은 DHEA를 못 만듦 (태아 부신피질)","○ 알도스테론↑ → 체액↑","○ 신경 = 외배엽"],
+  "22-20-32": ["○ 후엽 → 근상피세포 → 분출","· 황체·태반 호르몬","· 영양막 → 황체 유지","· 전엽 → 젖 생성"],
+  "NEW-01": ["○ SGLT2 억제제 = 신장 PCT","○ 위고비 = GLP-1 작용제","○ 마운자로 = GLP-1 + GIP","✕ GLUT5(과당) 차단제 아님"],
+  "NEW-02": ["○ 화상 → BCOP↓ → GFR↑","✕ 설사 → BCOP↑ → GFR↓","✕ 요로폐쇄 → CHP↑ → GFR↓","✕ NFP = 사구체 혈압 − (BCOP + CHP)"],
+  "NEW-03": ["○ K⁺ = 주세포, 알도스테론","○ H⁺는 여러 구간","○ 유기 이온 = 근위세뇨관","✕ Na⁺는 분비 안 됨"],
+  "NEW-04": ["○ 요소 80% 재흡수","○ 요산 ≈100% 재흡수 후 10% 분비","○ 크레아티닌 = GFR 지표","✕ 크레아티닌은 거의 재흡수 안 됨"],
+  "NEW-05": ["○ 신장수용기 → 척수 반사","○ 부교감 → 방광 수축","✕ 외요도괄약근 = 골격근(수의)","○ 대뇌피질이 운동뉴런 억제 → 이완"],
+  "NEW-06": ["○ 삼투수용기 → ADH·갈증","○ 좌심방 용적수용기","○ Ang II → ADH·갈증","✕ 입 마름 = 갈증만, ADH X"],
+  "NEW-08": ["○ 방광 → 전립샘부·막부·해면체부","○ 5분 안 응고","○ 10~20분 뒤 PSA로 액화","✕ 음경해면체 2 + 요도해면체 1"],
+  "NEW-09": ["○ 기능층 + 기저층","○ 질 = 중층편평상피","○ 젖산 → 산성","✕ 배란기 점액은 묽고 잘 늘어남"],
+  "NEW-10": ["○ 여포기에도 포막세포에 작용","✕ FSH도 오름","○ 인히빈 여포기·황체기 모두","○ 골밀도 유지"],
+  "NEW-12": ["○ E+P → FSH·LH 억제","○ 흡연자 혈전↑","✕ 테스토스테론 정상","○ 인공수정 vs IVF"]
+};
+
+// 미복원 선지가 있는 객관식: 복원된 선지마다 O(맞는 문장)/X(틀린 문장) 판정. null = 미복원(건너뜀), "?" = 복원 문장이 모호해 판정 보류
+const OX_KEY = {
+  "17-20-22": [["O","mucosa 고유판(lamina propria)에 GALT 림프조직"],["X","연동운동은 근육층(돌림·세로근)과 근육층신경얼기 담당"],["X","submucosa에는 submucosal plexus. myenteric은 근육층"],["O","융모 중심 림프관 = lacteal"]],
+  "17-24-3": [["O","침 HCO₃⁻가 중성 pH 유지"],["X","귀밑샘 = 장액성(serous). 점액성은 혀밑샘 (선지 일부 미복원)"],["O","입안 압력·화학수용체 → 단순(무조건) 반사"],["O","침 소화효소 = 아밀라아제"],null],
+  "17-21-3": [["O","Secretin → 이자 관세포"],["O","관세포 = NaHCO₃ 알칼리액"],["X","GIP는 인슐린 분비↑ (글루카곤 X) — 선지 뒷부분 미복원, 추정"],["O","이자 lipase = 유일한 지방분해효소"]],
+  "17-25-5": [["O","VIP → 소장액 분비 자극"],["O","과당 = GLUT5"],["X","대부분 소화·흡수 = 십이지장 + 공장"],null,["X","장내분비세포는 주로 장샘(crypt)에 있음"]],
+  "17-24-5": [["X","SGLT = 포도당·갈락토스. 과당은 GLUT5"],null],
+  "20-23-8": [["O","발세포는 혈관 바깥(보우만주머니 안쪽층)"],["O","자동조절(근원성·TGF) 모두 세동맥 평활근이 반응"],["O","교감 → 들세동맥 수축 + renin 분비↑"],null,["O","교질삼투압↑ → GFR↓ → 치밀반이 감지"]],
+  "20-21-14": [null,["X","포도당은 근위세뇨관(SGLT)에서 재흡수"],["?","Na⁺는 세뇨관 내강으로 분비되지 않음. '유출'이 혈액 쪽 이동(재흡수)이면 O, 내강 분비면 X — 복원 문장이 모호"],["O","소변 완충 = 인산·암모니아"]],
+  "20-24-8": [["O","Na⁺ 67%가 근위세뇨관에서 재흡수"],null,null,["O","Na⁺/K⁺-ATPase는 기저측막"],["O","인산·암모니아 = 소변 완충"]],
+  "20-24-10": [["O","하행지는 물만 통과, Na⁺ 불투과"],["O","물 65%가 근위세뇨관(AQP-1)"],["O","SGLT는 근위세뇨관 세포 내강막"],["X","하행지·상행지가 가까울수록 잘 작동"],null],
+  "20-25-8": [null,["X","중화는 세포 안이 아니라 세관 내강에서 (족보 답)"],["O","분비된 H⁺ + 여과된 HCO₃⁻ → CO₂ + H₂O"],["O","AQP-2(ADH 조절)로 집합관 물 재흡수"],null],
+  "21-24-11": [["O","ECF Na⁺ / ICF K⁺ 차이는 Na⁺/K⁺-ATPase가 만듦"],["X","GFR↑ → Na⁺ 배설↑ → 체내 NaCl↓"],["O","요붕증 → 자유수 손실 → 고삼투"],null,["?","ECF 안 간질액 80% > 혈장 20%. '혈장 비율이 더 높다'로 읽히면 X — 복원 문장이 모호"]],
+  "21-23-12": [["O","A형 = H⁺ 배설 + 새 HCO₃⁻ → 혈액 pH↑"],null,["O","HCO₃⁻ : CO₂ = 20 : 1"],["O","인산 완충 = 소변 pH"],["X","CO₂ 잔존 = 호흡성 산증"]],
+  "21-24-12": [["O","호흡성 산증 → 신장 보상"],["O","CO₂↑ → pH↓"],["O","20 : 1이 pH 7.4"],null,["X","B형은 HCO₃⁻를 소변으로 버려 혈액 pH를 낮춤"]],
+  "22-25-13": [null,["O","고환은 백막(tunica albuginea)으로 싸여 있음"],["X","요도는 방광(속요도구멍)에서 시작"],["O","정세관 Sertoli 세포가 정자 형성 지원 (선지 일부 미복원)"],["O","정관(수정관)은 방광 뒤를 지남"]],
+  "22-23-16": [["O","1차 난모 1개 → 난자 1개 + 극체"],["O","감수 II는 수정 때 완료"],["O","출생 후에도 1차 난모세포 이중선 유지"],null,null],
+  "22-24-16": [["O","극체 1~3개"],["O","수정 후 n, C"],["O","2차 여포 성숙은 사춘기 이후"],["X","난포동은 FSH 받은 과립세포가 만듦. 그때 난모세포는 아직 1차"],null],
+  "22-23-18": [["O","중간 농도 에스트로겐 = 음성되먹임"],["X","황체도 인히빈을 분비"],null,["O","고농도 E2 → LH surge → 2차 난모세포 상태로 배란"],["O","배란 뒤 LH가 황체 유지"]],
+  "22-24-18": [["O","경구피임약 = E + P 복합제"],null,["O","옥시토신 → 근상피세포 → 젖 분출"],null,null]
+};
+function oxKeyFor(q) { const k = OX_KEY[q.id]; return (k && q.kind === "mc" && k.length === (q.choices || []).length) ? k : null; }
+function answerOX(qid, idx, v) {
+  const q = Q_BY_ID[qid]; const key = oxKeyFor(q);
+  if (!key || !key[idx] || ui.qRevealed) return;
+  if (!ui.qOx) ui.qOx = {};
+  ui.qOx[idx] = v;
+  const need = key.map((k, i) => k ? i : -1).filter(i => i >= 0);
+  if (need.every(i => ui.qOx[i])) {
+    const wrongIdx = need.filter(i => key[i][0] !== "?" && ui.qOx[i] !== key[i][0]);
+    const ok = wrongIdx.length === 0;
+    ui.qRevealed = true;
+    ui.qPicked = "ox";
+    const sel = need.map(i => `${i + 1}${ui.qOx[i]}`).join(",");
+    if (q.ungradable) {
+      // 학습용 문항은 SRS·모의시험에서 계속 제외하고 풀이 로그만 남긴다
+      state.logs.push({ ts: new Date().toISOString(), type: "exam", topicId: q.nodeId,
+        topicTitle: (NODE_BY_ID[q.nodeId] && NODE_BY_ID[q.nodeId].name) || q.group,
+        quizIdx: ALL_QUESTIONS.indexOf(q), qid: q.id, selected: "ox:" + sel, isCorrect: ok, isIdk: false });
+      saveState();
+    } else {
+      recordAttempt(q, ok, false, "ox:" + sel, ok ? "perfect" : "wrong");
+    }
+  }
+  render();
+}
+function resetStudyProgress() {
+  if (!confirm("문제 풀이 기록(정오답·복습 일정·드릴 오답·용어 복습)을 모두 지우고 처음부터 풀까요?\n\n· 단락 완료 표시와 풀이 로그(분석용)는 남습니다.\n· 되돌릴 수 없으니, 필요하면 먼저 📤 내보내기로 백업하세요.")) return;
+  state.solvedExam = {};
+  state.qSrs = {};
+  state.missedChecks = {};
+  state.drillWrong = {};
+  state.mnSrs = {};
+  state.logs.push({ ts: new Date().toISOString(), type: "reset", topicId: null, topicTitle: "풀이 기록 리셋", quizIdx: -1, qid: null, selected: null, isCorrect: false, isIdk: false });
+  saveState(true);
+  ui.reviewQueue = null; ui.qIdx = 0; resetQView();
+  rebuildQuizSnap(); rebuildEssaySnap();
+  render();
+}
+function resetQView() { ui.qDone = false; ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; ui.qOx = {}; }
 function answerMC(qid, idx) {
   const q = Q_BY_ID[qid];
   ui.qPicked = idx;
@@ -3287,7 +3455,7 @@ document.addEventListener("keydown", e => {
       const list = getQuizList();
       const q = list[ui.qIdx];
       const idx = Number(e.key) - 1;
-      if (q && q.kind === "mc" && !q.ungradable && idx < (q.choices || []).length) answerMC(q.id, idx);
+      if (q && q.kind === "mc" && !q.ungradable && !oxKeyFor(q) && idx < (q.choices || []).length) answerMC(q.id, idx);
     } else if (e.key === " " && !ui.qRevealed && !ui.qDone) {
       e.preventDefault();
       const list = getQuizList();
