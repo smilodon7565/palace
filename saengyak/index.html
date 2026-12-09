@@ -297,7 +297,20 @@
     .term { border-bottom:1.5px dotted #64748b; cursor:help; }
     #tipbox { position:fixed; z-index:999; max-width:260px; background:#0f172a; color:#fff; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:500; line-height:1.5; display:none; pointer-events:none; }
     .xs { color:#d97706 !important; font-size:.85em; margin-right:2px; letter-spacing:-1px; white-space:nowrap; }
-    .herb-card.bq-hide .c2-tools, .herb-card.bq-hide .c2, .herb-card.bq-hide .c2-more, .herb-card.bq-hide .struct-grid, .herb-card.bq-hide .mnemonic-box, .herb-card.bq-hide .herb-qs { display: none; }
+
+    .hanja-box { margin:10px 0; padding:9px 12px; border:1px solid #e7d9b5; border-left:4px solid #c08a2b; border-radius:8px; background:#fffaf0; font-size:13px; line-height:1.6; }
+    .hanja-box .hb-title { font-weight:800; margin-bottom:4px; }
+    .hanja-box .hb-row { margin-top:3px; }
+    .hanja-box .hb-row b { color:#8a5a12; margin-right:4px; }
+    .hch { display:inline-flex; align-items:baseline; gap:4px; margin:0 6px 4px 0; padding:2px 8px; border-radius:999px; background:#fff; border:1px solid #e0c98f; font-size:12.5px; white-space:nowrap; }
+    .hch b { font-size:17px; font-family:"Noto Serif KR","Songti SC","Hiragino Mincho ProN","Apple SD Gothic Neo",serif; color:#1b2230; margin:0; }
+    .hq-han { font-size:46px; line-height:1.25; text-align:center; margin:6px 0 2px; letter-spacing:4px; font-family:"Noto Serif KR","Songti SC","Hiragino Mincho ProN","Apple SD Gothic Neo",serif; }
+    .hq-stats { display:flex; flex-wrap:wrap; gap:4px 6px; margin:8px 0; }
+    .hq-table td.han { font-size:20px; font-family:"Noto Serif KR","Songti SC","Hiragino Mincho ProN",serif; white-space:nowrap; }
+    .hq-table { min-width:720px; }
+    .hq-hide .hq-name:not(.show) { color:transparent; background:#e2e8f0; border-radius:5px; cursor:pointer; user-select:none; }
+    .hq-name { cursor:default; }
+    .herb-card.bq-hide .c2-tools, .herb-card.bq-hide .c2, .herb-card.bq-hide .c2-more, .herb-card.bq-hide .struct-grid, .herb-card.bq-hide .mnemonic-box, .herb-card.bq-hide .hanja-box, .herb-card.bq-hide .herb-qs { display: none; }
   </style>
 <style>
 .g9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -319,13 +332,14 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.06-2031</small>
+      <small id="ver-label">v2026.12.09-1557</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
       <button class="tab-btn active" data-mode="unit" onclick="setMode('unit')">📚 단원별</button>
       <button class="tab-btn" data-mode="year" onclick="setMode('year')">📅 연도별</button>
       <button class="tab-btn" data-mode="group" onclick="setMode('group')">🧩 묶음 암기</button>
+      <button class="tab-btn" data-mode="hanja" onclick="setMode('hanja')">🈶 한자 퀴즈</button>
       <button class="tab-btn" data-mode="jq58" onclick="setMode('jq58')">🎯 객관식 58제</button>
       <button class="tab-btn" data-mode="review" onclick="setMode('review')">🔁 망각곡선 복습</button>
     </div>
@@ -33987,9 +34001,1947 @@ window.SAENGYAK_DATA = {
 };
 
   </script>
+  <script>
+window.SAENGYAK_HANJA = {
+ "h_8_1": {
+  "han": "甘菊",
+  "chars": [
+   [
+    "甘",
+    "달 감"
+   ],
+   [
+    "菊",
+    "국화 국"
+   ]
+  ],
+  "mean": "'단 국화'.",
+  "origin": "쓴맛이 나는 야생 국화(고의·苦薏)와 달리 맛이 달아서 감국이라 부른다."
+ },
+ "h_8_2": {
+  "han": "槐花",
+  "chars": [
+   [
+    "槐",
+    "회화나무 괴"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'회화나무의 꽃'.",
+  "origin": "기원식물인 회화나무(槐)의 꽃이라는 뜻 그대로의 이름. 같은 나무의 열매는 괴각(槐角)."
+ },
+ "h_8_3": {
+  "han": "金銀花",
+  "chars": [
+   [
+    "金",
+    "쇠 금"
+   ],
+   [
+    "銀",
+    "은 은"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'금(金)·은(銀) 꽃'.",
+  "origin": "한 덩굴에서 처음 핀 흰 꽃(은색)이 시간이 지나 노랗게(금색) 변해 두 색이 함께 보인다고 해서 붙은 이름."
+ },
+ "h_8_4": {
+  "han": "忍冬",
+  "chars": [
+   [
+    "忍",
+    "참을 인"
+   ],
+   [
+    "冬",
+    "겨울 동"
+   ]
+  ],
+  "mean": "'겨울을 참아 낸다'.",
+  "origin": "잎이 겨울에도 시들지 않고 겨울을 견디는 덩굴이라 인동. 생약 인동은 꽃이 아니라 잎과 줄기(Lonicerae Folium et Caulis)를 쓴다."
+ },
+ "h_8_5": {
+  "han": "蕃紅花",
+  "chars": [
+   [
+    "蕃",
+    "오랑캐 번"
+   ],
+   [
+    "紅",
+    "붉을 홍"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'외국에서 온 붉은 꽃'. 蕃은 番과 같은 글자로 '외국·이민족'을 뜻한다.",
+  "origin": "별칭 藏紅花(장홍화)의 藏은 티베트(西藏)를 거쳐 들어왔다는 뜻. 사프란은 영어 saffron과 같은 말로, 아랍어 za'farān에서 왔다고 설명한다."
+ },
+ "h_8_6": {
+  "han": "旋覆花",
+  "chars": [
+   [
+    "旋",
+    "돌 선"
+   ],
+   [
+    "覆",
+    "덮을 복"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'빙 돌려 덮은 꽃'.",
+  "origin": "꽃의 가장자리가 무성하게 둥글게 돌아 아래를 덮는 모양이라 旋覆이라 했다는 설명이 본초강목에 전한다."
+ },
+ "h_8_7": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "라틴어 생약명 Cinae Flos(시나의 꽃)를 소리 나는 대로 읽고 '화(花)'를 붙인 이름. 시나(Cina)는 이 식물(Artemisia cina)을 가리키는 옛 이름이다."
+ },
+ "h_8_8": {
+  "han": "辛夷",
+  "chars": [
+   [
+    "辛",
+    "매울 신"
+   ],
+   [
+    "夷",
+    "오랑캐 이"
+   ]
+  ],
+  "mean": "'매운 새싹'. 夷는 새로 돋은 띠 싹을 뜻하는 荑와 통하는 글자.",
+  "origin": "맛이 맵고(辛) 꽃봉오리가 갓 돋은 새싹(荑) 같아서 붙었다고 본초강목은 설명한다. 꽃봉오리가 붓끝 같아 목필화(木筆花)라는 별칭도 있다."
+ },
+ "h_8_9": {
+  "han": "芫花",
+  "chars": [
+   [
+    "芫",
+    "원화 원"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'원화(芫)의 꽃'. 芫은 이 식물 자체를 가리키는 글자.",
+  "origin": "芫花를 일본어 음으로 읽은 'genkwa'가 그대로 라틴명(Genkwa Flos)과 학명(Daphne genkwa)에 들어갔다."
+ },
+ "h_8_10": {
+  "han": "丁香",
+  "chars": [
+   [
+    "丁",
+    "못 정"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'못(丁) 모양의 향'.",
+  "origin": "말린 꽃봉오리가 쇠못처럼 생기고 향이 강해서 丁香. 영어 clove도 '못'을 뜻하는 프랑스어 clou에서 나왔다."
+ },
+ "h_8_11": {
+  "han": "除蟲菊",
+  "chars": [
+   [
+    "除",
+    "덜 제"
+   ],
+   [
+    "蟲",
+    "벌레 충"
+   ],
+   [
+    "菊",
+    "국화 국"
+   ]
+  ],
+  "mean": "'벌레를 없애는 국화'.",
+  "origin": "꽃을 말린 가루를 살충제로 썼기 때문. 성분 pyrethrin(피레트린)의 이름도 이 식물(Pyrethrum)에서 나왔다."
+ },
+ "h_8_12": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "그리스어 chamaimēlon = chamai(땅) + mēlon(사과) '땅에 붙은 사과'. 사과 향이 나는 키 작은 풀이라서."
+ },
+ "h_8_13": {
+  "han": "夏枯草",
+  "chars": [
+   [
+    "夏",
+    "여름 하"
+   ],
+   [
+    "枯",
+    "마를 고"
+   ],
+   [
+    "草",
+    "풀 초"
+   ]
+  ],
+  "mean": "'여름에 마르는 풀'.",
+  "origin": "하지(夏至) 무렵 꽃이삭이 갈색으로 시들어 마르기 때문에 붙은 이름."
+ },
+ "h_8_14": {
+  "han": "荊芥",
+  "chars": [
+   [
+    "荊",
+    "모형나무 형"
+   ],
+   [
+    "芥",
+    "겨자 개"
+   ]
+  ],
+  "mean": "'모형나무(荊)와 겨자(芥)'.",
+  "origin": "잎·줄기가 모형나무를 닮고 향이 겨자처럼 맵고 알싸해서 붙었다고 설명한다(옛 이름은 가소 假蘇)."
+ },
+ "h_8_15": {
+  "han": "紅花",
+  "chars": [
+   [
+    "紅",
+    "붉을 홍"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ]
+  ],
+  "mean": "'붉은 꽃'.",
+  "origin": "꽃이 붉은 염료로 쓰여서. 학명 Carthamus는 '염색하다'를 뜻하는 아랍어 qurtum에서 왔다고 한다. 우리말 이름은 잇꽃."
+ },
+ "h_9_1": {
+  "han": "苦木",
+  "chars": [
+   [
+    "苦",
+    "쓸 고"
+   ],
+   [
+    "木",
+    "나무 목"
+   ]
+  ],
+  "mean": "'쓴 나무'.",
+  "origin": "줄기·가지에 쓴맛이 강해서. 속명 Picrasma도 그리스어 '쓴맛(pikrasmos)'에서 왔다."
+ },
+ "h_9_2": {
+  "han": "鬼箭羽",
+  "chars": [
+   [
+    "鬼",
+    "귀신 귀"
+   ],
+   [
+    "箭",
+    "화살 전"
+   ],
+   [
+    "羽",
+    "깃 우"
+   ]
+  ],
+  "mean": "'귀신의 화살 깃'.",
+  "origin": "가지에 코르크질 날개가 2~4줄 달려 화살의 깃처럼 보여서. 라틴명의 Suberalatum은 suber(코르크) + alatum(날개 달린)."
+ },
+ "h_9_3": {
+  "han": "木通",
+  "chars": [
+   [
+    "木",
+    "나무 목"
+   ],
+   [
+    "通",
+    "통할 통"
+   ]
+  ],
+  "mean": "'통하는 나무'.",
+  "origin": "줄기를 자르면 속의 구멍이 위아래로 통해서 숨 쉬듯 공기가 통하기 때문. 속명 Akebia는 일본어 아케비(木通)에서 왔다."
+ },
+ "h_9_4": {
+  "han": "白檀香",
+  "chars": [
+   [
+    "白",
+    "흰 백"
+   ],
+   [
+    "檀",
+    "박달나무 단"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'흰 단향'.",
+  "origin": "심재의 색이 연해(흰빛~연한 황갈색) 자단향(붉은 단향)과 구별해서 白檀. 영어 sandalwood는 산스크리트어 candana에서."
+ },
+ "h_9_5": {
+  "han": "紫檀香",
+  "chars": [
+   [
+    "紫",
+    "자줏빛 자"
+   ],
+   [
+    "檀",
+    "박달나무 단"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'자줏빛 단향'.",
+  "origin": "심재가 붉은 자줏빛이라서. 라틴명 Santalini Lignum Rubrum의 Rubrum도 '붉은'."
+ },
+ "h_9_6": {
+  "han": "蘇木",
+  "chars": [
+   [
+    "蘇",
+    "깨어날 소"
+   ],
+   [
+    "木",
+    "나무 목"
+   ]
+  ],
+  "mean": "한자 뜻보다 소리가 중요한 이름.",
+  "origin": "蘇方木(소방목)의 줄임. 蘇方은 이 나무를 가리키는 외래어 Sappan(말레이어 계통)의 음역으로 설명한다. 붉은 염료로 쓰이는 나무."
+ },
+ "h_9_7": {
+  "han": "皂角刺",
+  "chars": [
+   [
+    "皂",
+    "검을 조"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ],
+   [
+    "刺",
+    "가시 자"
+   ]
+  ],
+  "mean": "'조각(쥐엄나무 열매)의 가시'.",
+  "origin": "皂角은 쥐엄나무의 열매꼬투리(조협). 그 나무의 가지에 난 가시(刺)라서 조각자."
+ },
+ "h_9_8": {
+  "han": "釣鉤藤",
+  "chars": [
+   [
+    "釣",
+    "낚시 조"
+   ],
+   [
+    "鉤",
+    "갈고리 구"
+   ],
+   [
+    "藤",
+    "등나무 등"
+   ]
+  ],
+  "mean": "'낚싯바늘 같은 갈고리 달린 덩굴'.",
+  "origin": "줄기 마디에 낚싯바늘처럼 굽은 가시가 있어서. 라틴명 Ramulus cum Uncus = '가지(Ramulus)와 갈고리(Uncus)'."
+ },
+ "h_9_9": {
+  "han": "沈香",
+  "chars": [
+   [
+    "沈",
+    "잠길 침"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'가라앉는 향'.",
+  "origin": "수지가 많이 스며 무거워서 물에 넣으면 가라앉기 때문에 沈香(침향)."
+ },
+ "h_10-1_1": {
+  "han": "沒藥",
+  "chars": [
+   [
+    "沒",
+    "빠질 몰"
+   ],
+   [
+    "藥",
+    "약 약"
+   ]
+  ],
+  "mean": "소리를 옮긴 이름이라 글자 뜻은 중요하지 않다.",
+  "origin": "'쓴 것'을 뜻하는 아랍어 murr(히브리어 mor)를 音譯한 것. 라틴명 Myrrha도 같은 어원."
+ },
+ "h_10-1_2": {
+  "han": "松脂",
+  "chars": [
+   [
+    "松",
+    "소나무 송"
+   ],
+   [
+    "脂",
+    "기름 지"
+   ]
+  ],
+  "mean": "'소나무 진'.",
+  "origin": "소나무 속(Pinus)의 나무에서 나오는 송진. 우리말로 송진."
+ },
+ "h_10-1_3": {
+  "han": "阿魏",
+  "chars": [
+   [
+    "阿",
+    "언덕 아"
+   ],
+   [
+    "魏",
+    "나라 이름 위"
+   ]
+  ],
+  "mean": "소리를 옮긴 이름이라 글자 뜻은 중요하지 않다.",
+  "origin": "서역 말을 한자로 옮긴 이름이라고 설명한다. 학명 assafoetida = asa(수지) + foetida(악취 나는)로 냄새가 고약한 수지."
+ },
+ "h_10-1_4": {
+  "han": "安息香",
+  "chars": [
+   [
+    "安",
+    "편안 안"
+   ],
+   [
+    "息",
+    "쉴 식"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'안식(安息)국의 향'.",
+  "origin": "安息은 옛 파르티아(Parthia) 왕국의 중국식 이름(왕조 시조 Arsak의 音譯). 그 나라를 거쳐 들어온 향이라서."
+ },
+ "h_10-1_5": {
+  "han": "龍腦",
+  "chars": [
+   [
+    "龍",
+    "용 룡"
+   ],
+   [
+    "腦",
+    "뇌 뇌"
+   ]
+  ],
+  "mean": "'용의 뇌'.",
+  "origin": "희고 반짝이는 결정을 용의 뇌수에 비유한 이름(별칭 빙편). 라틴명 Borneolum은 산지 보르네오(Borneo) 섬에서."
+ },
+ "h_10-1_6": {
+  "han": "乳香",
+  "chars": [
+   [
+    "乳",
+    "젖 유"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'젖 같은 향'.",
+  "origin": "수지가 젖빛 방울로 맺혀서. 라틴명 Olibanum은 '젖'을 뜻하는 아랍어 al-lubān에서 왔다."
+ },
+ "h_10-2_1": {
+  "han": "阿仙藥",
+  "chars": [
+   [
+    "阿",
+    "언덕 아"
+   ],
+   [
+    "仙",
+    "신선 선"
+   ],
+   [
+    "藥",
+    "약 약"
+   ]
+  ],
+  "mean": "소리를 옮긴 이름이라 글자 뜻은 중요하지 않다.",
+  "origin": "외래어(catechu 계통)를 한자로 옮긴 이름이라고 설명하며 정설은 불분명. 라틴명 Gambir는 말레이어 gambir에서."
+ },
+ "h_10-2_2": {
+  "han": "蘆薈",
+  "chars": [
+   [
+    "蘆",
+    "갈대 로"
+   ],
+   [
+    "薈",
+    "우거질 회"
+   ]
+  ],
+  "mean": "'갈대 같은 잎이 우거진 풀'.",
+  "origin": "잎이 길고 무리 지어 우거져 蘆薈(노회). 서양 이름 Aloe(그리스어 aloē, '쓴 즙')를 음역한 것이라는 설도 있다."
+ },
+ "h_10-2_3": {
+  "han": "五倍子",
+  "chars": [
+   [
+    "五",
+    "다섯 오"
+   ],
+   [
+    "倍",
+    "곱 배"
+   ],
+   [
+    "子",
+    "아들 자"
+   ]
+  ],
+  "mean": "'다섯 배(五倍)로 부푼 열매(子)'.",
+  "origin": "붉나무 잎에 진딧물이 만든 혹(벌레집, 충영)이 부풀어 열매처럼 보여서 子가 붙었다. 五倍가 정확히 무엇을 뜻하는지는 불분명. 라틴명 Galla = 충영(혹)."
+ },
+ "h_10-2_4": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(남미 유래 생약).",
+  "origin": "남미 원주민(투피어 계통)의 화살독 이름 urari/ourari가 서양에 들어와 curare가 되었다."
+ },
+ "h_10-3_1": {
+  "han": "阿片",
+  "chars": [
+   [
+    "阿",
+    "언덕 아"
+   ],
+   [
+    "片",
+    "조각 편"
+   ]
+  ],
+  "mean": "소리를 옮긴 이름이라 글자 뜻은 중요하지 않다.",
+  "origin": "아랍어 afyūn(그리스어 opion, '즙')을 음역한 阿芙蓉(아부용)에서 나온 이름. 라틴명 Opii의 opium도 '양귀비 즙'이라는 뜻."
+ },
+ "h_10-3_2": {
+  "han": "天竺黃",
+  "chars": [
+   [
+    "天",
+    "하늘 천"
+   ],
+   [
+    "竺",
+    "나라 이름 축"
+   ],
+   [
+    "黃",
+    "누를 황"
+   ]
+  ],
+  "mean": "'천축(인도)에서 온 누런 것'. 天竺은 인도의 옛 이름.",
+  "origin": "대나무 마디 안에 생기는 누런 규산질 덩어리. 옛날 인도(천축)에서 들여온 약재라서 붙은 이름."
+ },
+ "h_10-3_3": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(남미 유래 생약).",
+  "origin": "chrysarobin = chrys(그리스어 '황금') + (Goa) araroba + in(성분 어미). Araroba 가루(Andira araroba)의 황금빛에서."
+ },
+ "h_11_1": {
+  "han": "乾燥酵母",
+  "chars": [
+   [
+    "乾",
+    "마를 건"
+   ],
+   [
+    "燥",
+    "마를 조"
+   ],
+   [
+    "酵",
+    "삭힐 효"
+   ],
+   [
+    "母",
+    "어미 모"
+   ]
+  ],
+  "mean": "'말린 효모'. 酵母는 '발효의 어미(모체)'.",
+  "origin": "술·빵을 부풀리는 발효의 근원이라 '어미(母)'. 말린(乾燥) 것이 약재."
+ },
+ "h_11_2": {
+  "han": "麥芽",
+  "chars": [
+   [
+    "麥",
+    "보리 맥"
+   ],
+   [
+    "芽",
+    "싹 아"
+   ]
+  ],
+  "mean": "'보리 싹'.",
+  "origin": "보리를 싹틔워 말린 것(엿기름). 라틴명 Hordei Fructus Germinatus = '싹튼(Germinatus) 보리(Hordei) 열매'."
+ },
+ "h_11_3": {
+  "han": "神麯",
+  "chars": [
+   [
+    "神",
+    "귀신 신"
+   ],
+   [
+    "麯",
+    "누룩 곡"
+   ]
+  ],
+  "mean": "'신묘한 누룩'.",
+  "origin": "약 효과가 신묘하다는 뜻으로 神을 붙였다고 설명한다. 麯은 누룩(발효제)."
+ },
+ "h_11_4": {
+  "han": "骨碎補",
+  "chars": [
+   [
+    "骨",
+    "뼈 골"
+   ],
+   [
+    "碎",
+    "부술 쇄"
+   ],
+   [
+    "補",
+    "기울 보"
+   ]
+  ],
+  "mean": "'부서진 뼈를 보한다(채운다)'.",
+  "origin": "골절·타박 치료에 써서 붙은 이름. 효능이 곧 이름."
+ },
+ "h_11_5": {
+  "han": "冬蟲夏草",
+  "chars": [
+   [
+    "冬",
+    "겨울 동"
+   ],
+   [
+    "蟲",
+    "벌레 충"
+   ],
+   [
+    "夏",
+    "여름 하"
+   ],
+   [
+    "草",
+    "풀 초"
+   ]
+  ],
+  "mean": "'겨울엔 벌레, 여름엔 풀'.",
+  "origin": "겨울에는 곤충 애벌레 몸 안에 있다가 여름에 몸에서 버섯 줄기가 자라 나오는 모습에서."
+ },
+ "h_11_6": {
+  "han": "麥角",
+  "chars": [
+   [
+    "麥",
+    "보리 맥"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ]
+  ],
+  "mean": "'보리(호밀)의 뿔'.",
+  "origin": "호밀 이삭에 뿔처럼 튀어나온 검은 균핵. 라틴명 Secale cornutum = '뿔 달린(cornutum) 호밀(Secale)'. 영어 ergot는 프랑스어 argot(수탉의 며느리발톱)에서."
+ },
+ "h_11_7": {
+  "han": "茯苓",
+  "chars": [
+   [
+    "茯",
+    "복령 복"
+   ],
+   [
+    "苓",
+    "복령 령"
+   ]
+  ],
+  "mean": "복령이라는 이름 자체를 쓰는 글자.",
+  "origin": "소나무 뿌리 밑에 '엎드려(伏) 있는 영물(靈)'이란 뜻의 伏靈에서 변했다는 설명이 전한다."
+ },
+ "h_11_8": {
+  "han": "茯神",
+  "chars": [
+   [
+    "茯",
+    "복령 복"
+   ],
+   [
+    "神",
+    "귀신 신"
+   ]
+  ],
+  "mean": "'복령 + 신(神)'. 神은 정신을 뜻한다.",
+  "origin": "소나무 뿌리를 감싸며 자란 복령 덩어리. 마음을 안정시키는(安神) 작용이 있어서 神이 붙었다고 한다."
+ },
+ "h_11_9": {
+  "han": "靈芝",
+  "chars": [
+   [
+    "靈",
+    "신령 령"
+   ],
+   [
+    "芝",
+    "지초 지"
+   ]
+  ],
+  "mean": "'신령스러운 버섯(지초)'.",
+  "origin": "예로부터 불로장생의 영험한 풀(버섯)로 여겨서."
+ },
+ "h_11_10": {
+  "han": "猪苓",
+  "chars": [
+   [
+    "猪",
+    "돼지 저"
+   ],
+   [
+    "苓",
+    "복령 령"
+   ]
+  ],
+  "mean": "'돼지 똥 같은 복령'.",
+  "origin": "검고 울퉁불퉁한 덩어리가 돼지 똥을 닮아서(본초강목은 猪屎)."
+ },
+ "h_11_11": {
+  "han": "寒天",
+  "chars": [
+   [
+    "寒",
+    "찰 한"
+   ],
+   [
+    "天",
+    "하늘 천"
+   ]
+  ],
+  "mean": "'찬 하늘'.",
+  "origin": "겨울 찬 하늘 아래에서 얼렸다 녹였다 말려서 만든다고 해서. 영어 agar는 말레이어 agar-agar에서."
+ },
+ "h_11_12": {
+  "han": "海人草",
+  "chars": [
+   [
+    "海",
+    "바다 해"
+   ],
+   [
+    "人",
+    "사람 인"
+   ],
+   [
+    "草",
+    "풀 초"
+   ]
+  ],
+  "mean": "'바다 사람의 풀'.",
+  "origin": "바다에서 일하는 사람(海人, 해녀·잠수부)이 따는 풀이라는 설명에서 나온 이름(일본에서 먼저 쓰였다). 회충 구충에 썼다."
+ },
+ "h_12_1": {
+  "han": "肝油",
+  "chars": [
+   [
+    "肝",
+    "간 간"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'간 기름'.",
+  "origin": "대구 등 물고기의 간에서 짜낸 기름이라서. 라틴명 Oleum Jecoris = '간(Jecoris)의 기름(Oleum)'."
+ },
+ "h_12_2": {
+  "han": "鷄內金",
+  "chars": [
+   [
+    "鷄",
+    "닭 계"
+   ],
+   [
+    "內",
+    "안 내"
+   ],
+   [
+    "金",
+    "쇠 금"
+   ]
+  ],
+  "mean": "'닭 속의 금'.",
+  "origin": "닭 모래주머니(砂囊) 안쪽의 노란 금빛 내막이라서. 金은 귀하다는 뜻으로 붙였다."
+ },
+ "h_12_3": {
+  "han": "龜板",
+  "chars": [
+   [
+    "龜",
+    "거북 귀"
+   ],
+   [
+    "板",
+    "널 판"
+   ]
+  ],
+  "mean": "'거북의 판'.",
+  "origin": "거북의 배딱지(복갑)를 쓰므로 판. 별칭 龜甲(귀갑)은 '거북 갑옷'."
+ },
+ "h_12_4": {
+  "han": "蜂蜜",
+  "chars": [
+   [
+    "蜂",
+    "벌 봉"
+   ],
+   [
+    "蜜",
+    "꿀 밀"
+   ]
+  ],
+  "mean": "'벌의 꿀'.",
+  "origin": "꿀벌이 모은 꿀이라서. 약재 이름 蜂蜜(봉밀)을 우리말 '꿀'로 부른다."
+ },
+ "h_12_5": {
+  "han": "露蜂房",
+  "chars": [
+   [
+    "露",
+    "이슬 로"
+   ],
+   [
+    "蜂",
+    "벌 봉"
+   ],
+   [
+    "房",
+    "방 방"
+   ]
+  ],
+  "mean": "'드러난(이슬 맞는) 벌집'.",
+  "origin": "나무 가지 등 바깥에 노출되어 비·이슬을 맞는 말벌류의 벌집이라는 뜻으로 설명한다."
+ },
+ "h_12_6": {
+  "han": "鹿茸",
+  "chars": [
+   [
+    "鹿",
+    "사슴 록"
+   ],
+   [
+    "茸",
+    "녹용 용"
+   ]
+  ],
+  "mean": "'사슴의 새로 돋은 털(싹)'.",
+  "origin": "아직 굳지 않은 새 뿔이 부드러운 솜털에 덮여 새싹(茸)처럼 보여서."
+ },
+ "h_12_7": {
+  "han": "鹿角",
+  "chars": [
+   [
+    "鹿",
+    "사슴 록"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ]
+  ],
+  "mean": "'사슴의 뿔'.",
+  "origin": "녹용과 달리 이미 딱딱하게 뼈처럼 굳은 뿔."
+ },
+ "h_12_8": {
+  "han": "鹿角膠",
+  "chars": [
+   [
+    "鹿",
+    "사슴 록"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ],
+   [
+    "膠",
+    "아교 교"
+   ]
+  ],
+  "mean": "'사슴 뿔 아교'.",
+  "origin": "사슴 뿔을 오래 달여 굳힌 아교(젤라틴 덩어리)라서. 라틴명 Colla = 아교."
+ },
+ "h_12_9": {
+  "han": "鹿角霜",
+  "chars": [
+   [
+    "鹿",
+    "사슴 록"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ],
+   [
+    "霜",
+    "서리 상"
+   ]
+  ],
+  "mean": "'사슴 뿔 서리'.",
+  "origin": "뿔을 달여 아교를 뽑고 남은 하얀 가루 찌꺼기가 서리처럼 보여서. 라틴명 Degelatinatum = 젤라틴을 뺀."
+ },
+ "h_12_10": {
+  "han": "牡蠣",
+  "chars": [
+   [
+    "牡",
+    "수컷 모"
+   ],
+   [
+    "蠣",
+    "굴 려"
+   ]
+  ],
+  "mean": "'수컷 굴'.",
+  "origin": "옛사람들이 굴(蠣)은 수컷만 있고 암컷이 없다고 생각해 牡를 붙였다는 설명이 전한다."
+ },
+ "h_12_11": {
+  "han": "斑猫",
+  "chars": [
+   [
+    "斑",
+    "얼룩 반"
+   ],
+   [
+    "猫",
+    "고양이 묘"
+   ]
+  ],
+  "mean": "'얼룩무늬 고양이'.",
+  "origin": "몸에 얼룩무늬가 있는 곤충(가뢰류). 정식 표기는 斑蝥(반모)이며 蝥와 猫의 소리가 비슷해 猫로 적게 되었다고 한다. 라틴명 Cantharides는 딱정벌레를 뜻하는 그리스어 kantharis에서."
+ },
+ "h_12_12": {
+  "han": "白殭蠶",
+  "chars": [
+   [
+    "白",
+    "흰 백"
+   ],
+   [
+    "殭",
+    "쓰러질 강"
+   ],
+   [
+    "蠶",
+    "누에 잠"
+   ]
+  ],
+  "mean": "'하얗게 굳은 누에'.",
+  "origin": "누에가 흰 곰팡이(Beauveria)에 감염되어 하얗게 굳어 죽은 것이라서."
+ },
+ "h_12_13": {
+  "han": "麝香",
+  "chars": [
+   [
+    "麝",
+    "사향노루 사"
+   ],
+   [
+    "香",
+    "향기 향"
+   ]
+  ],
+  "mean": "'사향노루의 향'.",
+  "origin": "수컷 사향노루의 향낭에서 얻어서. 라틴명 Moschus는 산스크리트어로 '고환'을 뜻하는 muṣka(향낭이 고환 모양)에서 왔다고 설명한다."
+ },
+ "h_12_14": {
+  "han": "桑螵蛸",
+  "chars": [
+   [
+    "桑",
+    "뽕나무 상"
+   ],
+   [
+    "螵",
+    "알집 표"
+   ],
+   [
+    "蛸",
+    "알집 소"
+   ]
+  ],
+  "mean": "'뽕나무의 사마귀 알집'.",
+  "origin": "사마귀가 뽕나무 가지에 낳아 붙인 알집이라서. 螵蛸는 사마귀 알집을 뜻하는 두 글자 낱말."
+ },
+ "h_12_15": {
+  "han": "犀角",
+  "chars": [
+   [
+    "犀",
+    "무소 서"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ]
+  ],
+  "mean": "'무소(코뿔소)의 뿔'.",
+  "origin": "코뿔소 뿔이라는 뜻 그대로. 라틴명 Rhinocerotis Cornu = '코뿔소의 뿔'."
+ },
+ "h_12_16": {
+  "han": "石決明",
+  "chars": [
+   [
+    "石",
+    "돌 석"
+   ],
+   [
+    "決",
+    "터질 결"
+   ],
+   [
+    "明",
+    "밝을 명"
+   ]
+  ],
+  "mean": "'돌 같은 껍데기, 눈을 틔워 밝게'.",
+  "origin": "껍데기가 돌처럼 단단하고, 눈의 가림(예막)을 걷어 눈을 밝게 하는(決明) 효능에서."
+ },
+ "h_12_17": {
+  "han": "蟬退",
+  "chars": [
+   [
+    "蟬",
+    "매미 선"
+   ],
+   [
+    "退",
+    "물러날 퇴"
+   ]
+  ],
+  "mean": "'매미가 물러난(벗어 놓은) 것'.",
+  "origin": "매미 유충이 허물을 벗고 나간 껍질. 蟬蛻(선세)라고도 쓰며 蛻는 '허물'."
+ },
+ "h_12_18": {
+  "han": "蟾酥",
+  "chars": [
+   [
+    "蟾",
+    "두꺼비 섬"
+   ],
+   [
+    "酥",
+    "연유 수"
+   ]
+  ],
+  "mean": "'두꺼비의 연유'.",
+  "origin": "두꺼비 귀 뒤의 샘에서 나오는 흰 분비물이 우유를 졸인 酥(수)처럼 보여서. 라틴명 Bufonis Venenum = '두꺼비의 독'."
+ },
+ "h_12_19": {
+  "han": "臙脂蟲",
+  "chars": [
+   [
+    "臙",
+    "연지 연"
+   ],
+   [
+    "脂",
+    "기름 지"
+   ],
+   [
+    "蟲",
+    "벌레 충"
+   ]
+  ],
+  "mean": "'연지(붉은 화장 염료)를 만드는 벌레'.",
+  "origin": "암컷 몸에서 붉은 색소(카르민)를 얻어서. 영어 이름 cochineal은 에스파냐어 cochinilla에서 왔다."
+ },
+ "h_12_20": {
+  "han": "羚羊角",
+  "chars": [
+   [
+    "羚",
+    "영양 령"
+   ],
+   [
+    "羊",
+    "양 양"
+   ],
+   [
+    "角",
+    "뿔 각"
+   ]
+  ],
+  "mean": "'영양(羚羊)의 뿔'.",
+  "origin": "양과 비슷한 영양류의 뿔. 라틴명 Gazellae seu Saigae Cornu = '가젤 또는 사이가영양의 뿔'."
+ },
+ "h_12_21": {
+  "han": "蜈蚣",
+  "chars": [
+   [
+    "蜈",
+    "지네 오"
+   ],
+   [
+    "蚣",
+    "지네 공"
+   ]
+  ],
+  "mean": "지네를 뜻하는 두 글자 낱말(글자 각각의 뜻은 없다).",
+  "origin": "지네 몸을 말려 약으로 쓰므로 라틴명 Scolopendrae Corpus = '지네의 몸'."
+ },
+ "h_12_22": {
+  "han": "龍骨",
+  "chars": [
+   [
+    "龍",
+    "용 룡"
+   ],
+   [
+    "骨",
+    "뼈 골"
+   ]
+  ],
+  "mean": "'용의 뼈'.",
+  "origin": "땅속에서 나온 커다란 화석 뼈를 용의 뼈로 여겨서(실제는 고대 포유동물의 화석)."
+ },
+ "h_12_23": {
+  "han": "牛黃",
+  "chars": [
+   [
+    "牛",
+    "소 우"
+   ],
+   [
+    "黃",
+    "누를 황"
+   ]
+  ],
+  "mean": "'소의 누런 것'.",
+  "origin": "소의 담낭·담관에 생긴 담석(결석)이 누런빛이라서. 영어 bezoar는 '해독제'를 뜻하는 페르시아어 pādzahr에서 왔다."
+ },
+ "h_12_24": {
+  "han": "熊膽",
+  "chars": [
+   [
+    "熊",
+    "곰 웅"
+   ],
+   [
+    "膽",
+    "쓸개 담"
+   ]
+  ],
+  "mean": "'곰의 쓸개'.",
+  "origin": "곰의 쓸개(담낭)에서 얻은 쓸개즙(담즙)을 말린 것이라서."
+ },
+ "h_12_25": {
+  "han": "紫河車",
+  "chars": [
+   [
+    "紫",
+    "자줏빛 자"
+   ],
+   [
+    "河",
+    "물 하"
+   ],
+   [
+    "車",
+    "수레 거"
+   ]
+  ],
+  "mean": "'자줏빛 강의 수레'.",
+  "origin": "도가(道家) 연단술 용어로 태반을 河車라 불렀고, 귀한 약을 뜻하는 紫를 붙였다고 설명한다. 사람 태반(Hominis Placenta)을 말린 것."
+ },
+ "h_12_26": {
+  "han": "猪膽",
+  "chars": [
+   [
+    "猪",
+    "돼지 저"
+   ],
+   [
+    "膽",
+    "쓸개 담"
+   ]
+  ],
+  "mean": "'돼지의 쓸개'.",
+  "origin": "돼지 쓸개(담낭)에서 얻은 약재라서."
+ },
+ "h_12_27": {
+  "han": "全蝎",
+  "chars": [
+   [
+    "全",
+    "온전할 전"
+   ],
+   [
+    "蝎",
+    "전갈 갈"
+   ]
+  ],
+  "mean": "'온전한 전갈'.",
+  "origin": "꼬리만 쓰는 蝎尾와 달리 몸 전체를 통째로 써서 全을 붙였다. 별칭 全蟲(전충)은 '온전한 벌레'."
+ },
+ "h_12_28": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "shellac = shell(조개껍데기) + lac. lac은 산스크리트어 lākṣā에서 왔고, 수없이 많은 깍지벌레 떼를 '십만'에 비유한 말이라고 설명한다. Lacca Depurata = '정제한(Depurata) 락'."
+ },
+ "h_12_29": {
+  "han": "阿膠",
+  "chars": [
+   [
+    "阿",
+    "언덕 아"
+   ],
+   [
+    "膠",
+    "아교 교"
+   ]
+  ],
+  "mean": "'아(阿) 지방의 아교'.",
+  "origin": "중국 산둥성 東阿(동아) 지방의 우물물(阿井)로 달여 만든 아교가 유명해서. 영어 gelatin은 라틴어 gelatus(얼린)에서."
+ },
+ "h_12_30": {
+  "han": "魚膠",
+  "chars": [
+   [
+    "魚",
+    "물고기 어"
+   ],
+   [
+    "膠",
+    "아교 교"
+   ]
+  ],
+  "mean": "'물고기 아교'.",
+  "origin": "물고기의 부레·껍질을 고아 굳힌 아교라서."
+ },
+ "h_12_31": {
+  "han": "地龍",
+  "chars": [
+   [
+    "地",
+    "땅 지"
+   ],
+   [
+    "龍",
+    "용 룡"
+   ]
+  ],
+  "mean": "'땅의 용'.",
+  "origin": "땅속에 사는 지렁이를 용에 빗댄 이름."
+ },
+ "h_12_32": {
+  "han": "穿山甲",
+  "chars": [
+   [
+    "穿",
+    "뚫을 천"
+   ],
+   [
+    "山",
+    "메 산"
+   ],
+   [
+    "甲",
+    "갑옷 갑"
+   ]
+  ],
+  "mean": "'산을 뚫는 갑옷'.",
+  "origin": "단단한 비늘 갑옷을 입고 땅굴을 파서 산도 뚫는다고 여겨서(穿山 = 산을 뚫음)."
+ },
+ "h_13-1_1": {
+  "han": "糠油",
+  "chars": [
+   [
+    "糠",
+    "겨 강"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'겨 기름'.",
+  "origin": "쌀겨에서 짠 기름이라서(미강유). 우리말 이름이 겨기름."
+ },
+ "h_13-1_2": {
+  "han": "硬化油",
+  "chars": [
+   [
+    "硬",
+    "굳을 경"
+   ],
+   [
+    "化",
+    "될 화"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'단단하게 만든 기름'.",
+  "origin": "액체 기름에 수소를 붙여(수소 첨가) 고체로 굳힌 것이라서."
+ },
+ "h_13-1_3": {
+  "han": "落花生油",
+  "chars": [
+   [
+    "落",
+    "떨어질 락"
+   ],
+   [
+    "花",
+    "꽃 화"
+   ],
+   [
+    "生",
+    "날 생"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'꽃이 떨어져 생긴(자란) 기름'.",
+  "origin": "땅콩은 꽃이 진 뒤 꽃자루가 땅속으로 들어가 열매를 맺는다. 落花生 = 땅콩."
+ },
+ "h_13-1_4": {
+  "han": "冬柏油",
+  "chars": [
+   [
+    "冬",
+    "겨울 동"
+   ],
+   [
+    "柏",
+    "잣나무 백"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'겨울의 동백(冬柏) 기름'.",
+  "origin": "겨울에 꽃이 피는 동백나무(冬柏)의 씨 기름."
+ },
+ "h_13-1_5": {
+  "han": "荏油",
+  "chars": [
+   [
+    "荏",
+    "들깨 임"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'들깨 기름'.",
+  "origin": "荏은 들깨. 우리말로 들기름."
+ },
+ "h_13-1_6": {
+  "han": "綿實油",
+  "chars": [
+   [
+    "綿",
+    "솜 면"
+   ],
+   [
+    "實",
+    "열매 실"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'목화씨 기름'.",
+  "origin": "목화(綿)의 씨(實)에서 짠 기름이라서."
+ },
+ "h_13-1_7": {
+  "han": "亞麻仁油",
+  "chars": [
+   [
+    "亞",
+    "버금 아"
+   ],
+   [
+    "麻",
+    "삼 마"
+   ],
+   [
+    "仁",
+    "어질 인"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'아마(亞麻)의 씨(仁) 기름'.",
+  "origin": "삼(麻)에 버금가는(亞) 섬유 식물이라 亞麻. 仁은 씨앗 속 알맹이. 라틴명 Lini는 '아마(lin)'."
+ },
+ "h_13-1_8": {
+  "han": "椰子油",
+  "chars": [
+   [
+    "椰",
+    "야자나무 야"
+   ],
+   [
+    "子",
+    "아들 자"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'야자 열매 기름'.",
+  "origin": "야자나무(椰) 열매(子)의 배젖에서 얻은 기름. 라틴명 Cocos는 '코코넛'."
+ },
+ "h_13-1_9": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없는 것으로 정리돼 있다(옥수수의 한자어는 玉蜀黍).",
+  "origin": "옥수수는 한자어로 玉蜀黍(옥촉서)이며, 'Maydis·Zea mays'의 maize는 카리브해 타이노어 mahiz에서 왔다."
+ },
+ "h_13-1_10": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없는 것으로 정리돼 있다(한자어는 橄欖油).",
+  "origin": "올리브는 라틴어 oliva(그리스어 elaia)에서. 라틴명 Oleum Olivae = '올리브의 기름'."
+ },
+ "h_13-1_11": {
+  "han": "胡麻油",
+  "chars": [
+   [
+    "胡",
+    "오랑캐 호"
+   ],
+   [
+    "麻",
+    "삼 마"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'서역(胡)에서 온 삼(麻, 깨) 기름'.",
+  "origin": "깨가 서역(胡)에서 들어왔다고 해서 胡麻. 우리말 '참'은 '진짜'라는 뜻으로 들깨(들기름)와 구별하는 이름."
+ },
+ "h_13-1_12": {
+  "han": "菜種油",
+  "chars": [
+   [
+    "菜",
+    "나물 채"
+   ],
+   [
+    "種",
+    "씨 종"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'유채 씨 기름'.",
+  "origin": "菜種은 유채(菜)의 씨(種). 유채 씨앗에서 짠 기름."
+ },
+ "h_13-1_13": {
+  "han": "大豆油",
+  "chars": [
+   [
+    "大",
+    "큰 대"
+   ],
+   [
+    "豆",
+    "콩 두"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'콩 기름'.",
+  "origin": "大豆는 콩. 콩 씨앗에서 짠 기름."
+ },
+ "h_13-1_14": {
+  "han": "蓖麻子油",
+  "chars": [
+   [
+    "蓖",
+    "아주까리 비"
+   ],
+   [
+    "麻",
+    "삼 마"
+   ],
+   [
+    "子",
+    "아들 자"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'아주까리(蓖麻) 씨 기름'.",
+  "origin": "蓖麻子 = 아주까리 씨. 학명 Ricinus는 라틴어로 '진드기'로, 씨앗 무늬가 진드기를 닮아서."
+ },
+ "h_13-2_1": {
+  "han": "鯨油",
+  "chars": [
+   [
+    "鯨",
+    "고래 경"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'고래 기름'.",
+  "origin": "고래(향유고래 등)의 지방에서 얻은 기름이라서."
+ },
+ "h_13-2_2": {
+  "han": "豚脂",
+  "chars": [
+   [
+    "豚",
+    "돼지 돈"
+   ],
+   [
+    "脂",
+    "기름 지"
+   ]
+  ],
+  "mean": "'돼지 기름'.",
+  "origin": "돼지 지방을 정제한 것(라드). 라틴명 Adeps Suillus = '돼지의 지방'."
+ },
+ "h_13-2_3": {
+  "han": "木蠟",
+  "chars": [
+   [
+    "木",
+    "나무 목"
+   ],
+   [
+    "蠟",
+    "밀 랍(납)"
+   ]
+  ],
+  "mean": "'나무 밀랍'.",
+  "origin": "붉나무·목랍나무 열매에서 얻는 식물성 납(wax)이라서. 곤충이 만드는 밀랍과 구별해 木."
+ },
+ "h_13-2_4": {
+  "han": "牛脂",
+  "chars": [
+   [
+    "牛",
+    "소 우"
+   ],
+   [
+    "脂",
+    "기름 지"
+   ]
+  ],
+  "mean": "'소기름'.",
+  "origin": "소의 지방을 정제한 것. 라틴명 Sevum Bovinum = '소의 수지'."
+ },
+ "h_13-2_5": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(중남미 유래 생약).",
+  "origin": "cacao는 아즈텍 나우아틀어 cacahuatl에서. 속명 Theobroma는 그리스어 theos(신) + brōma(음식), 곧 '신의 음식'."
+ },
+ "h_13-3_1": {
+  "han": null,
+  "chars": [
+   [
+    "精",
+    "정할 정"
+   ],
+   [
+    "製",
+    "지을 제"
+   ]
+  ],
+  "mean": "'정제한(精製)'. 뒤의 라놀린은 외래어.",
+  "origin": "lanolin = 라틴어 lana(양털) + oleum(기름), 곧 '양털 기름'. 양털에 묻은 기름을 정제해 얻는다."
+ },
+ "h_13-3_2": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(남미 유래 생약).",
+  "origin": "carnauba는 브라질 투피어 계통 이름 carnaúba(야자)에서. Cera는 라틴어로 '밀랍'."
+ },
+ "h_13-3_3": {
+  "han": "黃蠟",
+  "chars": [
+   [
+    "黃",
+    "누를 황"
+   ],
+   [
+    "蠟",
+    "밀 랍(납)"
+   ]
+  ],
+  "mean": "'누런 밀랍'.",
+  "origin": "벌집에서 녹여 거른 정제 전의 누런 밀랍이라서."
+ },
+ "h_13-3_4": {
+  "han": "白蠟",
+  "chars": [
+   [
+    "白",
+    "흰 백"
+   ],
+   [
+    "蠟",
+    "밀 랍(납)"
+   ]
+  ],
+  "mean": "'흰 밀랍'.",
+  "origin": "누런 밀랍을 표백해 희게 만든 것이라서."
+ },
+ "h_13-3_5": {
+  "han": "鯨蠟",
+  "chars": [
+   [
+    "鯨",
+    "고래 경"
+   ],
+   [
+    "蠟",
+    "밀 랍(납)"
+   ]
+  ],
+  "mean": "'고래 밀랍'.",
+  "origin": "향유고래 머리에서 얻은 납(wax)이라서. 라틴명 Cetaceum은 '고래'를 뜻하는 그리스어 kētos에서."
+ },
+ "h_14_1": {
+  "han": "桂皮油",
+  "chars": [
+   [
+    "桂",
+    "계수나무 계"
+   ],
+   [
+    "皮",
+    "가죽 피"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'계수나무 껍질 기름'.",
+  "origin": "桂皮(계피)는 계수나무류의 껍질. 그 껍질에서 얻은 정유라서."
+ },
+ "h_14_2": {
+  "han": "冬綠油",
+  "chars": [
+   [
+    "冬",
+    "겨울 동"
+   ],
+   [
+    "綠",
+    "푸를 록"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'겨울에도 푸른 풀의 기름'.",
+  "origin": "영어 wintergreen(겨울에도 푸른 식물)을 번역한 이름. 속명 Gaultheria는 캐나다의 의사·식물학자 Gaultier의 이름에서."
+ },
+ "h_14_3": {
+  "han": "薄荷油",
+  "chars": [
+   [
+    "薄",
+    "엷을 박"
+   ],
+   [
+    "荷",
+    "연 하"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'엷을 박 + 연 하' 글자 뜻보다 이름의 소리가 중요하다고 설명한다.",
+  "origin": "薄荷의 어원은 불분명. 속명 Mentha는 그리스 신화의 님프 Minthe가 박하로 변했다는 이야기에서."
+ },
+ "h_14_4": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "orange는 산스크리트어 nāraṅga에서 아랍어를 거쳐 왔다. 라틴명 Aurantii는 aurum(황금)과 관련된 '황금빛 열매'."
+ },
+ "h_14_5": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "Eucalyptus = 그리스어 eu(잘) + kalyptos(덮인). 꽃봉오리가 뚜껑으로 덮여 있어서."
+ },
+ "h_14_6": {
+  "han": "樟腦",
+  "chars": [
+   [
+    "樟",
+    "녹나무 장"
+   ],
+   [
+    "腦",
+    "뇌 뇌"
+   ]
+  ],
+  "mean": "'녹나무(樟)의 뇌'.",
+  "origin": "녹나무에서 나오는 흰 결정이 용뇌(龍腦)와 비슷하다 해서. 영어 camphor는 산스크리트어 karpūra, 아랍어 kāfūr에서."
+ },
+ "h_14_7": {
+  "han": "樟木",
+  "chars": [
+   [
+    "樟",
+    "녹나무 장"
+   ],
+   [
+    "木",
+    "나무 목"
+   ]
+  ],
+  "mean": "'녹나무 목재'.",
+  "origin": "장뇌를 얻는 녹나무(Cinnamomum camphora)의 목재를 쓰므로."
+ },
+ "h_14_8": {
+  "han": "丁香油",
+  "chars": [
+   [
+    "丁",
+    "못 정"
+   ],
+   [
+    "香",
+    "향기 향"
+   ],
+   [
+    "油",
+    "기름 유"
+   ]
+  ],
+  "mean": "'정향 기름'.",
+  "origin": "못(丁)처럼 생긴 정향 꽃봉오리에서 짠 정유. 정향의 뜻은 정향(丁香) 항목 참고."
+ },
+ "h_14_9": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "terebinth(테레빈 나무, 그리스어 terebinthos)의 수지에서 얻는 기름이라는 뜻의 이름. 영어 turpentine도 같은 말."
+ },
+ "h_14_10": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "Chenopodium = 그리스어 chēn(거위) + pous(발). 잎이 거위 발 모양이라서."
+ },
+ "h_15_1": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "Gummi(고무) + Arabicum(아라비아의). 아라비아 상인이 유통해 유럽에 알려져서."
+ },
+ "h_15_2": {
+  "han": "澱粉",
+  "chars": [
+   [
+    "澱",
+    "앙금 전"
+   ],
+   [
+    "粉",
+    "가루 분"
+   ]
+  ],
+  "mean": "'앙금(가라앉은 것) 가루'.",
+  "origin": "곡식·뿌리를 물에 풀면 아래로 가라앉는 앙금을 말린 가루라서."
+ },
+ "h_15_3": {
+  "han": "脫脂綿",
+  "chars": [
+   [
+    "脫",
+    "벗을 탈"
+   ],
+   [
+    "脂",
+    "기름 지"
+   ],
+   [
+    "綿",
+    "솜 면"
+   ]
+  ],
+  "mean": "'기름기를 벗긴 솜'.",
+  "origin": "목화솜의 지방분을 제거해(脫脂) 물을 잘 빨아들이게 한 솜이라서."
+ },
+ "h_15_4": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "그리스어 tragos(염소) + akantha(가시), '염소 가시'. 염소뿔 같은 가시가 있는 관목이라서."
+ },
+ "h_16_1": {
+  "han": "白礬",
+  "chars": [
+   [
+    "白",
+    "흰 백"
+   ],
+   [
+    "礬",
+    "명반 반"
+   ]
+  ],
+  "mean": "'흰 명반'. 별칭 明礬의 明은 '맑다·투명하다'.",
+  "origin": "희고 맑은 결정 상태의 황산염(명반)이라서."
+ },
+ "h_16_2": {
+  "han": "石膏",
+  "chars": [
+   [
+    "石",
+    "돌 석"
+   ],
+   [
+    "膏",
+    "기름 고"
+   ]
+  ],
+  "mean": "'돌로 된 기름(고)'.",
+  "origin": "기름이 엉긴 듯 희고 부드러운 광물이라는 비유로 붙은 이름."
+ },
+ "h_16_3": {
+  "han": "朱砂",
+  "chars": [
+   [
+    "朱",
+    "붉을 주"
+   ],
+   [
+    "砂",
+    "모래 사"
+   ]
+  ],
+  "mean": "'붉은 모래'.",
+  "origin": "붉은색(朱)의 모래 같은 광석(HgS)이라서. 라틴명 Cinnabaris는 그리스어 kinnabari(주사)에서."
+ },
+ "h_16_4": {
+  "han": "靈砂",
+  "chars": [
+   [
+    "靈",
+    "신령 령"
+   ],
+   [
+    "砂",
+    "모래 사"
+   ]
+  ],
+  "mean": "'신령스러운 모래'.",
+  "origin": "천연 주사를 가공해 합성한 인공 적색 황화수은. 도가의 연단술에서 영험한 약(靈)이라 불러서."
+ },
+ "h_16_5": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(서양 유래 생약).",
+  "origin": "'천연(Naturalis)으로 산출된 알루미늄 규산염(Aluminii Silicas)'이라는 성분 이름 그대로의 명칭."
+ },
+ "h_16_6": {
+  "han": null,
+  "chars": [],
+  "mean": "한자 이름이 없다(산지 이름에서 온 말).",
+  "origin": "중국 경덕진 근처의 산 高嶺(가오링, 높은 고개)에서 나는 흙이라서 '카올린(Kaolin)'이라 불렀다."
+ },
+ "h_16_7": {
+  "han": "滑石",
+  "chars": [
+   [
+    "滑",
+    "미끄러울 활"
+   ],
+   [
+    "石",
+    "돌 석"
+   ]
+  ],
+  "mean": "'미끄러운 돌'.",
+  "origin": "만지면 미끈거리고 부드러워서."
+ }
+};
+
+  </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.06-2031";
+    const APP_VERSION = "2026.12.09-1557";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -34356,6 +36308,7 @@ window.SAENGYAK_DATA = {
       const switchingComicView = m === "comics" || currentMode === "comics";
       if (m === "comics" && currentMode !== "comics") openComicId = "";
       currentMode = m;
+      hq = null;
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.mode === m);
       });
@@ -34409,6 +36362,21 @@ window.SAENGYAK_DATA = {
             <span>${label}</span>
           </div>`;
         });
+        sb.innerHTML = html;
+      } else if (currentMode === "hanja") {
+        const all = hanjaItems();
+        let html = `<div class="side-title">한자 퀴즈 범위</div>`;
+        const row = (code, label, items) => {
+          const c = hqCounts(items);
+          return `<div class="nav-item ${hanjaUnit === code ? 'active' : ''}" onclick="hanjaUnit='${code}'; hq=null; renderSidebar(); renderMain();">
+            <span>${label}</span>
+            <span style="display:inline-flex; gap:4px; align-items:center; flex-shrink:0;">
+              ${c.due ? `<span class="badge badge-warn">복습 ${c.due}</span>` : ""}
+              <span class="badge">${c.seen}/${c.total}</span>
+            </span></div>`;
+        };
+        html += row("", "전체 단원", all);
+        DATA.units.forEach(u => { const items = all.filter(x => x.u.code === u.code); if (items.length) html += row(u.code, `${u.code}. ${u.title}`, items); });
         sb.innerHTML = html;
       } else if (currentMode === "jq58") {
         sb.innerHTML = `<div class="side-title">핵심 객관식 58제</div>
@@ -34657,6 +36625,180 @@ window.SAENGYAK_DATA = {
       });
       return qs;
     }
+
+    // ---- 한자 뜻 · 이름 기원 + 한자 → 한글 이름 퀴즈 ----
+    const HANJA = window.SAENGYAK_HANJA || {};
+    const HQ_BATCH = 20;
+    let hq = null;          // 진행 중인 한자 퀴즈 세션
+    let hanjaUnit = "";     // "" = 전체 단원
+    let hanjaHide = false;  // 표에서 한글 이름 가리기
+
+    const hanjaInfo = h => HANJA[h.id] || null;
+    const hanjaText = h => { const i = hanjaInfo(h); return i ? `${i.han || ""} ${i.chars.map(c => c.join(" ")).join(" ")} ${i.mean} ${i.origin}` : ""; };
+    const hanjaChips = i => i.chars.map(([c, g]) => `<span class="hch"><b>${escapeHtml(c)}</b>${escapeHtml(g)}</span>`).join("");
+    function hanjaBox(h, noTitle) {
+      const i = hanjaInfo(h);
+      if (!i) return "";
+      return `<div class="hanja-box">
+        ${noTitle ? "" : `<div class="hb-title">📜 한자 뜻 · 이름 기원</div>`}
+        ${i.chars.length ? `<div>${hanjaChips(i)}</div>` : ""}
+        <div class="hb-row"><b>한자 뜻</b>${escapeHtml(i.mean)}</div>
+        <div class="hb-row"><b>이름 기원</b>${escapeHtml(i.origin)}</div>
+      </div>`;
+    }
+
+    const hanjaItems = () => getAllHerbs().map(x => ({ u: x.u, h: x.h, info: hanjaInfo(x.h) })).filter(x => x.info && x.info.han);
+    const hqRec = x => getSrs("hanja", x.h.id);
+    function hqCounts(items) {
+      const now = Date.now();
+      const c = { total: items.length, seen: 0, due: 0, wrong: 0, stages: Array(SRS_INTERVALS_HRS.length + 1).fill(0), wait: [] };
+      items.forEach(x => {
+        const r = hqRec(x);
+        if (!r) return;
+        c.seen++;
+        if (r.nextReview <= now) c.due++; else c.wait.push(r.nextReview);
+        if (r.lastWrong) c.wrong++;
+        c.stages[bqStage(r)]++;
+      });
+      return c;
+    }
+    function hqStageBadges(rec) {
+      if (!rec) return `<span class="badge">미학습</span>`;
+      const level = bqStage(rec), wait = rec.nextReview - Date.now();
+      return `<span class="badge ${rec.lastWrong ? "badge-bad" : level >= 3 ? "badge-ok" : "badge-blue"}">${level ? `${level}단계 / ${SRS_INTERVALS_HRS.length}단계` : "첫 복습"}${rec.lastWrong ? " · 최근 오답" : ""}</span>
+        <span class="badge ${wait > 0 ? "" : "badge-warn"}">${wait > 0 ? `다음 복습까지 ${bqWaitTime(wait)}` : "지금 복습 가능"}</span>`;
+    }
+
+    // 보기: 한자가 겹치는 생약(헷갈리는 쌍)을 우선, 그다음 같은 단원
+    function hqMake(it) {
+      const mine = new Set(it.info.han);
+      const score = x => { let s = 0; new Set(x.info.han).forEach(ch => { if (mine.has(ch)) s += 3; }); if (x.u === it.u) s += 1; return s + Math.random() * 2.5; };
+      const wrong = hanjaItems().filter(x => x.h.id !== it.h.id && x.h.name !== it.h.name)
+        .map(x => [score(x), x.h.name]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+      const opts = bqShuffle([it.h.name, ...wrong]);
+      return { ...it, opts, a: opts.indexOf(it.h.name) };
+    }
+
+    function hqStart(kind, origin) {
+      origin = origin || "hanja";
+      const unit = origin === "review" ? "" : hanjaUnit, now = Date.now();
+      let items = hanjaItems().filter(x => !unit || x.u.code === unit);
+      if (kind === "due") items = items.filter(x => hqRec(x) && hqRec(x).nextReview <= now);
+      else if (kind === "wrong") items = items.filter(x => hqRec(x) && hqRec(x).lastWrong);
+      if (kind === "next") { // 복습 시점이 된 것 먼저, 그다음 안 푼 것
+        items = bqShuffle(items.filter(x => hqRec(x) && hqRec(x).nextReview <= now)).concat(bqShuffle(items.filter(x => !hqRec(x)))).slice(0, HQ_BATCH);
+      } else items = bqShuffle(items);
+      hq = { origin, kind, items: items.map(hqMake), i: 0, picked: null, wrong: [], right: 0 };
+      hqRender(true);
+    }
+    function hqRetryWrong() {
+      const origin = hq.origin;
+      hq = { origin, kind: "retry", items: hq.wrong.map(hqMake), i: 0, picked: null, wrong: [], right: 0 };
+      hqRender(true);
+    }
+    function hqRender(scroll) {
+      if (hq && hq.origin === "review") renderMain(); else if (currentMode === "hanja") renderMain();
+      if (scroll) { const el = document.querySelector(".hq-slot"); if (el) el.scrollIntoView({ block: "start" }); }
+    }
+    function hqPaint() { const el = document.querySelector(".hq-slot"); if (el) el.innerHTML = hqPanel(); }
+    function hqClose() { hq = null; if (currentMode === "hanja") renderSidebar(); renderMain(); }
+    function hqPick(oi) {
+      if (!hq || hq.picked !== null || hq.i >= hq.items.length) return;
+      const it = hq.items[hq.i], ok = oi === it.a;
+      hq.picked = oi;
+      if (ok) hq.right++; else hq.wrong.push(it);
+      recordAttempt("hanja", it.h.id, { unitCode: it.u.code, herb: it.h.name, code: "hanja" }, ok, oi);
+      hqPaint();
+    }
+    function hqNext() { hq.i++; hq.picked = null; hqPaint(); const el = document.querySelector(".hq-slot"); if (el) el.scrollIntoView({ block: "nearest" }); }
+
+    function hqPanel() {
+      if (!hq) return "";
+      const e = escapeHtml, n = hq.items.length;
+      if (!n) return `<div class="q-card">풀 문제가 없습니다. <button class="btn btn-sm" onclick="hqClose()">닫기</button></div>`;
+      if (hq.i >= n) {
+        return `<div class="q-card"><b>${hq.right} / ${n} 정답</b>${hq.wrong.length ? "" : " 🎉"}
+          ${hq.wrong.length ? `<div style="font-size:13px; margin-top:8px; line-height:1.7;">${hq.wrong.map(it => `• <b style="font-size:17px;">${e(it.info.han)}</b> → <b>${e(it.h.name)}</b> <span style="color:var(--muted); font-size:12px;">${e(it.info.mean)}</span>`).join("<br>")}</div>` : ""}
+          <div style="font-size:12.5px; color:var(--muted); margin-top:6px;">틀린 문제는 30분 뒤 복습 큐로 돌아오고, 맞힌 문제는 1→6→24→72→168시간 간격으로 다시 나옵니다.</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            ${hq.wrong.length ? `<button class="btn btn-primary" onclick="hqRetryWrong()">틀린 ${hq.wrong.length}개 다시</button>` : ""}
+            ${hq.kind === "next" ? `<button class="btn" onclick="hqStart('next', '${hq.origin}')">이어서 다음 문제 →</button>` : ""}
+            <button class="btn" onclick="hqClose()">닫기</button>
+          </div></div>`;
+      }
+      const it = hq.items[hq.i], done = hq.picked !== null;
+      return `<div class="q-card">
+        <div class="q-top"><span class="badge badge-blue">한자 퀴즈 ${hq.i + 1} / ${n}</span>
+          <span><span style="font-size:11.5px; color:var(--muted);">키보드 1~4 선택 · Enter 다음</span> <button class="btn btn-sm" onclick="hqClose()">그만</button></span></div>
+        <div class="hq-stats">${hqStageBadges(hqRec(it))}</div>
+        <div class="hq-han">${e(it.info.han)}</div>
+        <div class="q-prompt" style="text-align:center;">이 한자 이름의 생약은? (한글 이름)</div>
+        <div class="opt-list">${it.opts.map((o, oi) => `<button class="opt-btn ${done && oi === it.a ? "correct" : done && oi === hq.picked ? "wrong" : ""}" ${done ? "disabled" : ""} onclick="hqPick(${oi})">${oi + 1}) ${e(o)}</button>`).join("")}</div>
+        ${done ? "" : `<div style="margin-top:6px;"><button class="btn btn-sm" onclick="hqPick(-1)">잘 모르겠어요</button></div>`}
+        ${done ? `<div style="margin-top:8px;">${hq.picked === it.a ? "⭕ 정답" : hq.picked === -1 ? `🤔 정답은 <b>${e(it.h.name)}</b>` : `❌ 정답은 <b>${e(it.h.name)}</b>`}
+          <button class="btn btn-primary btn-sm" onclick="hqNext()">${hq.i + 1 < n ? "다음 문제 →" : "결과 보기"}</button></div>
+          ${hanjaBox(it.h)}` : ""}
+      </div>`;
+    }
+
+    function hqReviewCard() {
+      if (reviewScope !== "unit") return "";
+      const active = hq && hq.origin === "review", c = hqCounts(hanjaItems());
+      return `<div class="card hq-review"><b>🈶 한자 퀴즈 복습 · ${active ? "진행 중" : c.due + "문항"}</b>
+        ${!active && c.due ? `<button class="btn btn-primary" style="margin-left:8px;" onclick="hqStart('due', 'review')">풀기 →</button>` : ""}
+        ${!active && c.wrong ? `<button class="btn" style="margin-left:8px; border-color:#dc2626; color:#b91c1c;" onclick="hqStart('wrong', 'review')">❌ 틀린 ${c.wrong}문제</button>` : ""}
+        ${active ? "" : `<span style="font-size:12.5px; color:var(--muted); margin-left:8px;">${c.seen}/${c.total} 학습${!c.due && c.wait.length ? ` · 다음 복습까지 ${bqWaitTime(Math.min(...c.wait) - Date.now())}` : ""}</span>`}
+        <div class="hq-slot">${active ? hqPanel() : ""}</div></div>`;
+    }
+
+    function renderHanjaMain() {
+      const e = escapeHtml, items = hanjaItems().filter(x => !hanjaUnit || x.u.code === hanjaUnit), c = hqCounts(items);
+      const unitTitle = hanjaUnit ? (DATA.units.find(u => u.code === hanjaUnit) || {}).title : "전체 단원";
+      const stages = c.stages.map((n, lv) => n ? `<span class="badge ${lv ? "badge-blue" : "badge-warn"}">${lv ? `${lv}단계` : "첫 복습"} · ${n}종</span>` : "").join("");
+      const fresh = c.total - c.seen, nextN = Math.min(HQ_BATCH, c.due + fresh);
+      const btn = (label, kind, n, cls) => `<button class="btn ${cls || ""}" ${n ? "" : "disabled"} onclick="hqStart('${kind}')">${label}</button>`;
+      return `<div class="card">
+        <h2 style="margin:0 0 4px; font-size:18px;">🈶 한자 → 한글 이름 퀴즈 · ${e(unitTitle)} (${c.total}종)</h2>
+        <div style="font-size:12.5px; color:var(--muted);">한자 이름을 보고 생약의 한글 이름을 고릅니다. 보기에는 한자가 겹치는 헷갈리는 생약이 우선 들어갑니다. 정답을 고르면 한자 한 글자씩의 뜻과 이름 기원이 나옵니다.
+          맞히면 1→6→24→72→168시간 뒤, 틀리면 30분 뒤 복습 큐로 돌아오며 단계는 1단계만 내려갑니다. 복습 시점이 된 문제는 <b>🔁 망각곡선 복습</b> 탭에도 나타납니다.</div>
+        <div class="hq-stats">
+          <span class="badge badge-ok">학습 ${c.seen}/${c.total}</span>
+          <span class="badge ${c.due ? "badge-warn" : ""}">⏰ 복습 필요 ${c.due}</span>
+          <span class="badge ${c.wrong ? "badge-bad" : ""}">❌ 최근 오답 ${c.wrong}</span>
+          ${stages}
+          ${!c.due && c.wait.length ? `<span class="badge">다음 복습까지 ${bqWaitTime(Math.min(...c.wait) - Date.now())}</span>` : ""}
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          ${btn(`▶ 이어 풀기 (복습 ${c.due} + 새 문제, 최대 ${HQ_BATCH}개)`, "next", nextN, "btn-primary")}
+          ${btn(`⏰ 복습만 ${c.due}`, "due", c.due)}
+          ${btn(`❌ 틀린 것 ${c.wrong}`, "wrong", c.wrong)}
+          ${btn(`🔀 전체 ${c.total}개 섞어 풀기`, "all", c.total)}
+        </div>
+        <div class="hq-slot">${hq && hq.origin === "hanja" ? hqPanel() : ""}</div>
+      </div>
+      <div class="card ${hanjaHide ? "hq-hide" : ""}" style="overflow-x:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <b>📜 ${e(unitTitle)} 한자 전체 보기 (한자 뜻 · 이름 기원)</b>
+          <button class="btn btn-sm" onclick="hanjaHide=!hanjaHide; renderMain();">${hanjaHide ? "한글 이름 보이기" : "한글 이름 가리기 (눌러서 확인)"}</button>
+        </div>
+        <table class="hq-table">
+          <thead><tr><th>한자</th><th>한글 이름</th><th>한자 뜻 (글자별)</th><th>이름 기원</th><th>진도</th></tr></thead>
+          <tbody>${items.map(x => `<tr>
+            <td class="han">${e(x.info.han)}</td>
+            <td><b class="hq-name" onclick="this.classList.toggle('show')">${e(x.h.name)}</b></td>
+            <td>${hanjaChips(x.info)}<div style="font-size:12.5px;">${e(x.info.mean)}</div></td>
+            <td style="font-size:12.5px;">${e(x.info.origin)}</td>
+            <td>${(r => r ? `<span class="badge ${r.lastWrong ? "badge-bad" : r.level >= 3 ? "badge-ok" : "badge-blue"}">Lv.${r.level}${r.lastWrong ? " · 오답" : ""}</span>` : `<span class="badge">미학습</span>`)(hqRec(x))}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+    }
+    document.addEventListener("keydown", ev => {
+      if (!hq || ev.metaKey || ev.ctrlKey || ev.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target.tagName || ""))) return;
+      if (hq.i >= hq.items.length) return;
+      if (hq.picked === null && /^[1-4]$/.test(ev.key)) hqPick(Number(ev.key) - 1);
+      else if (hq.picked !== null && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); hqNext(); }
+    });
 
     // ---- 기본문제 진도 ----
     const bqKeyCache = {};
@@ -34915,6 +37057,8 @@ window.SAENGYAK_DATA = {
             </div>`}
           </div>
         </div>
+
+        ${hanjaBox(h)}
 
         <div class="mnemonic-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
@@ -35347,7 +37491,7 @@ window.SAENGYAK_DATA = {
         if (searchQuery.trim()) {
           const q = searchQuery.trim().toLowerCase();
           const matches = getAllHerbs().filter(({ h }) =>
-            (h.name + " " + h.hanja + " " + h.latin + " " + h.scientific + " " + h.family + " " + h.bullets.join(" ") + " " + cardText(h)).toLowerCase().includes(q)
+            (h.name + " " + h.hanja + " " + hanjaText(h) + " " + h.latin + " " + h.scientific + " " + h.family + " " + h.bullets.join(" ") + " " + cardText(h)).toLowerCase().includes(q)
           );
           main.innerHTML = `<div class="card"><b>검색 결과: ${matches.length}개 생약</b></div>` +
             renderFilterBar() + renderHerbList(matches);
@@ -35425,6 +37569,9 @@ window.SAENGYAK_DATA = {
         }
         main.innerHTML = html;
       }
+      else if (currentMode === "hanja") {
+        main.innerHTML = renderHanjaMain();
+      }
       else if (currentMode === "jq58") {
         let html = `<div class="card">
           <h2 style="margin:0 0 4px; font-size:18px;">🎯 핵심 객관식 58제</h2>
@@ -35472,7 +37619,7 @@ window.SAENGYAK_DATA = {
             </div>
             <div class="q-exp" id="jqexp_${item.id}" style="display:none;">${escapeHtml(item.exp || ("정답: " + (item.a + 1) + "번"))}</div>
           </div>`).join("")
-        ) : `<div class="card">🎉 지금 복습할 기출·58제 문항이 없습니다!</div>`) + bqReviewCard();
+        ) : `<div class="card">🎉 지금 복습할 기출·58제 문항이 없습니다!</div>`) + bqReviewCard() + hqReviewCard();
       }
     }
 
