@@ -120,6 +120,32 @@
     .badge-purple { background: var(--purple-soft); color: var(--purple); }
     .badge-blue { background: var(--primary-soft); color: var(--primary); }
 
+    .rv-dash .rv-top { display:flex; flex-wrap:wrap; gap:10px 22px; margin-bottom:10px; }
+    .rv-big b { font-size:26px; font-weight:800; margin-right:6px; }
+    .rv-big span { font-size:12.5px; color:var(--muted); }
+    .rv-sub { font-size:12px; font-weight:700; color:var(--muted); margin:8px 0 6px; }
+    .rv-row { margin-bottom:9px; }
+    .rv-name { font-size:13px; font-weight:700; margin-bottom:3px; }
+    .rv-name span { font-weight:500; color:var(--muted); font-size:12px; margin-left:8px; }
+    .rv-stack { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#e5e7eb; }
+    .rv-stack span { display:block; height:100%; }
+    .rv-legend { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11.5px; color:var(--muted); margin-top:4px; }
+    .rv-leg i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+    .rv-cols { display:flex; gap:8px; align-items:flex-end; height:132px; border-bottom:1px solid var(--border); }
+    .rv-col { flex:1; text-align:center; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+    .rv-colnum { font-size:12px; font-weight:700; margin-bottom:2px; }
+    .rv-colbar { width:70%; max-width:56px; background:#60a5fa; border-radius:5px 5px 0 0; }
+    .rv-colbar.now { background:#f59e0b; }
+    .rv-collab { font-size:11px; color:var(--muted); margin-top:4px; position:absolute; }
+    .rv-cols { padding-bottom:22px; position:relative; }
+    .rv-col { position:relative; }
+    .rv-col .rv-collab { bottom:-20px; white-space:nowrap; }
+    details.rv-sec { margin-bottom:14px; }
+    details.rv-sec > summary { cursor:pointer; font-weight:700; font-size:15px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; list-style:none; }
+    details.rv-sec[open] > summary { margin-bottom:12px; }
+    details.rv-sec > summary::-webkit-details-marker { display:none; }
+    details.rv-sec > summary::before { content:"▸ "; }
+    details.rv-sec[open] > summary::before { content:"▾ "; }
     main { min-width: 0; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -332,7 +358,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.09-1557</small>
+      <small id="ver-label">v2026.12.09-1906</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -35941,7 +35967,7 @@ window.SAENGYAK_HANJA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.09-1557";
+    const APP_VERSION = "2026.12.09-1906";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -36894,6 +36920,84 @@ window.SAENGYAK_HANJA = {
       const el = document.querySelector(id === "review" ? ".bq-review" : `.herb-card[data-herb="${id}"] .bq-slot`);
       if (el) el.scrollIntoView({ block: id === "review" ? "start" : "center" });
     }
+    // ---- 복습 현황 대시보드 ----
+    let reviewOpen = { past: false, bq: true, hq: true }; // 기출은 기본 접힘
+    function reviewToggle(key, el) { reviewOpen[key] = el.open; }
+    const STAGE_COLORS = ["#f59e0b", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#15803d"]; // 0(첫복습)~5단계
+    function rvCollect(label, icon, total, recs) {
+      const now = Date.now();
+      const c = { label, icon, total, seen: recs.length, due: 0, wrong: 0, stages: Array(SRS_INTERVALS_HRS.length + 1).fill(0), waits: [] };
+      recs.forEach(r => {
+        if (!r) return;
+        c.stages[bqStage(r)]++;
+        if (r.lastWrong) c.wrong++;
+        if (r.nextReview <= now) c.due++; else c.waits.push(r.nextReview - now);
+      });
+      return c;
+    }
+    function reviewStats() {
+      const sc = reviewScope, out = [];
+      const pq = getAllQuestions(), pRecs = pq.map(x => getSrs(sc, x.q.id)).filter(Boolean);
+      out.push(rvCollect(sc === "unit" ? "기출문제 (단원별)" : "기출문제 (연도별)", "📚", pq.length, pRecs));
+      if (sc === "unit") {
+        const j = DATA.jq58 || [];
+        if (j.length) out.push(rvCollect("핵심 58제", "⭐", j.length, j.map(x => getSrs("unit", x.id)).filter(Boolean)));
+        let bTotal = 0;
+        getAllHerbs().forEach(x => { bTotal += bqKeys(x.h.id).length; });
+        const bRecs = bqPickRecs(() => true, "", new Map()).map(q => getSrs("basic", q.srsId)).filter(Boolean);
+        out.push(rvCollect("기본문제", "✏️", bTotal, bRecs));
+        const hi = hanjaItems();
+        out.push(rvCollect("한자 퀴즈", "🈶", hi.length, hi.map(x => hqRec(x)).filter(Boolean)));
+      }
+      return out;
+    }
+    function rvStackBar(c) {
+      const unseen = Math.max(0, c.total - c.seen), tot = Math.max(1, c.total);
+      const seg = (n, color, tip) => n ? `<span title="${tip}" style="width:${n / tot * 100}%; background:${color};"></span>` : "";
+      return `<div class="rv-stack">${c.stages.map((n, lv) => seg(n, STAGE_COLORS[lv], (lv ? lv + "단계" : "첫 복습") + " " + n + "문항")).join("")}${seg(unseen, "#e5e7eb", "미학습 " + unseen + "문항")}</div>`;
+    }
+    function reviewDashboard() {
+      const stats = reviewStats(), now = Date.now();
+      const totalAll = stats.reduce((a, c) => a + c.total, 0), seenAll = stats.reduce((a, c) => a + c.seen, 0), dueAll = stats.reduce((a, c) => a + c.due, 0);
+      const mastered = stats.reduce((a, c) => a + c.stages[SRS_INTERVALS_HRS.length], 0);
+      const pct = n => totalAll ? Math.round(n / totalAll * 100) : 0;
+      // 다음 복습까지 남은 시간 분포 (전체 합산)
+      const H = 3600000, bucketDefs = [["지금", 0], ["1시간 내", H], ["1~6시간", 6 * H], ["6~24시간", 24 * H], ["1~3일", 72 * H], ["3~7일", 168 * H], ["7일 이후", Infinity]];
+      const buckets = bucketDefs.map(b => 0);
+      stats.forEach(c => {
+        buckets[0] += c.due;
+        c.waits.forEach(w => { for (let i = 1; i < bucketDefs.length; i++) if (w <= bucketDefs[i][1]) { buckets[i]++; break; } });
+      });
+      const maxB = Math.max(1, ...buckets);
+      const legend = [0, 1, 2, 3, 4, 5].map(lv => `<span class="rv-leg"><i style="background:${STAGE_COLORS[lv]}"></i>${lv ? lv + "단계" : "첫 복습"}</span>`).join("") + `<span class="rv-leg"><i style="background:#e5e7eb"></i>미학습</span>`;
+      const rows = stats.map(c => `<div class="rv-row">
+          <div class="rv-name">${c.icon} ${c.label}<span>${c.seen}/${c.total} 풀이 (${c.total ? Math.round(c.seen / c.total * 100) : 0}%) · 복습 필요 ${c.due}${c.wrong ? ` · 최근 오답 ${c.wrong}` : ""}</span></div>
+          ${rvStackBar(c)}
+        </div>`).join("");
+      const bars = bucketDefs.map((b, i) => `<div class="rv-col">
+          <div class="rv-colnum">${buckets[i]}</div>
+          <div class="rv-colbar ${i === 0 ? "now" : ""}" style="height:${Math.max(buckets[i] ? 4 : 0, buckets[i] / maxB * 90)}px"></div>
+          <div class="rv-collab">${b[0]}</div>
+        </div>`).join("");
+      return `<div class="card rv-dash">
+        <h2 style="margin:0 0 10px; font-size:18px;">🔁 망각곡선 복습 현황 <small style="font-weight:500; color:var(--muted); font-size:12.5px;">(${reviewScope === "unit" ? "단원별" : "연도별"})</small></h2>
+        <div class="rv-top">
+          <div class="rv-big"><b>${seenAll}</b><span>/ ${totalAll}문항 풀이 (${pct(seenAll)}%)</span></div>
+          <div class="rv-big"><b style="color:var(--warn)">${dueAll}</b><span>지금 복습할 문항</span></div>
+          <div class="rv-big"><b style="color:var(--ok)">${mastered}</b><span>5단계 도달 (${pct(mastered)}%)</span></div>
+        </div>
+        <div class="rv-sub">전체 범위 중 푼 비율 · 단계별 구성</div>
+        ${rows}
+        <div class="rv-legend">${legend}</div>
+        <div class="rv-sub" style="margin-top:14px;">앞으로 복습이 돌아오는 시점 (문항 수)</div>
+        <div class="rv-cols">${bars}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">맞히면 1→6→24→72→168시간 간격으로 단계가 올라가고, 틀리면 30분 뒤 돌아오며 1단계 내려갑니다. 5단계는 마지막 단계(168시간 간격)입니다.</div>
+      </div>`;
+    }
+    function rvSection(key, title, count, body) {
+      return `<details class="rv-sec" ${reviewOpen[key] ? "open" : ""} ontoggle="reviewToggle('${key}', this)"><summary>${title} <span class="badge ${count ? "badge-warn" : ""}">${count}문항</span></summary>${body}</details>`;
+    }
+
     function bqReviewCard() {
       if (reviewScope !== "unit") return "";
       const active = bq && bq.id === "review";
@@ -37603,10 +37707,7 @@ window.SAENGYAK_HANJA = {
           return r && r.nextReview <= now;
         }) : [];
         const totalDue = dueUnit.length + dueJq.length;
-        main.innerHTML = `<div class="card">
-          <h2 style="margin:0 0 4px; font-size:18px;">🔁 망각곡선 복습 (${reviewScope === 'unit' ? '단원별' : '연도별'} · ${totalDue}문항)</h2>
-          <div style="font-size:12.5px; color:var(--muted);">틀린 문제는 30분 뒤 복습 큐로 돌아오며, 기존 학습 레벨은 리셋되지 않고 1단계만 하향됩니다.</div>
-        </div>` + (totalDue ? (
+        const pastBody = (totalDue ? (
           dueUnit.map(({ q }) => renderQuestionCard(q, reviewScope)).join("") +
           dueJq.map((item, idx) => `<div class="q-card" id="jqcard_${item.id}">
             <div class="q-top">
@@ -37619,7 +37720,11 @@ window.SAENGYAK_HANJA = {
             </div>
             <div class="q-exp" id="jqexp_${item.id}" style="display:none;">${escapeHtml(item.exp || ("정답: " + (item.a + 1) + "번"))}</div>
           </div>`).join("")
-        ) : `<div class="card">🎉 지금 복습할 기출·58제 문항이 없습니다!</div>`) + bqReviewCard() + hqReviewCard();
+        ) : `<div class="card">🎉 지금 복습할 기출·58제 문항이 없습니다!</div>`);
+        main.innerHTML = reviewDashboard()
+          + (reviewScope === "unit" ? rvSection("bq", "✏️ 기본문제 복습", (bq && bq.id === "review") ? bq.qs.length : bqDue().length, bqReviewCard())
+            + rvSection("hq", "🈶 한자 퀴즈 복습", hqCounts(hanjaItems()).due, hqReviewCard()) : "")
+          + rvSection("past", "📚 기출·58제 복습", totalDue, pastBody);
       }
     }
 
