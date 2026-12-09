@@ -358,7 +358,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.09-2005</small>
+      <small id="ver-label">v2026.12.10-0636</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -849,8 +849,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "괴화",
               "prompt": "생약명이 한자명으로 주어지고 (槐花) 라틴명, 학명, 과명을 쓰는 문제",
-              "options": [],
+              "options": [
+                "Chamomillae Flos / Matricaria chamomilla / Compositae 국화과",
+                "Pyrethri Flos / Chrysanthemum cinerariaefolium / Compositae 국화과",
+                "Sophorae Flos / Sophora japonica / Leguminosae 콩과",
+                "Cinae Flos / Artemisia cina / Compositae 국화과",
+                "Syzygii Flos / Syzygium aromaticum / Myrtaceae 정향나무과"
+              ],
               "rawLines": [
+                "정답: Sophorae Flos / Sophora japonica / Leguminosae 콩과",
                 "라틴명 / 학명 과명 사용부위 주성분 성분계열명 약리",
                 "괴화 Sophorae Flos Leguminosae 꽃봉오리와 꽃 rutin Flavonoid 모세혈관강화,",
                 "Sophora japonica 콩과 삼투성출혈방지",
@@ -874,7 +881,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_2_7",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2,
+              "generatedOptions": true
             },
             {
               "code": "17-18",
@@ -1231,6 +1243,81 @@ window.SAENGYAK_DATA = {
                 3
               ],
               "answerIdx": 3
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "괴화",
+              "unitCode": "8",
+              "unitTitle": "화류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_8_2_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 괴화",
+              "options": [
+                "Carr-Price 반응",
+                "Shinoda 반응",
+                "Bieber 반응",
+                "Liebermann-Burchard 반응",
+                "Bernard 반응"
+              ],
+              "rawLines": [
+                "괴화(槐花) → Shinoda 반응: Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "괴화",
+              "unitCode": "8",
+              "unitTitle": "화류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_8_2_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)\"",
+              "options": [
+                "Shinoda 반응",
+                "Bernard 반응",
+                "Bieber 반응",
+                "Salkowski 반응",
+                "Borntrager 반응"
+              ],
+              "rawLines": [
+                "괴화(槐花) → Shinoda 반응: Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "괴화",
+              "unitCode": "8",
+              "unitTitle": "화류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_8_2_c",
+              "prompt": "괴화의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)",
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광",
+                "질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색"
+              ],
+              "rawLines": [
+                "괴화(槐花) → Shinoda 반응: Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
             }
           ],
           "struct": {
@@ -1426,10 +1513,9 @@ window.SAENGYAK_DATA = {
               "code": "16-1",
               "year": 2016,
               "herb": "금은화",
-              "prompt": "連翹와 같이 청열해독제로 사용되는 식물의 학명, 사용부위, 주성분, 주성분의 성분계열명, 약리를 쓰시오.",
+              "prompt": "連翹와 같이 청열해독제로 사용되는 식물의 학명, 사용부위, 주성분, 주성분의 성분계열명, 약리를 쓰시오. 3가지를 쓰시오.",
               "options": [],
               "rawLines": [
-                "3가지를 쓰시오.",
                 "금은화 / Lonicera japonica / 꽃봉오리 또는 막 피기 시작한 꽃 / loganin / Iridoid / 항세균, 항바이러스, 항염증작용"
               ],
               "notes": [
@@ -1444,10 +1530,9 @@ window.SAENGYAK_DATA = {
               "code": "19-3",
               "year": 2019,
               "herb": "금은화",
-              "prompt": "連翹(연교)와 함께 청열해독약으로 쓰이는 화류의~ (금은화의 설명) 이 생약의 학명, 주성분계열명, 약리작용",
+              "prompt": "連翹(연교)와 함께 청열해독약으로 쓰이는 화류의~ (금은화의 설명) 이 생약의 학명, 주성분계열명, 약리작용 3가지를 쓰시오.",
               "options": [],
               "rawLines": [
-                "3가지를 쓰시오.",
                 "금은화 / Lonicera japonica / 꽃봉오리 또는 막 피기 시작한 꽃 / loganin / Iridoid / 항세균, 항바이러스, 항염증작용"
               ],
               "notes": [
@@ -1463,8 +1548,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "금은화",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (金銀花)",
-              "options": [],
+              "options": [
+                "Crocus / Crocus sativus / Iridaceae 붓꽃과",
+                "Carthami Flos / Carthamus tinctorius / Compositae 국화과",
+                "Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과",
+                "Chrysanthemi Indici Flos / Chrysanthemum indicum / Compositae 국화과",
+                "Cinae Flos / Artemisia cina / Compositae 국화과"
+              ],
               "rawLines": [
+                "정답: Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과",
                 "金銀花: Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과"
               ],
               "notes": [
@@ -1472,7 +1564,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_3_22",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2,
+              "generatedOptions": true
             },
             {
               "code": "20-6",
@@ -1560,11 +1657,11 @@ window.SAENGYAK_DATA = {
               "herb": "금은화",
               "prompt": "다음 생약 중 iridoid 계열의 성분을 가지고 있으며, 항세균, 항바이러스, 항염증 작용을 나타내는 것은?",
               "options": [
-                "木通 목통",
-                "釣鉤藤 조구등",
-                "苦木 고목",
-                "金銀花 금은화",
-                "乳香 유향"
+                "木通",
+                "釣鉤藤",
+                "苦木",
+                "金銀花",
+                "乳香"
               ],
               "rawLines": [
                 "(보기 한자)",
@@ -1871,8 +1968,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "인동",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (忍冬)",
-              "options": [],
+              "options": [
+                "Lonicerae Folium et Caulis / Lonicera japonica / Caprifoliaceae 인동과",
+                "Genkwa Flos / Daphne genkwa / Thymelaeaceae 팥꽃나무과",
+                "Schizonepetae Spica / Schizonepeta tenuifolia / Labiatae 꿀풀과",
+                "Chrysanthemi Indici Flos / Chrysanthemum indicum / Compositae 국화과",
+                "Prunellae Spica / ① Prunella vulgaris var. lilacina ② P. vulgaris / Labiatae 꿀풀과"
+              ],
               "rawLines": [
+                "정답: Lonicerae Folium et Caulis / Lonicera japonica / Caprifoliaceae 인동과",
                 "忍冬: Lonicerae Folium et Caulis / Lonicera japonica / Caprifoliaceae 인동과"
               ],
               "notes": [
@@ -1880,7 +1984,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_4_29",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0,
+              "generatedOptions": true
             }
           ],
           "struct": {
@@ -2094,8 +2203,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "사프란",
               "prompt": "생약명이 한자명으로 주어지고 (蕃紅花) 라틴명, 학명, 과명을 쓰는 문제",
-              "options": [],
+              "options": [
+                "Chamomillae Flos / Matricaria chamomilla / Compositae 국화과",
+                "Cinae Flos / Artemisia cina / Compositae 국화과",
+                "Chrysanthemi Indici Flos / Chrysanthemum indicum / Compositae 국화과",
+                "Crocus / Crocus sativus / Iridaceae 붓꽃과",
+                "Prunellae Spica / ① Prunella vulgaris var. lilacina ② P. vulgaris / Labiatae 꿀풀과"
+              ],
               "rawLines": [
+                "정답: Crocus / Crocus sativus / Iridaceae 붓꽃과",
                 "라틴명 / 학명 과명 사용부위 주성분 성분계열명 약리",
                 "괴화 Sophorae Flos Leguminosae 꽃봉오리와 꽃 rutin Flavonoid 모세혈관강화,",
                 "Sophora japonica 콩과 삼투성출혈방지",
@@ -2119,7 +2235,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_5_31",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "19-4",
@@ -2290,11 +2411,11 @@ window.SAENGYAK_DATA = {
               "herb": "사프란",
               "prompt": "다음 중 진통, 통경 작용을 가지는 생약은?",
               "options": [
-                "紅花 홍화",
-                "槐花 괴화",
-                "金銀花 금은화",
-                "蕃紅花 장홍화(사프란)",
-                "芫花 원화"
+                "紅花",
+                "槐花",
+                "金銀花",
+                "蕃紅花",
+                "芫花"
               ],
               "rawLines": [
                 "1) 紅花 홍화",
@@ -2318,11 +2439,11 @@ window.SAENGYAK_DATA = {
               "herb": "사프란",
               "prompt": "진통작용과 통경작용이 있는 생약은? (선지 복원 x)",
               "options": [
-                "紅花 홍화",
-                "槐花 괴화",
-                "金銀花 금은화",
-                "蕃紅花 장홍화(사프란)",
-                "芫花 원화"
+                "紅花",
+                "槐花",
+                "金銀花",
+                "蕃紅花",
+                "芫花"
               ],
               "rawLines": [
                 "1) 紅花 홍화",
@@ -2346,11 +2467,11 @@ window.SAENGYAK_DATA = {
               "herb": "사프란",
               "prompt": "다음 중 진통, 통경 작용 가지는 생약 하나 고르기",
               "options": [
-                "紅花 홍화",
-                "槐花 괴화",
-                "金銀花 금은화",
-                "蕃紅花 장홍화(사프란)",
-                "芫花 원화"
+                "紅花",
+                "槐花",
+                "金銀花",
+                "蕃紅花",
+                "芫花"
               ],
               "rawLines": [
                 "1) 紅花 홍화",
@@ -2613,11 +2734,11 @@ window.SAENGYAK_DATA = {
               "herb": "선복화",
               "prompt": "동일 과에 속하는 생약",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -2642,11 +2763,11 @@ window.SAENGYAK_DATA = {
               "herb": "선복화",
               "prompt": "과명이 같은 생약을 고르시오. (A생약 – B생약 – C생약 이런 식의 선지, 선지당 생약의 개수는 다 달랐음)",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -2671,11 +2792,11 @@ window.SAENGYAK_DATA = {
               "herb": "선복화",
               "prompt": "동일 과에 속하는 생약으로 구성된 것을 고르시오.",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -3027,11 +3148,11 @@ window.SAENGYAK_DATA = {
               "herb": "시나화",
               "prompt": "동일 과에 속하는 생약",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -3056,11 +3177,11 @@ window.SAENGYAK_DATA = {
               "herb": "시나화",
               "prompt": "동일 과에 속하는 생약으로 구성된 것을 고르시오.",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -3451,11 +3572,11 @@ window.SAENGYAK_DATA = {
               "herb": "신이",
               "prompt": "강한 항알러지작용이 있어 두통이나 머리무거움, 특히 축농증, 코막힘 등에 이용하는 생약을 고르시오.",
               "options": [
-                "皂角刺 조각자",
-                "荊芥 형개",
-                "乳香 유향",
-                "芫花 원화",
-                "辛夷 신이"
+                "皂角刺",
+                "荊芥",
+                "乳香",
+                "芫花",
+                "辛夷"
               ],
               "rawLines": [
                 "1) 皂角刺 조각자",
@@ -4111,8 +4232,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "정향",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (丁香)",
-              "options": [],
+              "options": [
+                "Sophorae Flos / Sophora japonica / Leguminosae 콩과",
+                "Syzygii Flos / Syzygium aromaticum / Myrtaceae 정향나무과",
+                "Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과",
+                "Schizonepetae Spica / Schizonepeta tenuifolia / Labiatae 꿀풀과",
+                "Chrysanthemi Indici Flos / Chrysanthemum indicum / Compositae 국화과"
+              ],
               "rawLines": [
+                "정답: Syzygii Flos / Syzygium aromaticum / Myrtaceae 정향나무과",
                 "丁香: Syzygii Flos / Syzygium aromaticum / Myrtaceae 정향나무과"
               ],
               "notes": [
@@ -4120,25 +4248,26 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_10_65",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1,
+              "generatedOptions": true
             },
             {
               "code": "20-36",
               "year": 2020,
               "herb": "정향",
-              "prompt": "이 생약은 방향성 건위약으로 소화불량, 급만성위장염, 구토, 설사에 사용하며, 또 항균작용이 있어 백선균에",
+              "prompt": "이 생약은 방향성 건위약으로 소화불량, 급만성위장염, 구토, 설사에 사용하며, 또 항균작용이 있어 백선균에 의한 피부질환에 물추출물을 바르면 가려움증이 감소한다고 알려져 있다. 이 생약의 정유는 치과에서 충치의 국소 마취, 진통의 목적으로 국소적으로 사용되기도 한다. 이 외에도 살균, 방부, 향료의 목적으로 구강청정제 및 치약 등에 이용하기도 한다. 이 생약을 고르시오.",
               "options": [
-                "인동 (Lonicerae Folium et Caulis)",
-                "사프란 (Crocus)",
-                "정향 (Syzygii Flos)",
-                "카모밀라 (Matricaria chamomilla)",
-                "감국 (Chrysanthemi Indici Flos)"
+                "Lonicerae Folium et Caulis",
+                "Crocus",
+                "Syzygii Flos",
+                "Matricaria chamomilla",
+                "Chrysanthemi Indici Flos"
               ],
-              "rawLines": [
-                "의한 피부질환에 물추출물을 바르면 가려움증이 감소한다고 알려져 있다. 이 생약의 정유는 치과에서 충치의 국소",
-                "마취, 진통의 목적으로 국소적으로 사용되기도 한다. 이 외에도 살균, 방부, 향료의 목적으로 구강청정제 및 치약 등에",
-                "이용하기도 한다. 이 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "의한 피부질환에 물추출물을 바르면 가려움증이 감소한다고 알려져 있다. 이 생약의 정유는 치과에서 충치의 국소",
                 "마취, 진통의 목적으로 국소적으로 사용되기도 한다. 이 외에도 살균, 방부, 향료의 목적으로 구강청정제 및 치약 등에",
@@ -4699,11 +4828,11 @@ window.SAENGYAK_DATA = {
               "herb": "제충국",
               "prompt": "동일 과에 속하는 생약",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -4728,11 +4857,11 @@ window.SAENGYAK_DATA = {
               "herb": "제충국",
               "prompt": "동일 과에 속하는 생약으로 구성된 것을 고르시오.",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -4801,11 +4930,11 @@ window.SAENGYAK_DATA = {
               "herb": "제충국",
               "prompt": "국화과 중 농업용 살충제로 사용하는 생약은?",
               "options": [
-                "선복화 (Inulae Flos)",
-                "사프란 (Crocus)",
-                "제충국 (Pyrethri Flos)",
-                "카모밀라 (Matricaria chamomilla)",
-                "신이 (Magnoliae Flos)"
+                "Inulae Flos",
+                "Crocus",
+                "Pyrethri Flos",
+                "Matricaria chamomilla",
+                "Magnoliae Flos"
               ],
               "rawLines": [
                 "답: Pyrethri Flos 제충국"
@@ -5481,7 +5610,7 @@ window.SAENGYAK_DATA = {
               "code": "20-20",
               "year": 2020,
               "herb": "하고초",
-              "prompt": "이 생약은 이뇨, 혈압강하작용, 항균작용, 항바이러스작용, 항암작용 등이 있어 눈이 붉고 아픈데, 어지럼증,",
+              "prompt": "이 생약은 이뇨, 혈압강하작용, 항균작용, 항바이러스작용, 항암작용 등이 있어 눈이 붉고 아픈데, 어지럼증, 두통 등에 사용하며, 특히 갑상선염증, 임파선염, 결핵성경부림프선염 등에 이용한다. 이 생약을 고르시오.",
               "options": [
                 "Lonicera japonica",
                 "Magnolia biondii",
@@ -5490,7 +5619,6 @@ window.SAENGYAK_DATA = {
                 "Matricaria chamomilla"
               ],
               "rawLines": [
-                "두통 등에 사용하며, 특히 갑상선염증, 임파선염, 결핵성경부림프선염 등에 이용한다. 이 생약을 고르시오.",
                 "1) Lonicera japonica 금은화",
                 "2) Magnolia biondii 신이",
                 "3) Schizonepeta tenuifolia 형개",
@@ -5512,7 +5640,7 @@ window.SAENGYAK_DATA = {
               "code": "23-7",
               "year": 2023,
               "herb": "하고초",
-              "prompt": "24-3. 이뇨, 혈압강하, 항암, 항바이러스 등의 작용 / 생약으로는 드물게 갑상선염, 임파선염에 효과 있음 /",
+              "prompt": "24-3. 이뇨, 혈압강하, 항암, 항바이러스 등의 작용 / 생약으로는 드물게 갑상선염, 임파선염에 효과 있음 / 중국에서는 고로 만들어 사용함. 이 생약의 이름은?",
               "options": [
                 "Pyrethri Flos",
                 "Magnoliae Flos",
@@ -5521,7 +5649,6 @@ window.SAENGYAK_DATA = {
                 "Cinae Flos"
               ],
               "rawLines": [
-                "중국에서는 고로 만들어 사용함. 이 생약의 이름은?",
                 "1) Pyrethri Flos 제충국",
                 "2) Magnoliae Flos 신이",
                 "3) Prunellae Spica 하고초",
@@ -5544,8 +5671,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "하고초",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (夏枯草)",
-              "options": [],
+              "options": [
+                "Syzygii Flos / Syzygium aromaticum / Myrtaceae 정향나무과",
+                "Pyrethri Flos / Chrysanthemum cinerariaefolium / Compositae 국화과",
+                "Crocus / Crocus sativus / Iridaceae 붓꽃과",
+                "Prunellae Spica / ① Prunella vulgaris var. lilacina ② P. vulgaris / Labiatae 꿀풀과",
+                "Chamomillae Flos / Matricaria chamomilla / Compositae 국화과"
+              ],
               "rawLines": [
+                "정답: Prunellae Spica / ① Prunella vulgaris var. lilacina ② P. vulgaris / Labiatae 꿀풀과",
                 "夏枯草: Prunellae Spica / ① Prunella vulgaris var. lilacina ② P. vulgaris / Labiatae 꿀풀과"
               ],
               "notes": [
@@ -5553,7 +5687,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_13_87",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "22-1",
@@ -5950,8 +6089,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "형개",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (荊芥)",
-              "options": [],
+              "options": [
+                "Sophorae Flos / Sophora japonica / Leguminosae 콩과",
+                "Schizonepetae Spica / Schizonepeta tenuifolia / Labiatae 꿀풀과",
+                "Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과",
+                "Chrysanthemi Indici Flos / Chrysanthemum indicum / Compositae 국화과",
+                "Chamomillae Flos / Matricaria chamomilla / Compositae 국화과"
+              ],
               "rawLines": [
+                "정답: Schizonepetae Spica / Schizonepeta tenuifolia / Labiatae 꿀풀과",
                 "荊芥: Schizonepetae Spica / Schizonepeta tenuifolia / Labiatae 꿀풀과"
               ],
               "notes": [
@@ -5959,7 +6105,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_14_91",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1,
+              "generatedOptions": true
             },
             {
               "code": "20-16",
@@ -6409,11 +6560,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "관상화를 약용하며 chalcone, flavonoid 등을 함유하고 자궁수축, 혈관확장, 혈압강하, 항혈전 작용을 하는 생약은?",
               "options": [
-                "괴화 (Sophorae Flos)",
-                "정향 (Syzygii Flos)",
-                "홍화 (Carthami Flos)",
-                "선복화 (Inulae Flos)",
-                "인동 (Lonicerae Folium et Caulis)"
+                "Sophorae Flos",
+                "Syzygii Flos",
+                "Carthami Flos",
+                "Inulae Flos",
+                "Lonicerae Folium et Caulis"
               ],
               "answerIdx": 2,
               "rawLines": [
@@ -6433,11 +6584,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "동일 과에 속하는 생약으로 구성된 것을 고르시오.",
               "options": [
-                "홍화-제충국-시나화-선복화",
-                "사프란-선복화-금은화-괴화",
-                "홍화-제충국-형개-신이",
-                "카모밀라-정향-원화-하고초",
-                "하고초-선복화-형개-시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -6462,8 +6613,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "홍화",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (紅花)",
-              "options": [],
+              "options": [
+                "Lonicerae Flos / Lonicera japonica / Caprifoliaceae 인동과",
+                "Magnoliae Flos / ① Magnolia biondii ② M. denudata ③ M. kobus ④ M. sprengeri / Magnoliaceae 목련과",
+                "Inulae Flos / ① Inula japonica ② I. britannica / Compositae 국화과",
+                "Chamomillae Flos / Matricaria chamomilla / Compositae 국화과",
+                "Carthami Flos / Carthamus tinctorius / Compositae 국화과"
+              ],
               "rawLines": [
+                "정답: Carthami Flos / Carthamus tinctorius / Compositae 국화과",
                 "紅花: Carthami Flos / Carthamus tinctorius / Compositae 국화과"
               ],
               "notes": [
@@ -6471,7 +6629,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_8_15_98",
               "unitCode": "8",
-              "unitTitle": "화류"
+              "unitTitle": "화류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             },
             {
               "code": "21-2",
@@ -6479,11 +6642,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "동일 과에 속하는 생약",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -6508,11 +6671,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "과명이 같은 생약을 고르시오. (A생약 – B생약 – C생약 이런 식의 선지, 선지당 생약의 개수는 다 달랐음)",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -6537,11 +6700,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "동일 과에 속하는 생약으로 구성된 것을 고르시오.",
               "options": [
-                "홍화 제충국 시나화 선복화",
-                "사프란 선복화 금은화 괴화",
-                "홍화 제충국 형개 신이",
-                "카모밀라 정향 원화 하고초",
-                "하고초 선복화 형개 시나화"
+                "Carthami Flos – Pyrethri Flos – Cinae Flos – Inulae Flos",
+                "Crocus – Inulae Flos – Lonicerae Flos – Sophorae Flos",
+                "Carthami Flos – Pyrethri Flos – Schizonepetae Spica – Magnoliae Flos",
+                "Chamomillae Flos – Syzygii Flos – Genkwa Flos – Prunellae Spica",
+                "Prunellae Spica – Inulae Flos – Schizonepetae Spica – Cinae Flos"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -6621,7 +6784,7 @@ window.SAENGYAK_DATA = {
               "code": "20-7",
               "year": 2020,
               "herb": "홍화",
-              "prompt": "이 생약은 관상화를 약용하며 chalcone, flavonoid 등을 다량 함유하고 있다. 자궁수축, 혈관확장, 혈압강하작용,",
+              "prompt": "이 생약은 관상화를 약용하며 chalcone, flavonoid 등을 다량 함유하고 있다. 자궁수축, 혈관확장, 혈압강하작용, 혈액응고억제, 항혈전작용이 있어 통경, 정혈약으로 이용되어 부인병, 냉증, 갱년기 장애 등의 혈행장애의 치료에 사용한다. 이 생약을 고르시오.",
               "options": [
                 "Picrasma ailanthoides",
                 "Crocus sativus",
@@ -6630,8 +6793,6 @@ window.SAENGYAK_DATA = {
                 "Cinchona succirubra"
               ],
               "rawLines": [
-                "혈액응고억제, 항혈전작용이 있어 통경, 정혈약으로 이용되어 부인병, 냉증, 갱년기 장애 등의 혈행장애의 치료에",
-                "사용한다. 이 생약을 고르시오.",
                 "1) Picrasma ailanthoides 고목",
                 "2) Crocus sativus 사프란",
                 "3) Morus bombycis 상엽",
@@ -6656,11 +6817,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "다음 중 진통, 통경 작용을 가지는 생약은?",
               "options": [
-                "紅花 홍화",
-                "槐花 괴화",
-                "金銀花 금은화",
-                "蕃紅花 장홍화(사프란)",
-                "芫花 원화"
+                "紅花",
+                "槐花",
+                "金銀花",
+                "蕃紅花",
+                "芫花"
               ],
               "rawLines": [
                 "※ 검토: 2023 원문 표시 기준(사프란).",
@@ -6685,11 +6846,11 @@ window.SAENGYAK_DATA = {
               "herb": "홍화",
               "prompt": "다음 중 진통, 통경 작용 가지는 생약 하나 고르기",
               "options": [
-                "紅花 홍화",
-                "槐花 괴화",
-                "金銀花 금은화",
-                "蕃紅花 장홍화(사프란)",
-                "芫花 원화"
+                "紅花",
+                "槐花",
+                "金銀花",
+                "蕃紅花",
+                "芫花"
               ],
               "rawLines": [
                 "※ 검토: 2023 원문 표시 기준(사프란).",
@@ -7129,8 +7290,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "고목",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (苦木)",
-              "options": [],
+              "options": [
+                "Euonymi Ramuli Suberalatum / Euonymus alatus / Celastraceae 노박덩굴과",
+                "Akebiae Caulis / Akebia quinata / Lardizabalaceae 으름덩굴과",
+                "Uncariae Ramulus cum Uncus / Uncaria sinensis / Rubiaceae 꼭두서니과",
+                "Picrasmae Lignum / Picrasma quassioides / Simaroubaceae 소태나무과",
+                "Aquilariae Lignum / Aquilaria agallocha / Thymelaeaceae 팥꽃나무과"
+              ],
               "rawLines": [
+                "정답: Picrasmae Lignum / Picrasma quassioides / Simaroubaceae 소태나무과",
                 "苦木: Picrasmae Lignum / Picrasma quassioides / Simaroubaceae 소태나무과"
               ],
               "notes": [
@@ -7138,7 +7306,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_9_1_108",
               "unitCode": "9",
-              "unitTitle": "목부"
+              "unitTitle": "목부",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "19-9",
@@ -7433,17 +7606,15 @@ window.SAENGYAK_DATA = {
               "code": "20-28",
               "year": 2020,
               "herb": "귀전우",
-              "prompt": "이 생약은 줄기에 생긴 날개 모양의 코르크를 사용하며 flavonoid, alkaloid, cardenolide, lignan 등을 함유하고",
+              "prompt": "이 생약은 줄기에 생긴 날개 모양의 코르크를 사용하며 flavonoid, alkaloid, cardenolide, lignan 등을 함유하고 있다. 자궁출혈, 정체복통, 피부병, 대하 등에 사용하며, 최근 민간에서 암보조요법으로 이용하고 있기도 하다. 이 생약을 고르시오.",
               "options": [
-                "蕃紅花 사프란",
-                "厚朴 후박",
-                "夏枯草 하고초",
-                "鬼箭羽 귀전우",
-                "朱木 주목"
+                "蕃紅花",
+                "厚朴",
+                "夏枯草",
+                "鬼箭羽",
+                "朱木"
               ],
               "rawLines": [
-                "있다. 자궁출혈, 정체복통, 피부병, 대하 등에 사용하며, 최근 민간에서 암보조요법으로 이용하고 있기도 하다. 이",
-                "생약을 고르시오.",
                 "1) 蕃紅花 사프란",
                 "2) 厚朴 후박",
                 "3) 夏枯草 하고초",
@@ -7468,11 +7639,11 @@ window.SAENGYAK_DATA = {
               "herb": "귀전우",
               "prompt": "Tannin을 함유하고 있으며 공업용 염료, 피혁 잉크 제조 원료로 쓰이는 생약은? (한문으로 주어짐)",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -7500,11 +7671,11 @@ window.SAENGYAK_DATA = {
               "herb": "귀전우",
               "prompt": "공업용 원료, 피혁 잉크 제조원료로 쓰이는 생약은?",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -7532,11 +7703,11 @@ window.SAENGYAK_DATA = {
               "herb": "귀전우",
               "prompt": "tannin을 함유하며 공업용 원료 또는 피혁 잉크의 제조 원료로 이용하는 생약은?",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -8542,11 +8713,11 @@ window.SAENGYAK_DATA = {
               "herb": "소목",
               "prompt": "homoisoflavonoid 성분을 가진 것은?",
               "options": [
-                "목통 (Akebiae Caulis)",
-                "귀전우 (Euonymi Ramuli Suberalatum)",
-                "조구등 (Uncariae Ramulus cum Uncus)",
-                "조각자 (Gleditsiae Spina)",
-                "소목 (Sappan Lignum)"
+                "Akebiae Caulis",
+                "Euonymi Ramuli Suberalatum",
+                "Uncariae Ramulus cum Uncus",
+                "Gleditsiae Spina",
+                "Sappan Lignum"
               ],
               "answerIdx": 4,
               "rawLines": [
@@ -8636,8 +8807,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "소목",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (蘇木)",
-              "options": [],
+              "options": [
+                "Gleditsiae Spina / ① Gleditsia japonica var. koraiensis ② Gleditsia sinensis / Leguminosae 콩과",
+                "Sappan Lignum / Caesalpinia sappan / Leguminosae 콩과",
+                "Euonymi Ramuli Suberalatum / Euonymus alatus / Celastraceae 노박덩굴과",
+                "Picrasmae Lignum / Picrasma quassioides / Simaroubaceae 소태나무과",
+                "Uncariae Ramulus cum Uncus / Uncaria sinensis / Rubiaceae 꼭두서니과"
+              ],
               "rawLines": [
+                "정답: Sappan Lignum / Caesalpinia sappan / Leguminosae 콩과",
                 "蘇木: Sappan Lignum / Caesalpinia sappan / Leguminosae 콩과"
               ],
               "notes": [
@@ -8645,7 +8823,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_9_6_124",
               "unitCode": "9",
-              "unitTitle": "목부"
+              "unitTitle": "목부",
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1,
+              "generatedOptions": true
             },
             {
               "code": "20-56",
@@ -8748,7 +8931,7 @@ window.SAENGYAK_DATA = {
               "code": "22-25",
               "year": 2022,
               "herb": "소목",
-              "prompt": "다음 생약 중 Homoisoflavonoid 계열인 brazilin을 함유하여 산후어체, 생리불통, 복통, 월경부조, 타박상에",
+              "prompt": "다음 생약 중 Homoisoflavonoid 계열인 brazilin을 함유하여 산후어체, 생리불통, 복통, 월경부조, 타박상에 사용하는 것은?",
               "options": [
                 "Gleditsia japonica var. koraiensis",
                 "Aquilaria agallocha",
@@ -8757,7 +8940,6 @@ window.SAENGYAK_DATA = {
                 "Matricaria chamomilla"
               ],
               "rawLines": [
-                "사용하는 것은?",
                 "1) Gleditsia japonica var. koraiensis 조각자",
                 "2) Aquilaria agallocha 침향",
                 "3) Syzygium aromaticum 정향",
@@ -8796,11 +8978,11 @@ window.SAENGYAK_DATA = {
               "herb": "소목",
               "prompt": "혈관내피세포의 NO 합성을 촉진하여 혈관확장작용을 하는 것은? (선지 복원 x)",
               "options": [
-                "고목 (Picrasmae Lignum)",
-                "침향 (Aquilariae Lignum)",
-                "목통 (Akebiae Caulis)",
-                "자단향 (Santalini Lignum Rubrum)",
-                "소목 (Sappan Lignum)"
+                "Picrasmae Lignum",
+                "Aquilariae Lignum",
+                "Akebiae Caulis",
+                "Santalini Lignum Rubrum",
+                "Sappan Lignum"
               ],
               "rawLines": [
                 "소목 蘇木 / Sappan Lignum / Caesalpinia sappan / 콩과 Leguminosae / 심재",
@@ -9065,11 +9247,11 @@ window.SAENGYAK_DATA = {
               "herb": "조각자",
               "prompt": "주엽나무(Gleditsia)의 열매(조협)는 중풍으로 인한 안면신경마비, 인사불성, 결핵성 림프선염 등에 쓴다. 이 식물에서 가시를 약용하는 생약을 고르시오.",
               "options": [
-                "고목 (Picrasmae Lignum)",
-                "목통 (Akebiae Caulis)",
-                "자단향 (Santalini Lignum Rubrum)",
-                "조구등 (Uncariae Ramulus cum Uncus)",
-                "조각자 (Gleditsiae Spina)"
+                "Picrasmae Lignum",
+                "Akebiae Caulis",
+                "Santalini Lignum Rubrum",
+                "Uncariae Ramulus cum Uncus",
+                "Gleditsiae Spina"
               ],
               "answerIdx": 4,
               "rawLines": [
@@ -9087,8 +9269,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "조각자",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (皂角刺)",
-              "options": [],
+              "options": [
+                "Euonymi Ramuli Suberalatum / Euonymus alatus / Celastraceae 노박덩굴과",
+                "Uncariae Ramulus cum Uncus / Uncaria sinensis / Rubiaceae 꼭두서니과",
+                "Akebiae Caulis / Akebia quinata / Lardizabalaceae 으름덩굴과",
+                "Gleditsiae Spina / ① Gleditsia japonica var. koraiensis ② Gleditsia sinensis / Leguminosae 콩과",
+                "Santali Albi Lignum / Santalum album / Santalaceae 단향나무과"
+              ],
               "rawLines": [
+                "정답: Gleditsiae Spina / ① Gleditsia japonica var. koraiensis ② Gleditsia sinensis / Leguminosae 콩과",
                 "皂角刺: Gleditsiae Spina / ① Gleditsia japonica var. koraiensis ② Gleditsia sinensis / Leguminosae 콩과"
               ],
               "notes": [
@@ -9096,7 +9285,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_9_7_132",
               "unitCode": "9",
-              "unitTitle": "목부"
+              "unitTitle": "목부",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "16-4",
@@ -9904,8 +10098,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "몰약",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (沒藥)",
-              "options": [],
+              "options": [
+                "Borneolum / Dryobalanops aromatica / Dipterocarpaceae 용뇌향과",
+                "Resina Pini / Pinus 속 식물 / Pinaceae 소나무과",
+                "Olibanum / Boswellia carterii / Burseraceae 감람나무과",
+                "Benzoinum / ① Styrax benzoin ② Styrax tonkinensis / Styracaceae 때죽나무과",
+                "Myrrha / ① Commiphora myrrha ② C. molmol / Burseraceae 감람나무과"
+              ],
               "rawLines": [
+                "정답: Myrrha / ① Commiphora myrrha ② C. molmol / Burseraceae 감람나무과",
                 "沒藥: Myrrha / ① Commiphora myrrha (몰약수) ② C. molmol (합지수) / Burseraceae 감람나무과"
               ],
               "notes": [
@@ -9913,7 +10114,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_10-1_1_139",
               "unitCode": "10-1",
-              "unitTitle": "수지류"
+              "unitTitle": "수지류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             },
             {
               "code": "20-37",
@@ -9947,16 +10153,15 @@ window.SAENGYAK_DATA = {
               "code": "22-35",
               "year": 2022,
               "herb": "몰약",
-              "prompt": "이 생약은 방부작용이 있어 화농성 궤양, 아구창, 치은염, 함수제, 가글액 등에 사용하며",
+              "prompt": "이 생약은 방부작용이 있어 화농성 궤양, 아구창, 치은염, 함수제, 가글액 등에 사용하며 고대 이집트의 미라 제작 시 방부제로도 이용되었다. 이 생약을 고르시오.",
               "options": [
-                "유향 (Olibanum)",
-                "안식향 (Benzoinum)",
-                "용뇌 (Borneolum)",
-                "몰약 (Myrrha)",
-                "아위 (Ferulae Resina)"
+                "Olibanum",
+                "Benzoinum",
+                "Borneolum",
+                "Myrrha",
+                "Ferulae Resina"
               ],
               "rawLines": [
-                "고대 이집트의 미라 제작 시 방부제로도 이용되었다. 이 생약을 고르시오.",
                 "5) 아선약",
                 "4) 몰약"
               ],
@@ -10343,11 +10548,10 @@ window.SAENGYAK_DATA = {
               "code": "20-9",
               "year": 2020,
               "herb": "송지",
-              "prompt": "(9~10, 12) 생송지에 물을 가하여 증류하고 얻은 정유는 a이며, 잔류물에 다시 물을 가하여 증발 건조하여 얻은",
+              "prompt": "(9~10, 12) 생송지에 물을 가하여 증류하고 얻은 정유는 a이며, 잔류물에 다시 물을 가하여 증발 건조하여 얻은 것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오.",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오."
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오."
@@ -10819,8 +11023,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "안식향",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (安息香)",
-              "options": [],
+              "options": [
+                "Ferulae Resina / Ferula assafoetida / Umbelliferae 미나리과",
+                "Myrrha / ① Commiphora myrrha ② C. molmol / Burseraceae 감람나무과",
+                "Borneolum / Dryobalanops aromatica / Dipterocarpaceae 용뇌향과",
+                "Resina Pini / Pinus 속 식물 / Pinaceae 소나무과",
+                "Benzoinum / ① Styrax benzoin ② Styrax tonkinensis / Styracaceae 때죽나무과"
+              ],
               "rawLines": [
+                "정답: Benzoinum / ① Styrax benzoin ② Styrax tonkinensis / Styracaceae 때죽나무과",
                 "安息香: Benzoinum / ① Styrax benzoin (안식향나무) ② Styrax tonkinensis (백화수) / Styracaceae 때죽나무과"
               ],
               "notes": [
@@ -10828,7 +11039,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_10-1_4_152",
               "unitCode": "10-1",
-              "unitTitle": "수지류"
+              "unitTitle": "수지류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             },
             {
               "code": "24-91",
@@ -11076,11 +11292,11 @@ window.SAENGYAK_DATA = {
               "herb": "용뇌",
               "prompt": "수지 또는 가지를 썰어서 나온 백색의 결정을 이용하며 중추흥분작용, 항균작용을 가지는 생약으로 급성열병, 혼미에 사용한다.",
               "options": [
-                "몰약 (Myrrha)",
-                "안식향 (Benzoinum)",
-                "용뇌 (Borneolum)",
-                "아위 (Ferulae Resina)",
-                "유향 (Olibanum)"
+                "Myrrha",
+                "Benzoinum",
+                "Borneolum",
+                "Ferulae Resina",
+                "Olibanum"
               ],
               "answerIdx": 2,
               "rawLines": [
@@ -11126,7 +11342,7 @@ window.SAENGYAK_DATA = {
               "code": "24-12",
               "year": 2024,
               "herb": "용뇌",
-              "prompt": "수지 또는 가지를 썰어서 나온 백색의 결정을 이용하며 중추흥분작용, 항균작용을 가지는 생약으로 급성열병,",
+              "prompt": "수지 또는 가지를 썰어서 나온 백색의 결정을 이용하며 중추흥분작용, 항균작용을 가지는 생약으로 급성열병, 혼미에 사용한다.",
               "options": [
                 "Benzoinum",
                 "Borneolum",
@@ -11134,7 +11350,6 @@ window.SAENGYAK_DATA = {
                 "Ferulae Resina"
               ],
               "rawLines": [
-                "혼미에 사용한다.",
                 "1) Benzoinum 안식향",
                 "2) Borneolum 용뇌",
                 "3) Olibanum 유향",
@@ -11542,11 +11757,11 @@ window.SAENGYAK_DATA = {
               "herb": "유향",
               "prompt": "항염증, 진통작용이 있고 고약의 원료로 사용되는 생약은?",
               "options": [
-                "송지 (Resina Pini)",
-                "안식향 (Benzoinum)",
-                "용뇌 (Borneolum)",
-                "유향 (Olibanum)",
-                "아위 (Ferulae Resina)"
+                "Resina Pini",
+                "Benzoinum",
+                "Borneolum",
+                "Olibanum",
+                "Ferulae Resina"
               ],
               "answerIdx": 3,
               "rawLines": [
@@ -11563,16 +11778,15 @@ window.SAENGYAK_DATA = {
               "code": "20-22",
               "year": 2020,
               "herb": "유향",
-              "prompt": "다음 중 항염증작용, 진통작용 있어 진통, 소염약으로 월경통, 타박상, 한습에 의한 비통 등에 사용한다. 고약의",
+              "prompt": "다음 중 항염증작용, 진통작용 있어 진통, 소염약으로 월경통, 타박상, 한습에 의한 비통 등에 사용한다. 고약의 원료로 배합되기도 하는 이 생약을 고르시오.",
               "options": [
-                "阿仙藥 아선약",
-                "阿魏 아위",
-                "沒藥 몰약",
-                "安息香 안식향",
-                "乳香 유향"
+                "阿仙藥",
+                "阿魏",
+                "沒藥",
+                "安息香",
+                "乳香"
               ],
               "rawLines": [
-                "원료로 배합되기도 하는 이 생약을 고르시오.",
                 "1) 阿仙藥 아선약",
                 "2) 阿魏 아위",
                 "3) 沒藥 몰약",
@@ -11625,7 +11839,7 @@ window.SAENGYAK_DATA = {
               "code": "24-67",
               "year": 2024,
               "herb": "유향",
-              "prompt": "항염증과 진통작용 탁월해 소염제와 진통제로 쓰이고 고약에 배합되기도 한다. 최근 건강식품으로 많이",
+              "prompt": "항염증과 진통작용 탁월해 소염제와 진통제로 쓰이고 고약에 배합되기도 한다. 최근 건강식품으로 많이 이용되는 이 생약은?",
               "options": [
                 "Uncaria gambir",
                 "Rhus javanica",
@@ -11634,7 +11848,6 @@ window.SAENGYAK_DATA = {
                 "Santalum album"
               ],
               "rawLines": [
-                "이용되는 이 생약은?",
                 "1) Uncaria gambir 아선약",
                 "2) Rhus javanica 오배자 (21년: 미복원)",
                 "3) Boswellia carterii 유향",
@@ -12132,7 +12345,7 @@ window.SAENGYAK_DATA = {
               "code": "20-62",
               "year": 2020,
               "herb": "알로에",
-              "prompt": "이 생약은 anthrone C-glycoside, anthraquinone 등의 화합물을 함유하고, 건위, 사하작용 및 상처치유작용을",
+              "prompt": "이 생약은 anthrone C-glycoside, anthraquinone 등의 화합물을 함유하고, 건위, 사하작용 및 상처치유작용을 가지고 있어 완화약 및 강장약으로 이용되고 있다. 이 생약을 고르시오.",
               "options": [
                 "오배자",
                 "용뇌",
@@ -12141,7 +12354,6 @@ window.SAENGYAK_DATA = {
                 "맥아"
               ],
               "rawLines": [
-                "가지고 있어 완화약 및 강장약으로 이용되고 있다. 이 생약을 고르시오.",
                 "1) 오배자",
                 "2) 용뇌",
                 "3) 노회 (= 알로에)",
@@ -12442,11 +12654,11 @@ window.SAENGYAK_DATA = {
               "herb": "오배자",
               "prompt": "다음 중 수렴, 지사작용을 가지는 생약 2개를 고르시오.",
               "options": [
-                "麥角 맥각 (23년: 五倍子)",
-                "茯苓 복령 (23년: 沒食子)",
-                "五倍子 오배자",
-                "阿膠 아교",
-                "沒食子 몰식자 (오배자 유사생약, 같은 작용)"
+                "麥角",
+                "茯苓",
+                "五倍子",
+                "阿膠",
+                "沒食子"
               ],
               "rawLines": [
                 "1) 麥角 맥각 (23년: 五倍子)",
@@ -12500,11 +12712,11 @@ window.SAENGYAK_DATA = {
               "herb": "오배자",
               "prompt": "수렴지사, 지혈작용이 있는 생약 두 개를 고르시오.",
               "options": [
-                "麥角 맥각 (23년: 五倍子)",
-                "茯苓 복령 (23년: 沒食子)",
-                "五倍子 오배자",
-                "阿膠 아교",
-                "沒食子 몰식자 (오배자 유사생약, 같은 작용)"
+                "麥角",
+                "茯苓",
+                "五倍子",
+                "阿膠",
+                "沒食子"
               ],
               "rawLines": [
                 "1) 麥角 맥각 (23년: 五倍子)",
@@ -12529,11 +12741,11 @@ window.SAENGYAK_DATA = {
               "herb": "오배자",
               "prompt": "Tannin을 함유하고 있으며 공업용 염료, 피혁 잉크 제조 원료로 쓰이는 생약은? (한문으로 주어짐)",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화 (23년: 釣鉤藤 조구등)"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "1) 荊芥 형개",
@@ -12557,11 +12769,11 @@ window.SAENGYAK_DATA = {
               "herb": "오배자",
               "prompt": "공업용 원료, 피혁 잉크 제조원료로 쓰이는 생약은?",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화 (23년: 釣鉤藤 조구등)"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "1) 荊芥 형개",
@@ -12585,11 +12797,11 @@ window.SAENGYAK_DATA = {
               "herb": "오배자",
               "prompt": "tannin을 함유하며 공업용 원료 또는 피혁 잉크의 제조 원료로 이용하는 생약은?",
               "options": [
-                "荊芥 형개",
-                "五倍子 오배자",
-                "沒藥 몰약",
-                "鬼箭羽 귀전우",
-                "紅花 홍화 (23년: 釣鉤藤 조구등)"
+                "荊芥",
+                "五倍子",
+                "沒藥",
+                "鬼箭羽",
+                "紅花"
               ],
               "rawLines": [
                 "1) 荊芥 형개",
@@ -12872,7 +13084,7 @@ window.SAENGYAK_DATA = {
               "code": "20-48",
               "year": 2020,
               "herb": "큐라레",
-              "prompt": "21-23.다음의 생약 중 bisbenzyltetrahydroisoquinoline alkaloid를 함유하며, 이들 성분이 신경근 접합부에",
+              "prompt": "21-23.다음의 생약 중 bisbenzyltetrahydroisoquinoline alkaloid를 함유하며, 이들 성분이 신경근 접합부에 작용하여 시냅스에 대한 acetylcholine의 작용에 선택적으로 길항함으로써 신경전달을 차단하고 골격근을 이완시켜 말초성근이완약으로 이용된다. 이 생약을 고르시오.",
               "options": [
                 "Uncaria gambir",
                 "Quercus infectoria",
@@ -12881,8 +13093,6 @@ window.SAENGYAK_DATA = {
                 "Chondrodendron tomentosum"
               ],
               "rawLines": [
-                "작용하여 시냅스에 대한 acetylcholine의 작용에 선택적으로 길항함으로써 신경전달을 차단하고 골격근을 이완시켜",
-                "말초성근이완약으로 이용된다. 이 생약을 고르시오.",
                 "1) Uncaria gambir 아선약",
                 "2) Quercus infectoria 몰식자",
                 "3) Rhus javanica 오배자",
@@ -13219,11 +13429,9 @@ window.SAENGYAK_DATA = {
               "code": "16-10",
               "year": 2016,
               "herb": "아편가루",
-              "prompt": "아편에 있는 주성분계열 2개와 각각 해당하는 성분 3개씩 쓰시오.",
+              "prompt": "아편에 있는 주성분계열 2개와 각각 해당하는 성분 3개씩 쓰시오. 쓰시오.)",
               "options": [],
-              "rawLines": [
-                "쓰시오.)"
-              ],
+              "rawLines": [],
               "notes": [
                 "쓰시오.)"
               ],
@@ -13235,11 +13443,9 @@ window.SAENGYAK_DATA = {
               "code": "17-6",
               "year": 2017,
               "herb": "아편가루",
-              "prompt": "아편의 성분 계열명 2가지와 각 성분 계열에 해당하는 성분을 3가지씩 쓰시오.",
+              "prompt": "아편의 성분 계열명 2가지와 각 성분 계열에 해당하는 성분을 3가지씩 쓰시오. 쓰시오.)",
               "options": [],
-              "rawLines": [
-                "쓰시오.)"
-              ],
+              "rawLines": [],
               "notes": [
                 "쓰시오.)"
               ],
@@ -13251,11 +13457,9 @@ window.SAENGYAK_DATA = {
               "code": "19-2",
               "year": 2019,
               "herb": "아편가루",
-              "prompt": "아편문제 – 이전 족보와 동일 문제 (아편의 성분 계열명 2가지와 각 성분 계열에 해당하는 성분을 3가지씩",
+              "prompt": "아편문제 – 이전 족보와 동일 문제 (아편의 성분 계열명 2가지와 각 성분 계열에 해당하는 성분을 3가지씩 쓰시오.)",
               "options": [],
-              "rawLines": [
-                "쓰시오.)"
-              ],
+              "rawLines": [],
               "notes": [
                 "쓰시오.)"
               ],
@@ -13314,7 +13518,7 @@ window.SAENGYAK_DATA = {
               "code": "20-34",
               "year": 2020,
               "herb": "아편가루",
-              "prompt": "아편의 주 성분은 alkaloid이며 이들은 크게 a계와 b계의 alkaloid에 속한다. a와 b에 들어갈 알맞은 답을 각각",
+              "prompt": "아편의 주 성분은 alkaloid이며 이들은 크게 a계와 b계의 alkaloid에 속한다. a와 b에 들어갈 알맞은 답을 각각 고르시오.",
               "options": [
                 "steroid계 alkaloid",
                 "phenanthrene계 alkaloid",
@@ -13325,7 +13529,6 @@ window.SAENGYAK_DATA = {
                 "quinoline계 alkaloid"
               ],
               "rawLines": [
-                "고르시오.",
                 "1) steroid계 alkaloid",
                 "2) phenanthrene계 alkaloid",
                 "3) imidazole계 alkaloid",
@@ -13998,7 +14201,7 @@ window.SAENGYAK_DATA = {
               "code": "20-74",
               "year": 2020,
               "herb": "크리사로빈",
-              "prompt": "다음 생약 중 chrysophanol, anthrone, emodin anthrone 등을 함유하고, 무좀, 기생충성 피부질환에 외용으로",
+              "prompt": "다음 생약 중 chrysophanol, anthrone, emodin anthrone 등을 함유하고, 무좀, 기생충성 피부질환에 외용으로 사용하는 생약을 고르시오.",
               "options": [
                 "Rhamnus purshiana",
                 "Phyllostachys bambusoides",
@@ -14007,7 +14210,6 @@ window.SAENGYAK_DATA = {
                 "Andira araroba"
               ],
               "rawLines": [
-                "사용하는 생약을 고르시오.",
                 "1) Rhamnus purshiana 카스카라사그라다피",
                 "2) Phyllostachys bambusoides 천축황",
                 "3) Phellodendron chinense 황백",
@@ -14031,11 +14233,11 @@ window.SAENGYAK_DATA = {
               "herb": "크리사로빈",
               "prompt": "Goa powder, Anthraquinone을 함유하고 무좀, 건선 치료에 사용되는 것은?",
               "options": [
-                "계피유 (Oleum Cinnamomi)",
-                "크리사로빈 (Andira araroba)",
-                "영양각 (Gazellae seu Saigae Cornu)",
-                "동백유 (Oleum Camelliae)",
-                "지룡 (Lumbricus)"
+                "Oleum Cinnamomi",
+                "Andira araroba",
+                "Gazellae seu Saigae Cornu",
+                "Oleum Camelliae",
+                "Lumbricus"
               ],
               "rawLines": [
                 "5) 큐라레",
@@ -14075,7 +14277,7 @@ window.SAENGYAK_DATA = {
               "code": "22-14",
               "year": 2022,
               "herb": "크리사로빈",
-              "prompt": "이 생약은 구멍에서 석출하는 분말을 정제하여 사용하는 것으로 anthraquinone 계열의 성분을 함유하고",
+              "prompt": "이 생약은 구멍에서 석출하는 분말을 정제하여 사용하는 것으로 anthraquinone 계열의 성분을 함유하고 있으며 무좀, 건선이나 기타 피부질환에 외용된다. 이 생약은?",
               "options": [
                 "Andira araroba",
                 "Hordeum vulgare var. hexastichon",
@@ -14084,7 +14286,6 @@ window.SAENGYAK_DATA = {
                 "Artemisia cina"
               ],
               "rawLines": [
-                "있으며 무좀, 건선이나 기타 피부질환에 외용된다. 이 생약은?",
                 "1) Andira araroba 크리사로빈",
                 "2) Hordeum vulgare var. hexastichon 맥아",
                 "3) Uncaria gambir 아선약",
@@ -14471,8 +14672,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "맥아",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (麥芽)",
-              "options": [],
+              "options": [
+                "Drynariae Rhizoma / Drynaria fortunei / Polypodiaceae 고란초과",
+                "Secale Cornutum, Ergota / ① Secale cereale ② Hordeum vulgare var. hexastichon / ③ Triticum aestivum ④ Claviceps purpurea / Gramineae 벼과, Hypocreaceae 맥각균과",
+                "Saccharomyces Siccatum / Saccharomyces속의 효모 / Saccharomycetaceae 효모균과",
+                "Hordei Fructus Germinatus / Hordeum vulgare var. hexastichon / Gramineae 벼과",
+                "Digenea / Digenea simplex / Rhodomelaceae 해인초과"
+              ],
               "rawLines": [
+                "정답: Hordei Fructus Germinatus / Hordeum vulgare var. hexastichon / Gramineae 벼과",
                 "麥芽: Hordei Fructus Germinatus / Hordeum vulgare var. hexastichon / Gramineae 벼과"
               ],
               "notes": [
@@ -14480,7 +14688,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_11_2_203",
               "unitCode": "11",
-              "unitTitle": "은화식물류"
+              "unitTitle": "은화식물류",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "20-49",
@@ -14488,11 +14701,11 @@ window.SAENGYAK_DATA = {
               "herb": "맥아",
               "prompt": "다음 생약 중 균핵을 약용하는 것을 모두 고르시오.",
               "options": [
-                "麥角 맥각",
-                "麥芽 맥아",
-                "茯苓 복령",
-                "豬苓 저령",
-                "寒天 한천"
+                "麥角",
+                "麥芽",
+                "茯苓",
+                "豬苓",
+                "寒天"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -14519,11 +14732,11 @@ window.SAENGYAK_DATA = {
               "herb": "맥아",
               "prompt": "다음 생약 중 소화제로 이용되는 것을 하나 고르시오.",
               "options": [
-                "麥芽 맥아",
-                "冬蟲夏草 동충하초",
-                "龍腦 용뇌",
-                "骨碎補 골쇄보",
-                "肝油 간유"
+                "麥芽",
+                "冬蟲夏草",
+                "龍腦",
+                "骨碎補",
+                "肝油"
               ],
               "rawLines": [
                 "1) 麥芽 맥아",
@@ -15429,11 +15642,11 @@ window.SAENGYAK_DATA = {
               "herb": "맥각",
               "prompt": "다음 생약 중 균핵을 약용하는 것을 모두 고르시오.",
               "options": [
-                "麥角 맥각",
-                "麥芽 맥아",
-                "茯苓 복령",
-                "豬苓 저령",
-                "寒天 한천"
+                "麥角",
+                "麥芽",
+                "茯苓",
+                "豬苓",
+                "寒天"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -15490,11 +15703,11 @@ window.SAENGYAK_DATA = {
               "herb": "맥각",
               "prompt": "균핵을 사용? (한자로 나왔어요)",
               "options": [
-                "동충하초 (Cordyceps)",
-                "신곡 (Massa Medicata Fermentata)",
-                "해인초 (Digenea)",
-                "영지 (Ganoderma)",
-                "맥각 (Secale Cornutum, Ergota)"
+                "Cordyceps",
+                "Massa Medicata Fermentata",
+                "Digenea",
+                "Ganoderma",
+                "Secale Cornutum, Ergota"
               ],
               "rawLines": [
                 "1) 茯苓 복령",
@@ -15720,11 +15933,11 @@ window.SAENGYAK_DATA = {
               "herb": "복령",
               "prompt": "진정, 이뇨 작용이 있는 생약은? (라틴명 제시)",
               "options": [
-                "복령 (Poria Sclerotium)",
-                "영지",
-                "저령",
-                "아선약",
-                "오배자"
+                "Poria Sclerotium",
+                "Ganoderma",
+                "Polyporus Sclerotium",
+                "Gambir",
+                "Galla Rhois"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -15751,11 +15964,11 @@ window.SAENGYAK_DATA = {
               "herb": "복령",
               "prompt": "균핵을 사용하는 생약은?",
               "options": [
-                "복령 (Poria Sclerotium)",
-                "맥아 (Hordei Fructus Germinatus)",
-                "건조효모 (Saccharomyces Siccatum)",
-                "해인초 (Digenea)",
-                "신곡 (Massa Medicata Fermentata)"
+                "Poria Sclerotium",
+                "Hordei Fructus Germinatus",
+                "Saccharomyces Siccatum",
+                "Digenea",
+                "Massa Medicata Fermentata"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -15773,8 +15986,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "복령",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (茯苓)",
-              "options": [],
+              "options": [
+                "Cordyceps / ① Cordyceps sinensis ② Hepialus armoricanus / Hypocreaceae 맥각균과, Hepialidae 박쥐나방과",
+                "Agar / Gelidium amansii / Gelidiaceae 우뭇가사리과",
+                "Poria Sclerotium / Poria cocos / Polyporaceae 구멍장이버섯과",
+                "Polyporus Sclerotium / Polyporus umbellatus / Polyporaceae 구멍장이버섯과",
+                "Hordei Fructus Germinatus / Hordeum vulgare var. hexastichon / Gramineae 벼과"
+              ],
               "rawLines": [
+                "정답: Poria Sclerotium / Poria cocos / Polyporaceae 구멍장이버섯과",
                 "茯苓: Poria Sclerotium / Poria cocos / Polyporaceae 구멍장이버섯과"
               ],
               "notes": [
@@ -15782,7 +16002,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_11_7_221",
               "unitCode": "11",
-              "unitTitle": "은화식물류"
+              "unitTitle": "은화식물류",
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2,
+              "generatedOptions": true
             },
             {
               "code": "20-33",
@@ -15818,11 +16043,11 @@ window.SAENGYAK_DATA = {
               "herb": "복령",
               "prompt": "다음 생약 중 균핵을 약용하는 것을 모두 고르시오.",
               "options": [
-                "麥角 맥각",
-                "麥芽 맥아",
-                "茯苓 복령",
-                "豬苓 저령",
-                "寒天 한천"
+                "麥角",
+                "麥芽",
+                "茯苓",
+                "豬苓",
+                "寒天"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -15879,11 +16104,11 @@ window.SAENGYAK_DATA = {
               "herb": "복령",
               "prompt": "균핵을 사용? (한자로 나왔어요)",
               "options": [
-                "해인초 (Digenea)",
-                "건조효모 (Saccharomyces Siccatum)",
-                "복령 (Poria Sclerotium)",
-                "동충하초 (Cordyceps)",
-                "맥각 (Secale Cornutum, Ergota)"
+                "Digenea",
+                "Saccharomyces Siccatum",
+                "Poria Sclerotium",
+                "Cordyceps",
+                "Secale Cornutum, Ergota"
               ],
               "rawLines": [
                 "※ 검토: 보기 중 해당하는 것을 모두 고르기: 복령 (Poria Sclerotium), 맥각 (Secale Cornutum, Ergota)",
@@ -16145,11 +16370,11 @@ window.SAENGYAK_DATA = {
               "herb": "복신",
               "prompt": "다음의 생약 중 진정작용을 가지는 것 2개를 고르시오.",
               "options": [
-                "茯神 복신",
-                "鹿角霜 녹각상",
-                "全蝎 전갈",
-                "肝油 간유",
-                "牡蠣 모려"
+                "茯神",
+                "鹿角霜",
+                "全蝎",
+                "肝油",
+                "牡蠣"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -16320,7 +16545,7 @@ window.SAENGYAK_DATA = {
               "code": "22-20",
               "year": 2022,
               "herb": "영지",
-              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되는 생약을",
+              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되는 생약을 고르시오.",
               "options": [
                 "Cervi Parvum Cornu",
                 "Testudinis Plastrum",
@@ -16330,7 +16555,6 @@ window.SAENGYAK_DATA = {
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
-                "고르시오.",
                 "1) Cervi Parvum Cornu 녹용",
                 "2) Testudinis Plastrum 귀판",
                 "3) Galli Stomachicum Corium 계내금",
@@ -16392,6 +16616,31 @@ window.SAENGYAK_DATA = {
                   4
                 ]
               ]
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "영지",
+              "unitCode": "11",
+              "unitTitle": "은화식물류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_11_9_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 영지",
+              "options": [
+                "Liebermann-Burchard 반응",
+                "Salkowski 반응",
+                "Grahe 반응",
+                "Borntrager 반응",
+                "Baudouin 반응"
+              ],
+              "rawLines": [
+                "영지(靈芝) → Liebermann-Burchard 반응"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
             }
           ],
           "struct": {
@@ -16545,8 +16794,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "저령",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (猪苓)",
-              "options": [],
+              "options": [
+                "Poria Sclerotium / Poria cocos / Polyporaceae 구멍장이버섯과",
+                "Poria Sclerotium cum Pini Radix / Poria cocos / Polyporaceae 구멍장이버섯과",
+                "Ganoderma / Ganoderma lucidum / Polyporaceae 구멍장이버섯과",
+                "Polyporus Sclerotium / Polyporus umbellatus / Polyporaceae 구멍장이버섯과",
+                "Digenea / Digenea simplex / Rhodomelaceae 해인초과"
+              ],
               "rawLines": [
+                "정답: Polyporus Sclerotium / Polyporus umbellatus / Polyporaceae 구멍장이버섯과",
                 "猪苓: Polyporus Sclerotium / Polyporus umbellatus / Polyporaceae 구멍장이버섯과"
               ],
               "notes": [
@@ -16554,7 +16810,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_11_10_233",
               "unitCode": "11",
-              "unitTitle": "은화식물류"
+              "unitTitle": "은화식물류",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "20-49",
@@ -16562,11 +16823,11 @@ window.SAENGYAK_DATA = {
               "herb": "저령",
               "prompt": "다음 생약 중 균핵을 약용하는 것을 모두 고르시오.",
               "options": [
-                "麥角 맥각",
-                "麥芽 맥아",
-                "茯苓 복령",
-                "豬苓 저령",
-                "寒天 한천"
+                "麥角",
+                "麥芽",
+                "茯苓",
+                "豬苓",
+                "寒天"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -16593,11 +16854,11 @@ window.SAENGYAK_DATA = {
               "herb": "저령",
               "prompt": "균핵을 사용? (한자로 나왔어요)",
               "options": [
-                "복령 (Poria Sclerotium)",
-                "맥각 (Secale Cornutum, Ergota)",
-                "해인초 (Digenea)",
-                "맥아 (Hordei Fructus Germinatus)",
-                "저령 (Polyporus Sclerotium)"
+                "Poria Sclerotium",
+                "Secale Cornutum, Ergota",
+                "Digenea",
+                "Hordei Fructus Germinatus",
+                "Polyporus Sclerotium"
               ],
               "rawLines": [
                 "※ 검토: 보기 중 해당하는 것을 모두 고르기: 복령 (Poria Sclerotium), 맥각 (Secale Cornutum, Ergota), 저령 (Polyporus Sclerotium)",
@@ -16678,6 +16939,31 @@ window.SAENGYAK_DATA = {
                 3
               ],
               "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "저령",
+              "unitCode": "11",
+              "unitTitle": "은화식물류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_11_10_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 저령",
+              "options": [
+                "Grahe 반응",
+                "Borntrager 반응",
+                "Carr-Price 반응",
+                "Baudouin 반응",
+                "Liebermann-Burchard 반응"
+              ],
+              "rawLines": [
+                "저령(猪苓) → Liebermann-Burchard 반응"
+              ],
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4
             }
           ],
           "struct": {
@@ -17273,7 +17559,7 @@ window.SAENGYAK_DATA = {
               "code": "20-78",
               "year": 2020,
               "herb": "해인초",
-              "prompt": "다음의 성분 중 신경세포에 선택적인 독성을 나타내므로 여러 가지 퇴행성 신경질환 모델의 실험도구로",
+              "prompt": "다음의 성분 중 신경세포에 선택적인 독성을 나타내므로 여러 가지 퇴행성 신경질환 모델의 실험도구로 이용되는 것을 하나 고르시오.",
               "options": [
                 "domoic acid",
                 "quinic acid",
@@ -17283,7 +17569,6 @@ window.SAENGYAK_DATA = {
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
-                "이용되는 것을 하나 고르시오.",
                 "1) domoic acid 해인초 성분이지만 실험도구는 kainic acid",
                 "2) quinic acid",
                 "3) kainic acid",
@@ -17566,11 +17851,16 @@ window.SAENGYAK_DATA = {
               "code": "20-13",
               "year": 2020,
               "herb": "간유",
-              "prompt": "다음의 반응명으로 알맞은 것을 하나 고르시오. \"생약 0.1 g에 CHCl3 10 mL을 넣어 녹이고 이 액 1 mL를",
-              "options": [],
+              "prompt": "다음의 반응명으로 알맞은 것을 하나 고르시오. \"생약 0.1 g에 CHCl3 10 mL을 넣어 녹이고 이 액 1 mL를 취하여 삼염화안티몬 시액 3 mL을 넣을 때 곧 청색으로 되지만 이 색은 빠르게 퇴색한다.\"",
+              "options": [
+                "Bernard 반응",
+                "Bieber 반응",
+                "Baudouin 반응",
+                "Halphen 반응",
+                "Carr-Price 반응"
+              ],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "취하여 삼염화안티몬 시액 3 mL을 넣을 때 곧 청색으로 되지만 이 색은 빠르게 퇴색한다.\""
+                "정답: Carr-Price 반응 (간유, vitamin A 검출)"
               ],
               "notes": [
                 "취하여 삼염화안티몬 시액 3 mL을 넣을 때 곧 청색으로 되지만 이 색은 빠르게 퇴색한다.\""
@@ -17578,17 +17868,26 @@ window.SAENGYAK_DATA = {
               "id": "q_12_1_253",
               "unitCode": "12",
               "unitTitle": "동물류",
-              "generatedOptions": false
+              "generatedOptions": true,
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4
             },
             {
               "code": "23-3",
               "year": 2023,
               "herb": "간유",
-              "prompt": "생약 0.1 g에 CHCl3 10 mL을 넣어 녹이고 이 액 1 mL를 취하여 삼염화안티몬 3 mL을 넣을 때 청색으로 되지만",
-              "options": [],
+              "prompt": "생약 0.1 g에 CHCl3 10 mL을 넣어 녹이고 이 액 1 mL를 취하여 삼염화안티몬 3 mL을 넣을 때 청색으로 되지만 빠르게 퇴색한다. 이 반응은?",
+              "options": [
+                "Baudouin 반응",
+                "Bieber 반응",
+                "Carr-Price 반응",
+                "Halphen 반응",
+                "Bernard 반응"
+              ],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "빠르게 퇴색한다. 이 반응은?"
+                "정답: Carr-Price 반응 (간유, vitamin A 검출)"
               ],
               "notes": [
                 "빠르게 퇴색한다. 이 반응은?"
@@ -17596,7 +17895,11 @@ window.SAENGYAK_DATA = {
               "id": "q_12_1_254",
               "unitCode": "12",
               "unitTitle": "동물류",
-              "generatedOptions": false
+              "generatedOptions": true,
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
             },
             {
               "code": "24-7",
@@ -17680,6 +17983,81 @@ window.SAENGYAK_DATA = {
                 3
               ],
               "answerIdx": 3
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "간유",
+              "unitCode": "12",
+              "unitTitle": "동물류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_12_1_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 간유",
+              "options": [
+                "Salkowski 반응",
+                "Bieber 반응",
+                "Carr-Price 반응",
+                "Liebermann-Burchard 반응",
+                "Bernard 반응"
+              ],
+              "rawLines": [
+                "간유(肝油) → Carr-Price 반응: CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "간유",
+              "unitCode": "12",
+              "unitTitle": "동물류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_12_1_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)\"",
+              "options": [
+                "Carr-Price 반응",
+                "Baudouin 반응",
+                "Shinoda 반응",
+                "Liebermann-Burchard 반응",
+                "Salkowski 반응"
+              ],
+              "rawLines": [
+                "간유(肝油) → Carr-Price 반응: CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "간유",
+              "unitCode": "12",
+              "unitTitle": "동물류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_12_1_c",
+              "prompt": "간유의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색",
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)",
+                "cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광"
+              ],
+              "rawLines": [
+                "간유(肝油) → Carr-Price 반응: CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
             }
           ],
           "struct": {
@@ -17827,7 +18205,7 @@ window.SAENGYAK_DATA = {
               "code": "23-19",
               "year": 2023,
               "herb": "계내금",
-              "prompt": "다음 생약 중 건위작용, 자양, 강장작용, 수렴작용을 가지고 있어 건위, 소화, 지사약으로 사용될 수 있는",
+              "prompt": "다음 생약 중 건위작용, 자양, 강장작용, 수렴작용을 가지고 있어 건위, 소화, 지사약으로 사용될 수 있는 생약은? (전부 한자 선지, 복원 x)",
               "options": [
                 "연지충 (Cochineal)",
                 "백강잠 (Bombycis Corpus)",
@@ -17836,7 +18214,6 @@ window.SAENGYAK_DATA = {
                 "우황 (Bezoar Bovis)"
               ],
               "rawLines": [
-                "생약은? (전부 한자 선지, 복원 x)",
                 "답: 계내금 鷄內金"
               ],
               "notes": [
@@ -18449,11 +18826,11 @@ window.SAENGYAK_DATA = {
               "herb": "녹용",
               "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용하는 생약은?",
               "options": [
-                "녹용 (Cervi Parvum Cornu)",
-                "모려 (Ostreae Testa)",
-                "천산갑 (Manitis Squama)",
-                "계내금 (Galli Gigeriae Endothelium Corneum)",
-                "영양각 (Gazellae seu Saigae Cornu)"
+                "Cervi Parvum Cornu",
+                "Ostreae Testa",
+                "Manitis Squama",
+                "Galli Gigeriae Endothelium Corneum",
+                "Gazellae seu Saigae Cornu"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -18584,17 +18961,15 @@ window.SAENGYAK_DATA = {
               "code": "20-50",
               "year": 2020,
               "herb": "녹용",
-              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되어 쇠약, 무기력,",
+              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되어 쇠약, 무기력, 현기증, 요슬의 위약, 두통, 두중, 자율신경 실조증, 저혈압증, 갱년기 장애 등에 사용하는 생약을 고르시오.",
               "options": [
-                "웅담 (Ursi Fel)",
-                "간유 (Oleum Jecoris)",
-                "섬수 (Bufonis Venenum)",
-                "서각 (Rhinocerotis Cornu)",
-                "녹용 (Cervi Parvum Cornu)"
+                "Ursi Fel",
+                "Oleum Jecoris",
+                "Bufonis Venenum",
+                "Rhinocerotis Cornu",
+                "Cervi Parvum Cornu"
               ],
-              "rawLines": [
-                "현기증, 요슬의 위약, 두통, 두중, 자율신경 실조증, 저혈압증, 갱년기 장애 등에 사용하는 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "현기증, 요슬의 위약, 두통, 두중, 자율신경 실조증, 저혈압증, 갱년기 장애 등에 사용하는 생약을 고르시오."
               ],
@@ -18608,16 +18983,15 @@ window.SAENGYAK_DATA = {
               "code": "21-8",
               "year": 2021,
               "herb": "녹용",
-              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되어 … 생약을",
+              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되어 … 생약을 고르시오. (한자로 나옴)",
               "options": [
-                "靈芝 영지",
-                "龜板 귀판",
-                "鷄內金 계내금",
-                "鹿茸 녹용",
-                "骨碎補 골쇄보"
+                "靈芝",
+                "龜板",
+                "鷄內金",
+                "鹿茸",
+                "骨碎補"
               ],
               "rawLines": [
-                "고르시오. (한자로 나옴)",
                 "1) 靈芝 영지",
                 "2) 龜板 귀판",
                 "3) 鷄內金 계내금",
@@ -18643,7 +19017,7 @@ window.SAENGYAK_DATA = {
               "code": "22-20",
               "year": 2022,
               "herb": "녹용",
-              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되는 생약을",
+              "prompt": "발육촉진, 강장작용, 조혈작용 및 강심작용이 있어 강장, 보혈, 강정, 강심, 흥분약으로 사용되는 생약을 고르시오.",
               "options": [
                 "Cervi Parvum Cornu",
                 "Testudinis Plastrum",
@@ -18653,7 +19027,6 @@ window.SAENGYAK_DATA = {
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
-                "고르시오.",
                 "1) Cervi Parvum Cornu 녹용",
                 "2) Testudinis Plastrum 귀판",
                 "3) Galli Stomachicum Corium 계내금",
@@ -18677,11 +19050,11 @@ window.SAENGYAK_DATA = {
               "herb": "녹용",
               "prompt": "발육촉진, 강장, 조혈작용, 갱년기 등에 쓰는 생약은? (선지 복원 x)",
               "options": [
-                "천산갑 (Manitis Squama)",
-                "귀판 (Testudinis Plastrum)",
-                "지룡 (Lumbricus)",
-                "녹용 (Cervi Parvum Cornu)",
-                "우황 (Bezoar Bovis)"
+                "Manitis Squama",
+                "Testudinis Plastrum",
+                "Lumbricus",
+                "Cervi Parvum Cornu",
+                "Bezoar Bovis"
               ],
               "rawLines": [
                 "녹용 鹿茸 / Cervi Parvum Cornu / Cervus nippon, C. elaphus, C. canadensis / 사슴과 Cervidae"
@@ -19345,10 +19718,10 @@ window.SAENGYAK_DATA = {
               "herb": "녹각상",
               "prompt": "숫사슴의 골질화된 뿔을 물로 끓여서 농축하여 만든 아교질 덩어리를 만들고 난 골편은?",
               "options": [
-                "梅花鹿 매화록",
-                "馬鹿 마록",
-                "鹿茸 녹용",
-                "鹿角霜 녹각상",
+                "梅花鹿",
+                "馬鹿",
+                "鹿茸",
+                "鹿角霜",
                 "鹿角膠 녹각교 ← '아교질 덩어리' 자체"
               ],
               "rawLines": [
@@ -19373,10 +19746,10 @@ window.SAENGYAK_DATA = {
               "herb": "녹각상",
               "prompt": "숫사슴의 골질화된 뿔을 물로 끓여서 농축하여 만든 아교질 덩어리를 만들고 난 골편은?",
               "options": [
-                "梅花鹿 매화록",
-                "馬鹿 마록",
-                "鹿茸 녹용",
-                "鹿角霜 녹각상",
+                "梅花鹿",
+                "馬鹿",
+                "鹿茸",
+                "鹿角霜",
                 "鹿角膠 녹각교 ← '아교질 덩어리' 자체"
               ],
               "rawLines": [
@@ -19545,11 +19918,11 @@ window.SAENGYAK_DATA = {
               "herb": "모려",
               "prompt": "다음의 생약 중 진정작용을 가지는 것 2개를 고르시오.",
               "options": [
-                "茯神 복신",
-                "鹿角霜 녹각상",
-                "全蝎 전갈",
-                "肝油 간유",
-                "牡蠣 모려"
+                "茯神",
+                "鹿角霜",
+                "全蝎",
+                "肝油",
+                "牡蠣"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -19725,11 +20098,11 @@ window.SAENGYAK_DATA = {
               "herb": "반묘",
               "prompt": "피부인적작용과 발모작용을 일으키는 것은?",
               "options": [
-                "모려 (Ostreae Testa)",
-                "전갈 (Scorpio)",
-                "녹각 (Cervi Cornu)",
-                "서각 (Rhinocerotis Cornu)",
-                "반묘 (Cantharides)"
+                "Ostreae Testa",
+                "Scorpio",
+                "Cervi Cornu",
+                "Rhinocerotis Cornu",
+                "Cantharides"
               ],
               "answerIdx": 4,
               "rawLines": [
@@ -19970,11 +20343,11 @@ window.SAENGYAK_DATA = {
               "herb": "백강잠",
               "prompt": "다음 중 진경작용을 가지는 생약 두 개를 고르시오.",
               "options": [
-                "蟬退 선퇴",
-                "白殭蠶 백강잠",
-                "麝香 사향",
-                "牡蠣 모려",
-                "石決明 석결명"
+                "蟬退",
+                "白殭蠶",
+                "麝香",
+                "牡蠣",
+                "石決明"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -20007,11 +20380,11 @@ window.SAENGYAK_DATA = {
               "herb": "백강잠",
               "prompt": "진경작용을 가진 생약을 두 개 고르시오.",
               "options": [
-                "蟬退 선퇴",
-                "白殭蠶 백강잠",
-                "麝香 사향",
-                "牡蠣 모려",
-                "石決明 석결명"
+                "蟬退",
+                "白殭蠶",
+                "麝香",
+                "牡蠣",
+                "石決明"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -20593,11 +20966,11 @@ window.SAENGYAK_DATA = {
               "herb": "석결명",
               "prompt": "다음 중 진경작용을 가지는 생약 두 개를 고르시오.",
               "options": [
-                "蟬退 선퇴",
-                "白殭蠶 백강잠",
-                "麝香 사향",
-                "牡蠣 모려",
-                "石決明 석결명"
+                "蟬退",
+                "白殭蠶",
+                "麝香",
+                "牡蠣",
+                "石決明"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -20630,11 +21003,11 @@ window.SAENGYAK_DATA = {
               "herb": "석결명",
               "prompt": "진경작용을 가진 생약을 두 개 고르시오.",
               "options": [
-                "蟬退 선퇴",
-                "白殭蠶 백강잠",
-                "麝香 사향",
-                "牡蠣 모려",
-                "石決明 석결명"
+                "蟬退",
+                "白殭蠶",
+                "麝香",
+                "牡蠣",
+                "石決明"
               ],
               "rawLines": [
                 "※ 검토: 정답을 2026-12-03 검토에서 고침.",
@@ -20975,17 +21348,15 @@ window.SAENGYAK_DATA = {
               "code": "20-87",
               "year": 2020,
               "herb": "섬수",
-              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의",
+              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의 휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오.",
               "options": [
-                "섬수 (Bufonis Venenum)",
-                "서각 (Rhinocerotis Cornu)",
-                "녹각 (Cervi Cornu)",
-                "우황 (Bezoar Bovis)",
-                "선퇴 (Cicadidae Periostracum)"
+                "Bufonis Venenum",
+                "Rhinocerotis Cornu",
+                "Cervi Cornu",
+                "Bezoar Bovis",
+                "Cicadidae Periostracum"
               ],
-              "rawLines": [
-                "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
               ],
@@ -20999,17 +21370,15 @@ window.SAENGYAK_DATA = {
               "code": "21-14",
               "year": 2021,
               "herb": "섬수",
-              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의",
+              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의 휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오.",
               "options": [
-                "선퇴 (Cicadidae Periostracum)",
-                "용골 (Fossilia Ossis Mastodi)",
-                "모려 (Ostreae Testa)",
-                "우황 (Bezoar Bovis)",
-                "섬수 (Bufonis Venenum)"
+                "Cicadidae Periostracum",
+                "Fossilia Ossis Mastodi",
+                "Ostreae Testa",
+                "Bezoar Bovis",
+                "Bufonis Venenum"
               ],
-              "rawLines": [
-                "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
               ],
@@ -21023,17 +21392,15 @@ window.SAENGYAK_DATA = {
               "code": "22-30",
               "year": 2022,
               "herb": "섬수",
-              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의",
+              "prompt": "강심작용, 이뇨작용을 가지고 있어 강심, 이뇨제로 사용하며, 축적작용이 약하기 때문에 디기탈리스 배당체의 휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오.",
               "options": [
-                "전갈 (Scorpio)",
-                "녹각교 (Cervi Cornus Colla)",
-                "우황 (Bezoar Bovis)",
-                "섬수 (Bufonis Venenum)",
-                "모려 (Ostreae Testa)"
+                "Scorpio",
+                "Cervi Cornus Colla",
+                "Bezoar Bovis",
+                "Bufonis Venenum",
+                "Ostreae Testa"
               ],
-              "rawLines": [
-                "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "휴약기에 투여하면 임상적으로 좋은 효과를 얻는다. 이 생약을 고르시오."
               ],
@@ -21049,11 +21416,11 @@ window.SAENGYAK_DATA = {
               "herb": "섬수",
               "prompt": "디기탈리스의 휴약기에 복용할 수 있는 생약은? (선지 복원 x)",
               "options": [
-                "木通 목통",
-                "松脂 송지",
-                "蟾酥 섬수",
-                "斑猫 반묘",
-                "犀角 서각"
+                "木通",
+                "松脂",
+                "蟾酥",
+                "斑猫",
+                "犀角"
               ],
               "rawLines": [
                 "1) 木通 목통",
@@ -21085,11 +21452,11 @@ window.SAENGYAK_DATA = {
               "herb": "섬수",
               "prompt": "디기탈리스 배당체의 휴약기에 투여할 수 있는 생약은? (선지 한자로 제시, 답은 섬수)",
               "options": [
-                "木通 목통",
-                "松脂 송지",
-                "蟾酥 섬수",
-                "斑猫 반묘",
-                "犀角 서각"
+                "木通",
+                "松脂",
+                "蟾酥",
+                "斑猫",
+                "犀角"
               ],
               "rawLines": [
                 "1) 木通 목통",
@@ -21535,16 +21902,15 @@ window.SAENGYAK_DATA = {
               "code": "20-1",
               "year": 2020,
               "herb": "오공",
-              "prompt": "다음 중 항경련작용을 가지고 있어 파상풍, 소아의 경풍, 안면 신경마비, 결핵성경부림프선염, 창양종독, 독사에",
+              "prompt": "다음 중 항경련작용을 가지고 있어 파상풍, 소아의 경풍, 안면 신경마비, 결핵성경부림프선염, 창양종독, 독사에 의한 교상 등에 사용하는 생약을 하나 고르시오.",
               "options": [
-                "蟬退 선퇴",
-                "桑螵蛸 상표초",
-                "牡蠣 모려",
-                "露蜂房 노봉방",
-                "蜈蚣 오공"
+                "蟬退",
+                "桑螵蛸",
+                "牡蠣",
+                "露蜂房",
+                "蜈蚣"
               ],
               "rawLines": [
-                "의한 교상 등에 사용하는 생약을 하나 고르시오.",
                 "1) 蟬退 선퇴",
                 "2) 桑螵蛸 상표초",
                 "3) 牡蠣 모려",
@@ -22005,11 +22371,11 @@ window.SAENGYAK_DATA = {
               "herb": "우황",
               "prompt": "다음 중 이담 작용 가지는 생약",
               "options": [
-                "松脂 송지",
-                "蜈蚣 오공",
-                "龍骨 용골",
-                "牛黃 우황 (담즙분비촉진)",
-                "全蝎 전갈"
+                "松脂",
+                "蜈蚣",
+                "龍骨",
+                "牛黃",
+                "全蝎"
               ],
               "rawLines": [
                 "1) 松脂 송지",
@@ -22979,11 +23345,11 @@ window.SAENGYAK_DATA = {
               "herb": "젤라틴(아교)",
               "prompt": "다음 생약 중 지혈작용이 있는 것을 하나 고르시오.",
               "options": [
-                "全蝎 전갈",
-                "蜈蚣 오공",
-                "穿山甲 천산갑",
-                "阿膠 아교(젤라틴)",
-                "地龍 지룡"
+                "全蝎",
+                "蜈蚣",
+                "穿山甲",
+                "阿膠",
+                "地龍"
               ],
               "rawLines": [
                 "1) 全蝎 전갈",
@@ -23819,8 +24185,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "낙화생유",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (落花生油)",
-              "options": [],
+              "options": [
+                "Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과",
+                "Oleum Cocois / Cocos nucifera / Palmae 야자과",
+                "Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과",
+                "Oleum Gossypii / ① Gossypium herbaceum ② G. barbadense / Malvaceae 아욱과",
+                "Oleum Camelliae / Camellia japonica / Theaceae 차나무과"
+              ],
               "rawLines": [
+                "정답: Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과",
                 "落花生油: Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과"
               ],
               "notes": [
@@ -23828,7 +24201,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_3_322",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0,
+              "generatedOptions": true
             },
             {
               "code": "23-22",
@@ -23857,6 +24235,81 @@ window.SAENGYAK_DATA = {
                 3
               ],
               "answerIdx": 3
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "낙화생유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_3_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 낙화생유",
+              "options": [
+                "Grahe 반응",
+                "Shinoda 반응",
+                "Carr-Price 반응",
+                "Bernard 반응",
+                "Bieber 반응"
+              ],
+              "rawLines": [
+                "낙화생유(落花生油) → Bernard 반응: 비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)"
+              ],
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "낙화생유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_3_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)\"",
+              "options": [
+                "Carr-Price 반응",
+                "Bernard 반응",
+                "Salkowski 반응",
+                "Borntrager 반응",
+                "Baudouin 반응"
+              ],
+              "rawLines": [
+                "낙화생유(落花生油) → Bernard 반응: 비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "낙화생유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_3_c",
+              "prompt": "낙화생유의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광",
+                "비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)",
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)"
+              ],
+              "rawLines": [
+                "낙화생유(落花生油) → Bernard 반응: 비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
             }
           ],
           "struct": {
@@ -23989,11 +24442,11 @@ window.SAENGYAK_DATA = {
               "herb": "동백유",
               "prompt": "Bieber 반응으로 확인할 수 있는 생약은?",
               "options": [
-                "동백유 (Oleum Camelliae)",
-                "야자유 (Oleum Cocois)",
-                "피마자유 (Oleum Ricini)",
-                "들기름 (Oleum Perillae)",
-                "경화유 (Oleum Hydrogenatum)"
+                "Oleum Camelliae",
+                "Oleum Cocois",
+                "Oleum Ricini",
+                "Oleum Perillae",
+                "Oleum Hydrogenatum"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -24129,8 +24582,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "동백유",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (冬柏油)",
-              "options": [],
+              "options": [
+                "Oleum Camelliae / Camellia japonica / Theaceae 차나무과",
+                "Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과",
+                "Oleum Perillae / Perilla frutescens var. japonica / Labiatae 꿀풀과",
+                "Oleum Oryzae / Oryza sativa / Gramineae 벼과",
+                "Oleum Sojae / Glycine max / Leguminosae 콩과"
+              ],
               "rawLines": [
+                "정답: Oleum Camelliae / Camellia japonica / Theaceae 차나무과",
                 "冬柏油: Oleum Camelliae / Camellia japonica / Theaceae 차나무과"
               ],
               "notes": [
@@ -24138,23 +24598,26 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_4_329",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0,
+              "generatedOptions": true
             },
             {
               "code": "20-55",
               "year": 2020,
               "herb": "동백유",
-              "prompt": "이 기름에 HNO3-H2SO4-H2O 혼합액(1:1:1)을 넣을 때 접계면은 청색을 띤 녹색을 나타낸다. (Bieber 반응) 이",
+              "prompt": "이 기름에 HNO3-H2SO4-H2O 혼합액(1:1:1)을 넣을 때 접계면은 청색을 띤 녹색을 나타낸다. (Bieber 반응) 이 반응으로 확인할 수 있는 생약을 고르시오.",
               "options": [
-                "동백유 (Oleum Camelliae)",
-                "올리브유 (Olea europaea)",
-                "피마자유 (Oleum Ricini)",
-                "들기름 (Oleum Perillae)",
-                "옥수수기름 (Zea mays)"
+                "Oleum Camelliae",
+                "Olea europaea",
+                "Oleum Ricini",
+                "Oleum Perillae",
+                "Zea mays"
               ],
-              "rawLines": [
-                "반응으로 확인할 수 있는 생약을 고르시오."
-              ],
+              "rawLines": [],
               "notes": [
                 "반응으로 확인할 수 있는 생약을 고르시오."
               ],
@@ -24193,6 +24656,81 @@ window.SAENGYAK_DATA = {
                 1
               ],
               "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "동백유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_4_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 동백유",
+              "options": [
+                "Bieber 반응",
+                "Shinoda 반응",
+                "Baudouin 반응",
+                "Liebermann-Burchard 반응",
+                "Borntrager 반응"
+              ],
+              "rawLines": [
+                "동백유(冬柏油) → Bieber 반응: 질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "동백유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_4_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색\"",
+              "options": [
+                "Baudouin 반응",
+                "Liebermann-Burchard 반응",
+                "Bieber 반응",
+                "Shinoda 반응",
+                "Halphen 반응"
+              ],
+              "rawLines": [
+                "동백유(冬柏油) → Bieber 반응: 질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "동백유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_4_c",
+              "prompt": "동백유의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)",
+                "질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색",
+                "cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광",
+                "백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)"
+              ],
+              "rawLines": [
+                "동백유(冬柏油) → Bieber 반응: 질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
             }
           ],
           "struct": {
@@ -24353,11 +24891,11 @@ window.SAENGYAK_DATA = {
               "herb": "들기름",
               "prompt": "다음의 유지류 생약 중 불포화지방산의 함량이 높아 건강식품으로 권장되는 것을 하나 고르시오.",
               "options": [
-                "冬柏油 동백유",
-                "糠油 겨기름",
-                "荏油 들기름",
-                "亞麻仁油 아마인유",
-                "椰子油 야자유"
+                "冬柏油",
+                "糠油",
+                "荏油",
+                "亞麻仁油",
+                "椰子油"
               ],
               "rawLines": [
                 "1) 冬柏油 동백유",
@@ -24561,11 +25099,11 @@ window.SAENGYAK_DATA = {
               "herb": "면실유",
               "prompt": "정자감소증을 일으켜 피임작용, 열에 약하여 가열 시 활성 줄어드는 것은?",
               "options": [
-                "면실유 (Oleum Gossypii)",
-                "낙화생유 (Oleum Arachidis)",
-                "야자유 (Oleum Cocois)",
-                "피마자유 (Oleum Ricini)",
-                "동백유 (Oleum Camelliae)"
+                "Oleum Gossypii",
+                "Oleum Arachidis",
+                "Oleum Cocois",
+                "Oleum Ricini",
+                "Oleum Camelliae"
               ],
               "answerIdx": 0,
               "rawLines": [
@@ -24686,12 +25224,10 @@ window.SAENGYAK_DATA = {
               "code": "20-88",
               "year": 2020,
               "herb": "면실유",
-              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는",
+              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는 a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은 성분명을 쓰시오. (주관식)",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
-                "성분명을 쓰시오. (주관식)"
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
@@ -24885,8 +25421,8 @@ window.SAENGYAK_DATA = {
               "herb": "면실유",
               "prompt": "피임작용을 가지고 있고 가열 시 효과 작아지는 생약은?",
               "options": [
-                "금은화",
-                "면실유",
+                "Lonicerae Flos",
+                "Oleum Gossypii",
                 "선지 복원 x"
               ],
               "rawLines": [
@@ -24910,8 +25446,8 @@ window.SAENGYAK_DATA = {
               "herb": "면실유",
               "prompt": "정자감소증을 일으켜 피임작용, 열에 약하여 가열 시 활성 줄어드는 것은?",
               "options": [
-                "금은화",
-                "면실유",
+                "Lonicerae Flos",
+                "Oleum Gossypii",
                 "선지 복원 x"
               ],
               "rawLines": [
@@ -25069,6 +25605,81 @@ window.SAENGYAK_DATA = {
                 1
               ],
               "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "면실유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_6_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 면실유",
+              "options": [
+                "Halphen 반응",
+                "Carr-Price 반응",
+                "Bieber 반응",
+                "Borntrager 반응",
+                "Salkowski 반응"
+              ],
+              "rawLines": [
+                "면실유(綿實油) → Halphen 반응: amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "면실유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_6_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)\"",
+              "options": [
+                "Bieber 반응",
+                "Halphen 반응",
+                "Borntrager 반응",
+                "Bernard 반응",
+                "Grahe 반응"
+              ],
+              "rawLines": [
+                "면실유(綿實油) → Halphen 반응: amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "면실유",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_6_c",
+              "prompt": "면실유의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)",
+                "백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)",
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)"
+              ],
+              "rawLines": [
+                "면실유(綿實油) → Halphen 반응: amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
             }
           ],
           "struct": {
@@ -25389,8 +26000,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "야자유",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (椰子油)",
-              "options": [],
+              "options": [
+                "Oleum Camelliae / Camellia japonica / Theaceae 차나무과",
+                "Oleum Oryzae / Oryza sativa / Gramineae 벼과",
+                "Oleum Cocois / Cocos nucifera / Palmae 야자과",
+                "Oleum Gossypii / ① Gossypium herbaceum ② G. barbadense / Malvaceae 아욱과",
+                "Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과"
+              ],
               "rawLines": [
+                "정답: Oleum Cocois / Cocos nucifera / Palmae 야자과",
                 "椰子油: Oleum Cocois / Cocos nucifera / Palmae 야자과"
               ],
               "notes": [
@@ -25398,7 +26016,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_8_357",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2,
+              "generatedOptions": true
             },
             {
               "code": "20-32",
@@ -25432,17 +26055,15 @@ window.SAENGYAK_DATA = {
               "code": "23-26",
               "year": 2023,
               "herb": "야자유",
-              "prompt": "이 생약은 oleum cocois의 분해 및 환원 산물이며 융점이 31~37도로 체온에 녹아 카카오지의 대용품으로",
+              "prompt": "이 생약은 oleum cocois의 분해 및 환원 산물이며 융점이 31~37도로 체온에 녹아 카카오지의 대용품으로 이용된다. 좌제의 기제로도 사용되는 이 생약은?",
               "options": [
-                "아마인유 (Oleum Lini)",
-                "야자유 (Oleum Cocois)",
-                "들기름 (Oleum Perillae)",
-                "피마자유 (Oleum Ricini)",
-                "경화유 (Oleum Hydrogenatum)"
+                "Oleum Lini",
+                "Oleum Cocois",
+                "Oleum Perillae",
+                "Oleum Ricini",
+                "Oleum Hydrogenatum"
               ],
-              "rawLines": [
-                "이용된다. 좌제의 기제로도 사용되는 이 생약은?"
-              ],
+              "rawLines": [],
               "notes": [
                 "이용된다. 좌제의 기제로도 사용되는 이 생약은?"
               ],
@@ -25842,12 +26463,10 @@ window.SAENGYAK_DATA = {
               "code": "20-88",
               "year": 2020,
               "herb": "올리브유",
-              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는",
+              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는 a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은 성분명을 쓰시오. (주관식)",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
-                "성분명을 쓰시오. (주관식)"
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
@@ -25899,8 +26518,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "올리브유",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (올리브유)",
-              "options": [],
+              "options": [
+                "Oleum Cocois / Cocos nucifera / Palmae 야자과",
+                "Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과",
+                "Oleum Sesami / Sesamum indicum / Pedaliaceae 참깨과",
+                "Oleum Lini / Linum usitatissimum / Linaceae 아마과",
+                "Oleum Oryzae / Oryza sativa / Gramineae 벼과"
+              ],
               "rawLines": [
+                "정답: Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과",
                 "올리브유: Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과"
               ],
               "notes": [
@@ -25908,7 +26534,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_10_369",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1,
+              "generatedOptions": true
             },
             {
               "code": "23-31",
@@ -26110,8 +26741,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "참기름",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (胡麻油)",
-              "options": [],
+              "options": [
+                "Oleum Olivae / Olea europaea / Oleaceae 물푸레나무과",
+                "Oleum Rapae / Brassica campestris subsp. napus var. nippo-oleifera / Cruciferae",
+                "Oleum Oryzae / Oryza sativa / Gramineae 벼과",
+                "Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과",
+                "Oleum Sesami / Sesamum indicum / Pedaliaceae 참깨과"
+              ],
               "rawLines": [
+                "정답: Oleum Sesami / Sesamum indicum / Pedaliaceae 참깨과",
                 "胡麻油: Oleum Sesami / Sesamum indicum / Pedaliaceae 참깨과"
               ],
               "notes": [
@@ -26119,7 +26757,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_11_371",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             },
             {
               "code": "16-19",
@@ -26229,12 +26872,10 @@ window.SAENGYAK_DATA = {
               "code": "20-88",
               "year": 2020,
               "herb": "참기름",
-              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는",
+              "prompt": "참기름, 면실유, 올리브유 등은 안정하여 주사용 용제나 pomade 등에 이용한다. 이는 참기름에 함유되어 있는 a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은 성분명을 쓰시오. (주관식)",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
-                "성분명을 쓰시오. (주관식)"
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "a, 면실유에 함유되어 있는 b, 및 올리브유에 함유되어 있는 c의 항산화 효과에 의한 것으로 밝혀졌다. c에 알맞은",
@@ -26395,7 +27036,7 @@ window.SAENGYAK_DATA = {
               "code": "20-51",
               "year": 2020,
               "herb": "참기름",
-              "prompt": "Baudouin 반응: 이 생약 1 mL에 백당 0.1 g, HCl 10 mL를 넣고 흔들어 섞을 때, 상층은 엷은 적색이 되고",
+              "prompt": "Baudouin 반응: 이 생약 1 mL에 백당 0.1 g, HCl 10 mL를 넣고 흔들어 섞을 때, 상층은 엷은 적색이 되고 방치하면 적색으로 변한다. 이 반응을 이용하여 확인하는 생약을 고르시오.",
               "options": [
                 "Oleum Ricini",
                 "Oleum Sesami",
@@ -26404,7 +27045,6 @@ window.SAENGYAK_DATA = {
                 "Oleum Sojae"
               ],
               "rawLines": [
-                "방치하면 적색으로 변한다. 이 반응을 이용하여 확인하는 생약을 고르시오.",
                 "1) Oleum Ricini 피마자유",
                 "2) Oleum Sesami 참기름",
                 "3) Oleum Rapae 채종유",
@@ -26438,6 +27078,81 @@ window.SAENGYAK_DATA = {
               "id": "q_13-1_11_386",
               "unitCode": "13-1",
               "unitTitle": "지방유류"
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "참기름",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_11_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 참기름",
+              "options": [
+                "Shinoda 반응",
+                "Baudouin 반응",
+                "Bernard 반응",
+                "Halphen 반응",
+                "Carr-Price 반응"
+              ],
+              "rawLines": [
+                "참기름(胡麻油) → Baudouin 반응: 백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "참기름",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_11_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)\"",
+              "options": [
+                "Baudouin 반응",
+                "Shinoda 반응",
+                "Carr-Price 반응",
+                "Borntrager 반응",
+                "Bieber 반응"
+              ],
+              "rawLines": [
+                "참기름(胡麻油) → Baudouin 반응: 백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "참기름",
+              "unitCode": "13-1",
+              "unitTitle": "지방유류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-1_11_c",
+              "prompt": "참기름의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)",
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)",
+                "질산(교재 표기: 염산)-황산-물(1:1:1) 혼합액 → 접계면 청색을 띤 녹색",
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)"
+              ],
+              "rawLines": [
+                "참기름(胡麻油) → Baudouin 반응: 백당 + 염산을 넣고 흔들면 산층이 엷은 적색 → 적색 (sesamol)"
+              ],
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0
             }
           ],
           "struct": {
@@ -26597,8 +27312,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "채종유",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (菜種油)",
-              "options": [],
+              "options": [
+                "Oleum Lini / Linum usitatissimum / Linaceae 아마과",
+                "Oleum Cocois / Cocos nucifera / Palmae 야자과",
+                "Oleum Arachidis / Arachis hypogaea / Leguminosae 콩과",
+                "Oleum Rapae / Brassica campestris subsp. napus var. nippo-oleifera / Cruciferae",
+                "Oleum Perillae / Perilla frutescens var. japonica / Labiatae 꿀풀과"
+              ],
               "rawLines": [
+                "정답: Oleum Rapae / Brassica campestris subsp. napus var. nippo-oleifera / Cruciferae",
                 "菜種油: Oleum Rapae / Brassica campestris subsp. napus var. nippo-oleifera / Cruciferae 십자화과"
               ],
               "notes": [
@@ -26606,17 +27328,21 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-1_12_387",
               "unitCode": "13-1",
-              "unitTitle": "지방유류"
+              "unitTitle": "지방유류",
+              "answerIdxs": [
+                3
+              ],
+              "answerIdx": 3,
+              "generatedOptions": true
             },
             {
               "code": "23-53",
               "year": 2023,
               "herb": "채종유",
-              "prompt": "채종유의 성분 중 하나는 45~55%가 주성분이고 rat에 다량 투여할 경우 심근의 지방증 및 선유증 등을 주로",
+              "prompt": "채종유의 성분 중 하나는 45~55%가 주성분이고 rat에 다량 투여할 경우 심근의 지방증 및 선유증 등을 주로 하는 여러 장애가 있다는 보고가 있음. 캐나다에서는 5% 이하로 규제하고 있음. 이 성분의 이름은? (선지 복원 x)",
               "options": [],
               "rawLines": [
                 "※ 검토: 보기가 문제와 맞지 않아 서술형으로 바꿈. 관련 생약: 채종유 (Oleum Rapae)",
-                "하는 여러 장애가 있다는 보고가 있음. 캐나다에서는 5% 이하로 규제하고 있음. 이 성분의 이름은? (선지 복원 x)",
                 "답: erucic acid (족보 표기 elucic acid)"
               ],
               "notes": [
@@ -26940,11 +27666,9 @@ window.SAENGYAK_DATA = {
               "code": "16-16",
               "year": 2016,
               "herb": "피마자유",
-              "prompt": "피마자유의 학명과 주성분, 주성분을 200℃ 이상으로 가열하거나 KOH 알칼리 가수분해 시 얻어지는 물질을",
+              "prompt": "피마자유의 학명과 주성분, 주성분을 200℃ 이상으로 가열하거나 KOH 알칼리 가수분해 시 얻어지는 물질을 각각 적고, 이 물질들의 응용을 설명하라.",
               "options": [],
-              "rawLines": [
-                "각각 적고, 이 물질들의 응용을 설명하라."
-              ],
+              "rawLines": [],
               "notes": [
                 "각각 적고, 이 물질들의 응용을 설명하라."
               ],
@@ -26956,11 +27680,9 @@ window.SAENGYAK_DATA = {
               "code": "17-8",
               "year": 2017,
               "herb": "피마자유",
-              "prompt": "피마자유의 학명과 주성분, 주성분을 200도 이상으로 가열하거나 KOH 알칼리 가수분해 시 얻어지는 물질을",
+              "prompt": "피마자유의 학명과 주성분, 주성분을 200도 이상으로 가열하거나 KOH 알칼리 가수분해 시 얻어지는 물질을 각각 적고, 이 물질들의 응용을 설명하라.",
               "options": [],
-              "rawLines": [
-                "각각 적고, 이 물질들의 응용을 설명하라."
-              ],
+              "rawLines": [],
               "notes": [
                 "각각 적고, 이 물질들의 응용을 설명하라."
               ],
@@ -27030,11 +27752,10 @@ window.SAENGYAK_DATA = {
               "code": "20-90",
               "year": 2020,
               "herb": "피마자유",
-              "prompt": "(90~94) Ricinus communis에서 얻은 지방유는 a의 glyceride를 주성분으로 한다. a는 200도 이상으로",
+              "prompt": "(90~94) Ricinus communis에서 얻은 지방유는 a의 glyceride를 주성분으로 한다. a는 200도 이상으로 가열하면 b와 c로 분해된다. b는 d의 합성원료로, c는 e로 사용된다. a에 알맞은 답을 쓰시오.",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "가열하면 b와 c로 분해된다. b는 d의 합성원료로, c는 e로 사용된다. a에 알맞은 답을 쓰시오."
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "가열하면 b와 c로 분해된다. b는 d의 합성원료로, c는 e로 사용된다. a에 알맞은 답을 쓰시오."
@@ -27575,8 +28296,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "돈지",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (豚脂)",
-              "options": [],
+              "options": [
+                "Oleum Cetaceae / Physeter macrocephalus (향유고래) 등 / Physeteridae 향유고래과 / Balaenopteridae 고래과",
+                "Oleum Cacao / Theobroma cacao / Sterculiaceae 벽오동과",
+                "Sevum Bovinum / Bos taurus var. domesticus / Bovidae 소과",
+                "Cera Rhois / Rhus succedanea / Anacardiaceae 옻나무과",
+                "Adeps Suillus / Sus scrofa domestica / Suidae 멧돼지과"
+              ],
               "rawLines": [
+                "정답: Adeps Suillus / Sus scrofa domestica / Suidae 멧돼지과",
                 "豚脂: Adeps Suillus / Sus scrofa var. domesticus / Suidae 멧돼지과"
               ],
               "notes": [
@@ -27584,7 +28312,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-2_2_404",
               "unitCode": "13-2",
-              "unitTitle": "지방류"
+              "unitTitle": "지방류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             }
           ],
           "struct": {
@@ -27713,11 +28446,11 @@ window.SAENGYAK_DATA = {
               "herb": "목납",
               "prompt": "다음 중 지방류인 것은?",
               "options": [
-                "경납 (Cetaceum)",
-                "돈지 (Adeps Suillus)",
-                "우지 (Sevum Bovinum)",
-                "카카오지 (Theobroma cacao)",
-                "목납 (Cera Rhois)"
+                "Cetaceum",
+                "Adeps Suillus",
+                "Sevum Bovinum",
+                "Theobroma cacao",
+                "Cera Rhois"
               ],
               "answerIdx": 1,
               "rawLines": [
@@ -28000,8 +28733,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "우지",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (牛脂)",
-              "options": [],
+              "options": [
+                "Sevum Bovinum / Bos taurus var. domesticus / Bovidae 소과",
+                "Oleum Cetaceae / Physeter macrocephalus (향유고래) 등 / Physeteridae 향유고래과 / Balaenopteridae 고래과",
+                "Oleum Cacao / Theobroma cacao / Sterculiaceae 벽오동과",
+                "Cera Rhois / Rhus succedanea / Anacardiaceae 옻나무과",
+                "Adeps Suillus / Sus scrofa domestica / Suidae 멧돼지과"
+              ],
               "rawLines": [
+                "정답: Sevum Bovinum / Bos taurus var. domesticus / Bovidae 소과",
                 "牛脂: Sevum Bovinum / Bos taurus var. domesticus / Bovidae 소과"
               ],
               "notes": [
@@ -28009,7 +28749,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-2_4_410",
               "unitCode": "13-2",
-              "unitTitle": "지방류"
+              "unitTitle": "지방류",
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0,
+              "generatedOptions": true
             }
           ],
           "struct": {
@@ -28189,8 +28934,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "카카오지",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (카카오지)",
-              "options": [],
+              "options": [
+                "Oleum Cacao / Theobroma cacao / Sterculiaceae 벽오동과",
+                "Adeps Suillus / Sus scrofa domestica / Suidae 멧돼지과",
+                "Oleum Cetaceae / Physeter macrocephalus (향유고래) 등 / Physeteridae 향유고래과 / Balaenopteridae 고래과",
+                "Cera Rhois / Rhus succedanea / Anacardiaceae 옻나무과",
+                "Sevum Bovinum / Bos taurus var. domesticus / Bovidae 소과"
+              ],
               "rawLines": [
+                "정답: Oleum Cacao / Theobroma cacao / Sterculiaceae 벽오동과",
                 "카카오지: Oleum Cacao / Theobroma cacao / Sterculiaceae 벽오동과"
               ],
               "notes": [
@@ -28198,7 +28950,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-2_5_413",
               "unitCode": "13-2",
-              "unitTitle": "지방류"
+              "unitTitle": "지방류",
+              "answerIdxs": [
+                0
+              ],
+              "answerIdx": 0,
+              "generatedOptions": true
             },
             {
               "code": "17-9",
@@ -28240,7 +28997,7 @@ window.SAENGYAK_DATA = {
               "code": "20-81",
               "year": 2020,
               "herb": "카카오지",
-              "prompt": "이 생약은 황백색의 단단하지만 부서지기 쉬운 덩어리로 diethyl ether 또는 chloroform에 잘 녹으며, 끓는",
+              "prompt": "이 생약은 황백색의 단단하지만 부서지기 쉬운 덩어리로 diethyl ether 또는 chloroform에 잘 녹으며, 끓는 무수 ethanol에 녹으나 ethanol에는 녹기 어렵다. 융점이 31~35도이므로 상온에서 고체이고 체온에서 녹기 때문에 좌제의 기제나 제과용으로 사용한다. 이 생약을 고르시오.",
               "options": [
                 "Oleum Cacao",
                 "Oleum Rapae",
@@ -28249,8 +29006,6 @@ window.SAENGYAK_DATA = {
                 "Oleum Cetaceae"
               ],
               "rawLines": [
-                "무수 ethanol에 녹으나 ethanol에는 녹기 어렵다. 융점이 31~35도이므로 상온에서 고체이고 체온에서 녹기 때문에",
-                "좌제의 기제나 제과용으로 사용한다. 이 생약을 고르시오.",
                 "1) Oleum Cacao 카카오지",
                 "2) Oleum Rapae 채종유",
                 "3) Oleum Cocois 야자유",
@@ -28273,7 +29028,7 @@ window.SAENGYAK_DATA = {
               "code": "22-17",
               "year": 2022,
               "herb": "카카오지",
-              "prompt": "다음 생약 중 융점이 사람의 체온과 비슷하여 좌제나 제과의 기제로 사용되는 생약 두 개를 고르시오. (보기",
+              "prompt": "다음 생약 중 융점이 사람의 체온과 비슷하여 좌제나 제과의 기제로 사용되는 생약 두 개를 고르시오. (보기 한글)",
               "options": [
                 "젤라틴",
                 "라우린지",
@@ -28282,7 +29037,6 @@ window.SAENGYAK_DATA = {
                 "카카오지"
               ],
               "rawLines": [
-                "한글)",
                 "1) 젤라틴",
                 "2) 라우린지",
                 "3) 어교",
@@ -28336,11 +29090,10 @@ window.SAENGYAK_DATA = {
               "code": "23-26",
               "year": 2023,
               "herb": "카카오지",
-              "prompt": "이 생약은 oleum cocois의 분해 및 환원 산물이며 융점이 31~37도로 체온에 녹아 카카오지의 대용품으로",
+              "prompt": "이 생약은 oleum cocois의 분해 및 환원 산물이며 융점이 31~37도로 체온에 녹아 카카오지의 대용품으로 이용된다. 좌제의 기제로도 사용되는 이 생약은?",
               "options": [],
               "rawLines": [
-                "※ 검토: oleum cocois 분해·환원 산물은 라우린지(카카오지 대용품).",
-                "이용된다. 좌제의 기제로도 사용되는 이 생약은?"
+                "※ 검토: oleum cocois 분해·환원 산물은 라우린지(카카오지 대용품)."
               ],
               "notes": [
                 "이용된다. 좌제의 기제로도 사용되는 이 생약은?"
@@ -28517,8 +29270,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "정제라놀린",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (정제라놀린)",
-              "options": [],
+              "options": [
+                "Cera Flava / ① Apis mellifera ② A. indica / Apidae 꿀벌과",
+                "Cetaceum / Physeter microcephalus / Physeteridae 향유고래과",
+                "Adeps Lanae Purificatus / Ovis aries / Bovidae 소과",
+                "Cera Carnauba / Copernicia cerifera / Palmae 야자과",
+                "Cera Alba / Apis mellifera (벌집 밀랍 정제·표백) / Apidae 꿀벌과"
+              ],
               "rawLines": [
+                "정답: Adeps Lanae Purificatus / Ovis aries / Bovidae 소과",
                 "정제라놀린: Adeps Lanae Purificatus / Ovis aries / Bovidae 소과"
               ],
               "notes": [
@@ -28526,7 +29286,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-3_1_421",
               "unitCode": "13-3",
-              "unitTitle": "납류"
+              "unitTitle": "납류",
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2,
+              "generatedOptions": true
             },
             {
               "code": "20-26",
@@ -28819,6 +29584,81 @@ window.SAENGYAK_DATA = {
                 2
               ],
               "answerIdx": 2
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "정제라놀린",
+              "unitCode": "13-3",
+              "unitTitle": "납류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-3_1_a",
+              "prompt": "다음 생약을 확인하는 시험법(반응)은? → 정제라놀린",
+              "options": [
+                "Liebermann-Burchard 반응",
+                "Salkowski 반응",
+                "Borntrager 반응",
+                "Bernard 반응",
+                "Grahe 반응"
+              ],
+              "rawLines": [
+                "정제라놀린(精製라놀린) → Salkowski 반응: cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광"
+              ],
+              "answerIdxs": [
+                1
+              ],
+              "answerIdx": 1
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "정제라놀린",
+              "unitCode": "13-3",
+              "unitTitle": "납류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-3_1_b",
+              "prompt": "다음 설명에 해당하는 확인시험법 이름은?\n\"cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광\"",
+              "options": [
+                "Liebermann-Burchard 반응",
+                "Grahe 반응",
+                "Salkowski 반응",
+                "Shinoda 반응",
+                "Bieber 반응"
+              ],
+              "rawLines": [
+                "정제라놀린(精製라놀린) → Salkowski 반응: cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
+            },
+            {
+              "code": "확인시험",
+              "year": 2025,
+              "herb": "정제라놀린",
+              "unitCode": "13-3",
+              "unitTitle": "납류",
+              "notes": [],
+              "generatedOptions": true,
+              "id": "q_ck_h_13-3_1_c",
+              "prompt": "정제라놀린의 확인시험 방법·결과로 옳은 것은?",
+              "options": [
+                "Mg 가루 + HCl을 가하면 적색을 띤다 (flavonoid)",
+                "CHCl3에 녹인 액에 SbCl3 시액 → 곧 청색, 빠르게 퇴색 (vitamin A)",
+                "cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광",
+                "amyl alcohol + CS2(유황) 용액과 가열 → 홍색 (sterculic acid)",
+                "비누화로 지방산을 분리해 재결정 → 융점 73~76℃ (arachidic acid)"
+              ],
+              "rawLines": [
+                "정제라놀린(精製라놀린) → Salkowski 반응: cyclohexane 용액을 H2SO4 위에 층적 → 접계면 적갈색, 황산층 녹색 형광"
+              ],
+              "answerIdxs": [
+                2
+              ],
+              "answerIdx": 2
             }
           ],
           "struct": {
@@ -28941,8 +29781,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "카르나우바납",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (카르나우바납)",
-              "options": [],
+              "options": [
+                "Cera Alba / Apis mellifera (벌집 밀랍 정제·표백) / Apidae 꿀벌과",
+                "Cetaceum / Physeter microcephalus / Physeteridae 향유고래과",
+                "Cera Flava / ① Apis mellifera ② A. indica / Apidae 꿀벌과",
+                "Adeps Lanae Purificatus / Ovis aries / Bovidae 소과",
+                "Cera Carnauba / Copernicia cerifera / Palmae 야자과"
+              ],
               "rawLines": [
+                "정답: Cera Carnauba / Copernicia cerifera / Palmae 야자과",
                 "카르나우바납: Cera Carnauba / Copernicia cerifera / Palmae 야자과"
               ],
               "notes": [
@@ -28950,7 +29797,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-3_2_433",
               "unitCode": "13-3",
-              "unitTitle": "납류"
+              "unitTitle": "납류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             },
             {
               "code": "20-52",
@@ -29096,8 +29948,15 @@ window.SAENGYAK_DATA = {
               "year": 2017,
               "herb": "황납",
               "prompt": "생약명이 한자명으로 주어지고 라틴명, 학명, 과명을 쓰는 문제 (黃蠟)",
-              "options": [],
+              "options": [
+                "Cera Alba / Apis mellifera (벌집 밀랍 정제·표백) / Apidae 꿀벌과",
+                "Cera Carnauba / Copernicia cerifera / Palmae 야자과",
+                "Adeps Lanae Purificatus / Ovis aries / Bovidae 소과",
+                "Cetaceum / Physeter microcephalus / Physeteridae 향유고래과",
+                "Cera Flava / ① Apis mellifera ② A. indica / Apidae 꿀벌과"
+              ],
               "rawLines": [
+                "정답: Cera Flava / ① Apis mellifera ② A. indica / Apidae 꿀벌과",
                 "黃蠟: Cera Flava / ① Apis mellifera ② A. indica / Apidae 꿀벌과"
               ],
               "notes": [
@@ -29105,7 +29964,12 @@ window.SAENGYAK_DATA = {
               ],
               "id": "q_13-3_3_435",
               "unitCode": "13-3",
-              "unitTitle": "납류"
+              "unitTitle": "납류",
+              "answerIdxs": [
+                4
+              ],
+              "answerIdx": 4,
+              "generatedOptions": true
             }
           ],
           "struct": {
@@ -29304,11 +30168,10 @@ window.SAENGYAK_DATA = {
               "code": "20-95",
               "year": 2020,
               "herb": "백납",
-              "prompt": "(95~96) 정유의 성분 중에는 상온에서 결정성이어서 그 함량이 많은 경우에는 정유를 방치하면 다량의 결정을",
+              "prompt": "(95~96) 정유의 성분 중에는 상온에서 결정성이어서 그 함량이 많은 경우에는 정유를 방치하면 다량의 결정을 석출하는 경우가 있는데, 이때 결정분을 a라 하고, 그 잔여분을 b라고 한다. a에 알맞은 답을 쓰시오. (주관식)",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "석출하는 경우가 있는데, 이때 결정분을 a라 하고, 그 잔여분을 b라고 한다. a에 알맞은 답을 쓰시오. (주관식)"
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "석출하는 경우가 있는데, 이때 결정분을 a라 하고, 그 잔여분을 b라고 한다. a에 알맞은 답을 쓰시오. (주관식)"
@@ -29672,7 +30535,7 @@ window.SAENGYAK_DATA = {
               "code": "20-40",
               "year": 2020,
               "herb": "동록유",
-              "prompt": "이 생약의 주성분은 특이한 향을 가지고 있으며, 국소를 자극하여 적용부위 및 그 아래조직의 혈류를",
+              "prompt": "이 생약의 주성분은 특이한 향을 가지고 있으며, 국소를 자극하여 적용부위 및 그 아래조직의 혈류를 개선한다. 내장이나 근육, 관절, 기타 심부조직에 동통이 있을 경우, 그 조직에서 척수신경절에 이르는 신경과 연합된 지각신경의 지배를 받는 말초부위에 대해 반사자극약으로 작용하여 진통효과를 높이며, 피부로 매우 잘 흡수된다. 이 성분의 성분명을 고르시오.",
               "options": [
                 "methylsalicylate",
                 "eugenol",
@@ -29681,9 +30544,6 @@ window.SAENGYAK_DATA = {
                 "cineole"
               ],
               "rawLines": [
-                "개선한다. 내장이나 근육, 관절, 기타 심부조직에 동통이 있을 경우, 그 조직에서 척수신경절에 이르는 신경과 연합된",
-                "지각신경의 지배를 받는 말초부위에 대해 반사자극약으로 작용하여 진통효과를 높이며, 피부로 매우 잘 흡수된다. 이",
-                "성분의 성분명을 고르시오.",
                 "1) methylsalicylate 동록유 성분",
                 "2) eugenol 정향유 (원문 engenol)",
                 "3) menthol 박하유",
@@ -31154,11 +32014,10 @@ window.SAENGYAK_DATA = {
               "code": "20-9",
               "year": 2020,
               "herb": "테레빈유",
-              "prompt": "(9~10, 12) 생송지에 물을 가하여 증류하고 얻은 정유는 a이며, 잔류물에 다시 물을 가하여 증발 건조하여 얻은",
+              "prompt": "(9~10, 12) 생송지에 물을 가하여 증류하고 얻은 정유는 a이며, 잔류물에 다시 물을 가하여 증발 건조하여 얻은 것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오.",
               "options": [],
               "rawLines": [
-                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈.",
-                "것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오."
+                "※ 검토: 앱이 만든 보기가 문제와 맞지 않아 서술형으로 바꿈."
               ],
               "notes": [
                 "것이 b로 대한민국약전에서는 이를 c로 수재하고 있다. a에 알맞은 답을 찾으시오."
@@ -32521,11 +33380,11 @@ window.SAENGYAK_DATA = {
               "herb": "석고",
               "prompt": "다음 생약 중 해열, 진정, 지갈약으로 구갈, 천식, 위통 등에 사용하는 것을 고르시오.",
               "options": [
-                "深紅 심홍",
-                "石膏 석고",
-                "靈砂 영사",
-                "朱砂 주사",
-                "白礬 백반"
+                "深紅",
+                "石膏",
+                "靈砂",
+                "朱砂",
+                "白礬"
               ],
               "rawLines": [
                 "1) 深紅 심홍",
@@ -36014,7 +36873,7 @@ window.SAENGYAK_HANJA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.09-2005";
+    const APP_VERSION = "2026.12.10-0636";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
