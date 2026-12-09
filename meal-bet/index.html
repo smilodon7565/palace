@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>기말고사 밥내기 · 공개 데모</title>
+<title>기말고사 밥내기</title>
 <style>
 :root{
   --bg:#f4f2ee;--card:#fff;--fg:#1c1b1f;--sub:#77747d;--line:#ebe8e2;
@@ -88,16 +88,22 @@ td.win small.pt{color:var(--accent);font-weight:700}
 
 footer{margin-top:12px;text-align:center;line-height:1.6}
 .demo-link{margin-top:6px;background:none;border:0;color:var(--sub);font-size:11.5px;text-decoration:underline;cursor:pointer;padding:2px 6px}
+[hidden]{display:none!important}
+#access{max-width:30rem;margin:12vh auto 0;padding:1.35rem;border-radius:1rem;background:var(--card)}
+#access button,#logout{font:inherit;border:1px solid var(--line);padding:.55rem .85rem;border-radius:.65rem;color:var(--fg);background:var(--card);cursor:pointer}
+#access button:disabled{opacity:.55;cursor:default}
+#logout{margin-left:auto}
 </style>
 </head>
 <body>
-<main>
-  <header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span></header>
-  <p class="sub" role="note">공개 데모: 이름·점수·분포는 모두 가상 데이터입니다.</p>
-  <div id="demo-banner">
-    <span>미리보기 모드 (중간고사 분포 예시 · 실제 기말 성적 아님)</span>
-    <button type="button" id="exit-demo">돌아가기</button>
-  </div>
+<section id="access" aria-labelledby="login-title">
+  <h1 id="login-title">🍚 기말고사 밥내기</h1>
+  <p id="access-message" role="status">로그인을 준비하고 있어요.</p>
+  <button id="login" type="button" disabled>Google 계정으로 로그인</button>
+  <noscript>이 페이지를 사용하려면 자바스크립트가 필요해요.</noscript>
+</section>
+<main id="scoreboard" hidden>
+  <header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span><button type="button" id="logout">로그아웃</button></header>
   <div id="status"></div>
   <div id="total"></div>
   <div class="box"><table id="subjects"></table></div>
@@ -121,26 +127,42 @@ footer{margin-top:12px;text-align:center;line-height:1.6}
   <footer class="sub">
     1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>
     7과목 합계 1위가 밥 사기 · 분포 등록 과목을 누르면 상세 그래프 표시
-    <div id="demo-trigger-wrap"></div>
   </footer>
 </main>
-<script>
-// ===== 1. 공개 데모에는 가상 점수만 사용 =====
-const PEOPLE = ["참가자 A","참가자 B","참가자 C","참가자 D"];
-const COLORS = {"참가자 A":"#2563eb","참가자 B":"#e8790b","참가자 C":"#059669","참가자 D":"#a855f7"};
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getDatabase, ref, get, goOffline} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const firebaseConfig = {"apiKey":"AIzaSyBvr2Imn0Ob_rqAcWE3tHNIJyAS1a0riMY","authDomain":"palace-meal-bet.firebaseapp.com","projectId":"palace-meal-bet","appId":"1:637907810441:web:c9c5ee05a07df2bd802e58","databaseURL":"https://palace-meal-bet-default-rtdb.asia-southeast1.firebasedatabase.app"};
 
-const SCORES = {"의약품분석학":{"참가자 A":64,"참가자 B":71,"참가자 C":77,"참가자 D":84},"생약학":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null},"해부생리학":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null},"바이오데이터사이언스":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null},"생화학":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null},"약품물리화학":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null},"유기화학":{"참가자 A":null,"참가자 B":null,"참가자 C":null,"참가자 D":null}};
-
-// ===== 2. 공개 데모에는 가상 분포만 사용 =====
-// 형식 A (전체 원점수 목록): { max: 100, scores: [93.94, 89.39, ...] }
-// 형식 B (요약 통계만 있을 때): { max: 100, mean: 65.68, sd: 14.2, n: 52 }
-// 아직 분포 자료가 없으면 null
-const DIST = {"의약품분석학":null,"생약학":null,"해부생리학":null,"바이오데이터사이언스":null,"생화학":null,"약품물리화학":null,"유기화학":null};
-// =========================================================================
-
-// 가상 분포 미리보기 데이터
-const DEMO_SCORES = {"의약품분석학":{"참가자 A":64,"참가자 B":71,"참가자 C":77,"참가자 D":84},"생약학":{"참가자 A":88,"참가자 B":70,"참가자 C":79,"참가자 D":92},"해부생리학":{"참가자 A":68,"참가자 B":85,"참가자 C":74,"참가자 D":81},"바이오데이터사이언스":{"참가자 A":72,"참가자 B":64,"참가자 C":90,"참가자 D":85},"생화학":{"참가자 A":82,"참가자 B":76,"참가자 C":69,"참가자 D":87},"약품물리화학":{"참가자 A":75,"참가자 B":87,"참가자 C":83,"참가자 D":66},"유기화학":{"참가자 A":80,"참가자 B":68,"참가자 C":93,"참가자 D":76}};
-const DEMO_DIST = {"의약품분석학":{"max":100,"scores":[42,49,56,63,70,77,84,91,43,50,57,64,71,78,85,92,44,51,58,65,72,79,86,93,45,52,59,66,73,80]},"생약학":{"max":100,"scores":[45,52,59,66,73,80,87,94,46,53,60,67,74,81,88,95,47,54,61,68,75,82,89,96,48,55,62,69,76,83]},"해부생리학":{"max":100,"scores":[48,55,62,69,76,83,90,42,49,56,63,70,77,84,91,43,50,57,64,71,78,85,92,44,51,58,65,72,79,86]},"바이오데이터사이언스":{"max":100,"scores":[51,58,65,72,79,86,93,45,52,59,66,73,80,87,94,46,53,60,67,74,81,88,95,47,54,61,68,75,82,89]},"생화학":{"max":100,"scores":[54,61,68,75,82,89,96,48,55,62,69,76,83,90,42,49,56,63,70,77,84,91,43,50,57,64,71,78,85,92]},"약품물리화학":{"max":100,"scores":[57,64,71,78,85,92,44,51,58,65,72,79,86,93,45,52,59,66,73,80,87,94,46,53,60,67,74,81,88,95]},"유기화학":{"max":100,"scores":[60,67,74,81,88,95,47,54,61,68,75,82,89,96,48,55,62,69,76,83,90,42,49,56,63,70,77,84,91,43]}};
+let PEOPLE = [], COLORS = {}, SCORES = {}, DIST = {};
+const COURSE_NAMES = ["의약품분석학","생약학","해부생리학","바이오데이터사이언스","생화학","약품물리화학","유기화학"];
+const PALETTE = ["#2563eb","#e8790b","#059669","#a855f7"];
+const isScore = x => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 100000;
+function loadScoreboard(data) {
+  const {people, scores, distribution} = data;
+  if (!Array.isArray(people) || people.length !== 4 || new Set(people).size !== 4 ||
+      !people.every(label => typeof label === "string" && /^[\p{L}\p{N}][\p{L}\p{N} _.-]{0,23}$/u.test(label)))
+    throw new Error("invalid-labels");
+  PEOPLE = [...people];
+  COLORS = Object.fromEntries(people.map((label, i) => [label, PALETTE[i]]));
+  SCORES = Object.fromEntries(COURSE_NAMES.map(course => {
+    const row = scores?.[course];
+    if (row != null && (!Array.isArray(row) || row.length !== 4 || !row.every(x => x === null || isScore(x)))) throw new Error("invalid-scores");
+    return [course, Object.fromEntries(people.map((label, i) => [label, row?.[i] ?? null]))];
+  }));
+  DIST = Object.fromEntries(COURSE_NAMES.map(course => {
+    const d = distribution?.[course];
+    if (!d || !isScore(d.max) || d.max === 0) return [course, null];
+    if (Array.isArray(d.scores) && d.scores.length > 0 && d.scores.length <= 3000 && d.scores.every(x => isScore(x) && x <= d.max)) {
+      return [course, {max:d.max, scores:[...d.scores]}];
+    }
+    if (isScore(d.mean) && d.mean <= d.max && isScore(d.sd)) {
+      return [course, {max:d.max, mean:d.mean, sd:d.sd, n:Number.isInteger(d.n) && d.n > 0 ? d.n : null}];
+    }
+    return [course, null];
+  }));
+}
 
 const SHORT = {"의약품분석학":"의분학","해부생리학":"해부생리","바이오데이터사이언스":"바이오데이터","약품물리화학":"물리화학"};
 const $ = id => document.getElementById(id);
@@ -308,25 +330,16 @@ function buildSvgShell(W, H, padL, padR, padT, padB, plotW, plotH, lo, hi, xOf, 
 }
 
 // ===== 앱 상태 및 렌더링 =====
-let demoMode = new URLSearchParams(location.search).get("demo") === "1";
 let selectedSubject = null;
 
 function fmtNum(v){ return Number.isInteger(v) ? String(v) : v.toFixed(1); }
 function fmtPct(ev){ return `${ev.exact ? "" : "~"}상위 ${ev.topPct.toFixed(1)}%`; }
 
 function render(){
-  const activeScores = demoMode ? DEMO_SCORES : SCORES;
-  const activeDist = demoMode ? DEMO_DIST : DIST;
+  const activeScores = SCORES;
+  const activeDist = DIST;
   const distSummary = Object.fromEntries(Object.keys(activeScores).map(k => [k, summarizeDist(activeDist[k])]));
   const distSubjects = Object.keys(activeScores).filter(k => distSummary[k]);
-  const hasRealDist = Object.values(DIST).some(Boolean);
-
-  $("demo-banner").classList.toggle("on", demoMode);
-  $("demo-trigger-wrap").innerHTML = (!demoMode && !hasRealDist)
-    ? `<button type="button" class="demo-link" id="enter-demo">📊 분포·상위% 미리보기 (가상 예시)</button>`
-    : "";
-  if($("enter-demo")) $("enter-demo").onclick = () => { demoMode = true; selectedSubject = null; render(); };
-
   const {sum, done} = totals(activeScores);
   const count = Object.keys(activeScores).length;
   const best = Math.max(...PEOPLE.map(p => sum[p]));
@@ -430,8 +443,61 @@ function render(){
     }).join("") + `</tbody>`;
 }
 
-$("exit-demo").onclick = () => { demoMode = false; selectedSubject = null; render(); };
-render();
+const client = initializeApp(firebaseConfig);
+const auth = initializeAuth(client, {persistence:inMemoryPersistence, popupRedirectResolver:browserPopupRedirectResolver});
+auth.languageCode = "ko";
+const db = getDatabase(client);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+let requestId = 0;
+const message = text => { $("access-message").textContent = text; };
+function clearScoreboard() {
+  $("scoreboard").hidden = true;
+  $("access").hidden = false;
+  PEOPLE = []; COLORS = {}; SCORES = {}; DIST = {}; selectedSubject = null;
+  $("dist-panel").classList.remove("on");
+  for (const id of ["progress","status","total","subjects","dist-title","dist-note","dist-tabs","dist-stats","dist-chart","dist-legend","dist-detail"]) $(id).replaceChildren();
+}
+const entryMessage = "등록된 Google 계정으로 로그인해 주세요.";
+let nextMessage = entryMessage;
+onAuthStateChanged(auth, async user => {
+  const current = ++requestId;
+  clearScoreboard();
+  $("login").disabled = Boolean(user);
+  if (!user) { message(nextMessage); nextMessage = entryMessage; return; }
+  message("참가자 권한을 확인하고 있어요.");
+  try {
+    const snapshot = await get(ref(db,"scoreboard"));
+    if (current !== requestId) return;
+    if (!snapshot.exists()) throw new Error("scoreboard-not-ready");
+    loadScoreboard(snapshot.val());
+    render();
+    $("access").hidden = true;
+    $("scoreboard").hidden = false;
+  } catch (error) {
+    if (current !== requestId) return;
+    clearScoreboard();
+    nextMessage = (String(error?.code).toLowerCase() === "permission_denied" || /permission.denied/i.test(error?.message || ""))
+      ? "이 Google 계정은 참가자로 등록되어 있지 않아요. 등록된 계정으로 다시 로그인해 주세요."
+      : "점수표를 열 수 없어요. 잠시 후 다시 시도해 주세요.";
+    await signOut(auth).catch(() => { message(nextMessage); $("login").disabled = false; });
+  }
+});
+$("login").onclick = async () => {
+  $("login").disabled = true;
+  message("Google 로그인 창을 열고 있어요.");
+  try { await signInWithPopup(auth, provider); }
+  catch { message("로그인을 완료하지 못했어요. 다시 시도해 주세요."); $("login").disabled = false; }
+};
+$("logout").onclick = async () => {
+  ++requestId;
+  clearScoreboard();
+  message("로그아웃 중이에요.");
+  $("login").disabled = true;
+  goOffline(db);
+  await signOut(auth).catch(() => {});
+  location.reload();
+};
 </script>
 </body>
 </html>
