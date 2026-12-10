@@ -374,7 +374,7 @@
   <header>
     <div class="brand">
       🌿 생약학 기말 학습앱
-      <small id="ver-label">v2026.12.10-1037</small>
+      <small id="ver-label">v2026.12.10-1123</small>
     </div>
     <div class="tabs">
       <button class="tab-btn comic-tab" data-mode="comics" onclick="setMode('comics')">📖 만화 복습</button>
@@ -39291,7 +39291,7 @@ window.SAENGYAK_HANJA = {
   </script>
   <script>window.USEG={"감국": [2, 2, 2, 7, 0], "괴화": [4, 2, 4, 4], "금은화": [2, 2, 4, 0, 0], "인동": [0], "사프란": [8, 0], "선복화": [5, 0], "시나화": [0, 1], "신이": [3, 2, 0], "원화": [5, 1], "정향": [5, 3, 1, 0], "제충국": [1, 1], "카모밀라": [3, 9, 9, 8], "하고초": [2, 2, 0], "형개": [2, 2, 4, 0], "홍화": [8, 0, 7, 4], "고목": [5, 1, 9], "귀전우": [8, 9, 1], "목통": [8, 2, 8], "백단향": [5, 0], "자단향": [4, 4, 0], "소목": [4, 4, 0], "조각자": [2, 2], "조구등": [3, 0], "침향": [3, 0], "몰약": [1, 9], "송지": [0, 0, 0, 0, 0], "아위": [5], "안식향": [1, 0], "용뇌": [3], "유향": [2, 0], "아선약": [5, 0], "알로에": [5, 7], "오배자": [5, 0], "큐라레": [3], "아편가루": [2], "천축황": [3], "크리사로빈": [1, 1], "건조효모": [7, 5, 7], "맥아": [5, 5, 0], "신곡": [5], "골쇄보": [7], "동충하초": [7, 7], "맥각": [8], "복령": [5, 0, 3], "복신": [3, 8], "영지": [7, 3], "저령": [8, 8], "한천": [5, 0, 0], "해인초": [1], "간유": [7, 7], "계내금": [5, 5, 8, 0], "귀판": [7, 0], "꿀": [7, 1], "노봉방": [2, 3], "녹용": [7, 7, 0], "모려": [7, 5], "반묘": [9, 9], "백강잠": [3, 3, 9], "사향": [4, 2, 0], "상표초": [8, 0], "서각": [2, 9], "석결명": [2, 8], "선퇴": [2, 0], "섬수": [4, 2], "연지충": [4, 0], "영양각": [3, 0], "오공": [3, 9], "용골": [3, 3], "우황": [3, 0], "웅담": [5], "자하거": [7], "저담": [5], "전갈": [3, 0], "정제쉘락": [0, 0], "젤라틴(아교)": [0, 0], "어교": [7, 4], "지룡": [2], "천산갑": [8], "겨기름": [0, 0], "경화유": [0, 0], "낙화생유": [0], "동백유": [0], "들기름": [0, 0], "면실유": [0], "아마인유": [0], "야자유": [0, 0], "옥수수기름": [0, 0], "올리브유": [0, 0], "참기름": [0, 0, 0], "채종유": [0], "콩기름": [0, 0], "피마자유": [5, 0], "경유": [0], "돈지": [0, 0, 0], "목납": [0], "우지": [0, 0], "카카오지": [0, 0], "정제라놀린": [0], "카르나우바납": [0, 0], "황납": [0], "동록유": [2], "박하유": [5, 2], "오렌지유": [0], "유칼리유": [6, 0], "장뇌": [4, 2, 0], "장목": [0, 0, 0, 0], "정향유": [5, 3, 1], "테레빈유": [9, 2, 0], "헤노포디유": [1], "아라비아고무": [0, 0], "전분": [0], "탈지면": [0], "트라가칸타": [0, 0], "백반(명반)": [9, 0], "석고": [2, 0], "주사": [3, 3], "영사": [3, 3], "카올린": [2, 0], "활석": [8], "경납": [0]};</script>
 <script>
-    const APP_VERSION = "2026.12.10-1037";
+    const APP_VERSION = "2026.12.10-1123";
     const STORAGE_KEY = "saengyak_v1_state";
     const MNEMONIC_CFG_KEY = "saengyak_mnemonic_cfg_v1";
     const DEFAULT_MNEMONIC_API = "https://script.google.com/macros/s/AKfycbwt0tH1Z7V2-W3C_5mMtFPIVbzf0yzT8OfW6Dj3xWIurFXGEROgbfQEhqLBxh0IcuLj/exec";
@@ -39739,23 +39739,96 @@ window.SAENGYAK_HANJA = {
       });
       return rows;
     }
-    let barkUnseenAll = false, barkOpen = {}, barkDueOpen = false;
+    let barkUnseenAll = false;
     function barkLearned(r) { return r.solo.every(q => getSrs("unit", q.id)); }
-    function barkPanel(r, rows) {
+    function barkCross(r, rows) {
+      if (!r.cross.length) return { open: true, blockers: [] };
       const byName = Object.fromEntries(rows.map(x => [x.n, x]));
-      let h = r.solo.length ? `<div class="bk-sub">① 이 생약만 나오는 문제 ${r.solo.length}문</div>` + r.solo.map(q => renderQuestionCard(q, "unit")).join("") : "";
-      if (r.cross.length) {
-        const need = [...new Set(r.cross.flatMap(c => c.with))].map(n => byName[n]).filter(Boolean);
-        const blockers = [r, ...need].filter(x => !barkLearned(x));
-        if (!blockers.length) h += `<div class="bk-sub">② 🔗 여러 생약을 함께 묻는 문제 ${r.cross.length}문 (관련 생약을 모두 배워서 열렸어요)</div>` + r.cross.map(c => renderQuestionCard(c.q, "unit")).join("");
-        else h += `<div class="bk-lock">🔒 <b>묶음 문제 ${r.cross.length}문</b>은 관련 생약을 먼저 배운 뒤에 열립니다.<br>먼저 풀 것: ${blockers.map(x => `<b>${escapeHtml(x.n)}</b> (${x.solo.filter(q => getSrs("unit", q.id)).length}/${x.solo.length})`).join(" · ")}</div>`;
-      }
-      return h;
+      const need = [...new Set(r.cross.flatMap(c => c.with))].map(n => byName[n]).filter(Boolean);
+      const blockers = [r, ...need].filter(x => !barkLearned(x));
+      return { open: !blockers.length, blockers };
     }
-    function barkToggleQ(n) { barkOpen[n] = !barkOpen[n]; renderMain(); }
-    function barkToggleDue() { barkDueOpen = !barkDueOpen; renderMain(); }
+    function barkLockNote(r, rows) {
+      const c = barkCross(r, rows);
+      if (!r.cross.length) return "";
+      return c.open ? `<div class="bk-sub">🔗 여러 생약을 함께 묻는 묶음 문제 ${r.cross.length}문이 열렸어요</div>`
+        : `<div class="bk-lock">🔒 <b>묶음 문제 ${r.cross.length}문</b>은 관련 생약을 먼저 배운 뒤에 열립니다.<br>먼저 풀 것: ${c.blockers.map(x => `<b>${escapeHtml(x.n)}</b> (${x.solo.filter(q => getSrs("unit", q.id)).length}/${x.solo.length})`).join(" · ")}</div>`;
+    }
+    const barkAvail = (r, rows) => r.solo.concat(barkCross(r, rows).open ? r.cross.map(c => c.q) : []);
+    // ---- 한 문제씩 풀기 (기본문제 복습과 같은 방식) ----
+    let bkS = null, barkRowsNow = [];
+    function barkRun(title, qs) {
+      if (!qs.length) return;
+      bkS = { title, qs, i: 0, picked: null, sel: [], wrong: [], right: 0 };
+      renderMain(); window.scrollTo(0, 0);
+    }
+    function barkStartHerb(n) {
+      const r = barkRowsNow.find(x => x.n === n); if (!r) return;
+      const all = barkAvail(r, barkRowsNow), left = all.filter(q => !getSrs("unit", q.id));
+      barkRun(n, left.length ? left : all);
+    }
+    function barkStartDue() {
+      const now = Date.now();
+      barkRun("복습 차례", barkRowsNow.flatMap(r => r.qs).filter(q => { const x = getSrs("unit", q.id); return x && x.nextReview <= now; }));
+    }
+    function barkStartAll() {
+      barkRun("빈출순 이어 풀기", barkRowsNow.flatMap(r => barkAvail(r, barkRowsNow)).filter(q => !getSrs("unit", q.id)));
+    }
+    const barkAns = q => (Array.isArray(q.answerIdxs) && q.answerIdxs.length ? q.answerIdxs : [q.answerIdx]).slice().sort((a, b) => a - b);
+    function barkJudge(correct, idx) {
+      const q = bkS.qs[bkS.i];
+      bkS.picked = idx; if (correct) bkS.right++; else bkS.wrong.push(q);
+      recordAttempt("unit", q.id, q, correct, idx);
+      renderMain();
+    }
+    function barkPick(oi) {
+      if (!bkS || bkS.picked !== null) return;
+      const q = bkS.qs[bkS.i], a = barkAns(q);
+      if (a.length > 1) { const k = bkS.sel.indexOf(oi); if (k >= 0) bkS.sel.splice(k, 1); else bkS.sel.push(oi); renderMain(); return; }
+      barkJudge(a[0] === oi, oi);
+    }
+    function barkSubmitMulti() {
+      const q = bkS.qs[bkS.i], a = barkAns(q), sel = bkS.sel.slice().sort((x, y) => x - y);
+      const ok = (Array.isArray(q.altAnswerIdxs) && q.altAnswerIdxs.length ? q.altAnswerIdxs.map(z => z.slice().sort((x, y) => x - y)) : [a]).some(z => z.length === sel.length && z.every((v, k) => v === sel[k]));
+      barkJudge(ok, sel.join(",") || -1);
+    }
+    function barkNext() { bkS.i++; bkS.picked = null; bkS.sel = []; renderMain(); window.scrollTo(0, 0); }
+    function barkStop() { bkS = null; renderMain(); }
+    function barkRetryWrong() { const w = bkS.wrong.slice(); barkRun(bkS.title + " · 틀린 문제", w); }
+    function renderBarkSession() {
+      const S = bkS, n = S.qs.length;
+      if (S.i >= n) {
+        return `<div class="card"><h2 style="margin:0 0 6px;font-size:18px;">🎉 ${escapeHtml(S.title)} 끝!</h2>
+          <div style="font-size:15px;margin-bottom:8px">${n}문 중 <b>${S.right}문</b> 정답${S.wrong.length ? ` · 틀린 문제 ${S.wrong.length}개` : ""}</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">푼 기록은 복습 일정에 들어갔습니다. 틀린 문제는 30분 뒤 복습에 다시 나옵니다.</div>
+          ${S.wrong.length ? `<button class="btn" style="border-color:#dc2626;color:#b91c1c" onclick="barkRetryWrong()">❌ 틀린 ${S.wrong.length}문제 바로 다시 풀기</button> ` : ""}
+          <button class="btn btn-primary" onclick="barkStop()">목록으로</button></div>`;
+      }
+      const q = S.qs[S.i], a = barkAns(q), multi = a.length > 1, done = S.picked !== null;
+      const opt = q.options.map((o, oi) => {
+        let cls = "opt-btn";
+        if (done) { if (a.includes(oi)) cls += " correct"; else if (String(S.picked).split(",").map(Number).includes(oi)) cls += " wrong"; }
+        else if (multi && S.sel.includes(oi)) cls += " correct";
+        return `<button class="${cls}" ${done ? "disabled" : ""} onclick="barkPick(${oi})">${oi + 1}) ${escapeHtml(o)}</button>`;
+      }).join("");
+      const ok = done && (S.wrong[S.wrong.length - 1] !== q);
+      return `<div class="card bk-sess">
+        <div class="bk-row"><span class="badge badge-blue">${escapeHtml(S.title)} ${S.i + 1} / ${n}</span>${renderSrsBadge("unit", q.id, "")}
+          <button class="btn btn-sm" style="margin-left:auto" onclick="barkStop()">그만</button></div>
+        <div class="bk-bar"><i style="width:${Math.round(S.i / n * 100)}%"></i></div>
+        <div class="q-prompt" style="white-space:pre-line">${escapeHtml(q.prompt)}</div>
+        ${multi ? `<div style="font-size:12px;color:var(--primary);font-weight:700;margin:4px 0">☑️ 정답이 ${a.length}개입니다. 골라서 '정답 확인'을 누르세요.</div>` : ""}
+        <div class="opt-list">${opt}</div>
+        ${multi && !done ? `<button class="btn btn-primary btn-sm" onclick="barkSubmitMulti()">정답 확인</button>` : ""}
+        ${done ? `<div style="margin-top:8px;font-size:17px"><b>${ok ? "⭕ 정답!" : "❌ 정답은 " + a.map(i => escapeHtml(q.options[i])).join(" / ")}</b></div>
+          <div class="q-exp" style="display:block">${escapeHtml((q.rawLines || []).join("\n"))}</div>
+          <button class="btn btn-primary" style="margin-top:8px" onclick="barkNext()">${S.i + 1 < n ? "다음 문제 →" : "결과 보기 →"}</button>` : ""}
+      </div>`;
+    }
+
     function renderBarkUnseen() {
-      const info = barkSeenInfo(), rows = barkUnseenRows(), shown = barkUnseenAll ? rows : rows.slice(0, 40);
+      if (bkS) return renderBarkSession();
+      const info = barkSeenInfo(), rows = barkUnseenRows(); barkRowsNow = rows; const shown = barkUnseenAll ? rows : rows.slice(0, 40);
       let h = `<div class="card"><h2 style="margin:0 0 4px; font-size:18px;">📌 아직 안 본 생약 · 기출 빈출순 <span class="badge badge-warn">최원석 전용</span></h2>
         <div style="font-size:12px;color:#b45309;margin-bottom:4px;">※ 최원석 본인 공부용 화면입니다. 이 기기의 <b>기본문제 풀이 기록</b>이 없는 생약을 "안 본 생약"으로 계산하므로, 다른 분께는 의미가 없습니다.</div>
         <div style="font-size:13px; line-height:1.6;">이 기기의 기본문제 기록 기준으로 <b>본 생약 ${info.seen.size}개 / 안 본 생약 ${info.total - info.seen.size}개</b> (+ 앱에 없던 수피류 ${BARK.herbs.length}개).<br>
@@ -39764,10 +39837,12 @@ window.SAENGYAK_HANJA = {
       const now = Date.now(), recOf = q => getSrs("unit", q.id);
       const dueQs = rows.flatMap(r => r.qs).filter(q => { const x = recOf(q); return x && x.nextReview <= now; });
       const doneQs = rows.flatMap(r => r.qs).filter(q => recOf(q)).length, allQs = rows.reduce((a, r) => a + r.qs.length, 0);
-      h += `<div class="card"><b>🔁 복습주기 연동</b> · 푼 문제는 자동으로 복습 일정(망각곡선)에 들어가고 <b>🔁 망각곡선 복습 → 단원별 복습</b>에도 나타납니다.<br>
+      const leftAll = rows.flatMap(r => barkAvail(r, rows)).filter(q => !recOf(q)).length;
+      h += `<div class="card"><b>🔁 복습주기 연동</b> · 한 문제씩 풀고, 푼 기록은 복습 일정(망각곡선)에 들어가 <b>🔁 망각곡선 복습 → 단원별 복습</b>에도 나타납니다.<br>
         <span style="font-size:13px">풀이 ${doneQs}/${allQs}문 · 복습 차례 <b>${dueQs.length}</b>문</span>
-        <div style="margin-top:6px"><button class="btn ${dueQs.length ? "btn-primary" : ""}" onclick="barkToggleDue()">⏰ 복습 차례 문제 ${barkDueOpen ? "닫기" : "풀기"} (${dueQs.length})</button></div>
-        ${barkDueOpen ? (dueQs.length ? dueQs.map(q => renderQuestionCard(q, "unit")).join("") : `<div style="margin-top:6px;color:var(--muted)">🎉 지금 복습할 문제가 없습니다.</div>`) : ""}</div>`;
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="barkStartAll()" ${leftAll ? "" : "disabled"}>▶ 빈출순으로 이어 풀기 (안 푼 ${leftAll}문)</button>
+          <button class="btn ${dueQs.length ? "btn-primary" : ""}" onclick="barkStartDue()" ${dueQs.length ? "" : "disabled"}>⏰ 복습 차례 풀기 (${dueQs.length})</button></div></div>`;
       shown.forEach((r, i) => {
         const done = r.qs.filter(q => recOf(q)).length, due = r.qs.filter(q => { const x = recOf(q); return x && x.nextReview <= now; }).length;
         h += `<div class="card ${r.y.length >= 6 ? "bk-top" : ""}"><div class="bk-row"><span class="bk-rank">${i + 1}</span><b style="font-size:17px">${escapeHtml(r.n)}</b>
@@ -39776,9 +39851,9 @@ window.SAENGYAK_HANJA = {
           <div style="font-size:13px;margin:4px 0;color:#2f4a3c">${escapeHtml(r.core)}</div>
           ${r.bul.length ? `<div style="font-size:13px;">${r.bul.map(x => "• " + escapeHtml(x)).join("<br>")}</div>` : ""}
           <div class="bk-hits"><b>기출 개념</b><ul>${r.conc.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul></div>
-          ${(r.solo.length + r.cross.length) ? `<div style="margin-top:8px"><button class="btn ${barkOpen[r.n] ? "btn-primary" : ""}" onclick="barkToggleQ(${JSON.stringify(r.n).replace(/"/g, "&quot;")})">📝 문제 풀기 (${r.solo.length}${r.cross.length ? " + 🔒" + r.cross.length : ""}문) ${barkOpen[r.n] ? "닫기" : ""}</button>
-            <span class="badge ${due ? "badge-warn" : ""}" style="margin-left:6px">풀이 ${done}/${r.qs.length}${due ? " · 복습 " + due : ""}</span></div>` : ""}
-          ${barkOpen[r.n] ? barkPanel(r, rows) : ""}</div>`;
+          ${(r.solo.length + r.cross.length) ? `<div style="margin-top:8px">${(() => { const av = barkAvail(r, rows), left = av.filter(q => !recOf(q)).length; return `<button class="btn ${left ? "btn-primary" : ""}" onclick="barkStartHerb(${JSON.stringify(r.n).replace(/"/g, "&quot;")})">${left ? `▶ 안 푼 ${left}문 풀기` : "🔁 다시 풀기 (" + av.length + "문)"}</button>`; })()}
+            <span class="badge ${due ? "badge-warn" : ""}" style="margin-left:6px">풀이 ${done}/${r.qs.length}${due ? " · 복습 " + due : ""}</span></div>${barkLockNote(r, rows)}` : ""}
+          </div>`;
       });
       if (!barkUnseenAll && rows.length > 40) h += `<div class="card" style="text-align:center"><button class="btn" onclick="barkUnseenAll=true; renderMain();">나머지 ${rows.length - 40}개 더 보기</button></div>`;
       return h;
