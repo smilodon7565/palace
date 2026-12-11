@@ -74,7 +74,12 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .sum-body{display:block;margin-top:2px;font-size:14px;line-height:1.72}
 .end-summary{margin-top:16px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:12px 15px}
 .end-summary-title{font-size:12px;font-weight:900;color:#15803d;margin-bottom:7px}
-.hl-term{background:linear-gradient(transparent 58%,#fef08a 58%);font-weight:800;padding:0 2px;border-radius:3px}
+.hl-term{background:linear-gradient(transparent 58%,#fef08a 58%);font-weight:800;padding:0 2px;border-radius:3px;cursor:help}
+.choice-note{font-size:12.5px;line-height:1.5;margin:-2px 0 8px 34px;padding:4px 9px;border-radius:7px;background:#f8fafc;border:1px solid var(--line);color:#344054}
+.choice-note.is-ans{background:#ecfdf3;border-color:#abefc6;color:#05603a}
+.choice-note small{color:var(--muted);font-weight:700}
+.term-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:95;max-width:min(92vw,560px);background:#111827;color:#fff;border-radius:10px;padding:9px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+.term-toast.show{display:block}
 .hl-up{color:#1d4ed8;font-weight:900}
 .hl-dn{color:#b45309;font-weight:900}
 .hl-bad{color:#c81e1e;font-weight:900}
@@ -239,6 +244,7 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
 
 <main class="container" id="app"></main>
 <div class="sticky-bar" id="sticky-bar"><div class="sticky-in" id="sticky-in"></div></div>
+<div class="term-toast" id="term-toast" onclick="this.classList.remove('show')"></div>
 <div class="zoom-modal" id="zoom-modal" onclick="if(event.target===this)closeZoom()">
   <div class="zoom-box">
     <img id="zoom-img" src="" alt="">
@@ -249,11 +255,13 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.11-1419"></script>
-<script src="data_ch18.js?v=2026.12.11-1419"></script>
-<script src="data_ch19.js?v=2026.12.11-1419"></script>
-<script src="data_ch20_22.js?v=2026.12.11-1419"></script>
-<script src="data_clicker.js?v=2026.12.11-1419"></script>
+<script src="data_core.js?v=2026.12.11-1427"></script>
+<script src="data_ch18.js?v=2026.12.11-1427"></script>
+<script src="data_ch19.js?v=2026.12.11-1427"></script>
+<script src="data_ch20_22.js?v=2026.12.11-1427"></script>
+<script src="data_clicker.js?v=2026.12.11-1427"></script>
+<script src="data_notes.js?v=2026.12.11-1427"></script>
+<script src="data_terms.js?v=2026.12.11-1427"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -583,6 +591,17 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 }
 const TERM_RE = /\b(ACC|FAS|ACP|NADPH|NADH|FADH₂|FADH2|AMPK|LXR|SREBP|INSIG|CAT1|CPT1|HMG-CoA|ApoB-100|ApoC-II|HDL|LDL|VLDL|IDL|FH|NPC|PIP₂|PIP2|PIP₃|PIP3|PLC|PLA1|PLA2|PLD|DAG|IP₃|IP3|PKB|AKT|PKC|COX|LOX|PG|TXA₂|TXA2|LT|PAF|NSAID|PLP|AST|ALT|GDH|CPS I|CPS II|TCA|SAM|THF|PKU|PAH|MSUD|BCKDH|BCAA|UGT1A1|GSH|NO|GABA|SSRI|PPP|PRPP|IMP|OMP|AMP|GMP|XMP|ATCase|RNR|dUMP|dTMP|TS|DHFR|ADA|SCID|HGPRT|APRT|5-FU|FdUMP|MTX|GPCR|RTK|PI3K|MAPK|UCP1|GLUT2|GLUT4|KATP|DKA|PPARα|PPARγ|PPAR|RXR)\b|(아세틸-CoA|말로닐-CoA|카르니틴|유비퀴논|스타틴|아라키돈산|리놀레이트|요소회로|오르니틴|시트룰린|아르기니노숙시네이트|푸마레이트|말레이트|글루타티온|글루타민|알라닌|아스파르테이트|글리신|트립토판|티로신|아르기닌|비오틴|엽산|비타민 B12|요산|알로푸리놀|코리 회로|설포닐유레아|피브레이트|피오글리타존|아디포넥틴|렙틴)/g;
+const TERM_DEFS = window.BIOCHEM_TERM_DEFS || {};
+const CHOICE_NOTES = window.BIOCHEM_CHOICE_NOTES || {};
+let termToastTimer = null;
+function showTermDef(key) {
+  const d = TERM_DEFS[key]; const el = document.getElementById("term-toast");
+  if (!d || !el) return;
+  el.innerHTML = `<b>${esc(key)}</b> = ${esc(d[0])}<br>${esc(d[1])}`;
+  el.classList.add("show");
+  clearTimeout(termToastTimer);
+  termToastTimer = setTimeout(() => el.classList.remove("show"), 6000);
+}
 function hlTerms(raw) {
   let s = esc(raw);
   const seen = new Set();
@@ -590,7 +609,8 @@ function hlTerms(raw) {
     const key = m.toLowerCase();
     if (seen.has(key)) return m;
     seen.add(key);
-    return `<span class="hl-term">${m}</span>`;
+    const d = TERM_DEFS[m];
+    return d ? `<span class="hl-term" title="${esc(d[0] + " — " + d[1])}" onclick="showTermDef('${m.replace(/'/g,"")}')">${m}</span>` : `<span class="hl-term">${m}</span>`;
   });
   s = s.replace(/(→|⇌|&gt;|&lt;)/g, '<span class="hl-arr">$1</span>');
   s = s.replace(/(↑|증가|촉진|활성화)/g, '<span class="hl-up">$1</span>');
@@ -1164,9 +1184,11 @@ function renderQuizTab() {
       const onClick = q.ungradable
         ? `revealQuizSelf('${q.id}')`
         : (q.multi ? `toggleMultiChoice(${i})` : `answerMC('${q.id}',${i})`);
+      const cn = (ui.qRevealed && CHOICE_NOTES[q.id] && CHOICE_NOTES[q.id][i]) ? CHOICE_NOTES[q.id][i] : "";
+      const noteHtml = cn ? `<div class="choice-note ${ansArr.includes(i) ? "is-ans" : ""}">${ansArr.includes(i) ? "✅ 정답 선지" : "❌ 오답 선지"} — ${esc(cn)} <small>🤖 AI 작성</small></div>` : "";
       return `<button class="${cls}" ${ui.qRevealed ? "disabled" : ""} onclick="${onClick}">
         <span class="choice-num">${q.multi ? (isPicked ? "☑" : "☐") : nums[i]}</span><span>${esc(c)}</span>
-      </button>`;
+      </button>${noteHtml}`;
     }).join("")}</div>`;
     if (!ui.qRevealed) {
       interactHtml += `<div class="btn-row">
@@ -1615,6 +1637,26 @@ document.addEventListener("keydown", e => {
   const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   if (e.key === " " && (tag === "BUTTON" || tag === "A")) return;
+  if (ui.tab === "quiz" && !ui.qDone && /^[1-5]$/.test(e.key)) {
+    const q = getQuizList()[ui.qIdx];
+    if (q && q.kind === "mc" && q.choices && !ui.qRevealed && !q.ungradable) {
+      const i = Number(e.key) - 1;
+      if (i < q.choices.length) { if (q.multi) { toggleMultiChoice(i); } else { answerMC(q.id, i); } }
+    }
+    return;
+  }
+  if (ui.tab === "clicker" && !ui.cDone && /^[1-5A-Ea-e]$/.test(e.key)) {
+    const q = getClickerList()[ui.cIdx];
+    if (q && q.kind === "mc" && q.choices && !ui.cRevealed) {
+      const k = e.key.toUpperCase(); const i = /[1-5]/.test(k) ? Number(k) - 1 : k.charCodeAt(0) - 65;
+      if (i >= 0 && i < q.choices.length) answerClicker(q.id, i);
+    }
+    return;
+  }
+  if (e.key === "Enter" && !(tag === "BUTTON" || tag === "A")) {
+    if (ui.tab === "quiz" && (ui.qRevealed || ui.qDone)) { if (ui.qDone) setTab("review"); else moveQuiz(1); return; }
+    if (ui.tab === "clicker" && (ui.cRevealed || ui.cDone)) { if (ui.cDone) setTab("review"); else moveClicker(1); return; }
+  }
   if (ui.tab === "quiz") {
     if (e.key === "ArrowRight") moveQuiz(1);
     else if (e.key === "ArrowLeft") moveQuiz(-1);
