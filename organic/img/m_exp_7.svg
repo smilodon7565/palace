@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="345" viewBox="0 0 680 345" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="680" height="345" fill="#ffffff"/>
+<g font-size="12" fill="#5F5E5A">
+<text x="40" y="26">염기도 약</text>
+<text x="640" y="26" text-anchor="end">염기도 강</text>
+</g>
+<line x1="40" y1="40" x2="632" y2="40" stroke="#5F5E5A" stroke-width="1.5"/>
+<path d="M626 35 L636 40 L626 45" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#2C2C2A" stroke-width="1.5" fill="none" stroke-linecap="round">
+<line x1="88" y1="160" x2="88" y2="116"/>
+<line x1="88" y1="160" x2="62" y2="175"/>
+<line x1="88" y1="160" x2="114" y2="175"/>
+<line x1="86" y1="164" x2="112" y2="179"/>
+<polygon points="214,130 240,145 240,175 214,190 188,175 188,145"/>
+<circle cx="214" cy="160" r="16"/>
+<line x1="214" y1="130" x2="214" y2="114"/>
+<line x1="214" y1="190" x2="214" y2="204"/>
+<polygon points="340,130 366,145 366,175 340,190 314,175 314,145"/>
+<circle cx="340" cy="160" r="16"/>
+<line x1="340" y1="130" x2="340" y2="114"/>
+<polygon points="466,130 492,145 492,175 466,190 440,175 440,145"/>
+<circle cx="466" cy="160" r="16"/>
+<line x1="466" y1="130" x2="466" y2="114"/>
+<line x1="466" y1="190" x2="466" y2="204"/>
+<polygon points="592,130 618,145 618,175 592,190 566,175 566,145"/>
+<line x1="592" y1="130" x2="592" y2="114"/>
+</g>
+<g font-size="15" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">
+<text x="88" y="104">NH₂</text>
+<text x="214" y="104">NH₂</text>
+<text x="340" y="104">NH₂</text>
+<text x="466" y="104">NH₂</text>
+<text x="592" y="104">NH₂</text>
+<text x="151" y="160">&lt;</text>
+<text x="277" y="160">&lt;</text>
+<text x="403" y="160">&lt;</text>
+<text x="529" y="160">&lt;</text>
+</g>
+<text x="58" y="179" font-size="14" fill="#2C2C2A" text-anchor="end" dominant-baseline="central">H₃C</text>
+<text x="118" y="182" font-size="15" font-weight="600" fill="#993C1D" dominant-baseline="central">O</text>
+<text x="214" y="217" font-size="15" font-weight="600" fill="#993C1D" text-anchor="middle" dominant-baseline="central">NO₂</text>
+<text x="466" y="217" font-size="15" font-weight="600" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">CH₃</text>
+<g font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle">
+<text x="88" y="250">acetamide</text>
+<text x="214" y="250">p-nitroaniline</text>
+<text x="340" y="250">aniline</text>
+<text x="466" y="250">p-toluidine</text>
+<text x="592" y="250">cyclohexylamine</text>
+</g>
+<g font-size="12" fill="#5F5E5A" text-anchor="middle">
+<text x="88" y="270">pKaH ≈ −0.5</text>
+<text x="214" y="270">pKaH ≈ 1.0</text>
+<text x="340" y="270">pKaH ≈ 4.6</text>
+<text x="466" y="270">pKaH ≈ 5.1</text>
+<text x="592" y="270">pKaH ≈ 10.6</text>
+<text x="88" y="290">C=O 쪽으로 퍼짐</text>
+<text x="214" y="290">고리+NO₂가 당김</text>
+<text x="340" y="290">고리로 퍼짐</text>
+<text x="466" y="290">CH₃가 밀어줌</text>
+<text x="592" y="290">퍼질 곳 없음</text>
+</g>
+<rect x="150" y="314" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="168" y="320" font-size="12" fill="#5F5E5A" dominant-baseline="central">전자를 끌어가는 쪽 (EWG)</text>
+<rect x="380" y="314" width="12" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="398" y="320" font-size="12" fill="#5F5E5A" dominant-baseline="central">전자를 밀어주는 쪽 (EDG)</text>
+</svg>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약품생화학2 시험 당일 압축 복습</title>
+<style>
+:root{--ink:#111827;--muted:#64748b;--line:#e2e8f0;--bad:#b42318;--ok:#067647;--primary:#2b59c3;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:16px;margin:0}
+.pill{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.pill.urgent{color:var(--bad);border-color:#fda29b}
+a.back{margin-left:auto;font-size:13px;color:var(--primary);text-decoration:none;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:14px 14px 80px}
+.note{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.fbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.fbar button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.seen{opacity:.55}
+.card h2{font-size:15.5px;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.star{color:#b54708;font-size:12.5px;font-weight:800;background:#fffaeb;border:1px solid #fedf89;border-radius:6px;padding:0 6px}
+.big{font-weight:700;margin:4px 0}
+ul{margin:4px 0 6px 18px;padding:0}
+li{margin:1px 0}
+.warn{background:#fef3f2;border:1px solid #fecdca;color:#7a271a;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px}
+label.seenbox{margin-left:auto;font-size:13px;font-weight:700;color:var(--ok);cursor:pointer;display:flex;align-items:center;gap:4px}
+.ch{display:inline-block;font-size:12px;font-weight:800;background:#eef2ff;color:#3538cd;border-radius:6px;padding:0 6px}
+@media print{header,.fbar,label.seenbox{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 약품생화학2 · 시험 당일 압축 복습</h1>
+  <span class="pill" id="dday"></span>
+  <span class="pill" id="prog"></span>
+  <a class="back" href="약품생화학_학습앱.html">← 학습앱으로</a>
+</header>
+<main>
+  <p class="note">새로운 내용은 넣지 않았습니다. 학습앱 대사 지도의 <b>핵심 한 줄·암기 키워드·함정</b>만 추려, 기출 출제 연수(★) 높은 순으로 보여 줍니다. 다 본 노드는 "봤음"을 체크하세요(이 기기에 저장). 🧩 재구성·학습용 표시가 붙은 문항은 앱 안에서 확인하세요.</p>
+  <div class="fbar" id="fbar"></div>
+  <div id="list"></div>
+  <details class="card" id="terms"><summary style="font-weight:800;cursor:pointer">📖 약어 사전 (앱의 해설 약어와 같은 사전 · AI 작성, 원문 대조 전)</summary><div id="termlist"></div></details>
+</main>
+<script src="data_core.js?v=2026.12.11-1444"></script>
+<script src="data_terms.js?v=2026.12.11-1444"></script>
+<script>
+const EXAM = new Date("2026-12-15T13:00:00+09:00");
+const KEY = "biochem2_review_seen_v1";
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { seen = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} }
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const NODES = (window.BIOCHEM_MAP_NODES || []).slice();
+let mode = "freq";   // freq(출제 연수 순) | ch(장 순) | todo(안 본 것만)
+function dd() {
+  const ms = EXAM - new Date();
+  const h = Math.max(0, Math.floor(ms / 3600e3));
+  const el = document.getElementById("dday");
+  el.textContent = ms > 0 ? `시험까지 ${Math.floor(h / 24)}일 ${h % 24}시간 · 12/15(화) 13:00` : "시험일";
+  el.className = "pill" + (ms < 36 * 3600e3 ? " urgent" : "");
+}
+function sorted() {
+  const a = NODES.slice();
+  if (mode === "ch") a.sort((x, y) => String(x.id).localeCompare(String(y.id), "ko", { numeric: true }));
+  else a.sort((x, y) => (y.yrs || 0) - (x.yrs || 0) || ((y.wr || 0) - (x.wr || 0)) || String(x.id).localeCompare(String(y.id), "ko", { numeric: true }));
+  return mode === "todo" ? a.filter(n => !seen[n.id]) : a;
+}
+function render() {
+  dd();
+  const done = NODES.filter(n => seen[n.id]).length;
+  document.getElementById("prog").textContent = `봤음 ${done}/${NODES.length}`;
+  document.getElementById("fbar").innerHTML = [["freq","★ 출제 많은 순"],["ch","장 순서"],["todo","안 본 것만"]]
+    .map(([k, l]) => `<button class="${mode === k ? "on" : ""}" onclick="mode='${k}';render()">${l}</button>`).join("");
+  document.getElementById("list").innerHTML = sorted().map(n => `
+    <div class="card ${seen[n.id] ? "seen" : ""}">
+      <h2><span class="ch">${esc(n.ch)}장</span>${esc(n.name)}
+        ${n.yrs ? `<span class="star">★ 기출 ${n.yrs}개년</span>` : ""}
+        <label class="seenbox"><input type="checkbox" ${seen[n.id] ? "checked" : ""} onchange="toggle('${esc(n.id)}',this.checked)"> 봤음</label></h2>
+      <div class="big">${esc(n.big)}</div>
+      ${(n.keys || []).length ? `<ul>${n.keys.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+      ${n.warn ? `<div class="warn">⚠️ ${esc(n.warn)}</div>` : ""}
+    </div>`).join("") || `<div class="card">모두 봤습니다. 🎉 이제 컨디션 관리!</div>`;
+}
+function toggle(id, v) { if (v) seen[id] = true; else delete seen[id]; save(); render(); }
+(function(){
+  const D = window.BIOCHEM_TERM_DEFS || {}; const seenN = new Set();
+  document.getElementById("termlist").innerHTML = Object.keys(D).filter(k => { const n = D[k][0]; if (seenN.has(n)) return false; seenN.add(n); return true; })
+    .map(k => `<div style="margin:6px 0;font-size:14px"><b>${esc(k)}</b> = ${esc(D[k][0])}<br><span style="color:var(--muted)">${esc(D[k][1])}</span></div>`).join("");
+})();
+render(); setInterval(dd, 60000);
+</script>
+</body>
+</html>
