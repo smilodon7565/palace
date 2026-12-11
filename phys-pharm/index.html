@@ -191,6 +191,21 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .float-btn.brain { background: var(--primary); color: #fff; border-color: var(--primary); }
 .float-btn.brain.due { background: var(--bad); border-color: var(--bad); }
 
+/* Chapter Grid Overview + Single Focus Study View (눈 편한 목차→집중 구조) */
+.ch-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.ch-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--surface2); }
+.ch-sec-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.ch-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.topic-tile { text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); transition: border-color .12s, background .12s; display: flex; flex-direction: column; gap: 5px; }
+.topic-tile:hover { border-color: var(--primary); background: var(--primary-bg); }
+.topic-tile.done { border-color: #86efac; background: #f0fdf4; }
+.topic-tile-title { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.35; }
+.topic-tile-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.focus-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.focus-title { font-size: 17px; font-weight: 800; margin: 6px 0 4px; line-height: 1.35; }
+
 /* Concept Quiz Modal (해부생리학 누적 복습 모달) */
 .cq-modal { position: fixed; inset: 0; background: rgba(15,23,42,.72); z-index: 95; display: none; align-items: center; justify-content: center; padding: 14px; }
 .cq-modal.open { display: flex; }
@@ -262,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.11-1444"></script>
-<script src="study-core.js?v=2026.12.11-1444"></script>
-<script src="data_core.js?v=2026.12.11-1444"></script>
-<script src="data_terms.js?v=2026.12.11-1444"></script>
-<script src="data_deep.js?v=2026.12.11-1444"></script>
-<script src="data_figures.js?v=2026.12.11-1444"></script>
-<script src="data_story_quiz.js?v=2026.12.11-1444"></script>
-<script src="data_questions.js?v=2026.12.11-1444"></script>
+<script src="config.js?v=2026.12.11-1445"></script>
+<script src="study-core.js?v=2026.12.11-1445"></script>
+<script src="data_core.js?v=2026.12.11-1445"></script>
+<script src="data_terms.js?v=2026.12.11-1445"></script>
+<script src="data_deep.js?v=2026.12.11-1445"></script>
+<script src="data_figures.js?v=2026.12.11-1445"></script>
+<script src="data_story_quiz.js?v=2026.12.11-1445"></script>
+<script src="data_questions.js?v=2026.12.11-1445"></script>
 <script>
 (function () {
   "use strict";
@@ -532,7 +547,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     chFilter: "all",
     examFilter: "all", // all|unsolved|wrong|due|freq|calcshort
     search: "",
-    openGroups: {}, // 1-level collapsed by default!
+    activeGroupId: null, // null = 장별 목차 그리드, id = 해당 주제 집중 학습 뷰
     qIdx: 0,
     qList: [],
     qDone: false,
@@ -767,10 +782,33 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     return html;
   }
 
-  // ===== LEARN: CONCEPTS (1-level collapsed by default) =====
-  window.toggleGroupCard = function (gid) {
-    UI.openGroups[gid] = !UI.openGroups[gid];
+  // ===== LEARN: CONCEPTS (장별 묶음 목차 그리드 → 단일 주제 집중 뷰) =====
+  window.openConceptTopic = function (gid) {
+    UI.activeGroupId = gid;
     render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.closeConceptTopic = function () {
+    UI.activeGroupId = null;
+    render();
+  };
+
+  window.moveConceptTopic = function (delta) {
+    var list = GROUPS.filter(function (g) {
+      return UI.chFilter === "all" || String(g.ch) === String(UI.chFilter);
+    });
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === UI.activeGroupId) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var next = idx + delta;
+    if (next >= 0 && next < list.length) {
+      UI.activeGroupId = list[next].id;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   window.toggleCompleteGroup = function (gid, ev) {
@@ -795,108 +833,131 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  function renderConcepts() {
+  function renderConceptFocusView(g) {
     var now = Date.now();
-    var filtered = GROUPS.filter(function (g) {
-      if (UI.chFilter !== "all" && String(g.ch) !== String(UI.chFilter)) return false;
-      if (UI.search) {
-        var q = UI.search.toLowerCase();
-        var hay = (g.title + " " + g.concept.join(" ") + " " + g.easy.join(" ")).toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
-      }
-      return true;
-    });
+    var sq = STORY_QUIZ[g.id] || {};
+    var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
+    var ownChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === g.id; });
+    var cqPassed = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var otherDueCnt = ALL_CONCEPT_CHECKS.filter(function (c) {
+      return c.gid !== g.id && STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
+    }).length;
+    var list = GROUPS.filter(function (x) { return UI.chFilter === "all" || String(x.ch) === String(UI.chFilter); });
+    var curPos = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === g.id) { curPos = i; break; }
 
-    var compCount = GROUPS.filter(function (g) { return !!STATE.completed[g.id]; }).length;
-    var html = renderChapterChips();
-    html += '<div class="filter-row">';
-    html += '<input class="search-in" placeholder="개념·용어 검색..." value="' + esc(UI.search) + '" oninput="setSearch(this.value)">';
-    html += '<span class="badge ok">완료 ' + compCount + '/' + GROUPS.length + '</span>';
-    html += '<button class="chip" onclick="collapseAllGroups()">모두 접기</button>';
+    var html = '<div class="focus-bar">';
+    html += '<button class="btn" onclick="closeConceptTopic()">← 전체 목차로</button>';
+    html += '<div style="display:flex;gap:6px;">';
+    html += '<button class="btn" ' + (curPos <= 0 ? 'disabled' : '') + ' onclick="moveConceptTopic(-1)">← 이전 주제</button>';
+    html += '<button class="btn" ' + (curPos < 0 || curPos >= list.length - 1 ? 'disabled' : '') + ' onclick="moveConceptTopic(1)">다음 주제 →</button>';
+    html += '</div></div>';
+
+    html += '<div class="focus-card">';
+    html += '<div class="q-meta">';
+    html += '<span class="badge">' + g.ch + '장</span>';
+    if (g.maxFreq >= 3) html += '<span class="badge freq">' + (g.maxFreq >= 4 ? '★' : '◆') + g.maxFreq + '개년 빈출</span>';
+    html += '<span class="badge ' + (cqPassed === ownChecks.length && ownChecks.length ? 'ok' : '') + '">개념 확인 ' + cqPassed + '/' + ownChecks.length + '</span>';
+    html += '<span class="badge">관련 족보 ' + g.qCount + '문항</span>';
     html += '</div>';
+    html += '<div class="focus-title">' + esc(g.title) + '</div>';
 
-    if (!filtered.length) {
-      html += '<div class="card">조건에 맞는 개념 묶음이 없습니다.</div>';
-      return html;
+    // 1. 스토리라인 3단계
+    if (sq.story && sq.story.length) {
+      html += '<div class="story-wrap">';
+      sq.story.forEach(function (st, sIdx) {
+        var tipCls = (sIdx === 2) ? ' step-tip' : '';
+        html += '<div class="story-step' + tipCls + '"><div class="story-step-title">' + esc(st.step) + '</div><div class="story-step-body">' + formatStoryHtml(st.body) + '</div></div>';
+      });
+      html += '</div>';
+    }
+    // 2. 핵심 용어 풀이 칩
+    if (sq.terms && sq.terms.length) {
+      html += '<div class="inline-terms">';
+      sq.terms.forEach(function (t) {
+        html += '<div class="inline-term"><div class="inline-term-k">🔤 ' + esc(t[0]) + '</div><div class="inline-term-v">' + formatStoryHtml(t[1]) + '</div></div>';
+      });
+      html += '</div>';
+    }
+    // 3. 도식/그래프
+    figs.forEach(function (fig) { html += renderFigureCard(fig); });
+    // 4. 교수님 강조
+    if (g.prof && g.prof.length) {
+      html += '<div class="box box-prof"><div class="box-title">🎓 교수님 수업 강조</div><ul class="bullet-list">';
+      g.prof.forEach(function (p) {
+        var cp = cleanSlideMeta(p);
+        if (cp) html += '<li>' + formatStoryHtml(cp) + '</li>';
+      });
+      html += '</ul></div>';
     }
 
-    filtered.forEach(function (g) {
-      var isOpen = !!UI.openGroups[g.id];
-      var isDone = !!STATE.completed[g.id];
-      var dueCnt = 0, wrongCnt = 0, solvedCnt = 0;
-      g.qIds.forEach(function (qid) {
-        if (STATE.solvedExam[qid]) solvedCnt++;
-        if (CORE.isWrongActive(qid, STATE)) wrongCnt++;
-        if (CORE.isDue(qid, STATE, now)) dueCnt++;
-      });
-
-      var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
-      var sq = STORY_QUIZ[g.id] || {};
-      var ownChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === g.id; });
-      var cqPassed = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
-      var cqDue = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); }).length;
-
-      html += '<div class="acc-item">';
-      html += '<button class="acc-head" onclick="toggleGroupCard(\'' + g.id + '\')">';
-      html += '<div class="acc-title"><span>' + (isOpen ? '▾' : '▸') + '</span><span class="badge">' + g.ch + '장</span><span>' + esc(g.title) + '</span></div>';
-      html += '<div class="acc-badges">';
-      if (figs.length) html += '<span class="badge prof">📊 그림</span>';
-      if (g.maxFreq >= 4) html += '<span class="badge freq">★' + g.maxFreq + '개년</span>';
-      else if (g.maxFreq === 3) html += '<span class="badge freq">◆3개년</span>';
-      if (ownChecks.length) html += '<span class="badge ' + (cqPassed === ownChecks.length ? 'ok' : '') + '">개념 ' + cqPassed + '/' + ownChecks.length + '</span>';
-      if (cqDue + dueCnt > 0) html += '<span class="badge due">🔁 ' + (cqDue + dueCnt) + '</span>';
-      if (wrongCnt > 0) html += '<span class="badge bad">❌ ' + wrongCnt + '</span>';
-      html += '<span class="badge">족보 ' + solvedCnt + '/' + g.qCount + '</span>';
-      html += '</div></button>';
-
-      if (isOpen) {
-        html += '<div class="acc-body">';
-        // 1. 스토리라인 3단계 (핵심 강조 하이라이트 + 가독성 문단)
-        if (sq.story && sq.story.length) {
-          html += '<div class="story-wrap">';
-          sq.story.forEach(function (st, sIdx) {
-            var tipCls = (sIdx === 2) ? ' step-tip' : '';
-            html += '<div class="story-step' + tipCls + '"><div class="story-step-title">' + esc(st.step) + '</div><div class="story-step-body">' + formatStoryHtml(st.body) + '</div></div>';
-          });
-          html += '</div>';
-        }
-        // 2. 핵심 용어 풀이 칩
-        if (sq.terms && sq.terms.length) {
-          html += '<div class="inline-terms">';
-          sq.terms.forEach(function (t) {
-            html += '<div class="inline-term"><div class="inline-term-k">🔤 ' + esc(t[0]) + '</div><div class="inline-term-v">' + formatStoryHtml(t[1]) + '</div></div>';
-          });
-          html += '</div>';
-        }
-        // 3. 도식/그래프
-        figs.forEach(function (fig) { html += renderFigureCard(fig); });
-        // 4. 교수님 강조 (있는 경우만 깔끔한 별도 박스) — 슬라이드 쪽수 메타는 본문에서 제거
-        if (g.prof && g.prof.length) {
-          html += '<div class="box box-prof"><div class="box-title">🎓 교수님 수업 강조</div><ul class="bullet-list">';
-          g.prof.forEach(function (p) {
-            var cp = cleanSlideMeta(p);
-            if (cp) html += '<li>' + formatStoryHtml(cp) + '</li>';
-          });
-          html += '</ul></div>';
-        }
-        // 5. 핵심 액션 버튼: 묶음 개념 확인 + 앞 단락 누적 복습!
-        var otherDueCnt = ALL_CONCEPT_CHECKS.filter(function (c) {
-          return c.gid !== g.id && STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
-        }).length;
-        html += '<div class="btn-row">';
-        html += '<button class="btn ok" onclick="startGroupConceptQuiz(\'' + g.id + '\')">✅ 이 묶음 개념 확인 풀기 (' + ownChecks.length + '문항' + (otherDueCnt ? (' + 누적 복습 ' + Math.min(8, otherDueCnt)) : '') + ')</button>';
-        html += '<button class="btn primary" onclick="jumpToGroupExam(' + g.ch + ', \'' + esc(g.title).replace(/'/g, "\\'") + '\')">📝 이 묶음 족보 풀기 (' + g.qCount + '문항)</button>';
-        html += '</div></div>';
-      }
-      html += '</div>';
-    });
+    html += '<div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">';
+    html += '<button class="btn ok" onclick="startGroupConceptQuiz(\'' + g.id + '\')">✅ 개념 확인 풀기 (' + ownChecks.length + '문항' + (otherDueCnt ? (' + 누적 복습 ' + Math.min(8, otherDueCnt)) : '') + ')</button>';
+    html += '<button class="btn primary" onclick="jumpToGroupExam(' + g.ch + ', \'' + esc(g.title).replace(/'/g, "\\'") + '\')">📝 이 주제 족보 풀기 (' + g.qCount + ')</button>';
+    html += '</div></div>';
     return html;
   }
 
-  window.collapseAllGroups = function () {
-    UI.openGroups = {};
-    render();
-  };
+  function renderConcepts() {
+    if (UI.activeGroupId) {
+      var target = GROUPS.filter(function (g) { return g.id === UI.activeGroupId; })[0];
+      if (target) return renderConceptFocusView(target);
+      UI.activeGroupId = null;
+    }
+
+    var now = Date.now();
+    var compCount = GROUPS.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+    var html = renderChapterChips();
+    html += '<div class="filter-row">';
+    html += '<input class="search-in" placeholder="주제·용어 검색..." value="' + esc(UI.search) + '" oninput="setSearch(this.value)">';
+    html += '<span class="badge ok">학습 완료 ' + compCount + ' / ' + GROUPS.length + '</span>';
+    html += '</div>';
+
+    var renderedAny = false;
+    CFG.chapters.forEach(function (c) {
+      if (UI.chFilter !== "all" && String(UI.chFilter) !== String(c.ch)) return;
+      var chGroups = GROUPS.filter(function (g) {
+        if (g.ch !== c.ch) return false;
+        if (UI.search) {
+          var q = UI.search.toLowerCase();
+          var hay = (g.title + " " + g.concept.join(" ") + " " + g.easy.join(" ")).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if (!chGroups.length) return;
+      renderedAny = true;
+
+      var chDone = chGroups.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+      html += '<section class="ch-section">';
+      html += '<div class="ch-sec-head">';
+      html += '<div class="ch-sec-title"><span class="ch-dot" style="background:' + c.color + '"></span>' + c.ch + '장. ' + esc(c.title) + '</div>';
+      html += '<span class="badge">' + chDone + '/' + chGroups.length + ' 완료</span>';
+      html += '</div>';
+      html += '<div class="topic-grid">';
+      chGroups.forEach(function (g) {
+        var isDone = !!STATE.completed[g.id];
+        var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
+        var ownChecks = ALL_CONCEPT_CHECKS.filter(function (ck) { return ck.gid === g.id; });
+        var cqDue = ownChecks.filter(function (ck) { return STATE.qSrs[ck.qid] && CORE.isDue(ck.qid, STATE, now); }).length;
+
+        html += '<button class="topic-tile' + (isDone ? ' done' : '') + '" onclick="openConceptTopic(\'' + g.id + '\')">';
+        html += '<div class="topic-tile-title">' + (isDone ? '✅ ' : '') + esc(g.title) + '</div>';
+        html += '<div class="topic-tile-meta">';
+        if (g.maxFreq >= 3) html += '<span style="color:#b45309;font-weight:700;">★' + g.maxFreq + '개년</span>';
+        if (figs.length) html += '<span style="color:#6d28d9;font-weight:600;">📊 그림</span>';
+        if (cqDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 복습 ' + cqDue + '</span>';
+        else html += '<span>확인 ' + ownChecks.length + ' · 족보 ' + g.qCount + '</span>';
+        html += '</div></button>';
+      });
+      html += '</div></section>';
+    });
+
+    if (!renderedAny) {
+      html += '<div class="card">검색 결과가 없습니다.</div>';
+    }
+    return html;
+  }
 
   // ===== LEARN: TERMS =====
   function renderTerms() {
@@ -1745,7 +1806,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1444";
+      var cur = "2026.12.11-1445";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
