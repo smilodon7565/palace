@@ -81,6 +81,17 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .lesson-hook{background:#fff7e0;border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.6;margin-bottom:10px;word-break:keep-all}
 .lesson-steps{margin:0 0 10px;padding-left:22px;font-size:14.5px;line-height:1.8;word-break:keep-all}
 .lesson-steps li{margin-bottom:3px}
+.lesson-diagram{margin:0 0 12px;padding:12px 14px;background:#f0f6ff;border:1px solid #cddff8;border-radius:10px}
+.lesson-diagram figcaption{font-size:14px;font-weight:800;color:#1d3969}
+.lesson-diagram dl{margin:8px 0 0}
+.lesson-flow-row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 12px;padding:7px 0;border-top:1px solid #d8e4f6;font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+.lesson-flow-row dt{font-weight:750;color:#1d3969}
+.lesson-flow-row dd{margin:0}
+.lesson-diagram details{margin-top:8px;font-size:13px;line-height:1.65}
+.lesson-diagram summary{cursor:pointer;font-weight:700}
+.lesson-diagram ul{margin:6px 0 0;padding-left:20px}
+.lesson-diagram img{display:block;max-width:100%;height:auto;margin-top:8px;background:#fff;border-radius:6px}
+@media(max-width:620px){.lesson-flow-row{grid-template-columns:minmax(0,1fr)}}
 .lesson-terms{background:#f4f7fb;border-radius:10px;padding:9px 11px;margin-bottom:10px}
 .lt-title{font-size:12.5px;font-weight:900;color:var(--muted);margin-bottom:4px}
 .lt{display:flex;gap:8px;font-size:13.5px;line-height:1.55;padding:3px 0;border-top:1px dashed var(--line)}
@@ -283,19 +294,20 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.11-1547"></script>
-<script src="data_ch18.js?v=2026.12.11-1547"></script>
-<script src="data_ch19.js?v=2026.12.11-1547"></script>
-<script src="data_ch20_22.js?v=2026.12.11-1547"></script>
-<script src="data_clicker.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_a.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_b.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_c.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_d.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_e.js?v=2026.12.11-1547"></script>
-<script src="data_lessons_f.js?v=2026.12.11-1547"></script>
-<script src="data_notes.js?v=2026.12.11-1547"></script>
-<script src="data_terms.js?v=2026.12.11-1547"></script>
+<script src="data_core.js?v=2026.12.12-0839"></script>
+<script src="data_ch18.js?v=2026.12.12-0839"></script>
+<script src="data_ch19.js?v=2026.12.12-0839"></script>
+<script src="data_ch20_22.js?v=2026.12.12-0839"></script>
+<script src="data_clicker.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_a.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_b.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_c.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_d.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_e.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_f.js?v=2026.12.12-0839"></script>
+<script src="data_lessons_g.js?v=2026.12.12-0839"></script>
+<script src="data_notes.js?v=2026.12.12-0839"></script>
+<script src="data_terms.js?v=2026.12.12-0839"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -859,6 +871,20 @@ function answerCq(id, v) {
   recordCq(it, ok, v);
   const y = scrollY; render(); scrollTo(0, y);
 }
+function renderLessonDiagram(diagram) {
+  if (!diagram) return "";
+  const { title, rows, links, image } = diagram;
+  return `<figure class="lesson-diagram">
+    <figcaption>${esc(title)}</figcaption>
+    <dl>${rows.map(([label, reaction]) => `<div class="lesson-flow-row"><dt>${esc(label)}</dt><dd>${esc(reaction)}</dd></div>`).join("")}</dl>
+    ${links.length ? `<details><summary>공개 교재·논문의 원본 그림</summary>
+      ${image ? `<a href="${esc(image.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(image.url)}" alt="${esc(image.alt)}" loading="lazy" referrerpolicy="no-referrer"></a>` : ""}
+      <ul>${links.map(([credit, url, license, source]) =>
+      `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(credit)}</a>
+      ${source ? ` · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">논문</a>` : ""}
+      · <a href="${esc(license)}" target="_blank" rel="noopener noreferrer">라이선스</a></li>`).join("")}</ul></details>` : ""}
+  </figure>`;
+}
 function renderLessons(n) {
   const Ls = LESSONS[n.id]; if (!Ls) return "";
   const ids = CQ_BY_NODE[n.id] || [];
@@ -870,6 +896,7 @@ function renderLessons(n) {
       <div class="lesson-h">${esc(L.t)}</div>
       <div class="lesson-hook">💡 ${esc(L.hook)}</div>
       <ol class="lesson-steps">${L.steps.map(x => `<li>${hlTerms(x)}</li>`).join("")}</ol>
+      ${renderLessonDiagram(L.diagram)}
       <div class="lesson-terms"><div class="lt-title">📖 용어 풀이</div>${L.terms.map(t => `<div class="lt"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div>
       <div class="cq-box"><div class="cq-title">✅ 개념 확인 — 방금 읽은 것을 바로 꺼내 보기</div>${(L.cq || []).map((c, qi) => cqHtml(CQ_ITEMS[`CQ:${n.id}:${pi + 1}:${qi + 1}`])).join("")}</div>
     </div>`).join("")}

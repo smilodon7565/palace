@@ -106,7 +106,7 @@ window.BIOCHEM_CLICKER_QUESTIONS = [
     ],
     "ans": 1,
     "ansText": "B. glucagon",
-    "explain": "저혈당 시 글루카곤(Glucagon)이 지방세포의 호르몬 민감성 리파아제를 활성화해 지방산을 동원합니다."
+    "explain": "Clicker 정답은 글루카곤입니다. 사람의 지방조직에서 공복 시 TAG 분해의 주된 조절은 인슐린의 억제 감소와 카테콜아민–PKA 신호입니다. 글루카곤은 간의 공복 대사 조절에 중요합니다."
   },
   {
     "id": "CK-17-6",

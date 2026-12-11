@@ -4,9 +4,16 @@
 // 출처: data_core.js의 기존 스토리·요약·족보 해설을 쉬운 말로 다시 푼 것 (새 사실 추가 없음). AI 작성 · 강의 원문 대조 전.
 window.BIOCHEM_LESSONS = Object.assign(window.BIOCHEM_LESSONS || {}, {
 "18-1": [
- { t: "① 지방산 합성의 시작: Acetyl-CoA를 세포질로 꺼내 Malonyl-CoA로", hook: "에너지가 남으면 몸은 남는 탄수화물을 지방으로 저장합니다. 그 첫 관문이 ACC입니다.",
-   steps: ["식사를 해서 에너지가 남으면 간·지방조직이 지방산(팔미테이트, 탄소 16개)을 만든다.", "재료인 Acetyl-CoA는 미토콘드리아 안에 있다 → 시트르산 셔틀을 타고 세포질로 나온다.", "세포질에서 ACC(Acetyl-CoA carboxylase)가 비오틴과 ATP를 써서 Acetyl-CoA를 Malonyl-CoA로 바꾼다.", "이 단계가 합성 전체의 속도를 정한다 = 속도결정단계(RDS)."],
-   terms: [["Acetyl-CoA", "탄수화물·지방·단백질이 모두 모이는 2탄소 연료 조각"], ["ACC", "Acetyl-CoA를 Malonyl-CoA로 만드는 효소. 지방산 합성의 속도결정효소(FAS 아님!)"], ["Malonyl-CoA", "3탄소 조각. 합성의 '연장 재료'이자 β-산화를 막는 신호"], ["속도결정단계", "공장 라인에서 가장 느려서 전체 속도를 정하는 병목 단계"]],
+ { t: "① 시트르산 셔틀과 지방산 합성의 시작", hook: "미토콘드리아에서 만든 아세틸기 2탄소를 세포질의 지방산 합성에 쓰려면 어떻게 옮겨야 할까?",
+   steps: [
+     "미토콘드리아 기질에서 아세틸-CoA의 아세틸기(2탄소)가 옥살로아세트산(OAA, 4탄소)에 붙어 시트르산(6탄소)이 된다. 시트르산 합성효소(citrate synthase)가 촉매하는 TCA 회로의 첫 반응이며, 이때 기질의 CoA는 떨어져 나온다.",
+     "아세틸-CoA는 미토콘드리아 내막을 직접 건너지 못한다. 지방산을 합성할 때는 TCA 회로 첫 반응에서 생긴 시트르산의 일부가 내막 운반체(SLC25A1)를 통해 세포질로 나온다. 운반체는 들어오는 말산과 나가는 시트르산을 교환할 수 있다.",
+     "세포질에 도착하면 ATP-citrate lyase(ACLY)가 시트르산을 자른다. ATP를 쓰고 세포질에 있는 CoA를 붙여 Acetyl-CoA(아세틸기 2탄소)를 만들며, OAA(4탄소)도 나온다.",
+     "세포질 OAA도 내막을 직접 통과할 수 없다. 세포질 말산 탈수소효소(MDH)가 NADH를 써서 OAA를 말산으로 바꾼다. 말산이 내막 운반체로 기질에 들어가면 기질의 MDH가 말산을 다시 OAA로 바꾼다. 재생된 OAA는 새 아세틸기를 받아 다음 시트르산을 만들 수 있다.",
+     "돌아오는 길은 하나 더 있다. 세포질 말산이 말산효소(ME1)에 의해 피루브산과 CO₂로 바뀔 때 NADPH가 생긴다. 피루브산이 기질로 들어가면 피루브산 카복실화효소가 ATP와 중탄산을 써서 다시 OAA를 만든다.",
+     "세포질에 확보한 Acetyl-CoA의 일부를 ACC가 비오틴과 ATP를 이용해 말로닐-CoA로 바꾼다. 이 반응은 지방산 합성의 주요 속도 조절 단계다."
+   ],
+   terms: [["OAA", "옥살로아세트산. 시트르산을 만들 때 아세틸기를 받는 4탄소 물질"], ["Citrate synthase", "미토콘드리아 기질에서 아세틸기와 OAA를 결합시키는 효소"], ["ACLY", "세포질에서 시트르산을 잘라 Acetyl-CoA와 OAA를 얻는 효소"], ["MDH / ME1", "MDH는 OAA와 말산 사이의 반응, ME1은 세포질에서 말산 → 피루브산과 NADPH 생성을 담당"], ["ACC", "아세틸-CoA 카복실화효소. 세포질 Acetyl-CoA에 탄소 하나를 붙여 말로닐-CoA를 만든다"], ["말로닐-CoA", "FAS가 지방산 사슬을 늘리는 데 사용하는 3탄소 재료"]],
    cq: [["mc", "지방산 합성의 속도결정효소는?", ["Acetyl-CoA carboxylase (ACC)", "Fatty acid synthase (FAS)", "Carnitine acyltransferase 1", "HMG-CoA reductase"], "ACC가 병목이다. FAS는 그 다음 연장 반응을 맡는 효소 복합체. 24-27·25-41 단골 함정"],
          ["ox", "지방산 합성은 미토콘드리아 기질에서 일어난다.", false, "합성은 세포질, β-산화는 미토콘드리아. 구획이 달라 동시에 돌아도 섞이지 않는다"],
          ["mc", "ACC가 하는 일은?", ["Acetyl-CoA → Malonyl-CoA", "Malonyl-CoA → Palmitate", "Acetyl-CoA → Mevalonate", "Palmitoyl-CoA → Acetyl-CoA"], "ACC가 비오틴·ATP를 써서 Acetyl-CoA에 CO₂를 붙여 Malonyl-CoA(3탄소)로 만든다"]] },
