@@ -1,0 +1,482 @@
+// AI 공용 학습앱 핵심 엔진 (study-core.js v1.1)
+// 적용 규격: .agents/rules/study-app-data.md + AI-공용-학습앱-제작가이드.md (v1.1)
+(function (global) {
+  "use strict";
+
+  function createStudyCore(cfg) {
+    var INTERVALS = cfg.srsIntervalsSec || [60, 300, 1200, 3600, 14400, 43200, 86400, 259200];
+    var WRONG_SEC = cfg.wrongRetrySec || 30;
+    var STORAGE_KEY = cfg.storageKey;
+    var SYNC_URL = cfg.syncUrl || "http://127.0.0.1:8765/api/study-sync/v2";
+
+    var syncState = {
+      inFlight: false,
+      queued: false,
+      queuedReplace: false,
+      revision: null,
+      logCount: 0,
+      hasFullSynced: false,
+      lastStatus: "idle", // idle | syncing | synced | offline | conflict
+      lastError: ""
+    };
+
+    function createEmptyState() {
+      return {
+        completed: {},
+        solvedExam: {},
+        qSrs: {},
+        logs: [],
+        meta: {
+          lastExportLogCount: 0,
+          lastExportAt: null,
+          finalNightOverride: false
+        }
+      };
+    }
+
+    function normalizeState(raw) {
+      var base = createEmptyState();
+      if (!raw || typeof raw !== "object") return base;
+      if (raw.completed && typeof raw.completed === "object" && !Array.isArray(raw.completed)) {
+        base.completed = Object.assign({}, raw.completed);
+      }
+      if (raw.solvedExam && typeof raw.solvedExam === "object" && !Array.isArray(raw.solvedExam)) {
+        base.solvedExam = Object.assign({}, raw.solvedExam);
+      }
+      if (raw.qSrs && typeof raw.qSrs === "object" && !Array.isArray(raw.qSrs)) {
+        base.qSrs = Object.assign({}, raw.qSrs);
+      }
+      if (Array.isArray(raw.logs)) {
+        base.logs = raw.logs.slice();
+      }
+      if (raw.meta && typeof raw.meta === "object") {
+        base.meta = Object.assign(base.meta, raw.meta);
+      }
+      return base;
+    }
+
+    function loadState() {
+      try {
+        var s = global.localStorage.getItem(STORAGE_KEY);
+        if (!s) return createEmptyState();
+        return normalizeState(JSON.parse(s));
+      } catch (e) {
+        return createEmptyState();
+      }
+    }
+
+    function saveStateLocal(state) {
+      try {
+        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildSummary(state) {
+      return {
+        completedTopics: Object.keys(state.completed || {}).filter(function (k) { return !!state.completed[k]; }).length,
+        solvedExamCount: Object.keys(state.solvedExam || {}).filter(function (k) { return !!state.solvedExam[k]; }).length,
+        qSrsCount: Object.keys(state.qSrs || {}).length,
+        totalLogs: Array.isArray(state.logs) ? state.logs.length : 0
+      };
+    }
+
+    // 단일 SRS 업데이트 (해생형 초단기 누적 + 오답 시 1단계 하향, 완전 리셋 금지)
+    function updateSrs(state, qid, isCorrect, nowMs) {
+      var now = typeof nowMs === "number" ? nowMs : Date.now();
+      var prev = state.qSrs[qid] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: null };
+      var next;
+      if (isCorrect) {
+        var newLv = prev.lastSeen ? Math.min((prev.level || 0) + 1, INTERVALS.length - 1) : 0;
+        next = {
+          level: newLv,
+          nextReview: now + INTERVALS[newLv] * 1000,
+          wrongCount: prev.wrongCount || 0,
+          lastWrong: prev.lastWrong || null,
+          lastSeen: now,
+          lastCorrect: true
+        };
+      } else {
+        var downLv = Math.max(0, (prev.level || 0) - 1);
+        next = {
+          level: downLv,
+          nextReview: now + WRONG_SEC * 1000,
+          wrongCount: (prev.wrongCount || 0) + 1,
+          lastWrong: now,
+          lastSeen: now,
+          lastCorrect: false
+        };
+      }
+      state.qSrs[qid] = next;
+      return next;
+    }
+
+    // 단일 복습 판정 함수 (모든 탭·배지·큐가 이 함수 1개만 참조)
+    function isFinalNight(state, nowMs) {
+      if (state && state.meta && state.meta.finalNightOverride) return true;
+      if (!cfg.finalNightAt) return false;
+      var now = typeof nowMs === "number" ? nowMs : Date.now();
+      var target = Date.parse(cfg.finalNightAt);
+      return !isNaN(target) && now >= target;
+    }
+
+    function isDue(qid, state, nowMs) {
+      var now = typeof nowMs === "number" ? nowMs : Date.now();
+      if (isFinalNight(state, now)) return true;
+      var rec = state.qSrs && state.qSrs[qid];
+      if (!rec) return false;
+      return (rec.nextReview || 0) <= now;
+    }
+
+    function isWrongActive(qid, state) {
+      var rec = state.qSrs && state.qSrs[qid];
+      return !!(rec && rec.lastCorrect === false);
+    }
+
+    // 표준 로그 기록 + SRS 반영
+    function recordAttempt(state, opts) {
+      var now = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
+      var entry = {
+        ts: new Date(now).toISOString(),
+        type: opts.type || "exam", // "basic" | "exam" | "term" | "calc" | "deep"
+        topicId: opts.topicId || "",
+        topicTitle: opts.topicTitle || "",
+        quizIdx: typeof opts.quizIdx === "number" ? opts.quizIdx : 0,
+        qid: opts.qid,
+        selected: opts.selected !== undefined ? opts.selected : (opts.isIdk ? -1 : null),
+        isCorrect: !!opts.isCorrect,
+        isIdk: !!opts.isIdk
+      };
+      state.logs.push(entry);
+      if (!opts.skipSrs) {
+        updateSrs(state, opts.qid, !!opts.isCorrect, now);
+      }
+      if (opts.type === "exam" && !opts.skipSolvedExam) {
+        state.solvedExam[opts.qid] = true;
+      }
+      saveStateLocal(state);
+      scheduleSync(state, false);
+      return entry;
+    }
+
+    // 풀이 리셋 (로그와 단락 완료는 보존)
+    function resetStudyProgress(state) {
+      state.solvedExam = {};
+      state.qSrs = {};
+      state.logs.push({
+        ts: new Date().toISOString(),
+        type: "reset",
+        topicId: "system",
+        topicTitle: "풀이 리셋",
+        quizIdx: 0,
+        qid: "system:reset",
+        selected: null,
+        isCorrect: true,
+        isIdk: false
+      });
+      saveStateLocal(state);
+      scheduleSync(state, true);
+      return state;
+    }
+
+    // 공개판 백업 알림 배지 계산 (마지막 백업/로컬동기화 이후 추가 풀이 수)
+    function isLocalEnv() {
+      try {
+        var proto = global.location && global.location.protocol;
+        var host = global.location && global.location.hostname;
+        return proto === "file:" || host === "127.0.0.1" || host === "localhost";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getUnsavedBackupCount(state) {
+      var total = Array.isArray(state.logs) ? state.logs.length : 0;
+      var last = (state.meta && typeof state.meta.lastExportLogCount === "number") ? state.meta.lastExportLogCount : 0;
+      return Math.max(0, total - last);
+    }
+
+    // 안전한 백업 검증 (빈 {}, 무관 JSON, 타 앱 storageKey, 필드 타입 오류 거부)
+    function parseImportedState(rawInput) {
+      var parsed = rawInput;
+      if (typeof rawInput === "string") {
+        try {
+          parsed = JSON.parse(rawInput);
+        } catch (e) {
+          return { ok: false, error: "JSON 형식이 올바르지 않습니다." };
+        }
+      }
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { ok: false, error: "올바른 백업 객체가 아닙니다." };
+      }
+      // Wrapped format check
+      var inner = parsed;
+      if (parsed.state !== undefined) {
+        if (parsed.storageKey && parsed.storageKey !== STORAGE_KEY) {
+          return { ok: false, error: "다른 과목의 백업 파일입니다. (" + parsed.storageKey + ")" };
+        }
+        if (!parsed.state || typeof parsed.state !== "object" || Array.isArray(parsed.state)) {
+          return { ok: false, error: "백업 파일의 state 필드가 손상되었습니다." };
+        }
+        inner = parsed.state;
+      }
+      // Reject empty {} or unrelated JSON without any recognized study fields
+      var hasRecognized =
+        (inner.completed && typeof inner.completed === "object" && !Array.isArray(inner.completed)) ||
+        (inner.solvedExam && typeof inner.solvedExam === "object" && !Array.isArray(inner.solvedExam)) ||
+        (inner.qSrs && typeof inner.qSrs === "object" && !Array.isArray(inner.qSrs)) ||
+        Array.isArray(inner.logs);
+      if (!hasRecognized) {
+        return { ok: false, error: "학습 기록 필드가 없는 빈 파일 또는 무관한 JSON입니다." };
+      }
+      if (inner.logs !== undefined && !Array.isArray(inner.logs)) {
+        return { ok: false, error: "logs 필드가 배열이 아닙니다." };
+      }
+      return { ok: true, state: normalizeState(inner) };
+    }
+
+    function exportStudyData(state) {
+      var nowIso = new Date().toISOString();
+      state.meta = state.meta || {};
+      state.meta.lastExportLogCount = Array.isArray(state.logs) ? state.logs.length : 0;
+      state.meta.lastExportAt = nowIso;
+      saveStateLocal(state);
+
+      var payload = {
+        app: cfg.app,
+        subject: cfg.subject,
+        storageKey: STORAGE_KEY,
+        exportedAt: nowIso,
+        summary: buildSummary(state),
+        state: state
+      };
+      var jsonStr = JSON.stringify(payload, null, 2);
+      try {
+        var blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = global.document.createElement("a");
+        a.href = url;
+        a.download = cfg.subject + "_학습데이터_" + nowIso.slice(0, 10) + ".json";
+        global.document.body.appendChild(a);
+        a.click();
+        global.document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        // Non-browser test environment
+      }
+      return payload;
+    }
+
+    function importStudyData(rawInput) {
+      var res = parseImportedState(rawInput);
+      if (!res.ok) return res;
+      res.state.meta.lastExportLogCount = res.state.logs.length;
+      res.state.meta.lastExportAt = new Date().toISOString();
+      saveStateLocal(res.state);
+      scheduleSync(res.state, true);
+      return res;
+    }
+
+    // /api/study-sync/v2 규격 동기화 (직렬화 + 첫 전체전송 + 증분 + 409 복구)
+    function makeSyncPayload(state, forceFull, isReplace) {
+      var base = {
+        subject: cfg.subject,
+        app: cfg.app,
+        storageKey: STORAGE_KEY,
+        summary: buildSummary(state)
+      };
+      if (forceFull || !syncState.hasFullSynced || isReplace) {
+        base.state = state;
+        if (isReplace) {
+          base.replace = true;
+          if (syncState.revision) base.revision = String(syncState.revision);
+        }
+        return base;
+      }
+      var stateNoLogs = {
+        completed: state.completed,
+        solvedExam: state.solvedExam,
+        qSrs: state.qSrs,
+        meta: state.meta
+      };
+      base.revision = String(syncState.revision || "");
+      base.logOffset = syncState.logCount;
+      base.logs = state.logs.slice(syncState.logCount);
+      base.state = stateNoLogs;
+      return base;
+    }
+
+    function sendSyncNow(state, isReplace, retryAfter409) {
+      if (!isLocalEnv() || typeof global.fetch !== "function") {
+        syncState.lastStatus = "offline";
+        return Promise.resolve({ ok: false, skipped: true });
+      }
+      if (syncState.inFlight) {
+        syncState.queued = true;
+        if (isReplace) syncState.queuedReplace = true;
+        return Promise.resolve({ ok: false, queued: true });
+      }
+      syncState.inFlight = true;
+      syncState.lastStatus = "syncing";
+      var forceFull = !syncState.hasFullSynced || !!retryAfter409 || !!isReplace;
+      var payload = makeSyncPayload(state, forceFull, !!isReplace);
+
+      return global.fetch(SYNC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (resp) {
+          return resp.json().catch(function () { return {}; }).then(function (body) {
+            return { status: resp.status, ok: resp.ok, body: body };
+          });
+        })
+        .then(function (res) {
+          syncState.inFlight = false;
+          if (res.ok) {
+            syncState.hasFullSynced = true;
+            if (res.body && res.body.revision !== undefined) syncState.revision = String(res.body.revision);
+            if (res.body && typeof res.body.logCount === "number") {
+              syncState.logCount = res.body.logCount;
+            } else {
+              syncState.logCount = state.logs.length;
+            }
+            state.meta = state.meta || {};
+            state.meta.lastExportLogCount = state.logs.length;
+            saveStateLocal(state);
+            syncState.lastStatus = "synced";
+            if (syncState.queued) {
+              var nextRep = syncState.queuedReplace;
+              syncState.queued = false;
+              syncState.queuedReplace = false;
+              return sendSyncNow(state, nextRep, false);
+            }
+            return { ok: true, status: res.status, body: res.body };
+          }
+          if (res.status === 409 && !retryAfter409 && !isReplace) {
+            // 409 시 전체 상태 1회 대조 재시도 (이력 충돌이면 서버 기록 보존)
+            if (res.body && res.body.revision !== undefined) {
+              syncState.revision = String(res.body.revision);
+            }
+            return sendSyncNow(state, false, true);
+          }
+          syncState.lastStatus = res.status === 409 ? "conflict" : "offline";
+          syncState.lastError = (res.body && res.body.error) || ("HTTP " + res.status);
+          return { ok: false, status: res.status, body: res.body };
+        })
+        .catch(function (err) {
+          syncState.inFlight = false;
+          syncState.lastStatus = "offline";
+          syncState.lastError = String(err && err.message || err);
+          return { ok: false, error: syncState.lastError };
+        });
+    }
+
+    function scheduleSync(state, isReplace) {
+      return sendSyncNow(state, !!isReplace, false);
+    }
+
+    // 계산 동치 채점 (분수, 소수, %, 과학적 표기 지원, 빈 입력 거절)
+    function parseNumericValue(str) {
+      if (str === null || str === undefined) return null;
+      var s = String(str).trim();
+      if (!s) return null;
+      // Normalize unicode minus, multiplication, spaces, commas
+      s = s.replace(/[−–—]/g, "-").replace(/×/g, "*").replace(/,/g, "").replace(/\s+/g, "");
+      var isPct = s.endsWith("%");
+      if (isPct) s = s.slice(0, -1);
+      // Support 1.5*10^4 or 1.5*10⁴
+      var supMap = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+      s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function (m) {
+        return "^" + m.split("").map(function (c) { return supMap[c] || c; }).join("");
+      });
+      var sciMatch = s.match(/^([+-]?\d*\.?\d+)\*10\^([+-]?\d+)$/);
+      if (sciMatch) {
+        var v = parseFloat(sciMatch[1]) * Math.pow(10, parseInt(sciMatch[2], 10));
+        return isPct ? v / 100 : v;
+      }
+      var fracMatch = s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);
+      if (fracMatch) {
+        var denom = parseFloat(fracMatch[2]);
+        if (denom === 0) return null;
+        var fv = parseFloat(fracMatch[1]) / denom;
+        return isPct ? fv / 100 : fv;
+      }
+      if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) {
+        var nv = parseFloat(s);
+        if (isNaN(nv) || !isFinite(nv)) return null;
+        return isPct ? nv / 100 : nv;
+      }
+      return null;
+    }
+
+    function gradeCalculation(userInput, expectedValue, relTol) {
+      var tol = typeof relTol === "number" ? relTol : 0.02;
+      var u = parseNumericValue(userInput);
+      var e = typeof expectedValue === "number" ? expectedValue : parseNumericValue(expectedValue);
+      if (u === null || e === null) return false;
+      if (e === 0) return Math.abs(u) <= 1e-6;
+      return Math.abs(u - e) <= Math.max(Math.abs(e) * tol, 1e-4);
+    }
+
+    // 단답 별칭 채점 (약자·한글·영어 별칭 인정, 이온 '/' 오분리 방지)
+    function normShort(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[\s\-_·.,()[\]'"’‘]/g, "")
+        .trim();
+    }
+
+    function gradeShortAnswer(userInput, acceptedList) {
+      var uRaw = String(userInput || "").trim();
+      if (!uRaw) return false;
+      var uNorm = normShort(uRaw);
+      if (!uNorm) return false;
+      for (var i = 0; i < acceptedList.length; i++) {
+        var acc = String(acceptedList[i] || "").trim();
+        if (!acc) continue;
+        if (normShort(acc) === uNorm) return true;
+      }
+      return false;
+    }
+
+    // 네트워크 복구 시 자동 재시도
+    if (typeof global.addEventListener === "function") {
+      global.addEventListener("online", function () {
+        if (syncState.lastStatus === "offline") {
+          scheduleSync(loadState(), false);
+        }
+      });
+    }
+
+    return {
+      cfg: cfg,
+      INTERVALS: INTERVALS,
+      syncState: syncState,
+      createEmptyState: createEmptyState,
+      loadState: loadState,
+      saveStateLocal: saveStateLocal,
+      buildSummary: buildSummary,
+      updateSrs: updateSrs,
+      isFinalNight: isFinalNight,
+      isDue: isDue,
+      isWrongActive: isWrongActive,
+      recordAttempt: recordAttempt,
+      resetStudyProgress: resetStudyProgress,
+      isLocalEnv: isLocalEnv,
+      getUnsavedBackupCount: getUnsavedBackupCount,
+      parseImportedState: parseImportedState,
+      exportStudyData: exportStudyData,
+      importStudyData: importStudyData,
+      scheduleSync: scheduleSync,
+      sendSyncNow: sendSyncNow,
+      parseNumericValue: parseNumericValue,
+      gradeCalculation: gradeCalculation,
+      gradeShortAnswer: gradeShortAnswer
+    };
+  }
+
+  global.createStudyCore = createStudyCore;
+})(typeof window !== "undefined" ? window : globalThis);
