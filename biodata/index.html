@@ -226,6 +226,19 @@ summary{cursor:pointer}
 .lesson-result{margin:9px 0;padding:7px 9px;border-left:3px solid #60a5fa;background:#eff6ff}
 .lesson-actions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 11px}
 .lesson-check{max-width:760px;margin:0 auto}
+.srs-badge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--primary-soft);font-size:12.5px;color:var(--muted)}
+.srs-badge b{color:var(--primary);font-size:13.5px}
+.srs-dots{display:inline-flex;gap:3px}.srs-dots i{width:9px;height:9px;border-radius:50%;background:#cbd5e1}.srs-dots i.on{background:var(--primary)}
+.srs-result{margin:6px 0 0;font-size:13.5px;color:var(--primary)}
+.srs-chart{margin:14px 0 4px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.srs-chart-title{font-size:13.5px;font-weight:700;margin-bottom:8px}.srs-chart-title span{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.srs-bars{display:flex;gap:4px;align-items:flex-end}
+.srs-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.srs-bar{width:100%;height:90px;display:flex;flex-direction:column;justify-content:flex-end;background:#eef1f7;border-radius:5px 5px 0 0;overflow:hidden}
+.srs-fill{background:#93b4f5;width:100%}.srs-fill.none{background:#cbd5e1}.srs-fill.due{background:var(--warn)}
+.srs-n{font-size:12px;font-weight:700}.srs-l{font-size:11px;font-weight:700;color:var(--ink)}.srs-s{font-size:10px;color:var(--muted)}
+.srs-legend{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.7}
+.srs-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#93b4f5;margin:0 4px 0 0;vertical-align:-1px}.srs-legend i.due{background:var(--warn)}
 .lesson-check .choice-btn{width:100%;min-height:44px}
 .lesson-short{display:flex;flex-wrap:wrap;gap:8px}
 .lesson-short label{width:100%;font-weight:700}
@@ -295,13 +308,13 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-0822"></script>
-<script src="data_past.js?v=2026.12.12-0822"></script>
-<script src="data_new2026.js?v=2026.12.12-0822"></script>
-<script src="data_essays.js?v=2026.12.12-0822"></script>
-<script src="data_review.js?v=2026.12.12-0822"></script>
-<script src="data_choice_notes.js?v=2026.12.12-0822"></script>
-<script src="data_learning.js?v=2026.12.12-0822"></script>
+<script src="data_core.js?v=2026.12.12-0838"></script>
+<script src="data_past.js?v=2026.12.12-0838"></script>
+<script src="data_new2026.js?v=2026.12.12-0838"></script>
+<script src="data_essays.js?v=2026.12.12-0838"></script>
+<script src="data_review.js?v=2026.12.12-0838"></script>
+<script src="data_choice_notes.js?v=2026.12.12-0838"></script>
+<script src="data_learning.js?v=2026.12.12-0838"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -350,6 +363,64 @@ const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
 const IS_LOCAL_HOST = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
 const SRS_INTERVALS_MS = [1, 5, 20, 60, 240, 720, 1440, 4320].map(minutes => minutes * 60_000);
 const RETRY_MS = 30_000;
+const SRS_MAX = SRS_INTERVALS_MS.length;
+function fmtSpan(ms) {
+  const m = Math.round(ms / 60000);
+  if (m < 60) return `${m}분`;
+  if (m < 1440) return `${m / 60}시간`;
+  return `${m / 1440}일`;
+}
+function fmtRemain(ms) {
+  if (ms <= 0) return "지금";
+  const m = Math.ceil(ms / 60000);
+  if (m < 1) return "1분 이내";
+  if (m < 60) return `${m}분 후`;
+  if (m < 1440) return `${Math.round(m / 60)}시간 후`;
+  return `${Math.round(m / 144) / 10}일 후`;
+}
+function srsLevelOf(qid) {
+  const s = state.qSrs[qid];
+  return s ? (s.level ?? s.lv ?? 0) : null;
+}
+function srsPreviewHtml(q) {
+  const lv = srsLevelOf(q.id);
+  const stage = lv === null ? "새 문제 · 처음 푸는 문제" : lv === 0 ? "0단계 · 아직 통과 기록 없음" : `${lv}/${SRS_MAX}단계`;
+  const up = Math.min((lv || 0) + 1, SRS_MAX);
+  const dots = Array.from({ length: SRS_MAX }, (_, i) => `<i class="${i < (lv || 0) ? "on" : ""}"></i>`).join("");
+  return `<div class="srs-badge" aria-label="복습 단계 ${stage}"><span class="srs-dots">${dots}</span>
+    <b>${stage}</b><span>맞히면 ${up}단계 · ${fmtSpan(SRS_INTERVALS_MS[up - 1])} 뒤 복습 / 틀리면 ${Math.max(0, (lv || 0) - 1)}단계 · 곧바로 재도전</span></div>`;
+}
+function srsResultHtml(r) {
+  if (!r?.srs) return "";
+  const { before, after, due } = r.srs;
+  const move = after > before ? "▲ 올라감" : after < before ? "▼ 내려감" : "그대로";
+  return `<p class="srs-result"><b>${before}단계 → ${after}단계</b> (${move}) · 다음 복습 ${r.ok ? `${fmtRemain(due)}` : "곧바로 다시 나옴"}</p>`;
+}
+function srsChartHtml() {
+  const now = Date.now();
+  const cols = [{ label: "미학습", sub: "", n: 0, due: 0 }];
+  for (let i = 0; i <= SRS_MAX; i++) cols.push({ label: i === 0 ? "0단계" : `${i}단계`, sub: i === 0 ? "오답" : fmtSpan(SRS_INTERVALS_MS[i - 1]), n: 0, due: 0 });
+  const upcoming = [];
+  CONCEPT_QUESTIONS.forEach(q => {
+    const lv = srsLevelOf(q.id);
+    const c = cols[lv === null ? 0 : lv + 1];
+    c.n++;
+    if (lv !== null) {
+      if (isDue(q.id)) c.due++;
+      else upcoming.push(state.qSrs[q.id].nextReview - now);
+    }
+  });
+  const max = Math.max(1, ...cols.slice(1).map(c => c.n));
+  const within = ms => upcoming.filter(t => t <= ms).length;
+  const next = upcoming.length ? Math.min(...upcoming) : null;
+  return `<div class="srs-chart" role="img" aria-label="복습 단계별 문제 수 그래프">
+    <div class="srs-chart-title">복습 단계별 문제 수 <span>막대 아래 작은 글씨는 그 단계의 복습 간격 (미학습은 높이를 줄여 표시)</span></div>
+    <div class="srs-bars">${cols.map(c => `<div class="srs-col"><span class="srs-n">${c.n}</span>
+      <div class="srs-bar"><div class="srs-fill${c.label === "미학습" ? " none" : ""}" style="height:${Math.min(100, Math.round((c.n - c.due) / max * 100))}%"></div><div class="srs-fill due" style="height:${Math.min(100, Math.round(c.due / max * 100))}%"></div></div>
+      <span class="srs-l">${c.label}</span><span class="srs-s">${c.sub || "&nbsp;"}</span></div>`).join("")}</div>
+    <div class="srs-legend"><i class="due"></i>지금 복습할 문제 <i></i>대기 중 · 1시간 안 ${within(3600000)}개 · 오늘 안(24시간) ${within(86400000)}개${next === null ? "" : ` · 가장 빠른 복습 ${fmtRemain(next)}`}</div>
+  </div>`;
+}
 
 let storageErr = false;
 function defaultState() {
@@ -959,6 +1030,7 @@ function submitConceptAnswer(selected, idk = false) {
     typeof selected !== "string" || !selected.trim())) return;
   const ok = !idk && conceptAnswerMatches(q, selected);
   const storedAnswer = idk ? -1 : typeof selected === "string" ? selected.trim() : selected;
+  const beforeLevel = srsLevelOf(q.id) || 0;
   session.result = { ok, idk, selected: storedAnswer };
   if (ok) session.correct++;
   else {
@@ -971,6 +1043,7 @@ function submitConceptAnswer(selected, idk = false) {
     }
   }
   recordAttempt(q, ok, idk, storedAnswer, ok ? "perfect" : "wrong");
+  session.result.srs = { before: beforeLevel, after: srsLevelOf(q.id) || 0, due: (state.qSrs[q.id]?.nextReview || Date.now()) - Date.now() };
   ui.lastUndo = null;
   render();
   document.getElementById("next-concept")?.focus({ preventScroll: true });
@@ -1005,6 +1078,7 @@ function renderConceptSession() {
       <h2 id="lesson-check-title" tabindex="-1">${session ? "이번 개념 확인 완료" : "개념 누적 복습"}</h2>
       ${session ? `<p>이번 회차 정답 ${session.correct}회 · 오답·모르겠음 ${session.wrong}회</p>` : ""}
       <p class="lesson-progress">강의 범위 ${conceptLearned()}/${CORE_CONCEPT_QUESTIONS.length} · 과년도 보충 ${conceptLearned(SUPPLEMENT_CONCEPT_QUESTIONS)}/${SUPPLEMENT_CONCEPT_QUESTIONS.length} · 지금 복습 ${due} · 최근 오답 ${wrong}</p>
+      ${srsChartHtml()}
       <div class="lesson-return">
         ${session?.nextStep ? `<button class="btn btn-primary" onclick="continueNextLesson()">다음 단락 배우기 →</button>` : ""}
         <button class="btn ${session?.nextStep ? "" : "btn-primary"}" data-concept-due ${due ? "" : "disabled"} onclick="startConceptSession()">개념 누적 복습 (${due})</button>
@@ -1028,6 +1102,7 @@ function renderConceptSession() {
   app.innerHTML = `<section class="card lesson-check">
     <div class="lesson-progress">${originLabel[origin]} · ${session.position + 1}/${session.queue.length}
       <button class="btn-xs" onclick="returnFromConcept()">단락으로</button></div>
+    ${!result ? srsPreviewHtml(q) : ""}
     <h2 id="lesson-check-title" tabindex="-1">${esc(q.prompt)}</h2>
     ${choices}
     ${!result ? `<div class="btn-row"><button class="btn" onclick="submitConceptAnswer(-1,true)">모르겠음</button></div>` : `
@@ -1035,6 +1110,7 @@ function renderConceptSession() {
         <div class="ans-title">${result.ok ? "정답" : result.idk ? "모르겠음" : "다시 확인"} · ${esc(q.options ? q.options[q.answer] : q.answers[0])}</div>
         ${!q.options && !result.idk ? `<p>내 답 ${esc(result.selected)}</p>` : ""}
         <p>${hlTerms(q.reason)}</p>
+        ${srsResultHtml(result)}
         <p class="lesson-progress">${esc(NODE_BY_ID[reference.nodeId].name)} · ${esc(reference.title)}</p>
       </div>
       <div class="btn-row"><button class="btn btn-primary" id="next-concept" onclick="nextConceptQuestion()">${session.position + 1 === session.queue.length ? "결과 보기" : "다음 문제"}</button></div>`}
