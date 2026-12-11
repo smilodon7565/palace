@@ -172,8 +172,13 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
 /* Storyline & Key Terms inside Concept Card (해부생리학 스타일 가독성) */
 .story-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .story-step { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 12px; }
-.story-step-title { font-weight: 800; font-size: 13px; color: #1e40af; margin-bottom: 4px; }
-.story-step-body { font-size: 13.5px; line-height: 1.65; color: #1e293b; white-space: pre-line; }
+.story-step-title { font-weight: 800; font-size: 13px; color: #1e40af; margin-bottom: 5px; }
+.story-step-body { font-size: 13.5px; line-height: 1.72; color: #1e293b; white-space: pre-line; }
+.story-step.step-tip { background: #fffbeb; border-left-color: #d97706; }
+.story-step.step-tip .story-step-title { color: #92400e; }
+.hl { background: #fef08a; color: #0f172a; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+.kw { color: #1d4ed8; font-weight: 700; }
+.kw-bad { color: #dc2626; font-weight: 700; }
 .inline-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin-top: 10px; }
 .inline-term { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; }
 .inline-term-k { font-weight: 800; font-size: 12.5px; color: var(--prof); }
@@ -257,14 +262,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.11-1442"></script>
-<script src="study-core.js?v=2026.12.11-1442"></script>
-<script src="data_core.js?v=2026.12.11-1442"></script>
-<script src="data_terms.js?v=2026.12.11-1442"></script>
-<script src="data_deep.js?v=2026.12.11-1442"></script>
-<script src="data_figures.js?v=2026.12.11-1442"></script>
-<script src="data_story_quiz.js?v=2026.12.11-1442"></script>
-<script src="data_questions.js?v=2026.12.11-1442"></script>
+<script src="config.js?v=2026.12.11-1444"></script>
+<script src="study-core.js?v=2026.12.11-1444"></script>
+<script src="data_core.js?v=2026.12.11-1444"></script>
+<script src="data_terms.js?v=2026.12.11-1444"></script>
+<script src="data_deep.js?v=2026.12.11-1444"></script>
+<script src="data_figures.js?v=2026.12.11-1444"></script>
+<script src="data_story_quiz.js?v=2026.12.11-1444"></script>
+<script src="data_questions.js?v=2026.12.11-1444"></script>
 <script>
 (function () {
   "use strict";
@@ -592,6 +597,23 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       .replace(/"/g, "&quot;");
   }
 
+  function formatStoryHtml(text) {
+    var h = esc(text);
+    // **강조** 마크다운 → 노란 형광 하이라이트
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<mark class="hl">$1</mark>');
+    // 핵심 방향·비교·수치·가역/비가역 자동 강조
+    h = h.replace(/(가역적|비가역적|1차 열전이|2차 열전이|열역학적으로 안정|열역학적으로 불안정|나노미터|1\s*nm\s*~\s*1\s*μm|190[–\-]220\s*nm|250[–\-]300\s*nm|75\s*:\s*25|Tg\s*[↑↓]|Tm|CMC|HLB|DLVO|Schulze-Hardy|Hofmeister|Coacervation|Bancroft|Cellactose|Poloxamer|Hypromellose|하이프로멜로오스|Terpolymer|삼원중합체|unfolding|folding)/g, '<strong class="kw">$1</strong>');
+    h = h.replace(/(오답 함정|재분산 불가|비가역|활성 소실)/g, '<strong class="kw-bad">$1</strong>');
+    return h;
+  }
+
+  function cleanSlideMeta(text) {
+    return String(text || "")
+      .replace(/\s*\((?:PPT\s*)?S\d+(?:[–\-~·,\s]+S?\d+)*\)/g, "")
+      .replace(/\s*PPT\s+S\d+(?:[–\-~·,\s]+S?\d+)*/g, "")
+      .trim();
+  }
+
   function updateHeaderBadges() {
     var ddayEl = document.getElementById("dday-pill");
     if (ddayEl) {
@@ -829,11 +851,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
       if (isOpen) {
         html += '<div class="acc-body">';
-        // 1. 스토리라인 3단계 (가독성 좋은 문단)
+        // 1. 스토리라인 3단계 (핵심 강조 하이라이트 + 가독성 문단)
         if (sq.story && sq.story.length) {
           html += '<div class="story-wrap">';
-          sq.story.forEach(function (st) {
-            html += '<div class="story-step"><div class="story-step-title">' + esc(st.step) + '</div><div class="story-step-body">' + esc(st.body) + '</div></div>';
+          sq.story.forEach(function (st, sIdx) {
+            var tipCls = (sIdx === 2) ? ' step-tip' : '';
+            html += '<div class="story-step' + tipCls + '"><div class="story-step-title">' + esc(st.step) + '</div><div class="story-step-body">' + formatStoryHtml(st.body) + '</div></div>';
           });
           html += '</div>';
         }
@@ -841,26 +864,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         if (sq.terms && sq.terms.length) {
           html += '<div class="inline-terms">';
           sq.terms.forEach(function (t) {
-            html += '<div class="inline-term"><div class="inline-term-k">🔤 ' + esc(t[0]) + '</div><div class="inline-term-v">' + esc(t[1]) + '</div></div>';
+            html += '<div class="inline-term"><div class="inline-term-k">🔤 ' + esc(t[0]) + '</div><div class="inline-term-v">' + formatStoryHtml(t[1]) + '</div></div>';
           });
           html += '</div>';
         }
         // 3. 도식/그래프
         figs.forEach(function (fig) { html += renderFigureCard(fig); });
-        // 4. 원문 세부 정리 & 교수님 강조 (접이식)
-        if (g.concept.length || g.prof.length) {
-          html += '<details class="extra-fold"><summary>📑 원문 세부 정리 · 교수님 강조 펼치기</summary><div class="extra-inner">';
-          if (g.concept.length) {
-            html += '<ul class="bullet-list" style="font-size:12.5px;">';
-            g.concept.forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
-            html += '</ul>';
-          }
-          if (g.prof.length) {
-            html += '<div class="box box-prof"><div class="box-title">🎓 교수님 강조 (수업)</div><ul class="bullet-list">';
-            g.prof.forEach(function (p) { html += '<li>' + esc(p) + '</li>'; });
-            html += '</ul></div>';
-          }
-          html += '</div></details>';
+        // 4. 교수님 강조 (있는 경우만 깔끔한 별도 박스) — 슬라이드 쪽수 메타는 본문에서 제거
+        if (g.prof && g.prof.length) {
+          html += '<div class="box box-prof"><div class="box-title">🎓 교수님 수업 강조</div><ul class="bullet-list">';
+          g.prof.forEach(function (p) {
+            var cp = cleanSlideMeta(p);
+            if (cp) html += '<li>' + formatStoryHtml(cp) + '</li>';
+          });
+          html += '</ul></div>';
         }
         // 5. 핵심 액션 버튼: 묶음 개념 확인 + 앞 단락 누적 복습!
         var otherDueCnt = ALL_CONCEPT_CHECKS.filter(function (c) {
@@ -1728,7 +1745,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1442";
+      var cur = "2026.12.11-1444";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
