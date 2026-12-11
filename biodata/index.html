@@ -295,13 +295,13 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.11-1505.1"></script>
-<script src="data_past.js?v=2026.12.11-1505.1"></script>
-<script src="data_new2026.js?v=2026.12.11-1505.1"></script>
-<script src="data_essays.js?v=2026.12.11-1505.1"></script>
-<script src="data_review.js?v=2026.12.11-1505.1"></script>
-<script src="data_choice_notes.js?v=2026.12.11-1505.1"></script>
-<script src="data_learning.js?v=2026.12.11-1505.1"></script>
+<script src="data_core.js?v=2026.12.11-1505.2"></script>
+<script src="data_past.js?v=2026.12.11-1505.2"></script>
+<script src="data_new2026.js?v=2026.12.11-1505.2"></script>
+<script src="data_essays.js?v=2026.12.11-1505.2"></script>
+<script src="data_review.js?v=2026.12.11-1505.2"></script>
+<script src="data_choice_notes.js?v=2026.12.11-1505.2"></script>
+<script src="data_learning.js?v=2026.12.11-1505.2"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -335,6 +335,8 @@ for (const node of MAP_NODES) {
   }
 }
 const STEP_BY_ID = Object.fromEntries(LESSON_STEPS.map(step => [step.id, step]));
+const CORE_CONCEPT_QUESTIONS = CONCEPT_QUESTIONS.filter(q => !STEP_BY_ID[q.stepId].supplementary);
+const SUPPLEMENT_CONCEPT_QUESTIONS = CONCEPT_QUESTIONS.filter(q => STEP_BY_ID[q.stepId].supplementary);
 const STEPS_BY_NODE = Object.fromEntries(MAP_NODES.map(n => [n.id, LESSON_STEPS.filter(step => step.nodeId === n.id)]));
 const Q_BY_ID = Object.fromEntries([...ALL_QUESTIONS, ...CONCEPT_QUESTIONS].map(q => [q.id, q]));
 const Q_BY_CODE = Object.fromEntries(ALL_QUESTIONS.map(q => [q.code, q]));
@@ -756,7 +758,7 @@ function updateHeader() {
     nBtn.style.background = on ? "#111827" : ""; nBtn.style.color = on ? "#fff" : "";
   }
   const badges = document.getElementById("header-badges");
-  if (badges) badges.textContent = `· 개념 ${conceptLearned()}/${CONCEPT_QUESTIONS.length} · 기출·예상 ${state.solvedExam.length}/${ALL_QUESTIONS.length}`;
+  if (badges) badges.textContent = `· 개념 ${conceptLearned()}/${CORE_CONCEPT_QUESTIONS.length} · 기출·예상 ${state.solvedExam.length}/${ALL_QUESTIONS.length}`;
   const returnButton = document.getElementById("return-place");
   if (returnButton) returnButton.disabled = !ui.lastNode;
   const mastered = ALL_QUESTIONS.filter(q => (state.qSrs[q.id]?.lv || 0) >= 3).length;
@@ -857,7 +859,7 @@ function jumpNodeToQuiz(nodeId, target) {
 }
 
 // ========== 6. 탭 1: AI 신약개발 파이프라인 지도 · 개념 ==========
-function conceptLearned(questions = CONCEPT_QUESTIONS) {
+function conceptLearned(questions = CORE_CONCEPT_QUESTIONS) {
   return questions.filter(q => state.qSrs[q.id]?.right > 0).length;
 }
 function conceptDue() {
@@ -865,7 +867,7 @@ function conceptDue() {
     .sort((a, b) => state.qSrs[a.id].nextReview - state.qSrs[b.id].nextReview);
 }
 function nodeBadges(nodeId) {
-  const qs = (STEPS_BY_NODE[nodeId] || []).flatMap(step => step.questions);
+  const qs = (STEPS_BY_NODE[nodeId] || []).filter(step => !step.supplementary).flatMap(step => step.questions);
   return ` · 개념 ${conceptLearned(qs)}/${qs.length}`;
 }
 function rememberLesson(nodeId, stepId) {
@@ -890,6 +892,8 @@ function goLesson(nodeId, stepId) {
   if (stepId) {
     const el = document.getElementById(stepId);
     if (el) {
+      const group = el.parentElement.closest("details");
+      if (group) group.open = true;
       el.style.scrollMarginTop = `${(document.querySelector(".topbar")?.offsetHeight || 0) + 12}px`;
       el.scrollIntoView({ block: "start" });
       el.querySelector("summary")?.focus({ preventScroll: true });
@@ -906,7 +910,7 @@ function shuffleQuestions(items) {
 }
 function startConceptSession(stepId = null, nodeId = null, wrongOnly = false) {
   const step = STEP_BY_ID[stepId];
-  const related = step ? [step] : (STEPS_BY_NODE[nodeId] || []);
+  const related = step ? [step] : (STEPS_BY_NODE[nodeId] || []).filter(item => !item.supplementary);
   const fresh = related.flatMap(item => item.questions);
   const freshIds = new Set(fresh.map(q => q.id));
   const earlierThan = related[0]?.index ?? Infinity;
@@ -923,7 +927,7 @@ function startConceptSession(stepId = null, nodeId = null, wrongOnly = false) {
   if (step) rememberLesson(step.nodeId, step.id);
   ui.conceptSession = queue.length ? {
     queue, position: 0, result: null, correct: 0, wrong: 0,
-    retries: new Map(), nextStep: related.length ? LESSON_STEPS[related.at(-1).index + 1] : null,
+    retries: new Map(), nextStep: related.length ? LESSON_STEPS.slice(related.at(-1).index + 1).find(item => !item.supplementary) : null,
     returnPoint: step ? {nodeId: step.nodeId, stepId: step.id} : { ...ui.lessonPosition }
   } : null;
   setTab("concept");
@@ -1000,7 +1004,7 @@ function renderConceptSession() {
     app.innerHTML = `<section class="card lesson-check">
       <h2 id="lesson-check-title" tabindex="-1">${session ? "이번 개념 확인 완료" : "개념 누적 복습"}</h2>
       ${session ? `<p>이번 회차 정답 ${session.correct}회 · 오답·모르겠음 ${session.wrong}회</p>` : ""}
-      <p class="lesson-progress">한 번 이상 맞힌 문제 ${conceptLearned()}/${CONCEPT_QUESTIONS.length} · 지금 복습 ${due} · 최근 오답 ${wrong}</p>
+      <p class="lesson-progress">강의 범위 ${conceptLearned()}/${CORE_CONCEPT_QUESTIONS.length} · 과년도 보충 ${conceptLearned(SUPPLEMENT_CONCEPT_QUESTIONS)}/${SUPPLEMENT_CONCEPT_QUESTIONS.length} · 지금 복습 ${due} · 최근 오답 ${wrong}</p>
       <div class="lesson-return">
         ${session?.nextStep ? `<button class="btn btn-primary" onclick="continueNextLesson()">다음 단락 배우기 →</button>` : ""}
         <button class="btn ${session?.nextStep ? "" : "btn-primary"}" data-concept-due ${due ? "" : "disabled"} onclick="startConceptSession()">개념 누적 복습 (${due})</button>
@@ -1061,9 +1065,11 @@ function lessonHtml(step, index) {
     <dl class="lesson-terms">${step.terms.map(([term, meaning]) =>
       `<dt>${esc(term)}</dt><dd>${esc(meaning)}</dd>`).join("")}</dl>
     <p class="lesson-result"><b>기억할 것</b> ${hlTerms(step.takeaway)}</p>
+    ${step.source ? `<p class="lesson-progress">근거 · ${esc(step.source)}</p>` : ""}
     <div class="lesson-actions">
       <button class="btn btn-primary" onclick="startConceptSession('${step.id}')">이 단락 확인 ${step.questions.length}문제</button>
       ${fig ? `<button class="btn btn-soft" ${slideButton(fig)}>공식 그림 보기</button>` : ""}
+      ${step.exam ? `<button class="btn btn-soft" onclick="jumpToCode('${step.exam}')">복원 기출 ${step.exam} 이어 풀기</button>` : ""}
     </div>
   </details>`;
 }
@@ -1073,10 +1079,11 @@ function renderMapTab() {
   const esCnt = ESSAY_QUESTIONS.filter(q => q.nodeId === n.id).length;
   const solvedCnt = ALL_QUESTIONS.filter(q => q.nodeId === n.id && state.solvedExam.includes(q.id)).length;
   const mark = state.nodeMarks[n.id] || "";
-  const steps = STEPS_BY_NODE[n.id];
+  const steps = STEPS_BY_NODE[n.id].filter(step => !step.supplementary);
+  const supplementary = STEPS_BY_NODE[n.id].filter(step => step.supplementary);
   const nextNode = MAP_NODES[MAP_NODES.indexOf(n) + 1];
   const resume = STEP_BY_ID[ui.lessonPosition.stepId];
-  const nextStep = resume?.nodeId === n.id ? resume : steps.find(step => conceptLearned(step.questions) < step.questions.length) || steps[0];
+  const nextStep = resume?.nodeId === n.id && !resume.supplementary ? resume : steps.find(step => conceptLearned(step.questions) < step.questions.length) || steps[0];
 
   const html = `
   <section class="card" style="padding:14px 16px">
@@ -1130,6 +1137,8 @@ function renderMapTab() {
           <button class="btn btn-soft" onclick="startConceptSession(null,'${n.id}')">이 주제 전체 확인</button>
           ${nextNode ? `<button class="btn" onclick="goLesson('${nextNode.id}','${STEPS_BY_NODE[nextNode.id][0].id}')">다음 주제 →</button>` : ""}
         </div>
+        ${supplementary.length ? `<details class="fig-extra"><summary>2024 복원 족보 보충 · 강의 범위와 구분</summary>
+          <div class="lesson-list">${supplementary.map(lessonHtml).join("")}</div></details>` : ""}
         <details class="fig-extra"><summary>주차 용어와 강의 메모</summary>
           ${renderTerms(n.w)}
           ${n.id === "w09-3" ? renderTerms("10") : ""}
