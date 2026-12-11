@@ -227,6 +227,8 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
     <div class="stats-mini" id="header-stats"></div>
     <div class="top-actions">
       <button class="btn-xs" onclick="toggleFinalNight()" id="night-btn" title="시험 전날 밤 전 문항 복습 모드">🌙 전날 밤</button>
+      <a class="btn-xs" href="약품생화학_압축복습.html" target="_blank" rel="noopener" style="text-decoration:none" title="시험 당일 1페이지 압축 복습">📄 압축본</a>
+      <button class="btn-xs" onclick="resetStudyProgress()" title="진도·복습 기록만 초기화 (풀이 로그는 보존)">🔄 풀이 리셋</button>
       <button class="btn-xs" onclick="exportStudyData()">📤 내보내기</button>
       <button class="btn-xs" onclick="document.getElementById('import-file').click()">📥 불러오기</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importStudyData(event)">
@@ -247,11 +249,11 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js"></script>
-<script src="data_ch18.js"></script>
-<script src="data_ch19.js"></script>
-<script src="data_ch20_22.js"></script>
-<script src="data_clicker.js"></script>
+<script src="data_core.js?v=2026.12.11-1419"></script>
+<script src="data_ch18.js?v=2026.12.11-1419"></script>
+<script src="data_ch19.js?v=2026.12.11-1419"></script>
+<script src="data_ch20_22.js?v=2026.12.11-1419"></script>
+<script src="data_clicker.js?v=2026.12.11-1419"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -280,23 +282,38 @@ const SUBJECT_KEY = "biochem2";
 const EXAM_ISO = "2026-12-15T13:00:00+09:00";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
 const IS_LOCAL_HOST = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
-const SRS_INTERVALS_MS = [6*3600e3, 24*3600e3, 48*3600e3, 96*3600e3];
+// v1.1 §2.1 기본 리듬: 1분 → 5분 → 20분 → 1시간 → 4시간 → 12시간 → 1일 → 3일 (틀림: 30초 뒤)
+const SRS_INTERVALS_MS = [60e3, 5*60e3, 20*60e3, 3600e3, 4*3600e3, 12*3600e3, 24*3600e3, 72*3600e3];
+const SRS_MAX_LV = SRS_INTERVALS_MS.length;
+const MASTER_LV = 6;            // 12시간 간격을 통과한 문항 = 마스터
+const WRONG_RETRY_MS = 30e3;
+function isWrongQ(id) { const s = state.qSrs[id]; return !!(s && s.lastOk === false); }
 
 let storageErr = false;
 function defaultState() {
   return {
     version: 1, subject: SUBJECT_KEY, updatedAt: 0,
     completed: [], solvedExam: [], qSrs: {}, logs: [],
-    nodeMarks: {}, finalNight: false, drillDone: {}
+    nodeMarks: {}, finalNight: false, finalNightAt: 0, drillDone: {},
+    lastExportAt: 0, lastExportLogCount: 0
   };
 }
+function toArrIds(v) {
+  if (Array.isArray(v)) return v;
+  if (v && typeof v === "object") return Object.keys(v).filter(k => v[k]);
+  return [];
+}
+function toMapIds(v) { const m = {}; toArrIds(v).forEach(k => { m[k] = true; }); return m; }
 let state = loadState();
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const p = JSON.parse(raw);
-    return Object.assign(defaultState(), p);
+    const st = Object.assign(defaultState(), p);
+    st.completed = toArrIds(st.completed);
+    st.solvedExam = toArrIds(st.solvedExam);
+    return st;
   } catch (e) { storageErr = true; return defaultState(); }
 }
 function saveState() {
@@ -306,39 +323,60 @@ function saveState() {
   scheduleSync(true);
 }
 
-const syncState = { revision: 0, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
+const syncState = { revision: 0, logCount: 0, needReplace: false, dirty: false, syncing: false, timer: null, conflictRetries: 0 };
 function setSyncPill(txt, cls) {
   const el = document.getElementById("sync-pill");
   if (!el) return;
   el.textContent = txt;
   el.className = "sync-pill" + (cls ? " " + cls : "");
 }
+function backupBadgeText() {
+  const n = Math.max(0, (state.logs || []).length - (state.lastExportLogCount || 0));
+  return n;
+}
 function scheduleSync(dirty) {
   if (dirty) syncState.dirty = true;
   if (storageErr) { setSyncPill("⚠️ 저장 불가(비공개모드?)", "err"); return; }
-  if (!IS_LOCAL_HOST) { setSyncPill("기기 저장 (백업: 내보내기)", ""); return; }
+  if (!IS_LOCAL_HOST) {
+    const n = backupBadgeText();
+    setSyncPill(n >= 30 ? `⚠️ 마지막 백업 후 ${n}문제 — 📤 내보내기` : `기기 저장 · 백업 후 ${n}문제`, n >= 30 ? "err" : "");
+    return;
+  }
   if (syncState.timer) clearTimeout(syncState.timer);
   syncState.timer = setTimeout(runSync, 500);
+}
+function buildWireState(includeLogs) {
+  const wire = {
+    version: state.version, subject: SUBJECT_KEY, updatedAt: state.updatedAt,
+    completed: toMapIds(state.completed), solvedExam: toMapIds(state.solvedExam),
+    qSrs: state.qSrs, nodeMarks: state.nodeMarks, finalNight: state.finalNight,
+    finalNightAt: state.finalNightAt || 0, drillDone: state.drillDone
+  };
+  if (includeLogs) wire.logs = state.logs;
+  return wire;
 }
 async function runSync() {
   if (!IS_LOCAL_HOST || syncState.syncing) return;
   syncState.syncing = true;
   try {
+    const snapAt = state.updatedAt;
+    const hasRev = typeof syncState.revision === "string" && syncState.revision !== "";
+    const isInc = hasRev && !syncState.needReplace && state.logs.length >= syncState.logCount;
+    const payload = {
+      subject: SUBJECT_KEY, app: "약품생화학2", storageKey: STORAGE_KEY,
+      revision: syncState.revision,
+      summary: { completedTopics: state.completed.length, solvedExamCount: state.solvedExam.length, qSrsCount: Object.keys(state.qSrs).length, totalLogs: state.logs.length },
+      state: buildWireState(!isInc)
+    };
+    if (isInc) { payload.logOffset = syncState.logCount; payload.logs = state.logs.slice(syncState.logCount); }
+    else if (hasRev && syncState.needReplace) payload.replace = true;
     const res = await fetch(SYNC_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        subject: SUBJECT_KEY, storageKey: STORAGE_KEY,
-        baseRevision: syncState.revision, state
-      })
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
     });
     if (res.status === 409) {
       const data = await res.json();
-      if (data && data.state && (data.state.logs || []).length > (state.logs || []).length) {
-        state = Object.assign(defaultState(), data.state);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
-      syncState.revision = (data && data.revision) || syncState.revision;
+      if (data && typeof data.revision === "string") syncState.revision = data.revision;
+      syncState.needReplace = true;
       syncState.conflictRetries++;
       if (syncState.conflictRetries <= 2) { syncState.syncing = false; setTimeout(runSync, 600); return; }
       setSyncPill("충돌 보류(로컬 유지)", "err");
@@ -346,10 +384,12 @@ async function runSync() {
     }
     if (res.ok) {
       const data = await res.json();
-      syncState.revision = (data && data.revision) || syncState.revision + 1;
-      syncState.dirty = false;
-      syncState.conflictRetries = 0;
+      if (data && typeof data.revision === "string") syncState.revision = data.revision;
+      syncState.logCount = (data && typeof data.logCount === "number") ? data.logCount : state.logs.length;
+      syncState.needReplace = false; syncState.conflictRetries = 0;
+      syncState.dirty = state.updatedAt !== snapAt;
       setSyncPill("동기화됨 ✓", "ok");
+      if (syncState.dirty) { syncState.syncing = false; scheduleSync(false); return; }
     } else setSyncPill("로컬 저장", "");
   } catch (e) { setSyncPill("로컬 저장", ""); }
   syncState.syncing = false;
@@ -357,9 +397,14 @@ async function runSync() {
 window.addEventListener("online", () => { syncState.conflictRetries = 0; scheduleSync(false); });
 
 function exportStudyData() {
+  state.lastExportAt = Date.now(); state.lastExportLogCount = (state.logs || []).length;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  scheduleSync(false);
   const payload = {
-    schema: "study-app-export/v1", subject: SUBJECT_KEY, storageKey: STORAGE_KEY,
-    exportedAt: new Date().toISOString(), state
+    schema: "study-app-export/v1", app: "약품생화학2", subject: SUBJECT_KEY, storageKey: STORAGE_KEY,
+    exportedAt: new Date().toISOString(),
+    summary: { completedTopics: state.completed.length, solvedExamCount: state.solvedExam.length, qSrsCount: Object.keys(state.qSrs).length, totalLogs: (state.logs || []).length },
+    state
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -385,13 +430,21 @@ function importStudyData(ev) {
       }
       const inc = (obj.state && typeof obj.state === "object" && !Array.isArray(obj.state)) ? obj.state : obj;
       if (!inc || typeof inc !== "object" || Array.isArray(inc)) throw new Error("데이터 오류");
+      // v1.1 §4: 빈 {}·다른 과목·필드 타입 오류 백업은 거부 (기존 진도·로그 보호)
+      if (!obj.storageKey && inc.subject !== SUBJECT_KEY) { alert("약품생화학2 백업 파일이 아닙니다 (과목 정보 없음)."); ev.target.value = ""; return; }
+      if (inc.subject && inc.subject !== SUBJECT_KEY) { alert(`다른 과목 데이터입니다 (${inc.subject}).`); ev.target.value = ""; return; }
+      const known = ["completed","solvedExam","qSrs","logs"].filter(k => k in inc);
+      const badType = (("logs" in inc) && !Array.isArray(inc.logs)) || (("qSrs" in inc) && (typeof inc.qSrs !== "object" || inc.qSrs === null || Array.isArray(inc.qSrs)))
+        || (("completed" in inc) && !(Array.isArray(inc.completed) || (inc.completed && typeof inc.completed === "object")))
+        || (("solvedExam" in inc) && !(Array.isArray(inc.solvedExam) || (inc.solvedExam && typeof inc.solvedExam === "object")));
+      if (!known.length || badType) { alert("불러오기 실패: 학습 기록 필드가 없거나 형식이 올바르지 않습니다. 기존 기록은 그대로 유지됩니다."); ev.target.value = ""; return; }
       const incLogs = Array.isArray(inc.logs) ? inc.logs : [];
-      const incSolved = Array.isArray(inc.solvedExam) ? inc.solvedExam : [];
+      const incSolved = toArrIds(inc.solvedExam);
       const incSolvedValid = incSolved.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable);
       if (!confirm(`불러온 기록(풀이 ${incSolvedValid.length}문항 · 로그 ${incLogs.length}건)을 현재 기기 기록과 병합할까요?`)) { ev.target.value = ""; return; }
       const merged = defaultState();
-      merged.completed = Array.from(new Set([...(state.completed||[]), ...(inc.completed||[])]));
-      merged.solvedExam = Array.from(new Set([...(state.solvedExam||[]), ...incSolved]));
+      merged.completed = Array.from(new Set([...toArrIds(state.completed), ...toArrIds(inc.completed)]));
+      merged.solvedExam = Array.from(new Set([...toArrIds(state.solvedExam), ...incSolved]));
       merged.nodeMarks = Object.assign({}, inc.nodeMarks || {}, state.nodeMarks || {});
       merged.drillDone = Object.assign({}, inc.drillDone || {}, state.drillDone || {});
       merged.finalNight = !!(state.finalNight || inc.finalNight);
@@ -408,7 +461,9 @@ function importStudyData(ev) {
         seen.add(key); return true;
       }).sort((a, b) => (a.ts || 0) - (b.ts || 0));
       merged.logs = allLogs.slice(-2000);
+      merged.lastExportAt = state.lastExportAt || 0; merged.lastExportLogCount = Math.min(state.lastExportLogCount || 0, merged.logs.length);
       state = merged;
+      syncState.needReplace = true;
       ui.lastUndo = null;
       saveState();
       render();
@@ -435,17 +490,21 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   const s = state.qSrs[q.id] || { lv: 0, wrong: 0, right: 0, lastAt: 0, nextDue: 0 };
   const now = Date.now();
   if (ok && qual !== "fuzzy") {
-    s.lv = Math.min(4, (s.lv || 0) + 1);
+    // 맞음: 한 단계 상승 (v1.1: 틀린 이력은 지우지 않고 wrongCount/lastWrong 유지)
+    s.lv = Math.min(SRS_MAX_LV, (s.lv || 0) + 1);
     s.right = (s.right || 0) + 1;
-    s.nextDue = now + SRS_INTERVALS_MS[Math.min(3, s.lv - 1)];
+    s.nextDue = now + SRS_INTERVALS_MS[s.lv - 1];
   } else if (qual === "fuzzy") {
     s.lv = Math.max(1, Math.min(s.lv || 1, 2));
-    s.nextDue = now + SRS_INTERVALS_MS[0];
+    s.nextDue = now + SRS_INTERVALS_MS[1];
   } else {
-    s.lv = 0;
+    // 틀림: 완전 리셋 금지 — 1단계 하향, 30초 뒤 재출제
+    s.lv = Math.max(0, (s.lv || 0) - 1);
     s.wrong = (s.wrong || 0) + 1;
-    s.nextDue = now + 2 * 3600e3;
+    s.lastWrong = now;
+    s.nextDue = now + WRONG_RETRY_MS;
   }
+  s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong || 0;
   s.lastAt = now;
   s.lastOk = !!ok;
   s.lastQual = qual || (ok ? "perfect" : "wrong");
@@ -454,13 +513,26 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   if (!hadSolved) state.solvedExam.push(q.id);
   if (ok && !hadComp) state.completed.push(q.id);
   const logEntry = {
-    ts: now, qid: q.id, code: q.code, ch: q.ch, kind: q.kind,
-    ok: !!ok, idk: !!idk, chosen, qual: s.lastQual, missedChecks: missedChecks || []
+    ts: now, tsIso: new Date(now).toISOString(), type: q.tier === "clicker" ? "clicker" : "exam",
+    qid: q.id, code: q.code, ch: q.ch, kind: q.kind, topicId: q.nodeId || q.ch, topicTitle: q.code,
+    ok: !!ok, isCorrect: !!ok, idk: !!idk, isIdk: !!idk, chosen, selected: chosen,
+    qual: s.lastQual, missedChecks: missedChecks || []
   };
   state.logs.push(logEntry);
-  if (state.logs.length > 2000) state.logs = state.logs.slice(-2000);
+  if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; state.lastExportLogCount = Math.min(state.lastExportLogCount || 0, state.logs.length); }
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, logTs: now };
   saveState();
+}
+function resetStudyProgress() {
+  if (!confirm("풀이 진도·복습(SRS)·완료 표시를 초기화할까요?\n풀이 로그와 개념 표시(○△✕)는 보존됩니다. 먼저 📤 내보내기로 백업하는 것을 권장합니다.")) return;
+  state.solvedExam = []; state.completed = []; state.qSrs = {}; state.drillDone = {};
+  state.finalNight = false; state.finalNightAt = 0;
+  const now = Date.now();
+  state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "reset", qid: "", ok: false, isCorrect: false, idk: false, isIdk: false, chosen: null, selected: null });
+  syncState.needReplace = true;
+  ui.lastUndo = null; ui.reviewQueue = null; ui.cReviewQueue = null;
+  rebuildQuizSnap(); rebuildClickerSnap(); resetQView(); resetCView();
+  saveState(); render();
 }
 function undoLastAnswer(mode) {
   const u = ui.lastUndo;
@@ -470,6 +542,7 @@ function undoLastAnswer(mode) {
   if (!u.hadSolved) state.solvedExam = state.solvedExam.filter(x => x !== u.qid);
   if (!u.hadComp) state.completed = state.completed.filter(x => x !== u.qid);
   state.logs = state.logs.filter(l => !(l.ts === u.logTs && l.qid === u.qid));
+  syncState.needReplace = true;
   ui.lastUndo = null;
   if (mode === "clicker") { ui.cPicked = null; ui.cRevealed = false; }
   else { ui.qPicked = null; ui.qMultiPicked = []; ui.qRevealed = false; }
@@ -492,7 +565,7 @@ const ui = {
   cmpMask: false,
   // Tab 3: Korean Past & Expected Quiz
   qCh: "all", qTier: "all", qStat: "all", qNode: null,
-  qIdx: 0, qPicked: null, qMultiPicked: [], qRevealed: false,
+  qIdx: 0, qPicked: null, qMultiPicked: [], qRevealed: false, qDone: false, cDone: false,
   qChecks: {}, qDraft: {},
   qSnapIds: null, reviewQueue: null,
   // Tab 4: English Clicker
@@ -597,7 +670,7 @@ function updateHeader() {
   const gradableQs = ALL_QUESTIONS.filter(q => !q.ungradable);
   const gradableTotal = gradableQs.length;
   const solved = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
-  const mastered = gradableQs.filter(q => state.qSrs[q.id] && (state.qSrs[q.id].lv || 0) >= 3).length;
+  const mastered = gradableQs.filter(q => state.qSrs[q.id] && (state.qSrs[q.id].lv || 0) >= MASTER_LV).length;
   const due = gradableQs.filter(q => isDue(q.id)).length;
   const hs = document.getElementById("header-stats");
   if (hs) {
@@ -674,7 +747,7 @@ function renderMapTab() {
   const nodeQs = KOREAN_QUESTIONS.filter(q => q.nodeId === n.id);
   const ckCnt = CLICKER_QUESTIONS.filter(q => q.nodeId === n.id).length;
   const solvedCnt = nodeQs.filter(q => state.solvedExam.includes(q.id)).length;
-  const wrongCnt = nodeQs.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv === 0).length;
+  const wrongCnt = nodeQs.filter(q => isWrongQ(q.id)).length;
   const mark = state.nodeMarks[n.id] || "";
   const figs = NODE_FIGS[n.id] || [];
 
@@ -1013,7 +1086,7 @@ function computeQuizList() {
     if (ui.qTier === "multi" && !q.multi) return false;
     if (ui.qTier === "written" && q.kind === "mc") return false;
     if (ui.qStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
-    if (ui.qStat === "wrong" && !(state.qSrs[q.id] && state.qSrs[q.id].lv === 0)) return false;
+    if (ui.qStat === "wrong" && !isWrongQ(q.id)) return false;
     if (ui.qStat === "due" && !isDue(q.id)) return false;
     return true;
   });
@@ -1025,10 +1098,29 @@ function getQuizList() {
   return ui.qSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
 function resetQView() {
-  ui.qPicked = null; ui.qMultiPicked = []; ui.qRevealed = false;
+  ui.qPicked = null; ui.qMultiPicked = []; ui.qRevealed = false; ui.qDone = false;
   ui.qChecks = {}; ui.lastUndo = null;
 }
 
+function doneCardHtml(kind, list) {
+  const right = list.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lastOk === true).length;
+  const wrong = list.filter(q => isWrongQ(q.id)).length;
+  const skip = list.length - right - wrong;
+  const wrongBtn = kind === "q"
+    ? "ui.qStat='wrong';ui.reviewQueue=null;ui.qDone=false;rebuildQuizSnap();ui.qIdx=0;resetQView();render()"
+    : "ui.cStat='wrong';ui.cReviewQueue=null;ui.cDone=false;rebuildClickerSnap();ui.cIdx=0;resetCView();render()";
+  const again = kind === "q" ? "ui.qDone=false;ui.qIdx=0;resetQView();render()" : "ui.cDone=false;ui.cIdx=0;resetCView();render()";
+  const back = kind === "q" ? "ui.qDone=false;ui.qIdx=Math.max(0,getQuizList().length-1);resetQView();render()" : "ui.cDone=false;ui.cIdx=Math.max(0,getClickerList().length-1);resetCView();render()";
+  return `<div class="card" style="text-align:center;padding:28px 18px">
+    <h2 style="margin:0 0 10px">🎉 이 목록을 끝까지 봤어요 (${list.length}문항)</h2>
+    <div style="font-size:15px;margin-bottom:16px">🟩 맞힘 <b>${right}</b> · 🟥 틀림 <b>${wrong}</b> · ⬜ 안 푼/건너뜀 <b>${skip}</b></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-bad" onclick="${wrongBtn}" ${wrong?"":"disabled"}>🟥 틀린 것만 다시 풀기 (${wrong})</button>
+      <button class="btn" onclick="${again}">↺ 처음부터</button>
+      <button class="btn" onclick="${back}">← 마지막 문항으로</button>
+      <button class="btn btn-primary" onclick="setTab('review')">🔁 복습·모의 탭으로</button>
+    </div></div>`;
+}
 function renderQuizTab() {
   const list = getQuizList();
   if (ui.qIdx >= list.length) ui.qIdx = Math.max(0, list.length - 1);
@@ -1043,6 +1135,7 @@ function renderQuizTab() {
     ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
   </div>`;
 
+  if (ui.qDone && list.length) { document.getElementById("app").innerHTML = filterHtml + doneCardHtml("q", list); return; }
   if (!list.length) {
     document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다.</div>`;
     return;
@@ -1051,7 +1144,7 @@ function renderQuizTab() {
   const srs = state.qSrs[q.id];
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
-    const st = sx ? (sx.lv === 0 ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
+    const st = sx ? (sx.lastOk === false ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
     return `<button class="q-dot ${st} ${i===ui.qIdx?"cur":""}" onclick="ui.qIdx=${i};resetQView();render()" title="${esc(x.code)}">${i+1}</button>`;
   }).join("")}</div>`;
 
@@ -1160,7 +1253,7 @@ function renderQuizTab() {
   showStickyBar(`
     <button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button>
     <span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span>
-    <button class="btn btn-primary" onclick="moveQuiz(1)" ${ui.qIdx>=list.length-1?"disabled":""}>다음 →</button>
+    <button class="btn btn-primary" onclick="moveQuiz(1)">${ui.qIdx>=list.length-1?"마치기 ✓":"다음 →"}</button>
   `);
 }
 
@@ -1204,6 +1297,8 @@ function selfGradeQ(qid, qual) {
 function moveQuiz(delta) {
   const list = getQuizList();
   if (!list.length) return;
+  if (ui.qDone) { if (delta < 0) { ui.qDone = false; render(); } return; }
+  if (delta > 0 && ui.qIdx >= list.length - 1) { ui.qDone = true; ui.lastUndo = null; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const nextIdx = Math.max(0, Math.min(list.length - 1, ui.qIdx + delta));
   if (nextIdx === ui.qIdx) return;
   ui.qIdx = nextIdx;
@@ -1218,7 +1313,7 @@ function computeClickerList() {
     if (ui.cScope === "core" && !q.core) return false;
     if (ui.cCh !== "all" && q.ch !== ui.cCh) return false;
     if (ui.cStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
-    if (ui.cStat === "wrong" && !(state.qSrs[q.id] && state.qSrs[q.id].lv === 0)) return false;
+    if (ui.cStat === "wrong" && !isWrongQ(q.id)) return false;
     if (ui.cStat === "due" && !isDue(q.id)) return false;
     return true;
   });
@@ -1229,7 +1324,7 @@ function getClickerList() {
   if (!ui.cSnapIds) rebuildClickerSnap();
   return ui.cSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
-function resetCView() { ui.cPicked = null; ui.cRevealed = false; ui.cShowKo = false; ui.lastUndo = null; }
+function resetCView() { ui.cDone = false; ui.cPicked = null; ui.cRevealed = false; ui.cShowKo = false; ui.lastUndo = null; }
 
 function renderClickerTab() {
   const list = getClickerList();
@@ -1246,6 +1341,7 @@ function renderClickerTab() {
     ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.cStat===k?"active":""}" onclick="ui.cReviewQueue=null;ui.cStat='${k}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
   </div>`;
 
+  if (ui.cDone && list.length) { document.getElementById("app").innerHTML = filterHtml + doneCardHtml("c", list); return; }
   if (!list.length) {
     document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 Clicker 문항이 없습니다.</div>`;
     return;
@@ -1253,7 +1349,7 @@ function renderClickerTab() {
   const q = list[ui.cIdx];
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
-    const st = sx ? (sx.lv === 0 ? "bad" : "ok") : "";
+    const st = sx ? (sx.lastOk === false ? "bad" : "ok") : "";
     return `<button class="q-dot ${st} ${i===ui.cIdx?"cur":""}" onclick="ui.cIdx=${i};resetCView();render()" title="${esc(x.code)}">${i+1}</button>`;
   }).join("")}</div>`;
 
@@ -1301,7 +1397,7 @@ function renderClickerTab() {
   showStickyBar(`
     <button class="btn" onclick="moveClicker(-1)" ${ui.cIdx===0?"disabled":""}>← 이전</button>
     <span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.cIdx+1}/${list.length})</span>
-    <button class="btn btn-primary" onclick="moveClicker(1)" ${ui.cIdx>=list.length-1?"disabled":""}>다음 →</button>
+    <button class="btn btn-primary" onclick="moveClicker(1)">${ui.cIdx>=list.length-1?"마치기 ✓":"다음 →"}</button>
   `);
 }
 function answerClicker(qid, idx) {
@@ -1320,6 +1416,8 @@ function idkClicker(qid) {
 function moveClicker(delta) {
   const list = getClickerList();
   if (!list.length) return;
+  if (ui.cDone) { if (delta < 0) { ui.cDone = false; render(); } return; }
+  if (delta > 0 && ui.cIdx >= list.length - 1) { ui.cDone = true; ui.lastUndo = null; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const nextIdx = Math.max(0, Math.min(list.length - 1, ui.cIdx + delta));
   if (nextIdx === ui.cIdx) return;
   ui.cIdx = nextIdx;
@@ -1333,10 +1431,10 @@ function renderReviewTab() {
   const gradableTotal = ALL_QUESTIONS.filter(q => !q.ungradable).length;
   const solvedGradable = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
   const dueQs = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
-  const wrongQs = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv === 0);
+  const wrongQs = ALL_QUESTIONS.filter(q => !q.ungradable && isWrongQ(q.id));
   const dueKo = dueQs.filter(q => q.tier !== "clicker"), dueCk = dueQs.filter(q => q.tier === "clicker");
   const wrongKo = wrongQs.filter(q => q.tier !== "clicker"), wrongCk = wrongQs.filter(q => q.tier === "clicker");
-  const mastered = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv >= 3);
+  const mastered = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv >= MASTER_LV);
   const weakNodes = MAP_NODES.filter(n => state.nodeMarks[n.id] === "✕" || state.nodeMarks[n.id] === "△");
 
   const html = `
@@ -1348,7 +1446,7 @@ function renderReviewTab() {
   </div>
 
   <div class="card" style="margin-bottom:14px">
-    <h3 style="margin:0 0 8px">🔁 D-9 압축 복습 (6h → 1d → 2d → 4d)</h3>
+    <h3 style="margin:0 0 8px">🔁 압축 복습 (1분 → 5분 → 20분 → 1시간 → 4시간 → 12시간 → 1일 → 3일)</h3>
     <div class="btn-row" style="margin-top:0">
       <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueKo.length?"":"disabled"}>🟧 족보 복습 큐 (${dueKo.length})</button>
       <button class="btn btn-bad" onclick="startReviewQueue('wrong')" ${wrongKo.length?"":"disabled"}>🟥 족보 오답 큐 (${wrongKo.length})</button>
@@ -1365,7 +1463,7 @@ function renderReviewTab() {
 function startReviewQueue(mode, scope) {
   const src = scope === "clicker" ? CLICKER_QUESTIONS : KOREAN_QUESTIONS;
   const pool = mode === "wrong"
-    ? src.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv === 0)
+    ? src.filter(q => !q.ungradable && isWrongQ(q.id))
     : src.filter(q => !q.ungradable && isDue(q.id));
   if (!pool.length) { alert("해당 복습 문항이 없습니다!"); return; }
   ui.reviewQueue = null; ui.cReviewQueue = null;
