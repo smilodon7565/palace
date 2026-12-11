@@ -277,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.11-1445"></script>
-<script src="study-core.js?v=2026.12.11-1445"></script>
-<script src="data_core.js?v=2026.12.11-1445"></script>
-<script src="data_terms.js?v=2026.12.11-1445"></script>
-<script src="data_deep.js?v=2026.12.11-1445"></script>
-<script src="data_figures.js?v=2026.12.11-1445"></script>
-<script src="data_story_quiz.js?v=2026.12.11-1445"></script>
-<script src="data_questions.js?v=2026.12.11-1445"></script>
+<script src="config.js?v=2026.12.11-1458"></script>
+<script src="study-core.js?v=2026.12.11-1458"></script>
+<script src="data_core.js?v=2026.12.11-1458"></script>
+<script src="data_terms.js?v=2026.12.11-1458"></script>
+<script src="data_deep.js?v=2026.12.11-1458"></script>
+<script src="data_figures.js?v=2026.12.11-1458"></script>
+<script src="data_story_quiz.js?v=2026.12.11-1458"></script>
+<script src="data_questions.js?v=2026.12.11-1458"></script>
 <script>
 (function () {
   "use strict";
@@ -1806,7 +1806,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1445";
+      var cur = "2026.12.11-1458";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }

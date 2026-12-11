@@ -1543,7 +1543,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_39",
     "ch": 22,
-    "title": "혼합가공된 첨가제 · Cellactose PPT S15",
+    "title": "혼합가공된 첨가제 · Cellactose",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1568,7 +1568,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_40",
     "ch": 22,
-    "title": "균일성 · 유동성(안식각) · 압축성 · 압축성 지수 PPT S17–S19",
+    "title": "균일성 · 유동성(안식각) · 압축성 · 압축성 지수",
     "qCount": 8,
     "maxFreq": 9,
     "concept": [
@@ -1616,7 +1616,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_41",
     "ch": 22,
-    "title": "부형제 정의 · 표 22-5 PPT S20",
+    "title": "부형제 정의 · 표 22-5",
     "qCount": 7,
     "maxFreq": 7,
     "concept": [
@@ -1648,7 +1648,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_42",
     "ch": 22,
-    "title": "결합제 정의 · 표 22-6 PPT S21",
+    "title": "결합제 정의 · 표 22-6",
     "qCount": 2,
     "maxFreq": 3,
     "concept": [
@@ -1675,7 +1675,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_43",
     "ch": 22,
-    "title": "붕해제 · 슈퍼붕해제 · 표 22-7 PPT S22",
+    "title": "붕해제 · 슈퍼붕해제 · 표 22-7",
     "qCount": 3,
     "maxFreq": 5,
     "concept": [
@@ -1701,7 +1701,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_44",
     "ch": 22,
-    "title": "활택제 · 1% 이하 사용 이유 · 표 22-8 PPT S23",
+    "title": "활택제 · 1% 이하 사용 이유 · 표 22-8",
     "qCount": 3,
     "maxFreq": 3,
     "concept": [
@@ -1727,7 +1727,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_45",
     "ch": 22,
-    "title": "유동화제(glidant)와 경화 방지제(anticaking agent) · 표 22-9 PPT S24",
+    "title": "유동화제(glidant)와 경화 방지제(anticaking agent) · 표 22-9",
     "qCount": 2,
     "maxFreq": 3,
     "concept": [
@@ -1752,7 +1752,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_46",
     "ch": 22,
-    "title": "습윤제와 가용화제 · 표 22-10 PPT S25",
+    "title": "습윤제와 가용화제 · 표 22-10",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1772,7 +1772,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_47",
     "ch": 22,
-    "title": "첨가제 종합 — 정의 ↔ 예시 연결 PPT S20–S25",
+    "title": "첨가제 종합 — 정의 ↔ 예시 연결",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1789,7 +1789,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_48",
     "ch": 22,
-    "title": "코팅제 · 장용성 코팅 · 약물 방출 조절제 PPT S26–S27",
+    "title": "코팅제 · 장용성 코팅 · 약물 방출 조절제",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1821,7 +1821,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_49",
     "ch": 22,
-    "title": "기타 첨가제 · IV 용액과 IM 경로 PPT S28–S30",
+    "title": "기타 첨가제 · IV 용액과 IM 경로",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1850,7 +1850,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_22_50",
     "ch": 22,
-    "title": "염 ↔ 유리염기 환산 계산 구판 예제 22-2 수치변형 (현 PPT에는 없음)",
+    "title": "염 ↔ 유리염기 환산 계산 (예제 22-2)",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1867,7 +1867,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_51",
     "ch": 23,
-    "title": "Quality by Design · CQA · CMA · CPP PPT S4",
+    "title": "Quality by Design · CQA · CMA · CPP",
     "qCount": 1,
     "maxFreq": 3,
     "concept": [
@@ -1894,7 +1894,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_52",
     "ch": 23,
-    "title": "프리포뮬레이션 특성 종류 PPT S5",
+    "title": "프리포뮬레이션 특성 종류",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1916,7 +1916,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_53",
     "ch": 23,
-    "title": "물리적 · 화학적 · 기계적 · 생물학적 특성 분류 PPT S6–S20",
+    "title": "물리적 · 화학적 · 기계적 · 생물학적 특성 분류",
     "qCount": 4,
     "maxFreq": 4,
     "concept": [
@@ -1942,7 +1942,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_54",
     "ch": 23,
-    "title": "이온화상수 · 염의 용해도 PPT S8 · 식 23-1 ~ 23-7",
+    "title": "이온화상수 · 염의 용해도",
     "qCount": 1,
     "maxFreq": 1,
     "concept": [
@@ -1964,7 +1964,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_55",
     "ch": 23,
-    "title": "압축성 · 압축성형성 · 탄성 · 가소성 · 메짐성 PPT S17–S18 · 표 23-5",
+    "title": "압축성 · 압축성형성 · 탄성 · 가소성 · 메짐성",
     "qCount": 3,
     "maxFreq": 3,
     "concept": [
@@ -1990,7 +1990,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_56",
     "ch": 23,
-    "title": "속방출 · 변형방출 · 지연형 방출 · 서방출 · 박동성 방출 PPT S21",
+    "title": "속방출 · 변형방출 · 지연형 방출 · 서방출 · 박동성 방출",
     "qCount": 1,
     "maxFreq": 2,
     "concept": [
@@ -2012,7 +2012,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_57",
     "ch": 23,
-    "title": "BCS · Class II / III 극복 전략 PPT S31–S34 (+ 부록)",
+    "title": "BCS · Class II / III 극복 전략",
     "qCount": 3,
     "maxFreq": 6,
     "concept": [
@@ -2040,7 +2040,7 @@ window.PHYS_GROUPS = [
   {
     "id": "grp_23_58",
     "ch": 23,
-    "title": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출 PPT S35–S39",
+    "title": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출",
     "qCount": 4,
     "maxFreq": 4,
     "concept": [
