@@ -283,19 +283,19 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.11-1538"></script>
-<script src="data_ch18.js?v=2026.12.11-1538"></script>
-<script src="data_ch19.js?v=2026.12.11-1538"></script>
-<script src="data_ch20_22.js?v=2026.12.11-1538"></script>
-<script src="data_clicker.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_a.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_b.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_c.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_d.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_e.js?v=2026.12.11-1538"></script>
-<script src="data_lessons_f.js?v=2026.12.11-1538"></script>
-<script src="data_notes.js?v=2026.12.11-1538"></script>
-<script src="data_terms.js?v=2026.12.11-1538"></script>
+<script src="data_core.js?v=2026.12.11-1547"></script>
+<script src="data_ch18.js?v=2026.12.11-1547"></script>
+<script src="data_ch19.js?v=2026.12.11-1547"></script>
+<script src="data_ch20_22.js?v=2026.12.11-1547"></script>
+<script src="data_clicker.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_a.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_b.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_c.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_d.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_e.js?v=2026.12.11-1547"></script>
+<script src="data_lessons_f.js?v=2026.12.11-1547"></script>
+<script src="data_notes.js?v=2026.12.11-1547"></script>
+<script src="data_terms.js?v=2026.12.11-1547"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -638,21 +638,25 @@ function showTermDef(key) {
   clearTimeout(termToastTimer);
   termToastTimer = setTimeout(() => el.classList.remove("show"), 6000);
 }
+const HIGHLIGHT_RE = new RegExp(
+  TERM_RE.source + "|(→|⇌|&gt;|&lt;)|(↑|증가|촉진|활성화)|(↓)|(\\bX\\b|불가|절대[^,. )&<]*)",
+  "g"
+);
 function hlTerms(raw) {
-  let s = esc(raw);
   const seen = new Set();
-  s = s.replace(TERM_RE, m => {
-    const key = m.toLowerCase();
-    if (seen.has(key)) return m;
+  return esc(raw).replace(HIGHLIGHT_RE, (match, englishTerm, koreanTerm, arrow, up, down) => {
+    if (!englishTerm && !koreanTerm) {
+      const style = arrow ? "arr" : up ? "up" : down ? "dn" : "bad";
+      return `<span class="hl-${style}">${match}</span>`;
+    }
+    const key = match.toLowerCase();
+    if (seen.has(key)) return match;
     seen.add(key);
-    const d = TERM_DEFS[m];
-    return d ? `<span class="hl-term" title="${esc(d[0] + " — " + d[1])}" onclick="showTermDef('${m.replace(/'/g,"")}')">${m}</span>` : `<span class="hl-term">${m}</span>`;
+    const definition = TERM_DEFS[match];
+    if (!definition) return `<span class="hl-term">${match}</span>`;
+    const title = esc(definition[0] + " — " + definition[1]);
+    return `<span class="hl-term" title="${title}" onclick="showTermDef('${match}')">${match}</span>`;
   });
-  s = s.replace(/(→|⇌|&gt;|&lt;)/g, '<span class="hl-arr">$1</span>');
-  s = s.replace(/(↑|증가|촉진|활성화)/g, '<span class="hl-up">$1</span>');
-  s = s.replace(/(↓)/g, '<span class="hl-dn">$1</span>');
-  s = s.replace(/(\bX\b|불가|절대[^,. )]*)/g, '<span class="hl-bad">$1</span>');
-  return s;
 }
 function renderSummaryBlocks(items) {
   return `<div class="sum-list">${items.map(line => {
