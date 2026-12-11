@@ -283,17 +283,19 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.11-1459"></script>
-<script src="data_ch18.js?v=2026.12.11-1459"></script>
-<script src="data_ch19.js?v=2026.12.11-1459"></script>
-<script src="data_ch20_22.js?v=2026.12.11-1459"></script>
-<script src="data_clicker.js?v=2026.12.11-1459"></script>
-<script src="data_lessons_a.js?v=2026.12.11-1459"></script>
-<script src="data_lessons_b.js?v=2026.12.11-1459"></script>
-<script src="data_lessons_c.js?v=2026.12.11-1459"></script>
-<script src="data_lessons_d.js?v=2026.12.11-1459"></script>
-<script src="data_notes.js?v=2026.12.11-1459"></script>
-<script src="data_terms.js?v=2026.12.11-1459"></script>
+<script src="data_core.js?v=2026.12.11-1538"></script>
+<script src="data_ch18.js?v=2026.12.11-1538"></script>
+<script src="data_ch19.js?v=2026.12.11-1538"></script>
+<script src="data_ch20_22.js?v=2026.12.11-1538"></script>
+<script src="data_clicker.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_a.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_b.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_c.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_d.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_e.js?v=2026.12.11-1538"></script>
+<script src="data_lessons_f.js?v=2026.12.11-1538"></script>
+<script src="data_notes.js?v=2026.12.11-1538"></script>
+<script src="data_terms.js?v=2026.12.11-1538"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -801,7 +803,7 @@ const LESSONS = window.BIOCHEM_LESSONS || {};
 const CQ_ITEMS = {}, CQ_BY_NODE = {};
 Object.keys(LESSONS).forEach(nid => LESSONS[nid].forEach((L, pi) => (L.cq || []).forEach((c, qi) => {
   const id = `CQ:${nid}:${pi + 1}:${qi + 1}`;
-  const it = { id, nodeId: nid, p: pi + 1, kind: c[0], q: c[1], exp: c[3] };
+  const it = { id, nodeId: nid, p: pi + 1, kind: c[0], q: c[1], exp: c[3], source: c[4]?.source };
   if (c[0] === "mc") { it.opts = c[2]; it.ans = c[2][0]; } else it.ans = !!c[2];
   CQ_ITEMS[id] = it; (CQ_BY_NODE[nid] = CQ_BY_NODE[nid] || []).push(id);
 })));
@@ -843,7 +845,7 @@ function cqHtml(it) {
       return `<button class="${cls}" ${a ? "disabled" : ""} onclick="answerCq('${it.id}',${v})">${lab}</button>`;
     }).join("");
   }
-  const fb = a ? `<div class="cq-fb ${a.ok ? "ok" : "no"}">${a.ok ? "⭕ 정답" : "❌ 오답"}${it.kind === "ox" ? ` (정답: ${it.ans ? "O" : "X"})` : ""} — ${hlTerms(it.exp)}</div>` : "";
+  const fb = a ? `<div class="cq-fb ${a.ok ? "ok" : "no"}">${a.ok ? "⭕ 정답" : "❌ 오답"}${it.kind === "ox" ? ` (정답: ${it.ans ? "O" : "X"})` : ""} — ${hlTerms(it.exp)}${it.source ? `<div class="cq-prog">근거 · ${esc(it.source)}</div>` : ""}</div>` : "";
   return `<div class="cq">${badge}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)}</div><div class="cq-opts">${opts}</div>${fb}</div>`;
 }
 function answerCq(id, v) {
@@ -859,7 +861,7 @@ function renderLessons(n) {
   const answered = ids.filter(i => ui.cqAns[i]).length, right = ids.filter(i => ui.cqAns[i] && ui.cqAns[i].ok).length;
   return `<div class="sec-head"><h3>🧭 스토리로 이해하기 (단락마다 개념 확인)</h3>
       <button class="btn-xs" onclick="resetCqNode('${n.id}')">🔄 이 주제 다시 풀기</button></div>
-    <div class="cq-prog">읽고 → 바로 확인 문제로 꺼내 보기. 틀린 문제는 압축 복습에 자동 누적됩니다. · 이번에 푼 것 ${answered}/${ids.length} (정답 ${right})</div>
+    <div class="cq-prog">읽고 → 바로 확인 문제로 꺼내 보기. 풀이 기록은 복습 탭의 개념확인 큐에 쌓입니다. · 이번에 푼 것 ${answered}/${ids.length} (정답 ${right})</div>
     ${Ls.map((L, pi) => `<div class="lesson">
       <div class="lesson-h">${esc(L.t)}</div>
       <div class="lesson-hook">💡 ${esc(L.hook)}</div>
@@ -869,7 +871,7 @@ function renderLessons(n) {
     </div>`).join("")}
     <details style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;font-size:13px">📄 원래 줄글 버전 보기</summary>
       <div class="story-box" style="margin-top:8px">${n.story.map(x => `<p class="story-p">${hlTerms(x)}</p>`).join("")}</div></details>
-    <div class="cq-prog">※ 단락 풀이·용어 설명·문제는 앱에 있는 족보 해설과 강의 정리를 쉬운 말로 다시 푼 AI 작성본입니다 (강의 원문 대조 전).</div>`;
+    <div class="cq-prog">강의자료와 복원 족보에 근거해 정리한 개념 설명입니다. 새 변형 연습은 정답 공개 뒤 근거 쪽수를 표시합니다.</div>`;
 }
 function resetCqNode(nid) { (CQ_BY_NODE[nid] || []).forEach(i => delete ui.cqAns[i]); const y = scrollY; render(); scrollTo(0, y); }
 

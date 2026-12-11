@@ -63,7 +63,7 @@
             ["mc", "식이 지질 처리에 대한 설명 중 거짓은?", ["미셀 속 TAG가 그대로 장 세포로 확산한다", "담즙산이 지방을 유화한다", "리파아제가 TAG를 분해한다", "장 세포에서 Chylomicron이 만들어진다"], "TAG는 분해된 뒤 흡수. CK 17-3"],
             ["ox", "Chylomicron은 소장에서 식이 TAG를 말초로 운반한다.", true, "림프를 거쳐 혈액으로"]] },
     { t: "⑤ 스테로이드 호르몬 그림과 비타민 D", hook: "교수님이 '이 그림을 잘 기억하라'고 한 부분: 콜레스테롤 → Pregnenolone에서 길이 갈립니다.",
-      steps: ["콜레스테롤이 Pregnenolone이라는 핵심 중간체가 된다.", "Progesterone을 거쳐 코르티코이드(당질: cortisol, 무기질: aldosterone) 가지로 간다. 무기질 코르티코이드는 고혈압 약의 표적과 연결된다.", "17-OH-Pregnenolone → DHEA를 거쳐 안드로젠 → 에스트로젠(estradiol)로 가는 성호르몬 가지.", "비타민 D도 콜레스테롤 유래: 피부에서 만들어진 cholecalciferol(D₃)에 OH가 붙는 위치에 따라 활성형·비활성형이 갈린다(일반 생화학 지식 포함)."],
+      steps: ["콜레스테롤이 Pregnenolone이라는 핵심 중간체가 된다.", "Progesterone을 거쳐 코르티코이드(당질: cortisol, 무기질: aldosterone) 가지로 간다. 무기질 코르티코이드는 고혈압 약의 표적과 연결된다.", "17-OH-Pregnenolone → DHEA를 거쳐 안드로젠 → 에스트로젠(estradiol)로 가는 성호르몬 가지.", "비타민 D도 콜레스테롤 유래: 피부에서 만들어진 cholecalciferol(D₃)이 간·신장에서 수산화되어 활성형 칼시트리올이 된다(18-2 20p)."],
       terms: [["Pregnenolone", "스테로이드 호르몬 합성의 공통 출발 중간체"], ["Progesterone", "코르티코이드 가지로 가는 중간체이자 성호르몬"], ["Cholecalciferol (D₃)", "비타민 D₃. 콜레스테롤 유래"], ["Aldosterone", "무기질 코르티코이드. 혈압·염분 조절"]],
       cq: [["mc", "스테로이드 호르몬 합성에서 콜레스테롤 다음의 공통 핵심 중간체는?", ["Pregnenolone", "Squalene", "Mevalonate", "Linoleate"], "11-3 52:43"],
             ["ox", "코르티코이드 가지는 Progesterone을 거쳐 간다.", true, "성호르몬 가지는 17-OH-Pregnenolone → DHEA"],
@@ -72,7 +72,7 @@
 
   // ───────── 18-4 인지질·아이코사노이드 ─────────
   add("18-4", [
-    { t: "④ 인지질 합성의 분기점: Phosphatidic acid", hook: "중간체 하나가 갈림길이 되어 여러 인지질과 TAG로 갈라집니다(일반 생화학 지식 포함).",
+    { t: "④ 인지질 합성의 분기점: Phosphatidic acid", hook: "중간체 하나가 갈림길이 되어 여러 인지질과 TAG로 갈라집니다(18-2 2~3p).",
       steps: ["교수님: 인지질 합성에는 '분기점'이 되는 중간체가 있다(11-3).", "그 분기점이 Phosphatidic acid(PA)이다.", "PA에서 길이 갈려 TAG·Phosphatidylcholine(PC)·Phosphatidylethanolamine(PE) 쪽, 그리고 PI 등 다른 인지질 쪽으로 나뉜다.", "이렇게 만든 인지질은 막의 구성 성분이자 PIP₂처럼 신호전달의 출발점이 된다."],
       terms: [["Phosphatidic acid (PA)", "인지질 합성의 분기점 중간체"], ["PC / PE", "막의 대표 인지질"], ["PI", "Phosphatidylinositol. PIP₂·PIP₃의 원료"], ["분기점", "여러 경로로 갈라지는 중간체"]],
       cq: [["mc", "인지질 합성에서 여러 경로로 갈라지는 분기점 중간체는?", ["Phosphatidic acid", "Squalene", "Mevalonate", "Arachidonate"], "11-3 강의의 '분기점·중간체' 설명"],
@@ -117,7 +117,7 @@
   add("19-3", [
     { t: "④ 탄소 골격의 도착지와 분류", hook: "20개 아미노산의 뼈대가 어디로 가는지에 따라 '포도당 생성'과 '케톤 생성'이 갈립니다.",
       steps: ["도착지: Pyruvate, Acetyl-CoA, Acetoacetyl-CoA(케톤 생성), α-KG, Succinyl-CoA, Fumarate, OAA. Citrate는 아니다.", "포도당생성(glucogenic) 아미노산은 TCA 중간체(OAA 경유)를 거쳐 포도당이 된다.", "케톤생성(ketogenic) 아미노산은 Acetyl-CoA/Acetoacetyl-CoA를 거쳐 케톤체로 쓰인다. 순수 케톤생성은 Leucine·Lysine뿐이다.", "산화 과정에서 NADH(Complex I로 가 ATP 생성)와 CO₂도 만들어진다.", "Serine → Pyruvate 전환에서 카보닐 산소는 물에서 온다."],
-      terms: [["Glucogenic", "포도당으로 전환 가능한 아미노산"], ["Ketogenic", "케톤체·지방산으로만 가는 아미노산(Leu, Lys)"], ["Acetoacetyl-CoA", "케톤체 생성으로 가는 중간체"], ["TCA 중간체", "α-KG, Succinyl-CoA, Fumarate, OAA"]],
+      terms: [["Glucogenic", "포도당으로 전환 가능한 아미노산"], ["Ketogenic", "Acetyl-CoA 또는 Acetoacetyl-CoA를 만드는 아미노산. 그중 Leu와 Lys만 순수 케톤생성"], ["Acetoacetyl-CoA", "케톤체 생성으로 가는 중간체"], ["TCA 중간체", "α-KG, Succinyl-CoA, Fumarate, OAA"]],
       cq: [["mc", "아미노산의 분해 산물에 해당하지 않는 것은?", ["Citrate", "Pyruvate", "α-Ketoglutarate", "Fumarate"], "CK 18-19"],
             ["mc", "케톤생성 아미노산의 대사적 용도는?", ["케톤체 생성", "요소 합성", "헴 합성", "콜레스테롤 수송"], "CK 18-21"],
             ["mc", "대부분의 아미노산 산화에서 생겨 Complex I로 가서 ATP를 만드는 분자는?", ["NADH", "NADPH", "FADH₂ 단독", "GTP"], "CK 18-29"],
