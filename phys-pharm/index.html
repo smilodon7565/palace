@@ -157,6 +157,18 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
 .term-ety { font-size: 12px; color: var(--prof); margin-top: 3px; }
 .term-def { font-size: 13px; margin-top: 4px; }
 
+/* Figure & Graph Box + Zoom Modal */
+.fig-box { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 10px; }
+.fig-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+.fig-title { font-weight: 700; font-size: 12px; color: var(--text); }
+.fig-svg { width: 100%; cursor: zoom-in; }
+.fig-svg svg { width: 100%; height: auto; display: block; }
+.fig-cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.zoom-modal { position: fixed; inset: 0; background: rgba(15,23,42,.75); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+.zoom-modal.open { display: flex; }
+.zoom-inner { background: #fff; border-radius: 12px; max-width: 920px; width: 100%; max-height: 90vh; overflow: auto; padding: 14px; }
+.zoom-inner svg { width: 100%; height: auto; display: block; }
+
 @media (max-width: 600px) {
   .brand { font-size: 14px; }
   .q-stem { font-size: 14px; }
@@ -207,12 +219,24 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
   <button class="float-btn" id="btn-return-pos" style="display:none" onclick="returnLastPos()">↩ 보던 곳</button>
 </div>
 
-<script src="config.js?v=2026.12.11-1426"></script>
-<script src="study-core.js?v=2026.12.11-1426"></script>
-<script src="data_core.js?v=2026.12.11-1426"></script>
-<script src="data_terms.js?v=2026.12.11-1426"></script>
-<script src="data_deep.js?v=2026.12.11-1426"></script>
-<script src="data_questions.js?v=2026.12.11-1426"></script>
+<div id="zoom-modal" class="zoom-modal" onclick="closeFigureModal()">
+  <div class="zoom-inner" onclick="event.stopPropagation()">
+    <div class="fig-head">
+      <strong id="zoom-title"></strong>
+      <button class="btn" onclick="closeFigureModal()">닫기 ✕</button>
+    </div>
+    <div id="zoom-body"></div>
+    <div id="zoom-cap" class="fig-cap"></div>
+  </div>
+</div>
+
+<script src="config.js?v=2026.12.11-1431"></script>
+<script src="study-core.js?v=2026.12.11-1431"></script>
+<script src="data_core.js?v=2026.12.11-1431"></script>
+<script src="data_terms.js?v=2026.12.11-1431"></script>
+<script src="data_deep.js?v=2026.12.11-1431"></script>
+<script src="data_figures.js?v=2026.12.11-1431"></script>
+<script src="data_questions.js?v=2026.12.11-1431"></script>
 <script>
 (function () {
   "use strict";
@@ -227,7 +251,38 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
   var TERMS = window.PHYS_TERMS || [];
   var CALC_DRILLS = window.PHYS_CALC_DRILLS || [];
   var CHECK_QS = window.PHYS_CHECK_QUESTIONS || [];
+  var FIGURES = window.PHYS_FIGURES || [];
   var QUESTIONS = window.PHYS_QUESTIONS || [];
+
+  function findFiguresFor(ch, text) {
+    var hay = String(text || "").toLowerCase();
+    return FIGURES.filter(function (f) {
+      if (f.ch !== ch) return false;
+      return (f.match || []).some(function (kw) {
+        return hay.indexOf(kw.toLowerCase()) >= 0;
+      });
+    });
+  }
+
+  function renderFigureCard(fig) {
+    return '<div class="fig-box">' +
+      '<div class="fig-head"><span class="fig-title">📊 ' + esc(fig.title) + '</span>' +
+      '<button class="chip" onclick="openFigureModal(\'' + fig.id + '\')">🔍 확대</button></div>' +
+      '<div class="fig-svg" onclick="openFigureModal(\'' + fig.id + '\')">' + fig.svg + '</div>' +
+      '<div class="fig-cap">' + esc(fig.caption) + '</div></div>';
+  }
+
+  window.openFigureModal = function (fid) {
+    var fig = FIGURES.filter(function (f) { return f.id === fid; })[0];
+    if (!fig) return;
+    document.getElementById("zoom-title").textContent = "📊 " + fig.title;
+    document.getElementById("zoom-body").innerHTML = fig.svg;
+    document.getElementById("zoom-cap").textContent = fig.caption;
+    document.getElementById("zoom-modal").classList.add("open");
+  };
+  window.closeFigureModal = function () {
+    document.getElementById("zoom-modal").classList.remove("open");
+  };
 
   // Default order puts gradable questions BEFORE ungradable so first item is never ungradable (가이드 §2.3)
   var SORTED_QUESTIONS = QUESTIONS.slice().sort(function (a, b) {
@@ -517,10 +572,12 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
         if (CORE.isDue(qid, STATE, now)) dueCnt++;
       });
 
+      var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
       html += '<div class="acc-item">';
       html += '<button class="acc-head" onclick="toggleGroupCard(\'' + g.id + '\')">';
       html += '<div class="acc-title"><span>' + (isOpen ? '▾' : '▸') + '</span><span class="badge">' + g.ch + '장</span><span>' + esc(g.title) + '</span></div>';
       html += '<div class="acc-badges">';
+      if (figs.length) html += '<span class="badge prof">📊 그림 ' + figs.length + '</span>';
       if (g.maxFreq >= 4) html += '<span class="badge freq">★' + g.maxFreq + '개년</span>';
       else if (g.maxFreq === 3) html += '<span class="badge freq">◆3개년</span>';
       if (isDone) html += '<span class="badge ok">✅ 완료</span>';
@@ -531,6 +588,7 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
 
       if (isOpen) {
         html += '<div class="acc-body">';
+        figs.forEach(function (fig) { html += renderFigureCard(fig); });
         if (g.concept.length) {
           html += '<div class="box"><div class="box-title">📌 핵심 개념 정리</div><ul class="bullet-list">';
           g.concept.forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
@@ -597,6 +655,9 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
       html += '<div class="card">';
       html += '<div class="q-meta"><span class="badge">' + c.ch + '장</span><strong>' + esc(m.title) + '</strong><span class="badge prof">' + esc(m.weight) + '</span></div>';
       html += '<div class="box box-warn"><div class="box-title">⚠️ 8판 개정·강의 강조 주의</div>' + esc(m.caution8) + '</div>';
+      FIGURES.filter(function (f) { return f.ch === c.ch; }).forEach(function (fig) {
+        html += renderFigureCard(fig);
+      });
       (m.tables || []).forEach(function (tb) {
         html += '<div style="margin-top:12px;font-weight:700;font-size:13px;">' + esc(tb.title) + '</div>';
         html += '<div class="tbl-wrap"><table class="cmp"><thead><tr>';
@@ -825,6 +886,10 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
         html += '<div class="box box-prof"><div class="box-title">🎓 교수님 강조</div><ul class="bullet-list">';
         q.prof.forEach(function (p) { html += '<li>' + esc(p) + '</li>'; });
         html += '</ul></div>';
+      }
+      var qFigs = findFiguresFor(q.ch, q.group + " " + q.stem);
+      if (qFigs.length) {
+        html += renderFigureCard(qFigs[0]);
       }
     }
 
@@ -1344,8 +1409,13 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
     window.scrollTo({ top: UI.lastScrollY, behavior: "smooth" });
   };
 
-  // Keyboard shortcuts (1~5, O/X, Enter on done, ignore when typing in input/textarea)
+  // Keyboard shortcuts (1~5, O/X, Enter on done, ignore when typing or zoom modal open)
   document.addEventListener("keydown", function (e) {
+    var modal = document.getElementById("zoom-modal");
+    if (modal && modal.classList.contains("open")) {
+      if (e.key === "Escape") closeFigureModal();
+      return;
+    }
     var tag = (e.target && e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea") return;
 
@@ -1374,7 +1444,7 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1426";
+      var cur = "2026.12.11-1431";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
