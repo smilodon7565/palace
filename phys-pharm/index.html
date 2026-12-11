@@ -207,12 +207,12 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
   <button class="float-btn" id="btn-return-pos" style="display:none" onclick="returnLastPos()">↩ 보던 곳</button>
 </div>
 
-<script src="config.js?v=2026.12.11-1425"></script>
-<script src="study-core.js?v=2026.12.11-1425"></script>
-<script src="data_core.js?v=2026.12.11-1425"></script>
-<script src="data_terms.js?v=2026.12.11-1425"></script>
-<script src="data_deep.js?v=2026.12.11-1425"></script>
-<script src="data_questions.js?v=2026.12.11-1425"></script>
+<script src="config.js?v=2026.12.11-1426"></script>
+<script src="study-core.js?v=2026.12.11-1426"></script>
+<script src="data_core.js?v=2026.12.11-1426"></script>
+<script src="data_terms.js?v=2026.12.11-1426"></script>
+<script src="data_deep.js?v=2026.12.11-1426"></script>
+<script src="data_questions.js?v=2026.12.11-1426"></script>
 <script>
 (function () {
   "use strict";
@@ -1374,7 +1374,7 @@ details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1425";
+      var cur = "2026.12.11-1426";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
