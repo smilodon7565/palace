@@ -1642,12 +1642,14 @@ window.PHYS_QUESTIONS = [
     "freq": 6,
     "ppt": "S10–11",
     "type": "calc",
-    "stem": "물에 분산된 10% (v/v) 마그네슘 카보네이트 현탁제의 초기 용적 Vo = 100 mL이고 최종 침강용적은 Vu = 60 mL일 때 해교된 현탁제의 침강용적 F∞의 값은? (단, 응결도 β = 1.6이다) PPT S10–11 ✔  고농도 → 간섭 침강(hindered settling) → Stokes 법칙 적용 불가. 비균일 입자는 v′ = vεn (식 20-3)으로 보정 ✔  2~5 μm 이하 입자는 Brown 운동이 침강을 어느 정도 억제 (S9)",
+    "stem": "초기 용적 100 mL, 응집계의 최종 침강 용적 60 mL, 응집도 β=1.6이다. 해교계의 침강용적비 F∞를 구하시오.",
     "options": [],
     "answers": [],
-    "answerText": "F = 0.30, F∞ = 0.23 (F = 30/100 = 0.30, F∞ = 0.30/1.3 = 0.23)",
+    "answerText": "0.375",
     "choiceNotes": {},
-    "exp": [],
+    "exp": [
+      "F=60/100=0.60, F∞=F/β=0.60/1.6=0.375입니다."
+    ],
     "conceptNote": [],
     "easy": [
       "Stokes 식에서 침강을 늦추는 법: 입자 지름↓(제곱으로 효과 큼), 밀도 차↓, 분산매 점도↑. 진한 현탁제는 입자",
@@ -1657,8 +1659,8 @@ window.PHYS_QUESTIONS = [
     "source": "원본 확인",
     "verified": "원문 대조 완료",
     "ungradable": false,
-    "calcExpected": 0.23,
-    "calcTol": 0.03
+    "calcExpected": 0.375,
+    "calcTol": 0.01
   },
   {
     "id": "ch20_19_1",
@@ -4262,20 +4264,15 @@ window.PHYS_QUESTIONS = [
     "group": "브라운 운동 · 확산 · 삼투압 · 침강 · 점도",
     "freq": 5,
     "ppt": "S17–24",
-    "type": "essay",
+    "type": "ungradable",
     "stem": "단백질 반지름 r 구하기 (Stokes–Einstein 식으로 푸는 문제) 온도 25 °C, R = 0.082 atm·L/mol·K, N(아보가드로 수) = 6.02 × 10−23(원문 표기), π = 3.14, 확산계수 D = 5 × 107(원문 표기), 점도 = 0.02",
     "options": [],
     "answers": [],
-    "answerText": "r ≈ 2.15 × 1016 (족보 원문 수치 그대로 대입한 값) 개념 정리 D = RT / 6πηrN → r = RT / (6πηND) r = (0.082 × 298) / (6 × 3.14 × 0.02 × 6.02 × 10−23 × 5 × 107) = 24.4 / 1.13 × 10−15 ≈ 2.15 × 1016",
+    "answerText": "원문의 지수와 단위가 일치하지 않아 수치 정답을 확정할 수 없습니다.",
     "choiceNotes": {},
     "exp": [
-      "추가 해설 — 단위를 맞춘 정상 풀이",
-      "원문 수치는 복원 과정에서 지수 부호가 바뀐 것으로 보입니다(N = 6.02 × 1023, D = 5 × 10−7 cm2/s가 정상). CGS 단",
-      "위로 R = 8.314 × 107 erg/mol·K, η = 0.02 poise를 쓰면 :",
-      "r = (8.314 × 107 × 298) / (6 × 3.14 × 0.02 × 6.02 × 1023 × 5 × 10−7) ≈ 2.2 × 10−7 cm (≈ 2.2",
-      "nm)",
-      "※ 실제 시험에서는 주어진 수치를 그대로 대입하면 됩니다. R을 atm·L 단위로 주면 r의 단위가 맞지 않으므로, 단위가 함께 주어지",
-      "면 erg(=dyne·cm) 단위인지 꼭 확인하세요."
+      "r=kBT/(6πηD)입니다. SI에서는 T는 K, η는 Pa·s, D는 m²/s, kB는 J/K를 사용하면 r을 m로 얻습니다.",
+      "단위를 맞춘 변형 문제는 21장 ‘브라운 운동 · 확산 · 삼투압 · 침강 · 점도’의 개념 확인에 있습니다."
     ],
     "conceptNote": [],
     "easy": [],
@@ -4283,8 +4280,8 @@ window.PHYS_QUESTIONS = [
       "부피분율이 같아도 입자 모양이 다르면 점도가 다르게 나올 수 있다는 걸 알고 있어야 한다."
     ],
     "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false
+    "verified": "복원 수치 불확실",
+    "ungradable": true
   },
   {
     "id": "ch21_18_20",
@@ -6166,7 +6163,7 @@ window.PHYS_QUESTIONS = [
     "freq": 1,
     "ppt": "",
     "type": "ox_partial",
-    "stem": "Fentanyl 100 μg/0.1 mL (citrate로서) 10 mL을 함유한 국소용 겔의 처방이 나왔다. 얼마나 많은 fentanyl citrate가 필 요한가?",
+    "stem": "유리염기 상당량으로 100 μg/0.1 mL인 국소용 겔 10 mL에 필요한 1:1 염의 질량은? (유리염기 MW 336.5, 염 MW 528.6)",
     "options": [
       "10.00",
       "(복원 X)",
@@ -6177,22 +6174,20 @@ window.PHYS_QUESTIONS = [
     "answers": [
       2
     ],
-    "answerText": "3) 15.71 mg 필요량 = (100 μg / 0.1 mL) × 10 mL = 10,000 μg = 10 mg (유리염기) → 10 mg × (528.6 / 336.5) = 15.71 mg",
+    "answerText": "약 15.71 mg",
     "choiceNotes": {
-      "4": "✕ 19.xx는 환산 비를 거꾸로 쓰거나 계산을 잘못한 값. 환산은 항상 \"필요한 염의 양 = 염기 양 × MW(염)/MW(염"
+      "0": "✕ 유리염기 상당량 10 mg에 1:1 염의 분자량을 환산해야 합니다.",
+      "2": "○ 10 mg × 528.6/336.5 ≈ 15.71 mg입니다.",
+      "4": "✕ 제시된 분자량의 비를 곱하면 약 15.71 mg입니다."
     },
     "exp": [
-      "fentanyl(유리염기) C ₂₂ H ₂₈ N ₂ O : MW 336.5 / fentanyl citrate : MW 528.6 (citrate MW 192.1을 더한 값)",
-      "보기 1) 10.00은 환산을 하지 않은 함정 답",
-      "기)\".",
-      "※ 이 문항은 2024 기말 범위(구판 기준) 문제로, 현재 22장 강의 PPT에는 해당 예제가 없어 마지막에 모았습니다. 분자량은 문제에",
-      "서 주어질 가능성이 높습니다."
+      "표시량이 유리염기 상당량이라는 조건에서 10 mg × 528.6/336.5 ≈ 15.71 mg입니다. 염 질량 자체를 표시한 것으로 해석하면 10 mg입니다."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "복원 추정",
-    "verified": "미복원 선지 포함",
+    "source": "변형 연습",
+    "verified": "원문 대조 완료 · 표시 기준 명시",
     "ungradable": false,
     "oxItems": [
       {
@@ -6200,7 +6195,7 @@ window.PHYS_QUESTIONS = [
         "text": "10.00",
         "restored": true,
         "isTrue": false,
-        "note": ""
+        "note": "✕ 유리염기 상당량 10 mg에 1:1 염의 분자량을 환산해야 합니다."
       },
       {
         "idx": 1,
@@ -6214,7 +6209,7 @@ window.PHYS_QUESTIONS = [
         "text": "15.71",
         "restored": true,
         "isTrue": true,
-        "note": ""
+        "note": "○ 10 mg × 528.6/336.5 ≈ 15.71 mg입니다."
       },
       {
         "idx": 3,
@@ -6228,7 +6223,7 @@ window.PHYS_QUESTIONS = [
         "text": "19.xx",
         "restored": true,
         "isTrue": false,
-        "note": "✕ 19.xx는 환산 비를 거꾸로 쓰거나 계산을 잘못한 값. 환산은 항상 \"필요한 염의 양 = 염기 양 × MW(염)/MW(염"
+        "note": "✕ 제시된 분자량의 비를 곱하면 약 15.71 mg입니다."
       }
     ],
     "calcExpected": 15.71,

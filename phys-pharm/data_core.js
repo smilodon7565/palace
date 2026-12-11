@@ -16,7 +16,7 @@ window.PHYS_CHAPTER_META = {
         "rows": [
           [
             "siRNA vs miRNA",
-            "siRNA: 1종 mRNA 정확 상보 / miRNA: 다수 mRNA 표적",
+            "siRNA: 상보성이 높은 표적 mRNA 중심 / miRNA: 부분 상보로 여러 표적",
             "siRNA가 표적이 많다고 바꾸면 오답"
           ],
           [
@@ -265,9 +265,9 @@ window.PHYS_CHAPTER_META = {
             "분배계수 = 생물학적 성질"
           ],
           [
-            "방출 양상",
-            "지연형(Delayed: 복용 후 일정 시간/장용정) vs 서방형(Extended)",
-            "즉시방출이 아닌 다른 시각 방출 = 지연형 방출"
+            "화학적 성질",
+            "가수분해·산화·광안정성, 원료와 첨가제의 적합성",
+            "용출·붕해와 약물의 화학적 분해를 구별"
           ]
         ]
       }

@@ -277,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.11-1458"></script>
-<script src="study-core.js?v=2026.12.11-1458"></script>
-<script src="data_core.js?v=2026.12.11-1458"></script>
-<script src="data_terms.js?v=2026.12.11-1458"></script>
-<script src="data_deep.js?v=2026.12.11-1458"></script>
-<script src="data_figures.js?v=2026.12.11-1458"></script>
-<script src="data_story_quiz.js?v=2026.12.11-1458"></script>
-<script src="data_questions.js?v=2026.12.11-1458"></script>
+<script src="config.js?v=2026.12.11-1525"></script>
+<script src="study-core.js?v=2026.12.11-1525"></script>
+<script src="data_core.js?v=2026.12.11-1525"></script>
+<script src="data_terms.js?v=2026.12.11-1525"></script>
+<script src="data_deep.js?v=2026.12.11-1525"></script>
+<script src="data_figures.js?v=2026.12.11-1525"></script>
+<script src="data_story_quiz.js?v=2026.12.11-1525"></script>
+<script src="data_questions.js?v=2026.12.11-1525"></script>
 <script>
 (function () {
   "use strict";
@@ -310,13 +310,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (!sq || !sq.checks) return;
     sq.checks.forEach(function (ck, idx) {
       ALL_CONCEPT_CHECKS.push({
-        qid: "cq:" + g.id + ":" + idx,
+        qid: "cq:" + g.id + ":" + (ck[4] == null ? idx : ck[4]),
         gid: g.id,
         ch: g.ch,
         groupTitle: g.title,
-        kind: ck[0], // "mc" | "ox"
+        quizIdx: idx,
+        kind: ck[0], // "mc" | "ox" | "short" | "calc" | "recall"
         stem: ck[1],
-        payload: ck[2], // mc: [correct, d1, d2, d3] | ox: true/false
+        payload: ck[2], // correct-first choices, boolean, short aliases, or numeric target
         exp: ck[3] || ""
       });
     });
@@ -335,7 +336,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function countConceptDue() {
     var now = Date.now();
-    return ALL_CONCEPT_CHECKS.filter(function (c) { return CORE.isDue(c.qid, STATE, now); }).length;
+    return ALL_CONCEPT_CHECKS.filter(function (c) {
+      return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
+    }).length;
   }
 
   function prepareCqItem(item) {
@@ -408,9 +411,21 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   window.answerCq = function (val) {
     if (!CQ_SESSION || CQ_SESSION.answered) return;
     var item = CQ_SESSION.items[CQ_SESSION.idx];
+    var isIdk = val === -1;
     var ok = false;
-    if (item.kind === "mc") ok = (val === CQ_SESSION.prep.ansIdx);
-    else ok = (val === item.payload);
+    if (!isIdk) {
+      if (typeof val === "string" && !val.trim()) return;
+      switch (item.kind) {
+        case "mc": ok = val === CQ_SESSION.prep.ansIdx; break;
+        case "ox": ok = val === item.payload; break;
+        case "short": ok = CORE.gradeShortAnswer(val, item.payload); break;
+        case "calc": ok = CORE.gradeCalculation(val, item.payload, 0.01); break;
+        case "recall":
+          if (!CQ_SESSION.revealed || typeof val !== "boolean") return;
+          ok = val;
+          break;
+      }
+    }
 
     CQ_SESSION.answered = true;
     CQ_SESSION.isOk = ok;
@@ -423,8 +438,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       if (CQ_SESSION.items.length < 30) CQ_SESSION.items.splice(ins, 0, item);
     }
     CORE.recordAttempt(STATE, {
-      type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: CQ_SESSION.idx,
-      qid: item.qid, selected: val, isCorrect: ok, isIdk: false
+      type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: item.quizIdx,
+      qid: item.qid, selected: val, isCorrect: ok, isIdk: isIdk
     });
     // 묶음 내 모든 개념 문제를 한 번 이상 맞혔으면 자동 완료 표시
     var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === item.gid; });
@@ -436,10 +451,18 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     renderCqModal();
   };
 
+  window.revealCq = function () {
+    if (!CQ_SESSION || CQ_SESSION.answered) return;
+    if (CQ_SESSION.items[CQ_SESSION.idx].kind !== "recall") return;
+    CQ_SESSION.revealed = true;
+    renderCqModal();
+  };
+
   window.nextCq = function () {
     if (!CQ_SESSION) return;
     CQ_SESSION.idx++;
     CQ_SESSION.answered = false;
+    CQ_SESSION.revealed = false;
     CQ_SESSION.picked = null;
     if (CQ_SESSION.idx < CQ_SESSION.items.length) {
       CQ_SESSION.prep = prepareCqItem(CQ_SESSION.items[CQ_SESSION.idx]);
@@ -482,7 +505,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<button class="btn' + (CQ_SESSION.answered ? (item.payload === true ? ' ok' : (CQ_SESSION.picked === true ? ' bad' : '')) : '') + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(true)">⭕ O (맞다) [O]</button>';
       html += '<button class="btn' + (CQ_SESSION.answered ? (item.payload === false ? ' ok' : (CQ_SESSION.picked === false ? ' bad' : '')) : '') + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(false)">❌ X (틀리다) [X]</button>';
       html += '</div>';
-    } else {
+    } else if (item.kind === "mc") {
       html += '<div class="opt-list">';
       CQ_SESSION.prep.opts.forEach(function (o, i) {
         var cls = "opt-btn";
@@ -493,6 +516,31 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         html += '<button class="' + cls + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
       });
       html += '</div>';
+    }
+
+    if (item.kind === "short" || item.kind === "calc") {
+      if (CQ_SESSION.answered) {
+        if (CQ_SESSION.picked !== -1) {
+          html += '<div class="q-meta">내 답 ' + esc(CQ_SESSION.picked) + '</div>';
+        }
+      } else {
+        html += '<form class="btn-row" onsubmit="event.preventDefault(); answerCq(this.elements.answer.value)">';
+        html += '<input class="ans-input" name="answer" type="text" autocomplete="off" required aria-label="답 입력" placeholder="' +
+          (item.kind === "calc" ? '숫자·분수·과학적 표기' : '답을 입력하세요') + '">';
+        html += '<button class="btn primary" type="submit">채점</button></form>';
+      }
+    }
+
+    if (!CQ_SESSION.answered) {
+      if (item.kind === "recall" && CQ_SESSION.revealed) {
+        html += '<div class="box"><div class="box-title">답안 확인</div>' + esc(item.exp) + '</div>';
+        html += '<div class="btn-row"><button class="btn ok" onclick="answerCq(true)">맞혔어요</button>';
+        html += '<button class="btn bad" onclick="answerCq(false)">다시 복습</button></div>';
+      } else {
+        html += '<div class="btn-row">';
+        if (item.kind === "recall") html += '<button class="btn primary" onclick="revealCq()">답안 보기</button>';
+        html += '<button class="btn" onclick="answerCq(-1)">모르겠어요</button></div>';
+      }
     }
 
     if (CQ_SESSION.answered) {
@@ -920,7 +968,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         if (g.ch !== c.ch) return false;
         if (UI.search) {
           var q = UI.search.toLowerCase();
-          var hay = (g.title + " " + g.concept.join(" ") + " " + g.easy.join(" ")).toLowerCase();
+          var story = STORY_QUIZ[g.id] && STORY_QUIZ[g.id].story || [];
+          var hay = (g.title + " " + g.concept.join(" ") + " " +
+            story.map(function (step) { return step.body; }).join(" ")).toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
@@ -1806,7 +1856,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.11-1458";
+      var cur = "2026.12.11-1525";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
