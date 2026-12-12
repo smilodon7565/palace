@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1538"></script>
-<script src="data_past.js?v=2026.12.12-1538"></script>
-<script src="data_new2026.js?v=2026.12.12-1538"></script>
-<script src="data_essays.js?v=2026.12.12-1538"></script>
-<script src="data_review.js?v=2026.12.12-1538"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1538"></script>
-<script src="data_learning.js?v=2026.12.12-1538"></script>
-<script src="data_abbr.js?v=2026.12.12-1538"></script>
-<script src="data_wrong.js?v=2026.12.12-1538"></script>
-<script src="data_true.js?v=2026.12.12-1538"></script>
+<script src="data_core.js?v=2026.12.12-1543"></script>
+<script src="data_past.js?v=2026.12.12-1543"></script>
+<script src="data_new2026.js?v=2026.12.12-1543"></script>
+<script src="data_essays.js?v=2026.12.12-1543"></script>
+<script src="data_review.js?v=2026.12.12-1543"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1543"></script>
+<script src="data_learning.js?v=2026.12.12-1543"></script>
+<script src="data_abbr.js?v=2026.12.12-1543"></script>
+<script src="data_wrong.js?v=2026.12.12-1543"></script>
+<script src="data_true.js?v=2026.12.12-1543"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1022,12 +1022,40 @@ function shuffled(arr) {
   return a;
 }
 const NEG_RE = /옳지 않|아닌 것|관련 없|해당하지 않|틀린|거리가 먼/;
+function bigrams(t) {
+  const x = String(t).replace(/[^0-9A-Za-z가-힣]/g, "").toLowerCase(); const set = new Set();
+  for (let i = 0; i < x.length - 1; i++) set.add(x.slice(i, i + 2));
+  return set;
+}
+function similar(a, b) {
+  const A = bigrams(a), B = bigrams(b); if (!A.size || !B.size) return false;
+  let hit = 0; A.forEach(g => { if (B.has(g)) hit++; });
+  const small = Math.min(A.size, B.size);
+  return hit / (A.size + B.size - hit) > 0.3 || hit / small > 0.55;
+}
+// 정답을 유추할 수 없도록, 정답·다른 보기와 말이 겹치거나 길이·형식이 크게 다른 추가 보기는 쓰지 않는다.
+function usableExtras(correct, others, extras) {
+  const c = String(correct).replace(/\s/g, "");
+  const out = [];
+  for (const e of extras) {
+    const n = String(e).replace(/\s/g, "");
+    if (!n || n.includes(c) || c.includes(n)) continue;
+    const ratio = n.length / Math.max(1, c.length);
+    if (ratio < 0.5 || ratio > 2.2) continue;
+    if (similar(e, correct)) continue;
+    if (others.some(o => similar(e, o))) continue;
+    if (out.some(o => similar(e, o))) continue;
+    out.push(e);
+  }
+  return out;
+}
 function negKey(id) { return String(id).replace(/^bd:/, ""); }
 function conceptNeg(base) {
-  const extras = ((window.BD_TRUE || {})[negKey(base.id)] || []).filter(t => t && !(base.options || []).includes(t));
-  if (!extras.length || !base.options || NEG_RE.test(base.prompt)) return null;
+  if (!base.options || NEG_RE.test(base.prompt)) return null;
   const wrongIdx = base.options.map((_, i) => i).filter(i => i !== base.answer);
   const w = wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
+  const extras = usableExtras(base.options[base.answer], [base.options[w]], ((window.BD_TRUE || {})[negKey(base.id)] || []).filter(t => t && !base.options.includes(t)));
+  if (!extras.length) return null;
   const trues = [base.options[base.answer], ...shuffled(extras).slice(0, 2)];
   const items = shuffled([{ t: base.options[w], bad: true }, ...trues.map(t => ({ t }))]);
   const note = ((window.BD_WRONG || {})[negKey(base.id)] || [])[w];
@@ -1650,14 +1678,16 @@ function quizView(q) {
   const idx = q.choices.map((_, i) => i);
   const good = idx.filter(i => isCorrectChoice(q, i));
   const bad = idx.filter(i => !isCorrectChoice(q, i));
-  const extras = ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t));
-  if (extras.length && good.length === 1 && bad.length && !NEG_RE.test(q.q) && Math.random() < 0.5 && varMemory.last[q.id] !== "neg") {
+  if (good.length === 1 && bad.length && !NEG_RE.test(q.q) && Math.random() < 0.5 && varMemory.last[q.id] !== "neg") {
     const w = bad[Math.floor(Math.random() * bad.length)];
+    const extras = usableExtras(q.choices[good[0]], [q.choices[w]], ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t)));
+    if (!extras.length) { varMemory.last[q.id] = null; } else {
     const items = shuffled([{ text: q.choices[w], right: true }, { text: q.choices[good[0]], right: false },
       ...shuffled(extras).slice(0, 2).map(t => ({ text: t, right: false }))]);
     varMemory.last[q.id] = "neg";
     ui.qView.items = items; ui.qView.neg = true;
     return ui.qView;
+    }
   }
   const keep = Math.min(q.choices.length, Math.max(3, q.choices.length - 1));
   let pick = idx;
