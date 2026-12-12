@@ -314,14 +314,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1410"></script>
-<script src="data_past.js?v=2026.12.12-1410"></script>
-<script src="data_new2026.js?v=2026.12.12-1410"></script>
-<script src="data_essays.js?v=2026.12.12-1410"></script>
-<script src="data_review.js?v=2026.12.12-1410"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1410"></script>
-<script src="data_learning.js?v=2026.12.12-1410"></script>
-<script src="data_abbr.js?v=2026.12.12-1410"></script>
+<script src="data_core.js?v=2026.12.12-1412"></script>
+<script src="data_past.js?v=2026.12.12-1412"></script>
+<script src="data_new2026.js?v=2026.12.12-1412"></script>
+<script src="data_essays.js?v=2026.12.12-1412"></script>
+<script src="data_review.js?v=2026.12.12-1412"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1412"></script>
+<script src="data_learning.js?v=2026.12.12-1412"></script>
+<script src="data_abbr.js?v=2026.12.12-1412"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1589,7 +1589,26 @@ function getQuizList() {
   if (!ui.qSnapIds) rebuildQuizSnap();
   return ui.qSnapIds.map(id => Q_BY_ID[id]).filter(Boolean);
 }
-function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; }
+function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; ui.qView = null; }
+function quizView(q) {
+  if (ui.qView && ui.qView.id === q.id) return ui.qView;
+  ui.qView = { id: q.id, xo: false };
+  const st = state.qSrs[q.id];
+  const tried = st && ((st.right || 0) + (st.wrong || 0) + (st.wrongCount || 0) > 0);
+  if (!tried || q.ungradable || ui.qRevealed || !q.choices || q.choices.length < 2) return ui.qView;
+  if (Math.random() < 0.65 && varMemory.last[q.id] !== "xo") {
+    const mem = varMemory.seen[q.id] || (varMemory.seen[q.id] = new Set());
+    let cand = q.choices.map((_, i) => i).filter(i => !mem.has(i));
+    if (!cand.length) { mem.clear(); cand = q.choices.map((_, i) => i); }
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    mem.add(i);
+    varMemory.last[q.id] = "xo";
+    Object.assign(ui.qView, { xo: true, index: i, truth: isCorrectChoice(q, i) });
+    ui.qView.ans = ui.qView.truth ? 0 : 1;
+    ui.qView.choices = ["알맞다 (○)", "알맞지 않다 (✕)"];
+  } else varMemory.last[q.id] = "orig";
+  return ui.qView;
+}
 
 function renderQuizTab() {
   const list = getQuizList();
@@ -1608,6 +1627,8 @@ function renderQuizTab() {
   if (ui.qFinished) return renderCompletion("quiz");
   if (!list.length) { document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다.</div>`; return; }
   const q = list[ui.qIdx];
+  const view = quizView(q);
+  const xo = !!view.xo;
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
     const st = sx ? (isWrong(x.id) ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
@@ -1615,14 +1636,14 @@ function renderQuizTab() {
   }).join("")}</div>`;
 
   const nums = "①②③④⑤";
-  const choicesHtml = `<div class="choice-list">${q.choices.map((c, i) => {
+  const choicesHtml = `<div class="choice-list">${(xo ? view.choices : q.choices).map((c, i) => {
     let cls = "choice-btn";
     if (ui.qRevealed) {
-      if (!q.ungradable && isCorrectChoice(q, i)) cls += " correct";
+      if (!q.ungradable && (xo ? i === view.ans : isCorrectChoice(q, i))) cls += " correct";
       else if (i === ui.qPicked) cls += " wrong";
     }
     const onClick = q.ungradable ? "" : `answerMC('${q.id}',${i})`;
-    return `<button class="${cls}" ${ui.qRevealed || q.ungradable ? "disabled" : ""} onclick="${onClick}"><span class="choice-num">${nums[i]}</span><span>${esc(c)}</span></button>`;
+    return `<button class="${cls}" ${ui.qRevealed || q.ungradable ? "disabled" : ""} onclick="${onClick}"><span class="choice-num">${xo ? i + 1 : nums[i]}</span><span>${esc(c)}</span></button>`;
   }).join("")}</div>`;
 
   const actionHtml = !ui.qRevealed ? `<div class="btn-row">
@@ -1639,6 +1660,7 @@ function renderQuizTab() {
       ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
     </div>
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
+    ${xo ? `<p class="srs-result"><b>이 보기(${nums[view.index]})는 ${view.truth ? "정답입니다" : "정답이 아닙니다"}.</b></p>` : ""}
     ${formatRichExplain(q.explain)}
     ${figureHtml(q)}
     ${renderChoiceNotes(q)}
@@ -1666,7 +1688,9 @@ function renderQuizTab() {
         <span style="font-size:12px;color:var(--muted)">${ui.qIdx+1}/${list.length}</span>
       </div>
     </div>
-    <p class="q-stem">${esc(q.q)}</p>
+    ${xo ? `<p class="q-stem">다음 보기는 아래 문제의 정답으로 알맞을까요?</p>
+      <div class="var-stmt"><p>문제: ${esc(q.q)}</p><p>보기: ${nums[view.index]} ${esc(q.choices[view.index])}</p></div>
+      <p class="var-tag">🔀 변형 출제 · 같은 문제를 복습 때마다 다른 방식으로 묻습니다 (아래 해설에서 모든 보기를 확인할 수 있습니다)</p>` : `<p class="q-stem">${esc(q.q)}</p>`}
     ${choicesHtml}${actionHtml}${ansHtml}
   </div>`;
   showStickyBar(`<button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button><span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span><button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>`);
@@ -1675,7 +1699,8 @@ function answerMC(qid, idx) {
   const q = Q_BY_ID[qid];
   if (!q || q.ungradable || ui.qRevealed || getQuizList()[ui.qIdx]?.id !== qid || !q.choices[idx]) return;
   ui.qPicked = idx; ui.qRevealed = true;
-  const ok = isCorrectChoice(q, idx);
+  const view = ui.qView && ui.qView.id === qid ? ui.qView : null;
+  const ok = view?.xo ? (idx === 0) === view.truth : isCorrectChoice(q, idx);
   recordAttempt(q, ok, false, idx, ok ? "perfect" : "wrong");
   render();
 }
