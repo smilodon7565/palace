@@ -318,14 +318,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1457"></script>
-<script src="data_past.js?v=2026.12.12-1457"></script>
-<script src="data_new2026.js?v=2026.12.12-1457"></script>
-<script src="data_essays.js?v=2026.12.12-1457"></script>
-<script src="data_review.js?v=2026.12.12-1457"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1457"></script>
-<script src="data_learning.js?v=2026.12.12-1457"></script>
-<script src="data_abbr.js?v=2026.12.12-1457"></script>
+<script src="data_core.js?v=2026.12.12-1502"></script>
+<script src="data_past.js?v=2026.12.12-1502"></script>
+<script src="data_new2026.js?v=2026.12.12-1502"></script>
+<script src="data_essays.js?v=2026.12.12-1502"></script>
+<script src="data_review.js?v=2026.12.12-1502"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1502"></script>
+<script src="data_learning.js?v=2026.12.12-1502"></script>
+<script src="data_abbr.js?v=2026.12.12-1502"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -763,9 +763,13 @@ function hlTerms(raw) {
 function figureHtml(q) {
   return q.figure ? `<figure class="mol-fig"><img src="${esc(q.figure)}" alt="${esc(q.figureAlt || "구조식")}" loading="lazy"></figure>` : "";
 }
+function splitSentences(text) {
+  return String(text).split(/(?<=[다요음임함됨]\.)\s+(?=[가-힣A-Za-z“‘\[(0-9])/).map(x => x.trim()).filter(Boolean);
+}
 function formatRichExplain(raw) {
   if (!raw) return "";
-  const lines = String(raw).split("\n").map(l => l.trim()).filter(Boolean);
+  let lines = String(raw).split("\n").map(l => l.trim()).filter(Boolean);
+  if (lines.length === 1) lines = splitSentences(lines[0]);
   return `<div class="exp-list">${lines.map((l, i) => {
     let cls = "exp-lead";
     if (/^(○|✓|✔)/.test(l)) cls = "exp-line is-ok";
@@ -1171,7 +1175,7 @@ function renderConceptSession() {
       <div class="ans-box" role="status">
         <div class="ans-title">${result.ok ? "정답" : result.idk ? "모르겠음" : "다시 확인"} · ${esc(q.options ? q.options[q.answer] : q.answers[0])}</div>
         ${!q.options && !result.idk ? `<p>내 답 ${esc(result.selected)}</p>` : ""}
-        <p>${hlTerms(q.reason)}</p>
+        ${formatRichExplain(q.reason)}
         ${summaryHtml(q)}
         ${questionAbbrHtml(q)}
         ${srsResultHtml(result)}
