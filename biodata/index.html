@@ -312,14 +312,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1040"></script>
-<script src="data_past.js?v=2026.12.12-1040"></script>
-<script src="data_new2026.js?v=2026.12.12-1040"></script>
-<script src="data_essays.js?v=2026.12.12-1040"></script>
-<script src="data_review.js?v=2026.12.12-1040"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1040"></script>
-<script src="data_learning.js?v=2026.12.12-1040"></script>
-<script src="data_abbr.js?v=2026.12.12-1040"></script>
+<script src="data_core.js?v=2026.12.12-1043"></script>
+<script src="data_past.js?v=2026.12.12-1043"></script>
+<script src="data_new2026.js?v=2026.12.12-1043"></script>
+<script src="data_essays.js?v=2026.12.12-1043"></script>
+<script src="data_review.js?v=2026.12.12-1043"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1043"></script>
+<script src="data_learning.js?v=2026.12.12-1043"></script>
+<script src="data_abbr.js?v=2026.12.12-1043"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -346,7 +346,7 @@ for (const node of MAP_NODES) {
     const stepId = `${node.id}:${step.id}`;
     const stepIndex = LESSON_STEPS.length;
     const questions = step.questions.map((question, quizIdx) => ({
-      ...question, id: `bd:${stepId}:${question.id}`, nodeId: node.id, stepId, stepIndex, quizIdx, w: node.w, kind: "concept"
+      ...question, hint: question.hint ?? (window.BD_HINTS || {})[question.id], id: `bd:${stepId}:${question.id}`, nodeId: node.id, stepId, stepIndex, quizIdx, w: node.w, kind: "concept"
     }));
     LESSON_STEPS.push({ ...step, id: stepId, nodeId: node.id, index: stepIndex, questions });
     CONCEPT_QUESTIONS.push(...questions);
@@ -715,7 +715,10 @@ const ui = {
   mockActive: false, mockQs: [], mockIdx: 0, mockAns: {}, mockStart: 0, mockElapsed: 0, mockTimerId: null, mockFinished: false
 };
 function parseFracOrDec(str) {
-  const s = String(str || "").trim().replace(/\s+/g, "");
+  const s = String(str || "").trim().replace(/\s+/g, "")
+    .replace(/[\u2212\u2013\u2014]/g, "-")
+    .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
+    .replace(/(%p|%|개|배|쌍|층|번|명)$/u, "");
   if (!s) return NaN;
   if (s.includes("/")) {
     const parts = s.split("/");
@@ -1077,6 +1080,8 @@ function continueNextLesson() {
   ui.conceptSession = null;
   goLesson(next.nodeId, next.id);
 }
+const DEFAULT_NUM_HINT = "숫자로 답하세요. 분수(2/5)와 소수(0.4) 모두 가능하고, 음수는 -1처럼 쓰며 단위는 쓰지 않습니다.";
+const DEFAULT_TEXT_HINT = "정답이 되는 용어나 약어를 입력하세요. 한글·영어 중 하나면 되고(예: 전사 또는 transcription), 띄어쓰기와 대소문자는 구분하지 않습니다.";
 function renderConceptSession() {
   const session = ui.conceptSession;
   const current = session?.queue[session.position];
@@ -1114,7 +1119,7 @@ function renderConceptSession() {
       <button class="btn-xs" onclick="returnFromConcept()">단락으로</button></div>
     ${!result ? srsPreviewHtml(q) : ""}
     <h2 id="lesson-check-title" tabindex="-1">${esc(q.prompt)}</h2>
-    ${q.hint ? `<p class="q-hint">${esc(q.hint)}</p>` : ""}
+    ${q.hint || !q.options ? `<p class="q-hint">${esc(q.hint || (q.numeric ? DEFAULT_NUM_HINT : DEFAULT_TEXT_HINT))}</p>` : ""}
     ${choices}
     ${!result ? `<div class="btn-row"><button class="btn" onclick="submitConceptAnswer(-1,true)">모르겠음</button></div>` : `
       <div class="ans-box" role="status">

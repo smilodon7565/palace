@@ -100,3 +100,13 @@ window.BD_ABBR = [
   ["TGF", "Transforming Growth Factor", "형질전환 성장인자"],
   ["RORγt", "RAR-related orphan receptor gamma t", "Th17 분화를 조절하는 전사인자"]
 ];
+
+// 직접 입력 문제의 추가 안내. 키는 문제 id. (기본 안내는 앱이 유형별로 자동 표시)
+window.BD_HINTS = {
+  "gate": "강의식: 새 기억 = z×직전 기억 + (1−z)×후보 기억. 소수로 입력하세요.",
+  "transcript": "A·U·G·C 대문자로 띄어쓰기 없이 한 줄로, 5′→3′ 순서대로 입력하세요. 방향 표기(5′, 3′)는 쓰지 않습니다.",
+  "platform": "알파벳 3글자로 입력하세요. (연구는 GSE, 시료는 GSM처럼 GEO 번호 앞에 붙는 글자)",
+  "penalty": "알파벳 한 글자로 입력하세요.",
+  "ncrna": "영문 약어로 입력하세요. (소문자 n으로 시작)",
+  "percentage-points": "숫자만 소수 둘째 자리까지 입력하세요. (예: 12.34)"
+};
