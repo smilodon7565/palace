@@ -320,16 +320,17 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-2057"></script>
-<script src="data_past.js?v=2026.12.12-2057"></script>
-<script src="data_new2026.js?v=2026.12.12-2057"></script>
-<script src="data_essays.js?v=2026.12.12-2057"></script>
-<script src="data_review.js?v=2026.12.12-2057"></script>
-<script src="data_choice_notes.js?v=2026.12.12-2057"></script>
-<script src="data_learning.js?v=2026.12.12-2057"></script>
-<script src="data_abbr.js?v=2026.12.12-2057"></script>
-<script src="data_wrong.js?v=2026.12.12-2057"></script>
-<script src="data_alt.js?v=2026.12.12-2057"></script>
+<script src="data_core.js?v=2026.12.12-2319"></script>
+<script src="data_past.js?v=2026.12.12-2319"></script>
+<script src="data_past25.js?v=2026.12.12-2319"></script>
+<script src="data_new2026.js?v=2026.12.12-2319"></script>
+<script src="data_essays.js?v=2026.12.12-2319"></script>
+<script src="data_review.js?v=2026.12.12-2319"></script>
+<script src="data_choice_notes.js?v=2026.12.12-2319"></script>
+<script src="data_learning.js?v=2026.12.12-2319"></script>
+<script src="data_abbr.js?v=2026.12.12-2319"></script>
+<script src="data_wrong.js?v=2026.12.12-2319"></script>
+<script src="data_alt.js?v=2026.12.12-2319"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -344,6 +345,7 @@ const COMPARE_GROUPS = window.BD_COMPARE_GROUPS || [];
 
 const MC_QUESTIONS = [
   ...(window.BD_PAST_QUESTIONS || []),
+  ...(window.BD_PAST25_QUESTIONS || []),
   ...(window.BD_NEW2026_QUESTIONS || [])
 ];
 const ESSAY_QUESTIONS = window.BD_ESSAY_QUESTIONS || [];
@@ -1667,6 +1669,7 @@ function computeQuizList() {
     if (!["core","all","sup"].includes(ui.qW) && q.w !== ui.qW) return false;
     if (ui.qTier === "past" && q.tier !== "past") return false;
     if (ui.qTier === "new2026" && q.tier !== "new2026") return false;
+    if (ui.qTier === "past25" && !String(q.code).startsWith("25-")) return false;
     if (ui.qStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
     if (ui.qStat === "wrong" && !(isWrong(q.id))) return false;
     if (ui.qStat === "due" && !isDue(q.id)) return false;
@@ -1719,9 +1722,9 @@ function renderQuizTab() {
   <div class="fbar">
     ${ui.reviewQueue ? `<span class="badge b-srs-due">🔁 복습 큐 (${list.length})</span><button class="btn-xs" onclick="ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">큐 종료</button>` : ""}
     ${ui.qNode ? `<span class="badge b-freq2">노드: ${esc(NODE_BY_ID[ui.qNode]?.name||ui.qNode)}</span><button class="btn-xs" onclick="ui.qNode=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">전체 보기</button>` : ""}
-    ${[["core","올해 핵심 (8~13주)"],["8","8주"],["9","9주"],["10","10주"],["11","11주"],["12","12주"],["13","13주"],["sup","2024 보충(대사체·키나아제)"],["all","전체"]].map(([k,l]) => `<button class="fbtn ${ui.qW===k?"active":""}" onclick="ui.qW='${k}';ui.qNode=null;ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+    ${[["core","올해 핵심 (8~13주)"],["8","8주"],["9","9주"],["10","10주"],["11","11주"],["12","12주"],["13","13주"],["sup","보충(대사체·키나아제·25 범위 밖)"],["all","전체"]].map(([k,l]) => `<button class="fbtn ${ui.qW===k?"active":""}" onclick="ui.qW='${k}';ui.qNode=null;ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
-    ${[["all","전체"],["past","24 기출"],["new2026","26 신규예상"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+    ${[["all","전체"],["past","24 기출"],["past25","25 기출"],["new2026","26 신규예상"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
     ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
   </div>`;
@@ -1782,8 +1785,8 @@ function renderQuizTab() {
     <div class="q-head">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="q-code">${esc(q.code)}</span>
-        <span class="badge b-ppt">${q.w==="sup"?"2024 보충":q.w+"주차"}</span>
-        ${q.tier==="new2026"?`<span class="badge b-new">🆕 2026 신규예상</span>`:q.tier==="past_sup"?`<span class="badge b-ppt">📚 2024 보충</span>`:`<span class="badge b-freq6">2024 기출</span>`}
+        <span class="badge b-ppt">${q.w==="sup"?(String(q.code).startsWith("25-")?"2025 범위 밖":"2024 보충"):q.w+"주차"}</span>
+        ${q.tier==="new2026"?`<span class="badge b-new">🆕 2026 신규예상</span>`:String(q.code).startsWith("25-")?`<span class="badge b-freq6">2025 기출</span>`:q.tier==="past_sup"?`<span class="badge b-ppt">📚 2024 보충</span>`:`<span class="badge b-freq6">2024 기출</span>`}
         ${q.corrected?`<span class="badge b-exp">🔧 족보교정</span>`:""}
         ${q.ungradable?`<span class="badge b-ppt">채점보류</span>`:""}
       </div>
