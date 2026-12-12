@@ -10,12 +10,12 @@
   const beforeQuiz = (node, paragraph, ...text) => {
     lessons[node][paragraph - 1].steps.push(...text);
   };
-  const diagram = (node, paragraph, title, rows, links = [], image) => {
-    lessons[node][paragraph - 1].diagram = { title, rows, links, image };
+  const diagram = (node, paragraph, title, rows, originals = []) => {
+    lessons[node][paragraph - 1].diagram = { title, rows, originals };
   };
-  const grey = (figure, archive) => [
-    `Kindred Grey · 그림 ${figure} · CC BY 4.0`, `https://archive.org/details/${archive}`, "https://creativecommons.org/licenses/by/4.0/"
-  ];
+  const grey = (figure, archive, file, alt) => ({
+    credit: `Kindred Grey · 그림 ${figure}`, source: `https://archive.org/details/${archive}`, file, alt
+  });
 
   explain("18-1", 2, 3, "ACP는 자라는 사슬을 붙들고 FAS의 여러 반응 자리로 옮긴다. 축합 때 말로닐기의 CO₂가 빠지며 길이가 2탄소 늘고, 이어서 케톤기가 환원되고 물이 빠진 뒤 이중결합이 한 번 더 환원된다.");
   replace("18-1", 3, 1, "식후에는 인슐린이 합성 쪽으로 대사를 유도한다. 시트르산은 이미 존재하는 ACC 활성을 높이며, SREBP와 LXR은 합성에 필요한 단백질의 발현을 조절한다.");
@@ -158,18 +158,22 @@
     ["4탄소의 귀환", "OAA → 말산(MDH) → 내막 통과 → 기질 OAA(MDH)"],
     ["NADPH를 얻는 갈래", "말산 → 피루브산 + CO₂ + NADPH(ME1) → 피루브산이 기질로 → OAA"]
   ], [
-    ["말산 귀환을 보여주는 원본 · Dominguez, Brüne & Namgaladze · 그림 1 · CC BY 4.0", "https://www.frontiersin.org/files/Articles/632526/xml-images/fimmu-12-632526-g001.webp", "https://creativecommons.org/licenses/by/4.0/", "https://doi.org/10.3389/fimmu.2021.632526"],
-    ["피루브산 귀환을 보여주는 원본 · Kindred Grey · 그림 4.15 · CC BY 4.0", "https://archive.org/details/4.15-new", "https://creativecommons.org/licenses/by/4.0/"]
-  ], {
-    url: "https://www.frontiersin.org/files/Articles/632526/xml-images/fimmu-12-632526-g001.webp",
-    alt: "시트르산의 세포질 이동, ACLY에 의한 분해, 말산의 미토콘드리아 귀환과 ACC 반응을 표시한 그림"
-  });
+    {
+      credit: "Dominguez, Brüne & Namgaladze · 그림 1",
+      source: "https://doi.org/10.3389/fimmu.2021.632526",
+      file: "img/dominguez-citrate-malate-shuttle.webp",
+      alt: "시트르산의 세포질 이동, ACLY에 의한 분해, 말산의 미토콘드리아 귀환과 ACC 반응"
+    },
+    grey("4.15", "4.15-new", "img/grey-4-15-citrate-shuttle.svg",
+      "시트르산 셔틀에서 세포질의 말산이 피루브산이 되어 미토콘드리아로 돌아가며 NADPH가 생기는 경로")
+  ]);
   diagram("18-1", 2, "지방산 사슬이 한 바퀴에 2탄소씩 늘어나는 과정", [
     ["준비", "시작 아세틸기 2C + 말로닐기 3C"],
     ["축합", "CO₂ 1C 방출 → 사슬 2C 증가"],
     ["가공", "환원(NADPH) → 탈수(H₂O 방출) → 환원(NADPH)"],
     ["7바퀴 뒤", "2 + 7×2 = 16탄소 팔미테이트"]
-  ], [grey("4.16", "4.16_20210924")]);
+  ], [grey("4.16", "4.16_20210924", "img/grey-4-16-fatty-acid-synthesis.svg",
+    "지방산 합성효소에서 아세틸기로 시작해 말로닐기의 탄소를 보태고 축합·환원·탈수·환원을 반복하는 경로")]);
   diagram("18-1", 3, "시트르산·팔미토일-CoA·AMPK가 ACC에 주는 신호", [
     ["시트르산", "활성형 다량체 형성 ↑ → ACC 활성 ↑"],
     ["팔미토일-CoA", "활성형 다량체 형성 억제 → ACC 활성 ↓ → 말로닐-CoA 공급 ↓"],
@@ -213,12 +217,14 @@
   diagram("20-1", 3, "퓨린과 피리미딘이 PRPP를 쓰는 순서", [
     ["퓨린", "PRPP 위에 원자를 하나씩 붙임 → 첫 완성 고리를 가진 IMP → AMP 또는 GMP"],
     ["피리미딘", "먼저 오로트산 고리 형성 → PRPP의 당인산을 붙여 OMP → UMP"]
-  ], [grey("7.7", "7.7_20210926")]);
+  ], [grey("7.7", "7.7_20210926", "img/grey-7-7-purine-synthesis.svg",
+    "PRPP 위에 퓨린 고리가 차례로 조립되어 IMP가 생성되는 반응과 각 단계의 효소")]);
   diagram("20-2", 1, "dTMP 합성과 엽산 재생의 연결", [
     ["디옥시 형태 공급", "NDP → dNDP(RNR) → 여러 중간 단계를 거쳐 dUMP 공급"],
     ["dTMP 만들기", "dUMP + 메틸렌-THF → dTMP + DHF(TS) · 5-FU 활성체의 표적"],
     ["엽산 재생", "DHF → THF(DHFR) → 메틸렌-THF · 첫 단계는 DHFR 억제제의 표적"]
-  ], [grey("7.13", "7.13_20210926")]);
+  ], [grey("7.13", "7.13_20210926", "img/grey-7-13-thymidylate-folate.svg",
+    "dUMP에서 dTMP로 가는 반응과 DHF·THF·메틸렌-THF의 재생 회로")]);
   diagram("22-1", 2, "수용체에서 세포 안으로 이어지는 신호", [
     ["GPCR · Gs 예시", "리간드 → Gα의 GDP가 GTP로 교체 → 아데닐산 고리화효소 → cAMP"],
     ["RTK · 인슐린 예시", "인슐린 → 수용체 티로신 인산화 → IRS → PI3K → AKT"]
