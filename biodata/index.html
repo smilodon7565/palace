@@ -229,6 +229,7 @@ summary{cursor:pointer}
 .lesson-result{margin:9px 0;padding:7px 9px;border-left:3px solid #60a5fa;background:#eff6ff}
 .lesson-actions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 11px}
 .lesson-check{max-width:760px;margin:0 auto}
+.var-stmt{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--blue,#2563eb);background:#eff6ff;border-radius:8px}.var-stmt p{margin:4px 0;font-weight:700}.var-tag{margin:2px 0 8px;font-size:12px;color:var(--muted)}
 .mol-fig{margin:12px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto}.mol-fig img{display:block;max-width:100%;height:auto;margin:0 auto}
 .q-hint{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;background:var(--warn-bg);color:#7c2d12;font-size:13.5px;line-height:1.65}
 .srs-badge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--primary-soft);font-size:12.5px;color:var(--muted)}
@@ -313,14 +314,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1155"></script>
-<script src="data_past.js?v=2026.12.12-1155"></script>
-<script src="data_new2026.js?v=2026.12.12-1155"></script>
-<script src="data_essays.js?v=2026.12.12-1155"></script>
-<script src="data_review.js?v=2026.12.12-1155"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1155"></script>
-<script src="data_learning.js?v=2026.12.12-1155"></script>
-<script src="data_abbr.js?v=2026.12.12-1155"></script>
+<script src="data_core.js?v=2026.12.12-1410"></script>
+<script src="data_past.js?v=2026.12.12-1410"></script>
+<script src="data_new2026.js?v=2026.12.12-1410"></script>
+<script src="data_essays.js?v=2026.12.12-1410"></script>
+<script src="data_review.js?v=2026.12.12-1410"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1410"></script>
+<script src="data_learning.js?v=2026.12.12-1410"></script>
+<script src="data_abbr.js?v=2026.12.12-1410"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -996,6 +997,40 @@ function shuffleQuestions(items) {
   }
   return result;
 }
+const VAR_WRAPS = [
+  p => p,
+  p => `보기 중 가장 알맞은 것을 고르세요. ${p}`,
+  p => `${p} (보기 중 하나)`,
+  p => `다음 질문에 답하세요: ${p}`
+];
+const varMemory = { last: {}, seen: {} };
+function conceptVariant(base) {
+  if (!base || !base.options || base.options.length < 2 || base.noVariant) return base;
+  const id = base.id;
+  const mem = varMemory.seen[id] || (varMemory.seen[id] = new Set());
+  const useXo = Math.random() < 0.55 && varMemory.last[id] !== "xo";
+  if (useXo) {
+    let cand = base.options.map((_, i) => i).filter(i => !mem.has(i));
+    if (!cand.length) { mem.clear(); cand = base.options.map((_, i) => i); }
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    mem.add(i);
+    varMemory.last[id] = "xo";
+    const truth = i === base.answer;
+    return { ...base, variant: "xo", prompt: "다음 보기는 아래 질문의 정답으로 알맞을까요?",
+      stmt: [`질문: ${base.prompt}`, `보기: “${base.options[i]}”`],
+      options: ["알맞다 (○)", "알맞지 않다 (✕)"], answer: truth ? 0 : 1,
+      reason: truth ? base.reason : `이 보기는 정답이 아닙니다. 이 질문의 정답은 “${base.options[base.answer]}”입니다. ${base.reason}` };
+  }
+  varMemory.last[id] = "wrap";
+  const wrap = VAR_WRAPS[Math.floor(Math.random() * VAR_WRAPS.length)];
+  return { ...base, variant: wrap === VAR_WRAPS[0] ? null : "wrap", prompt: wrap(base.prompt) };
+}
+function conceptEntryQuestion(q, forceVariant) {
+  const base = Q_BY_ID[q.id] || q;
+  const s = state.qSrs[base.id];
+  const tried = s && ((s.right || 0) + (s.wrong || 0) + (s.wrongCount || 0) > 0);
+  return forceVariant || tried ? conceptVariant(base) : base;
+}
 function startConceptSession(stepId = null, nodeId = null, wrongOnly = false) {
   const step = STEP_BY_ID[stepId];
   const related = step ? [step] : (STEPS_BY_NODE[nodeId] || []).filter(item => !item.supplementary);
@@ -1006,7 +1041,7 @@ function startConceptSession(stepId = null, nodeId = null, wrongOnly = false) {
     .filter(q => !freshIds.has(q.id) && q.stepIndex < earlierThan)
     .slice(0, fresh.length ? 8 : 24);
   const queue = [];
-  const add = (q, origin) => ({ q, origin, options: q.options ? shuffleQuestions(q.options.map((_, i) => i)) : [] });
+  const add = (q0, origin) => { const q = conceptEntryQuestion(q0); return { q, origin, options: q.options ? shuffleQuestions(q.options.map((_, i) => i)) : [] }; };
   for (let i = 0, j = 0; i < fresh.length || j < old.length;) {
     if (i < fresh.length) queue.push(add(fresh[i++], "fresh"));
     if (i < fresh.length) queue.push(add(fresh[i++], "fresh"));
@@ -1055,8 +1090,9 @@ function submitConceptAnswer(selected, idk = false) {
     const tries = session.retries.get(q.id) || 0;
     if (tries < 2) {
       session.retries.set(q.id, tries + 1);
-      session.queue.splice(session.position + 4, 0, { ...entry, origin: "retry",
-        options: entry.options.length ? shuffleQuestions(entry.options) : [] });
+      const rq = conceptEntryQuestion(q, true);
+      session.queue.splice(session.position + 4, 0, { ...entry, q: rq, origin: "retry",
+        options: rq.options ? shuffleQuestions(rq.options.map((_, i) => i)) : [] });
     }
   }
   recordAttempt(q, ok, idk, storedAnswer, ok ? "perfect" : "wrong");
@@ -1123,6 +1159,8 @@ function renderConceptSession() {
       <button class="btn-xs" onclick="returnFromConcept()">단락으로</button></div>
     ${!result ? srsPreviewHtml(q) : ""}
     <h2 id="lesson-check-title" tabindex="-1">${esc(q.prompt)}</h2>
+    ${q.stmt ? `<div class="var-stmt">${q.stmt.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
+    ${q.variant ? `<p class="var-tag">🔀 변형 출제 · 같은 내용을 복습 때마다 다른 방식으로 묻습니다</p>` : ""}
     ${q.hint || !q.options ? `<p class="q-hint">${esc(q.hint || (q.numeric ? DEFAULT_NUM_HINT : DEFAULT_TEXT_HINT))}</p>` : ""}
     ${choices}
     ${!result ? `<div class="btn-row"><button class="btn" onclick="submitConceptAnswer(-1,true)">모르겠음</button></div>` : `
