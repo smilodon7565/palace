@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1543"></script>
-<script src="data_past.js?v=2026.12.12-1543"></script>
-<script src="data_new2026.js?v=2026.12.12-1543"></script>
-<script src="data_essays.js?v=2026.12.12-1543"></script>
-<script src="data_review.js?v=2026.12.12-1543"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1543"></script>
-<script src="data_learning.js?v=2026.12.12-1543"></script>
-<script src="data_abbr.js?v=2026.12.12-1543"></script>
-<script src="data_wrong.js?v=2026.12.12-1543"></script>
-<script src="data_true.js?v=2026.12.12-1543"></script>
+<script src="data_core.js?v=2026.12.12-1545"></script>
+<script src="data_past.js?v=2026.12.12-1545"></script>
+<script src="data_new2026.js?v=2026.12.12-1545"></script>
+<script src="data_essays.js?v=2026.12.12-1545"></script>
+<script src="data_review.js?v=2026.12.12-1545"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1545"></script>
+<script src="data_learning.js?v=2026.12.12-1545"></script>
+<script src="data_abbr.js?v=2026.12.12-1545"></script>
+<script src="data_wrong.js?v=2026.12.12-1545"></script>
+<script src="data_true.js?v=2026.12.12-1545"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1034,7 +1034,16 @@ function similar(a, b) {
   return hit / (A.size + B.size - hit) > 0.3 || hit / small > 0.55;
 }
 // 정답을 유추할 수 없도록, 정답·다른 보기와 말이 겹치거나 길이·형식이 크게 다른 추가 보기는 쓰지 않는다.
+function endClass(t) {
+  const x = String(t).trim(); const dot = /[.。]$/.test(x) ? "." : "";
+  const y = x.replace(/[.。\s]+$/, "");
+  if (/지$/.test(y)) return "지" + dot;
+  if (/이다$/.test(y)) return "이다" + dot;
+  if (/다$/.test(y)) return "다" + dot;
+  return "명사" + dot;
+}
 function usableExtras(correct, others, extras) {
+  extras = extras.filter(e => endClass(e) === endClass(correct));
   const c = String(correct).replace(/\s/g, "");
   const out = [];
   for (const e of extras) {
@@ -1052,7 +1061,9 @@ function usableExtras(correct, others, extras) {
 function negKey(id) { return String(id).replace(/^bd:/, ""); }
 function conceptNeg(base) {
   if (!base.options || NEG_RE.test(base.prompt)) return null;
-  const wrongIdx = base.options.map((_, i) => i).filter(i => i !== base.answer);
+  const cls = endClass(base.options[base.answer]);
+  const wrongIdx = base.options.map((_, i) => i).filter(i => i !== base.answer && endClass(base.options[i]) === cls);
+  if (!wrongIdx.length) return null;
   const w = wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
   const extras = usableExtras(base.options[base.answer], [base.options[w]], ((window.BD_TRUE || {})[negKey(base.id)] || []).filter(t => t && !base.options.includes(t)));
   if (!extras.length) return null;
@@ -1679,8 +1690,10 @@ function quizView(q) {
   const good = idx.filter(i => isCorrectChoice(q, i));
   const bad = idx.filter(i => !isCorrectChoice(q, i));
   if (good.length === 1 && bad.length && !NEG_RE.test(q.q) && Math.random() < 0.5 && varMemory.last[q.id] !== "neg") {
-    const w = bad[Math.floor(Math.random() * bad.length)];
-    const extras = usableExtras(q.choices[good[0]], [q.choices[w]], ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t)));
+    const cls = endClass(q.choices[good[0]]);
+    const bad2 = bad.filter(i => endClass(q.choices[i]) === cls);
+    const w = bad2.length ? bad2[Math.floor(Math.random() * bad2.length)] : -1;
+    const extras = w < 0 ? [] : usableExtras(q.choices[good[0]], [q.choices[w]], ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t)));
     if (!extras.length) { varMemory.last[q.id] = null; } else {
     const items = shuffled([{ text: q.choices[w], right: true }, { text: q.choices[good[0]], right: false },
       ...shuffled(extras).slice(0, 2).map(t => ({ text: t, right: false }))]);
