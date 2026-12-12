@@ -232,6 +232,7 @@ summary{cursor:pointer}
 .lesson-check{max-width:760px;margin:0 auto}
 .sum-box{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.sum-head{font-weight:800;margin-bottom:8px}.sum-sub{font-weight:700;font-size:13px;margin:10px 0 4px;color:var(--muted)}
 .sum-table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14px}.sum-table caption{text-align:left;font-weight:700;margin-bottom:4px}.sum-table th,.sum-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.sum-table thead th{background:#eff6ff}.sum-table tbody th{background:#f8fafc;white-space:nowrap}
+.wrong-calm{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;padding:6px 12px}.wrong-calm summary{cursor:pointer;font-size:13px;color:#64748b;font-weight:700}.wrong-calm .wrong-list li{border-left-color:#cbd5e1;background:#f1f5f9}.wrong-calm .wrong-list b{font-size:13px;color:#475569}.wrong-calm .wrong-list span{font-size:13px;color:#64748b}
 .wrong-list{list-style:none;margin:0;padding:0}.wrong-list li{padding:8px 10px;margin:6px 0;border-left:4px solid #dc2626;background:#fef2f2;border-radius:8px;font-size:14px;line-height:1.6}.wrong-list b{display:block}.wrong-list span{display:block;color:#334155}
 .sum-opts{list-style:none;margin:0;padding:0}.sum-opts li{padding:5px 8px;border-radius:8px;margin:3px 0;font-size:14px}.sum-opts li.yes{background:#ecfdf5}.sum-opts li.no{background:#fef2f2}.sum-opts b{margin-right:6px}
 .var-stmt{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--blue,#2563eb);background:#eff6ff;border-radius:8px}.var-stmt p{margin:4px 0;font-weight:700}.var-tag{margin:2px 0 8px;font-size:12px;color:var(--muted)}
@@ -319,15 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1533"></script>
-<script src="data_past.js?v=2026.12.12-1533"></script>
-<script src="data_new2026.js?v=2026.12.12-1533"></script>
-<script src="data_essays.js?v=2026.12.12-1533"></script>
-<script src="data_review.js?v=2026.12.12-1533"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1533"></script>
-<script src="data_learning.js?v=2026.12.12-1533"></script>
-<script src="data_abbr.js?v=2026.12.12-1533"></script>
-<script src="data_wrong.js?v=2026.12.12-1533"></script>
+<script src="data_core.js?v=2026.12.12-1538"></script>
+<script src="data_past.js?v=2026.12.12-1538"></script>
+<script src="data_new2026.js?v=2026.12.12-1538"></script>
+<script src="data_essays.js?v=2026.12.12-1538"></script>
+<script src="data_review.js?v=2026.12.12-1538"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1538"></script>
+<script src="data_learning.js?v=2026.12.12-1538"></script>
+<script src="data_abbr.js?v=2026.12.12-1538"></script>
+<script src="data_wrong.js?v=2026.12.12-1538"></script>
+<script src="data_true.js?v=2026.12.12-1538"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1019,9 +1021,27 @@ function shuffled(arr) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+const NEG_RE = /옳지 않|아닌 것|관련 없|해당하지 않|틀린|거리가 먼/;
+function negKey(id) { return String(id).replace(/^bd:/, ""); }
+function conceptNeg(base) {
+  const extras = ((window.BD_TRUE || {})[negKey(base.id)] || []).filter(t => t && !(base.options || []).includes(t));
+  if (!extras.length || !base.options || NEG_RE.test(base.prompt)) return null;
+  const wrongIdx = base.options.map((_, i) => i).filter(i => i !== base.answer);
+  const w = wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
+  const trues = [base.options[base.answer], ...shuffled(extras).slice(0, 2)];
+  const items = shuffled([{ t: base.options[w], bad: true }, ...trues.map(t => ({ t }))]);
+  const note = ((window.BD_WRONG || {})[negKey(base.id)] || [])[w];
+  return { ...base, variant: "neg", prompt: "다음 중 아래 질문의 정답으로 알맞지 않은 것은?",
+    stmt: [`질문: ${base.prompt}`], options: items.map(x => x.t), answer: items.findIndex(x => x.bad),
+    reason: `정답이 아닌 것은 “${base.options[w]}”입니다. ${note || ""} 나머지 보기는 이 질문에 알맞은 설명입니다. 원래 질문의 대표 정답은 “${base.options[base.answer]}”입니다.` };
+}
 function conceptVariant(base) {
   if (!base || !base.options || base.options.length < 2 || base.noVariant) return base;
   const id = base.id;
+  if (Math.random() < 0.5 && varMemory.last[id] !== "neg") {
+    const neg = conceptNeg(base);
+    if (neg) { varMemory.last[id] = "neg"; return neg; }
+  }
   const n = base.options.length;
   const wrong = base.options.map((_, i) => i).filter(i => i !== base.answer);
   const keep = Math.min(n, Math.max(3, n - 1));
@@ -1180,7 +1200,7 @@ function renderConceptSession() {
         ${!q.options && !result.idk ? `<p>내 답 ${esc(result.selected)}</p>` : ""}
         ${formatRichExplain(q.reason)}
         ${summaryHtml(q)}
-        ${wrongHtml(q)}
+        ${wrongHtml(q, result.ok)}
         ${questionAbbrHtml(q)}
         ${srsResultHtml(result)}
         <p class="lesson-progress">${esc(NODE_BY_ID[reference.nodeId].name)} · ${esc(reference.title)}</p>
@@ -1218,12 +1238,14 @@ function stepAbbrHtml(step) {
   return rows.length ? `<div class="lesson-progress abbr-head">약어 풀이</div>
     <dl class="lesson-terms abbr">${rows.map(([a, en, ko]) => `<dt>${esc(a)}</dt><dd>${esc(en)} · ${esc(ko)}</dd>`).join("")}</dl>` : "";
 }
-function wrongHtml(q) {
+function wrongHtml(q, ok) {
   const base = Q_BY_ID[q.id] || q;
   const notes = (window.BD_WRONG || {})[String(q.id).replace(/^bd:/, "")];
   if (!notes || !base.options) return "";
   const items = base.options.map((o, i) => i !== base.answer && notes[i] ? `<li><b>${esc(o)}</b><span>${esc(notes[i])}</span></li>` : "").join("");
-  return items ? `<div class="sum-box wrong-box"><div class="sum-head">❌ 오답은 왜 아닐까</div><ul class="wrong-list">${items}</ul></div>` : "";
+  if (!items) return "";
+  return ok ? `<details class="wrong-calm"><summary>다른 보기는 왜 아닐까 (펼치기)</summary><ul class="wrong-list">${items}</ul></details>`
+    : `<div class="sum-box wrong-box"><div class="sum-head">❌ 오답은 왜 아닐까</div><ul class="wrong-list">${items}</ul></div>`;
 }
 function summaryHtml(q) {
   const base = Q_BY_ID[q.id] || q;
@@ -1621,21 +1643,29 @@ function getQuizList() {
 function resetQView() { ui.qPicked = null; ui.qRevealed = false; ui.lastUndo = null; ui.qView = null; }
 function quizView(q) {
   if (ui.qView && ui.qView.id === q.id) return ui.qView;
-  ui.qView = { id: q.id, map: null };
+  ui.qView = { id: q.id, items: null };
   const st = state.qSrs[q.id];
   const tried = st && ((st.right || 0) + (st.wrong || 0) + (st.wrongCount || 0) > 0);
   if (!tried || q.ungradable || ui.qRevealed || !q.choices || q.choices.length < 3) return ui.qView;
   const idx = q.choices.map((_, i) => i);
   const good = idx.filter(i => isCorrectChoice(q, i));
   const bad = idx.filter(i => !isCorrectChoice(q, i));
+  const extras = ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t));
+  if (extras.length && good.length === 1 && bad.length && !NEG_RE.test(q.q) && Math.random() < 0.5 && varMemory.last[q.id] !== "neg") {
+    const w = bad[Math.floor(Math.random() * bad.length)];
+    const items = shuffled([{ text: q.choices[w], right: true }, { text: q.choices[good[0]], right: false },
+      ...shuffled(extras).slice(0, 2).map(t => ({ text: t, right: false }))]);
+    varMemory.last[q.id] = "neg";
+    ui.qView.items = items; ui.qView.neg = true;
+    return ui.qView;
+  }
   const keep = Math.min(q.choices.length, Math.max(3, q.choices.length - 1));
   let pick = idx;
   if (q.choices.length > keep) pick = [...good, ...shuffled(bad).slice(0, Math.max(0, keep - good.length))];
   let map = shuffled(pick);
-  const sig = map.join(",");
-  if (varMemory.last[q.id] === sig) map = map.slice().reverse();
+  if (varMemory.last[q.id] === map.join(",")) map = map.slice().reverse();
   varMemory.last[q.id] = map.join(",");
-  ui.qView.map = map;
+  ui.qView.items = map.map(i => ({ text: q.choices[i], right: isCorrectChoice(q, i) }));
   return ui.qView;
 }
 
@@ -1657,8 +1687,8 @@ function renderQuizTab() {
   if (!list.length) { document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다.</div>`; return; }
   const q = list[ui.qIdx];
   const view = quizView(q);
-  const map = view.map;
-  const xo = false;
+  const items = view.items;
+  const map = items;
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
     const st = sx ? (isWrong(x.id) ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
@@ -1666,16 +1696,15 @@ function renderQuizTab() {
   }).join("")}</div>`;
 
   const nums = "①②③④⑤";
-  const shown = map ? map.map(i => q.choices[i]) : q.choices;
+  const shown = items ? items.map(x => x.text) : q.choices;
   const choicesHtml = `<div class="choice-list">${shown.map((c, i) => {
     let cls = "choice-btn";
-    const oi = map ? map[i] : i;
     if (ui.qRevealed) {
-      if (!q.ungradable && isCorrectChoice(q, oi)) cls += " correct";
+      if (!q.ungradable && (items ? items[i].right : isCorrectChoice(q, i))) cls += " correct";
       else if (i === ui.qPicked) cls += " wrong";
     }
     const onClick = q.ungradable ? "" : `answerMC('${q.id}',${i})`;
-    return `<button class="${cls}" ${ui.qRevealed || q.ungradable ? "disabled" : ""} onclick="${onClick}"><span class="choice-num">${map ? i + 1 : nums[i]}</span><span>${esc(c)}</span></button>`;
+    return `<button class="${cls}" ${ui.qRevealed || q.ungradable ? "disabled" : ""} onclick="${onClick}"><span class="choice-num">${items ? i + 1 : nums[i]}</span><span>${esc(c)}</span></button>`;
   }).join("")}</div>`;
 
   const actionHtml = !ui.qRevealed ? `<div class="btn-row">
@@ -1688,7 +1717,7 @@ function renderQuizTab() {
   const canUndo = !q.ungradable && ui.lastUndo && ui.lastUndo.qid === q.id && !showSelfGrade;
   const ansHtml = ui.qRevealed ? `<div class="ans-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-      <div class="ans-title" style="margin-bottom:0">${q.ungradable ? "채점 보류 · 참고 해설" : "✅ 정답:"} ${esc(map ? q.choices.filter((_, ci) => isCorrectChoice(q, ci)).join(" / ") : q.ansText)}</div>
+      <div class="ans-title" style="margin-bottom:0">${q.ungradable ? "채점 보류 · 참고 해설" : "✅ 정답:"} ${esc(items ? items.filter(x => x.right).map(x => x.text).join(" / ") : q.ansText)}</div>
       ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
     </div>
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
@@ -1720,7 +1749,7 @@ function renderQuizTab() {
         <span style="font-size:12px;color:var(--muted)">${ui.qIdx+1}/${list.length}</span>
       </div>
     </div>
-    <p class="q-stem">${esc(q.q)}</p>${map ? `<p class="var-tag">🔀 변형 출제 · 보기 구성과 순서를 복습 때마다 바꿔 냅니다 (아래 해설에서 모든 보기를 확인할 수 있습니다)</p>` : ""}
+    ${view.neg ? `<p class="q-stem">다음 중 아래 문제의 정답으로 알맞지 않은 것은?</p><div class="var-stmt"><p>문제: ${esc(q.q)}</p></div>` : `<p class="q-stem">${esc(q.q)}</p>`}${items ? `<p class="var-tag">🔀 변형 출제 · 질문을 뒤집거나 보기 구성을 복습 때마다 바꿔 냅니다 (아래 해설에서 원래 보기를 확인할 수 있습니다)</p>` : ""}
     ${choicesHtml}${actionHtml}${ansHtml}
   </div>`;
   showStickyBar(`<button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button><span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span><button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>`);
@@ -1728,11 +1757,12 @@ function renderQuizTab() {
 function answerMC(qid, idx) {
   const q = Q_BY_ID[qid];
   const view = ui.qView && ui.qView.id === qid ? ui.qView : null;
-  const oi = view && view.map ? view.map[idx] : idx;
-  if (!q || q.ungradable || ui.qRevealed || getQuizList()[ui.qIdx]?.id !== qid || oi == null || !q.choices[oi]) return;
+  const item = view && view.items ? view.items[idx] : null;
+  if (!q || q.ungradable || ui.qRevealed || getQuizList()[ui.qIdx]?.id !== qid) return;
+  if (view && view.items ? !item : !q.choices[idx]) return;
   ui.qPicked = idx; ui.qRevealed = true;
-  const ok = isCorrectChoice(q, oi);
-  recordAttempt(q, ok, false, oi, ok ? "perfect" : "wrong");
+  const ok = item ? item.right : isCorrectChoice(q, idx);
+  recordAttempt(q, ok, false, idx, ok ? "perfect" : "wrong");
   render();
 }
 function revealQuizSelf(qid) { ui.qPicked = "self"; ui.qRevealed = true; render(); }
