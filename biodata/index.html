@@ -317,14 +317,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1443"></script>
-<script src="data_past.js?v=2026.12.12-1443"></script>
-<script src="data_new2026.js?v=2026.12.12-1443"></script>
-<script src="data_essays.js?v=2026.12.12-1443"></script>
-<script src="data_review.js?v=2026.12.12-1443"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1443"></script>
-<script src="data_learning.js?v=2026.12.12-1443"></script>
-<script src="data_abbr.js?v=2026.12.12-1443"></script>
+<script src="data_core.js?v=2026.12.12-1448"></script>
+<script src="data_past.js?v=2026.12.12-1448"></script>
+<script src="data_new2026.js?v=2026.12.12-1448"></script>
+<script src="data_essays.js?v=2026.12.12-1448"></script>
+<script src="data_review.js?v=2026.12.12-1448"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1448"></script>
+<script src="data_learning.js?v=2026.12.12-1448"></script>
+<script src="data_abbr.js?v=2026.12.12-1448"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1675,6 +1675,7 @@ function renderQuizTab() {
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
     ${xo ? `<p class="srs-result"><b>이 보기(${nums[view.index]})는 ${view.truth ? "정답입니다" : "정답이 아닙니다"}.</b></p>` : ""}
     ${formatRichExplain(q.explain)}
+    ${summaryHtml(q)}
     ${figureHtml(q)}
     ${renderChoiceNotes(q)}
     ${evidenceLine(q)}
