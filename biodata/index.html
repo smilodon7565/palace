@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1545"></script>
-<script src="data_past.js?v=2026.12.12-1545"></script>
-<script src="data_new2026.js?v=2026.12.12-1545"></script>
-<script src="data_essays.js?v=2026.12.12-1545"></script>
-<script src="data_review.js?v=2026.12.12-1545"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1545"></script>
-<script src="data_learning.js?v=2026.12.12-1545"></script>
-<script src="data_abbr.js?v=2026.12.12-1545"></script>
-<script src="data_wrong.js?v=2026.12.12-1545"></script>
-<script src="data_true.js?v=2026.12.12-1545"></script>
+<script src="data_core.js?v=2026.12.12-1549"></script>
+<script src="data_past.js?v=2026.12.12-1549"></script>
+<script src="data_new2026.js?v=2026.12.12-1549"></script>
+<script src="data_essays.js?v=2026.12.12-1549"></script>
+<script src="data_review.js?v=2026.12.12-1549"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1549"></script>
+<script src="data_learning.js?v=2026.12.12-1549"></script>
+<script src="data_abbr.js?v=2026.12.12-1549"></script>
+<script src="data_wrong.js?v=2026.12.12-1549"></script>
+<script src="data_alt.js?v=2026.12.12-1549"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1059,27 +1059,29 @@ function usableExtras(correct, others, extras) {
   return out;
 }
 function negKey(id) { return String(id).replace(/^bd:/, ""); }
-function conceptNeg(base) {
-  if (!base.options || NEG_RE.test(base.prompt)) return null;
-  const cls = endClass(base.options[base.answer]);
-  const wrongIdx = base.options.map((_, i) => i).filter(i => i !== base.answer && endClass(base.options[i]) === cls);
-  if (!wrongIdx.length) return null;
-  const w = wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
-  const extras = usableExtras(base.options[base.answer], [base.options[w]], ((window.BD_TRUE || {})[negKey(base.id)] || []).filter(t => t && !base.options.includes(t)));
-  if (!extras.length) return null;
-  const trues = [base.options[base.answer], ...shuffled(extras).slice(0, 2)];
-  const items = shuffled([{ t: base.options[w], bad: true }, ...trues.map(t => ({ t }))]);
-  const note = ((window.BD_WRONG || {})[negKey(base.id)] || [])[w];
-  return { ...base, variant: "neg", prompt: "다음 중 아래 질문의 정답으로 알맞지 않은 것은?",
-    stmt: [`질문: ${base.prompt}`], options: items.map(x => x.t), answer: items.findIndex(x => x.bad),
-    reason: `정답이 아닌 것은 “${base.options[w]}”입니다. ${note || ""} 나머지 보기는 이 질문에 알맞은 설명입니다. 원래 질문의 대표 정답은 “${base.options[base.answer]}”입니다.` };
+function altFor(key, texts) {
+  const list = ((window.BD_ALT || {})[key] || []);
+  const out = [];
+  for (const a of list) { const i = texts.findIndex(t => String(t).startsWith(a.o)); if (i >= 0) out.push({ i, q: a.q, r: a.r }); }
+  return out;
+}
+function conceptAlt(base) {
+  const alts = altFor(negKey(base.id), base.options || []);
+  if (!alts.length) return null;
+  const a = alts[Math.floor(Math.random() * alts.length)];
+  const n = base.options.length;
+  const keep = Math.min(n, Math.max(3, n - 1));
+  const others = base.options.map((_, i) => i).filter(i => i !== a.i);
+  const pick = shuffled([a.i, ...shuffled(others).slice(0, keep - 1)]);
+  return { ...base, variant: "alt", prompt: a.q, options: pick.map(i => base.options[i]), answer: pick.indexOf(a.i),
+    reason: `${a.r} 같은 보기들로 묻던 원래 질문(“${base.prompt}”)에서는 “${base.options[base.answer]}”가 정답이었습니다.`, stmt: null };
 }
 function conceptVariant(base) {
   if (!base || !base.options || base.options.length < 2 || base.noVariant) return base;
   const id = base.id;
-  if (Math.random() < 0.5 && varMemory.last[id] !== "neg") {
-    const neg = conceptNeg(base);
-    if (neg) { varMemory.last[id] = "neg"; return neg; }
+  if (Math.random() < 0.5 && varMemory.last[id] !== "alt") {
+    const alt = conceptAlt(base);
+    if (alt) { varMemory.last[id] = "alt"; return alt; }
   }
   const n = base.options.length;
   const wrong = base.options.map((_, i) => i).filter(i => i !== base.answer);
@@ -1278,6 +1280,7 @@ function stepAbbrHtml(step) {
     <dl class="lesson-terms abbr">${rows.map(([a, en, ko]) => `<dt>${esc(a)}</dt><dd>${esc(en)} · ${esc(ko)}</dd>`).join("")}</dl>` : "";
 }
 function wrongHtml(q, ok) {
+  if (q.variant === "alt") return "";
   const base = Q_BY_ID[q.id] || q;
   const notes = (window.BD_WRONG || {})[String(q.id).replace(/^bd:/, "")];
   if (!notes || !base.options) return "";
@@ -1689,18 +1692,15 @@ function quizView(q) {
   const idx = q.choices.map((_, i) => i);
   const good = idx.filter(i => isCorrectChoice(q, i));
   const bad = idx.filter(i => !isCorrectChoice(q, i));
-  if (good.length === 1 && bad.length && !NEG_RE.test(q.q) && Math.random() < 0.5 && varMemory.last[q.id] !== "neg") {
-    const cls = endClass(q.choices[good[0]]);
-    const bad2 = bad.filter(i => endClass(q.choices[i]) === cls);
-    const w = bad2.length ? bad2[Math.floor(Math.random() * bad2.length)] : -1;
-    const extras = w < 0 ? [] : usableExtras(q.choices[good[0]], [q.choices[w]], ((window.BD_TRUE || {})[q.id] || []).filter(t => t && !q.choices.includes(t)));
-    if (!extras.length) { varMemory.last[q.id] = null; } else {
-    const items = shuffled([{ text: q.choices[w], right: true }, { text: q.choices[good[0]], right: false },
-      ...shuffled(extras).slice(0, 2).map(t => ({ text: t, right: false }))]);
-    varMemory.last[q.id] = "neg";
-    ui.qView.items = items; ui.qView.neg = true;
+  const alts = altFor(q.id, q.choices);
+  if (alts.length && Math.random() < 0.5 && varMemory.last[q.id] !== "alt") {
+    const a = alts[Math.floor(Math.random() * alts.length)];
+    const n = q.choices.length, keepA = Math.min(n, Math.max(3, n - 1));
+    const pick = shuffled([a.i, ...shuffled(idx.filter(i => i !== a.i)).slice(0, keepA - 1)]);
+    varMemory.last[q.id] = "alt";
+    ui.qView.items = pick.map(i => ({ text: q.choices[i], right: i === a.i }));
+    ui.qView.alt = a;
     return ui.qView;
-    }
   }
   const keep = Math.min(q.choices.length, Math.max(3, q.choices.length - 1));
   let pick = idx;
@@ -1764,10 +1764,10 @@ function renderQuizTab() {
       ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
     </div>
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
-    ${formatRichExplain(q.explain)}
+    ${view.alt ? `<div class="exp-line is-ok">${esc(view.alt.r)}</div><div class="exp-line">원래 문제(“${esc(q.q)}”)의 정답은 “${esc(q.ansText)}”입니다.</div>` : formatRichExplain(q.explain)}
     ${summaryHtml(q)}
     ${figureHtml(q)}
-    ${renderChoiceNotes(q)}
+    ${view.alt ? "" : renderChoiceNotes(q)}
     ${evidenceLine(q)}
     ${renderQuestionSlides(q.code)}
     ${showSelfGrade ? `<div class="btn-row" style="margin-top:12px">
@@ -1792,7 +1792,7 @@ function renderQuizTab() {
         <span style="font-size:12px;color:var(--muted)">${ui.qIdx+1}/${list.length}</span>
       </div>
     </div>
-    ${view.neg ? `<p class="q-stem">다음 중 아래 문제의 정답으로 알맞지 않은 것은?</p><div class="var-stmt"><p>문제: ${esc(q.q)}</p></div>` : `<p class="q-stem">${esc(q.q)}</p>`}${items ? `<p class="var-tag">🔀 변형 출제 · 질문을 뒤집거나 보기 구성을 복습 때마다 바꿔 냅니다 (아래 해설에서 원래 보기를 확인할 수 있습니다)</p>` : ""}
+    <p class="q-stem">${esc(view.alt ? view.alt.q : q.q)}</p>${items ? `<p class="var-tag">🔀 변형 출제 · 질문이나 보기 구성을 복습 때마다 바꿔 냅니다 (아래 해설에서 원래 보기를 확인할 수 있습니다)</p>` : ""}
     ${choicesHtml}${actionHtml}${ansHtml}
   </div>`;
   showStickyBar(`<button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button><span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span><button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>`);
