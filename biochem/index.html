@@ -332,21 +332,22 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1424"></script>
-<script src="data_ch18.js?v=2026.12.12-1424"></script>
-<script src="data_ch19.js?v=2026.12.12-1424"></script>
-<script src="data_ch20_22.js?v=2026.12.12-1424"></script>
-<script src="data_clicker.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_a.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_b.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_c.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_d.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_e.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_f.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_g.js?v=2026.12.12-1424"></script>
-<script src="data_lessons_h.js?v=2026.12.12-1424"></script>
-<script src="data_notes.js?v=2026.12.12-1424"></script>
-<script src="data_terms.js?v=2026.12.12-1424"></script>
+<script src="data_core.js?v=2026.12.12-1533"></script>
+<script src="data_ch18.js?v=2026.12.12-1533"></script>
+<script src="data_ch19.js?v=2026.12.12-1533"></script>
+<script src="data_ch20_22.js?v=2026.12.12-1533"></script>
+<script src="data_clicker.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_a.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_b.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_c.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_d.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_e.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_f.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_g.js?v=2026.12.12-1533"></script>
+<script src="data_lessons_h.js?v=2026.12.12-1533"></script>
+<script src="data_concept_variants.js?v=2026.12.12-1533"></script>
+<script src="data_notes.js?v=2026.12.12-1533"></script>
+<script src="data_terms.js?v=2026.12.12-1533"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -890,6 +891,7 @@ function jumpNodeToQuiz(nodeId, target) {
 
 // ========== 5b. 레슨(스토리+용어 풀이)과 개념 확인 문제 ==========
 const LESSONS = window.BIOCHEM_LESSONS || {};
+const CQ_VARIANTS = window.BIOCHEM_CONCEPT_VARIANTS || {};
 const CQ_ITEMS = {}, CQ_BY_NODE = {}, CQ_BY_LESSON = {};
 Object.keys(LESSONS).forEach(nid => LESSONS[nid].forEach((L, pi) => (L.cq || []).forEach((c, qi) => {
   const id = `CQ:${nid}:${pi + 1}:${qi + 1}`;
@@ -916,12 +918,27 @@ const SRS_GROUPS = {
   quiz: KOREAN_QUESTIONS.filter(q => !q.ungradable).map(q => q.id),
   clicker: CLICKER_QUESTIONS.filter(q => !q.ungradable).map(q => q.id)
 };
-function cqOpts(it) {
-  // id+세션 시드로 고정된 섞기(다시 그려도 순서 유지)
-  let h = ui.cqSeed >>> 0; for (const ch of it.id) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
-  const a = [...it.opts];
-  for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
+function cqPresentation(it) {
+  const s = state.qSrs[it.id];
+  const attempt = (Number(s?.right) || 0) + (Number(s?.wrong ?? s?.wrongCount) || 0);
+  const variants = CQ_VARIANTS[it.id] || [];
+  const variantIndex = attempt % (variants.length + 1);
+  const variant = variantIndex ? variants[variantIndex - 1] : null;
+  const form = variant ? {
+    ...it, kind: "mc", q: variant[0], opts: variant[1], ans: variant[1][0], exp: variant[2]
+  } : it;
+  if (form.kind !== "mc") return { ...form, variantIndex };
+  // 현재 풀이의 순서는 렌더링 및 채점 중 고정하고, 다음 풀이에서 다시 섞는다.
+  let seed = ui.cqSeed >>> 0;
+  for (const ch of it.id) seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) >>> 0;
+  seed = (seed ^ Math.imul(attempt + 1, 0x9e3779b9)) >>> 0;
+  const opts = [...form.opts];
+  for (let i = opts.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor(seed / 0x100000000 * (i + 1));
+    [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  return { ...form, opts, variantIndex };
 }
 function cqNodeName(nid) { const n = MAP_NODES.find(x => x.id === nid); return n ? n.name : nid; }
 function recordCq(it, ok, chosen) {
@@ -933,15 +950,17 @@ function recordCq(it, ok, chosen) {
   s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong ?? s.wrongCount ?? 0; s.lastAt = now; s.lastOk = !!ok; s.lastQual = ok ? "perfect" : "wrong";
   state.qSrs[it.id] = s;
   state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "concept", qid: it.id, code: "개념확인", ch: it.nodeId.split("-")[0], kind: it.kind,
-    topicId: it.nodeId, topicTitle: cqNodeName(it.nodeId), ok: !!ok, isCorrect: !!ok, idk: false, isIdk: false, chosen, selected: chosen, qual: s.lastQual, missedChecks: [] });
+    topicId: it.nodeId, topicTitle: cqNodeName(it.nodeId), ok: !!ok, isCorrect: !!ok, idk: false, isIdk: false, chosen, selected: chosen,
+    variantIndex: it.variantIndex, qual: s.lastQual, missedChecks: [] });
   if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; state.lastExportLogCount = Math.min(state.lastExportLogCount || 0, state.logs.length); }
   saveState();
 }
-function cqHtml(it) {
-  const a = ui.cqAns[it.id];
+function cqHtml(item) {
+  const a = ui.cqAns[item.id];
+  const it = a?.form ?? cqPresentation(item);
   let opts;
   if (it.kind === "mc") {
-    opts = cqOpts(it).map((o, i) => {
+    opts = it.opts.map((o, i) => {
       let cls = "cq-opt";
       if (a) { if (o === it.ans) cls += " correct"; else if (i === a.picked) cls += " wrong"; }
       return `<button class="${cls}" ${a ? "disabled" : ""} onclick="answerCq('${it.id}',${i})">${esc(o)}</button>`;
@@ -956,13 +975,16 @@ function cqHtml(it) {
   const fb = a ? `<div class="cq-fb ${a.ok ? "ok" : "no"}">${a.ok ? "⭕ 정답" : "❌ 오답"}${it.kind === "ox" ? ` (정답: ${it.ans ? "O" : "X"})` : ""} — ${hlTerms(it.exp)}${it.source ? `<div class="cq-prog">근거 · ${esc(it.source)}</div>` : ""}</div>` : "";
   const s = state.qSrs[it.id];
   const attemptLabel = !s ? "미풀이" : s.lastOk === true ? "푼 문제 · 최근 정답" : s.lastOk === false ? "푼 문제 · 최근 오답" : "푼 문제";
-  return `<div class="cq">${srsBadge(it.id)}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)} <span class="study-progress ${s ? (s.lastOk === false ? "is-progress" : "is-complete") : ""}">${attemptLabel}</span></div><div class="cq-opts">${opts}</div>${fb}</div>`;
+  const questionType = it.kind === "ox" ? "O/X" : it.variantIndex ? "변형" : "";
+  return `<div class="cq">${srsBadge(it.id)}<div class="cq-q">${questionType ? `<span class="cq-tag">${questionType}</span>` : ""}${esc(it.q)} <span class="study-progress ${s ? (s.lastOk === false ? "is-progress" : "is-complete") : ""}">${attemptLabel}</span></div><div class="cq-opts">${opts}</div>${fb}</div>`;
 }
 function answerCq(id, v) {
-  const it = CQ_ITEMS[id]; if (!it || ui.cqAns[id]) return;
-  const ok = it.kind === "mc" ? cqOpts(it)[v] === it.ans : v === it.ans;
-  ui.cqAns[id] = { picked: v, ok };
-  recordCq(it, ok, v);
+  const item = CQ_ITEMS[id]; if (!item || ui.cqAns[id]) return;
+  const form = cqPresentation(item);
+  if (form.kind === "mc" ? !Number.isInteger(v) || !form.opts[v] : typeof v !== "boolean") return;
+  const ok = (form.kind === "mc" ? form.opts[v] : v) === form.ans;
+  ui.cqAns[id] = { picked: v, ok, form };
+  recordCq(form, ok, v);
   const y = scrollY; render(); scrollTo(0, y);
 }
 function renderLessonDiagram(diagram) {
@@ -2044,7 +2066,12 @@ document.addEventListener("keydown", e => {
   if (e.key === " " && (tag === "BUTTON" || tag === "A")) return;
   if (ui.tab === "review" && ui.cqQueue) {
     const id = ui.cqQueue[ui.cqIdx], it = id && CQ_ITEMS[id];
-    if (it && !ui.cqAns[id] && /^[1-4]$/.test(e.key)) { const i = Number(e.key) - 1; if (it.kind === "mc" ? i < it.opts.length : i < 2) answerCq(id, it.kind === "mc" ? i : i === 0); return; }
+    if (it && !ui.cqAns[id] && /^[1-4]$/.test(e.key)) {
+      const i = Number(e.key) - 1;
+      const form = cqPresentation(it);
+      if (form.kind === "mc" ? i < form.opts.length : i < 2) answerCq(id, form.kind === "mc" ? i : i === 0);
+      return;
+    }
     if (e.key === "Enter" && !(tag === "BUTTON" || tag === "A")) { if (ui.cqIdx >= ui.cqQueue.length) endCqQueue(); else if (it && ui.cqAns[id]) nextCq(); return; }
   }
   if (ui.tab === "quiz" && !ui.qDone && /^[1-5]$/.test(e.key)) {
