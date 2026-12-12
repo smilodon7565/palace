@@ -77,7 +77,18 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .hl-term{background:linear-gradient(transparent 58%,#fef08a 58%);font-weight:800;padding:0 2px;border-radius:3px;cursor:help}
 
 .lesson{background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:14px 16px;margin-bottom:16px;scroll-margin-top:16px}
-.lesson-h{font-size:16px;font-weight:900;margin-bottom:6px;word-break:keep-all}
+.lesson-index{scroll-margin-top:16px}
+.lesson-index:focus,.lesson-h:focus{outline:none}
+.lesson-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.lesson-link{display:flex;align-items:flex-start;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.45;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.lesson-link[aria-current="true"]{background:#edf4ff;border-color:var(--primary);font-weight:750}
+.lesson-link-number{flex:none;color:var(--primary);font-variant-numeric:tabular-nums}
+.lesson-questions{margin-top:10px}
+.lesson-questions>summary{font-size:14px;font-weight:800;cursor:pointer;color:#1e4588}
+.lesson-questions .cq-box{margin-top:8px}
+.lesson-navigation{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:480px){.lesson-menu{grid-template-columns:minmax(0,1fr)}}
+.lesson-h{font-size:16px;font-weight:900;margin:0 0 6px;word-break:keep-all}
 .lesson-hook{background:#fff7e0;border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.6;margin-bottom:10px;word-break:keep-all}
 .lesson-steps{margin:0 0 10px;padding-left:22px;font-size:14.5px;line-height:1.8;word-break:keep-all}
 .lesson-steps li{margin-bottom:3px}
@@ -310,20 +321,20 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-0908"></script>
-<script src="data_ch18.js?v=2026.12.12-0908"></script>
-<script src="data_ch19.js?v=2026.12.12-0908"></script>
-<script src="data_ch20_22.js?v=2026.12.12-0908"></script>
-<script src="data_clicker.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_a.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_b.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_c.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_d.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_e.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_f.js?v=2026.12.12-0908"></script>
-<script src="data_lessons_g.js?v=2026.12.12-0908"></script>
-<script src="data_notes.js?v=2026.12.12-0908"></script>
-<script src="data_terms.js?v=2026.12.12-0908"></script>
+<script src="data_core.js?v=2026.12.12-0946"></script>
+<script src="data_ch18.js?v=2026.12.12-0946"></script>
+<script src="data_ch19.js?v=2026.12.12-0946"></script>
+<script src="data_ch20_22.js?v=2026.12.12-0946"></script>
+<script src="data_clicker.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_a.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_b.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_c.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_d.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_e.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_f.js?v=2026.12.12-0946"></script>
+<script src="data_lessons_g.js?v=2026.12.12-0946"></script>
+<script src="data_notes.js?v=2026.12.12-0946"></script>
+<script src="data_terms.js?v=2026.12.12-0946"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -656,6 +667,8 @@ const ui = {
   tab: "map",
   selNode: "19-2",
   mapCollapsed: false,
+  lessonByNode: {},
+  openLessonQuestions: new Set(),
   maskSummary: false,
   // Drill
   drillSub: "switch", drillGuideCollapsed: false,
@@ -939,22 +952,49 @@ function renderLessonDiagram(diagram) {
 }
 function renderLessons(n) {
   const Ls = LESSONS[n.id]; if (!Ls) return "";
-  const ids = CQ_BY_NODE[n.id] || [];
-  const answered = ids.filter(i => ui.cqAns[i]).length, right = ids.filter(i => ui.cqAns[i] && ui.cqAns[i].ok).length;
-  return `<div class="sec-head"><h3>🧭 스토리로 이해하기 (단락마다 개념 확인)</h3>
+  const pi = ui.lessonByNode[n.id] ?? 0;
+  const L = Ls[pi];
+  const key = `${n.id}-${pi + 1}`;
+  const questions = (L.cq || []).map((_, qi) => CQ_ITEMS[`CQ:${n.id}:${pi + 1}:${qi + 1}`]);
+  const answered = questions.filter(q => ui.cqAns[q.id]).length;
+  return `<div class="sec-head"><h3 id="lesson-index" class="lesson-index" tabindex="-1">단락 목차</h3>
       <button class="btn-xs" onclick="resetCqNode('${n.id}')">🔄 이 주제 다시 풀기</button></div>
-    <div class="cq-prog">읽고 → 바로 확인 문제로 꺼내 보기. 풀이 기록은 복습 탭의 개념확인 큐에 쌓입니다. · 이번에 푼 것 ${answered}/${ids.length} (정답 ${right})</div>
-    ${Ls.map((L, pi) => `<div class="lesson" id="lesson-${n.id}-${pi + 1}">
-      <div class="lesson-h">${esc(L.t)}</div>
+    <nav class="lesson-menu" aria-label="단락 목차">
+      ${Ls.map((item, index) => `<button class="lesson-link" aria-current="${pi === index}" onclick="selectLesson('${n.id}',${index})">
+        <span class="lesson-link-number">${index + 1}.</span><span>${esc(item.t.replace(/^[①-⑳]\s*/, ""))}</span>
+      </button>`).join("")}
+    </nav>
+    <article class="lesson" id="lesson-${key}" aria-labelledby="lesson-heading-${key}">
+      <h4 id="lesson-heading-${key}" class="lesson-h" tabindex="-1">${esc(L.t)}</h4>
       <div class="lesson-hook">💡 ${esc(L.hook)}</div>
       <ol class="lesson-steps">${L.steps.map(x => `<li>${hlTerms(x)}</li>`).join("")}</ol>
       ${renderLessonDiagram(L.diagram)}
       <div class="lesson-terms"><div class="lt-title">📖 용어 풀이</div>${L.terms.map(t => `<div class="lt"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div>
-      <div class="cq-box"><div class="cq-title">✅ 개념 확인 — 방금 읽은 것을 바로 꺼내 보기</div>${(L.cq || []).map((c, qi) => cqHtml(CQ_ITEMS[`CQ:${n.id}:${pi + 1}:${qi + 1}`])).join("")}</div>
-    </div>`).join("")}
+      ${questions.length ? `<details class="lesson-questions" ${ui.openLessonQuestions.has(key) ? "open" : ""}>
+        <summary onclick="ui.openLessonQuestions[this.parentElement.open ? 'delete' : 'add']('${key}')">개념 확인 ${questions.length}문제${answered ? ` · 이번에 푼 것 ${answered}/${questions.length}` : ""}</summary>
+        <div class="cq-box">${questions.map(cqHtml).join("")}</div>
+      </details>` : ""}
+      <nav class="lesson-navigation" aria-label="단락 이동">
+        <button class="btn-xs" ${pi === 0 ? "disabled" : ""} onclick="selectLesson('${n.id}',${pi - 1})">← 이전 단락</button>
+        <button class="btn-xs" onclick="focusLessonElement('lesson-index')">목차 ↑</button>
+        <button class="btn-xs" ${pi === Ls.length - 1 ? "disabled" : ""} onclick="selectLesson('${n.id}',${pi + 1})">다음 단락 →</button>
+      </nav>
+    </article>
     <details style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;font-size:13px">📄 원래 줄글 버전 보기</summary>
       <div class="story-box" style="margin-top:8px">${n.story.map(x => `<p class="story-p">${hlTerms(x)}</p>`).join("")}</div></details>
     <div class="cq-prog">강의자료와 복원 족보에 근거해 정리한 개념 설명입니다. 새 변형 연습은 정답 공개 뒤 근거 쪽수를 표시합니다.</div>`;
+}
+function focusLessonElement(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  (target.closest(".lesson") || target).scrollIntoView({ block: "start" });
+}
+function selectLesson(nodeId, index) {
+  if (!LESSONS[nodeId]?.[index]) return;
+  ui.lessonByNode[nodeId] = index;
+  renderMapTab();
+  focusLessonElement(`lesson-heading-${nodeId}-${index + 1}`);
 }
 function resetCqNode(nid) { (CQ_BY_NODE[nid] || []).forEach(i => delete ui.cqAns[i]); const y = scrollY; render(); scrollTo(0, y); }
 
@@ -974,8 +1014,9 @@ function openCqLesson(id) {
   const { nodeId, p } = CQ_ITEMS[id];
   ui.cqQueue = null;
   ui.selNode = nodeId;
+  ui.lessonByNode[nodeId] = p - 1;
   setTab("map", false);
-  document.getElementById(`lesson-${nodeId}-${p}`)?.scrollIntoView({ block: "start" });
+  focusLessonElement(`lesson-heading-${nodeId}-${p}`);
 }
 function renderCqRunner() {
   const q = ui.cqQueue, total = q.length;
