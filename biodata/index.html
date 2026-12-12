@@ -320,17 +320,17 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-2327"></script>
-<script src="data_past.js?v=2026.12.12-2327"></script>
-<script src="data_past25.js?v=2026.12.12-2327"></script>
-<script src="data_new2026.js?v=2026.12.12-2327"></script>
-<script src="data_essays.js?v=2026.12.12-2327"></script>
-<script src="data_review.js?v=2026.12.12-2327"></script>
-<script src="data_choice_notes.js?v=2026.12.12-2327"></script>
-<script src="data_learning.js?v=2026.12.12-2327"></script>
-<script src="data_abbr.js?v=2026.12.12-2327"></script>
-<script src="data_wrong.js?v=2026.12.12-2327"></script>
-<script src="data_alt.js?v=2026.12.12-2327"></script>
+<script src="data_core.js?v=2026.12.12-2330"></script>
+<script src="data_past.js?v=2026.12.12-2330"></script>
+<script src="data_past25.js?v=2026.12.12-2330"></script>
+<script src="data_new2026.js?v=2026.12.12-2330"></script>
+<script src="data_essays.js?v=2026.12.12-2330"></script>
+<script src="data_review.js?v=2026.12.12-2330"></script>
+<script src="data_choice_notes.js?v=2026.12.12-2330"></script>
+<script src="data_learning.js?v=2026.12.12-2330"></script>
+<script src="data_abbr.js?v=2026.12.12-2330"></script>
+<script src="data_wrong.js?v=2026.12.12-2330"></script>
+<script src="data_alt.js?v=2026.12.12-2330"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1105,11 +1105,12 @@ function conceptEntryQuestion(q, forceVariant) {
   const tried = s && ((s.right || 0) + (s.wrong || 0) + (s.wrongCount || 0) > 0);
   return forceVariant || tried ? conceptVariant(base) : base;
 }
-function startConceptSession(stepId = null, nodeId = null, wrongOnly = false) {
+function startConceptSession(stepId = null, nodeId = null, wrongOnly = false, unsolvedOnly = false) {
   const step = STEP_BY_ID[stepId];
   const related = step ? [step] : (STEPS_BY_NODE[nodeId] || []).filter(item => !item.supplementary);
-  const fresh = related.flatMap(item => item.questions);
-  const freshIds = new Set(fresh.map(q => q.id));
+  const stepAll = related.flatMap(item => item.questions);
+  const fresh = unsolvedOnly ? stepAll.filter(q => !(state.qSrs[q.id]?.right > 0)) : stepAll;
+  const freshIds = new Set(stepAll.map(q => q.id));
   const earlierThan = related[0]?.index ?? Infinity;
   const old = (wrongOnly ? CONCEPT_QUESTIONS.filter(q => isWrong(q.id)) : conceptDue())
     .filter(q => !freshIds.has(q.id) && q.stepIndex < earlierThan)
@@ -1308,6 +1309,7 @@ function lessonHtml(step, index) {
   const due = step.questions.filter(q => isDue(q.id)).length;
   const wrong = step.questions.filter(q => isWrong(q.id)).length;
   const fig = FIG_BY_ID[step.slide];
+  const unsolved = step.questions.filter(q => !(state.qSrs[q.id]?.right > 0)).length;
   return `<details class="lesson-step" id="${step.id}" ${ui.openLessons.has(step.id) ? "open" : ""}
     ontoggle="trackLesson('${step.id}', this.open)">
     <summary onclick="if(!this.parentElement.open)rememberLesson('${step.nodeId}','${step.id}')"><span class="lesson-title">${index + 1}. ${esc(step.title)}</span>
@@ -1323,6 +1325,7 @@ function lessonHtml(step, index) {
     ${step.source ? `<p class="lesson-progress">근거 · ${esc(step.source)}</p>` : ""}
     <div class="lesson-actions">
       <button class="btn btn-primary" onclick="startConceptSession('${step.id}')">이 단락 확인 ${step.questions.length}문제</button>
+      ${unsolved > 0 && unsolved < step.questions.length ? `<button class="btn btn-soft" onclick="startConceptSession('${step.id}',null,false,true)">안 푼 ${unsolved}문제만</button>` : ""}
       ${fig ? `<button class="btn btn-soft" ${slideButton(fig)}>공식 그림 보기</button>` : ""}
       ${step.exam ? `<button class="btn btn-soft" onclick="jumpToCode('${step.exam}')">복원 기출 ${step.exam} 이어 풀기</button>` : ""}
     </div>
