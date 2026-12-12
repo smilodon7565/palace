@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1631"></script>
-<script src="data_past.js?v=2026.12.12-1631"></script>
-<script src="data_new2026.js?v=2026.12.12-1631"></script>
-<script src="data_essays.js?v=2026.12.12-1631"></script>
-<script src="data_review.js?v=2026.12.12-1631"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1631"></script>
-<script src="data_learning.js?v=2026.12.12-1631"></script>
-<script src="data_abbr.js?v=2026.12.12-1631"></script>
-<script src="data_wrong.js?v=2026.12.12-1631"></script>
-<script src="data_alt.js?v=2026.12.12-1631"></script>
+<script src="data_core.js?v=2026.12.12-1640"></script>
+<script src="data_past.js?v=2026.12.12-1640"></script>
+<script src="data_new2026.js?v=2026.12.12-1640"></script>
+<script src="data_essays.js?v=2026.12.12-1640"></script>
+<script src="data_review.js?v=2026.12.12-1640"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1640"></script>
+<script src="data_learning.js?v=2026.12.12-1640"></script>
+<script src="data_abbr.js?v=2026.12.12-1640"></script>
+<script src="data_wrong.js?v=2026.12.12-1640"></script>
+<script src="data_alt.js?v=2026.12.12-1640"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1695,14 +1695,14 @@ function quizView(q) {
   const alts = altFor(q.id, q.choices);
   if (alts.length && Math.random() < 0.5 && varMemory.last[q.id] !== "alt") {
     const a = alts[Math.floor(Math.random() * alts.length)];
-    const n = q.choices.length, keepA = Math.min(n, Math.max(3, n - 1));
+    const n = q.choices.length, keepA = n;
     const pick = shuffled([a.i, ...shuffled(idx.filter(i => i !== a.i)).slice(0, keepA - 1)]);
     varMemory.last[q.id] = "alt";
     ui.qView.items = pick.map(i => ({ text: q.choices[i], right: i === a.i }));
     ui.qView.alt = a;
     return ui.qView;
   }
-  const keep = Math.min(q.choices.length, Math.max(3, q.choices.length - 1));
+  const keep = q.choices.length;
   let pick = idx;
   if (q.choices.length > keep) pick = [...good, ...shuffled(bad).slice(0, Math.max(0, keep - good.length))];
   let map = shuffled(pick);
