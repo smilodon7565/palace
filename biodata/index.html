@@ -311,14 +311,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1021"></script>
-<script src="data_past.js?v=2026.12.12-1021"></script>
-<script src="data_new2026.js?v=2026.12.12-1021"></script>
-<script src="data_essays.js?v=2026.12.12-1021"></script>
-<script src="data_review.js?v=2026.12.12-1021"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1021"></script>
-<script src="data_learning.js?v=2026.12.12-1021"></script>
-<script src="data_abbr.js?v=2026.12.12-1021"></script>
+<script src="data_core.js?v=2026.12.12-1038"></script>
+<script src="data_past.js?v=2026.12.12-1038"></script>
+<script src="data_new2026.js?v=2026.12.12-1038"></script>
+<script src="data_essays.js?v=2026.12.12-1038"></script>
+<script src="data_review.js?v=2026.12.12-1038"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1038"></script>
+<script src="data_learning.js?v=2026.12.12-1038"></script>
+<script src="data_abbr.js?v=2026.12.12-1038"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -941,9 +941,14 @@ function conceptDue() {
   return CONCEPT_QUESTIONS.filter(q => isDue(q.id))
     .sort((a, b) => state.qSrs[a.id].nextReview - state.qSrs[b.id].nextReview);
 }
-function nodeBadges(nodeId) {
+function nodeProgress(nodeId) {
   const qs = (STEPS_BY_NODE[nodeId] || []).filter(step => !step.supplementary).flatMap(step => step.questions);
-  return ` · 개념 ${conceptLearned(qs)}/${qs.length}`;
+  const learned = conceptLearned(qs);
+  return { learned, total: qs.length, done: qs.length > 0 && learned === qs.length };
+}
+function nodeBadges(nodeId) {
+  const { learned, total, done } = nodeProgress(nodeId);
+  return ` · 개념 ${learned}/${total}${done ? " ✔" : ""}`;
 }
 function rememberLesson(nodeId, stepId) {
   ui.lessonPosition = { nodeId, stepId };
@@ -1298,13 +1303,19 @@ function drawBodyMap() {
   const strokeMap = { omics: "#0369a1", chem: "#15803d", vs: "#b45309", ai: "#6d28d9" };
   MAP_NODES.forEach(n => {
     const g = el("g", { class: "node-g" + (ui.selNode === n.id ? " selected" : "") });
-    const w = 198, h = 64, cx = n.x + 5;
-    el("rect", { x: cx - w/2, y: n.y - h/2, width: w, height: h, fill: "#fff", stroke: strokeMap[n.area] || "#64748b", class: "node-rect" }, g);
-    const t1 = txt(cx, n.y - 6, `${n.w}주 · ${n.name}`, "node-label", g);
+    const w = 198, h = 74, cx = n.x + 5;
+    const pr = nodeProgress(n.id);
+    el("rect", { x: cx - w/2, y: n.y - h/2, width: w, height: h, fill: pr.done ? "#e9f8ee" : "#fff", stroke: pr.done ? "#15803d" : (strokeMap[n.area] || "#64748b"), class: "node-rect" }, g);
+    const t1 = txt(cx, n.y - 12, `${n.w}주 · ${n.name}`, "node-label", g);
     t1.setAttribute("text-anchor", "middle");
     const mk = state.nodeMarks[n.id] ? ` · ${state.nodeMarks[n.id]}` : "";
-    const t2 = txt(cx, n.y + 14, `${n.yrs>=1?"24기출 유지":"26신규 핵심"}${n.wr?" · 서술유력":""}${mk}`, "node-sub", g);
+    const t2 = txt(cx, n.y + 6, `${n.yrs>=1?"24기출 유지":"26신규 핵심"}${n.wr?" · 서술유력":""}${mk}`, "node-sub", g);
     t2.setAttribute("text-anchor", "middle");
+    const barX = cx - 88, barW = 128, barY = n.y + 17;
+    el("rect", { x: barX, y: barY, width: barW, height: 7, rx: 3.5, fill: "#e2e8f0" }, g);
+    if (pr.learned) el("rect", { x: barX, y: barY, width: Math.max(4, Math.round(barW * pr.learned / pr.total)), height: 7, rx: 3.5, fill: pr.done ? "#15803d" : "#3b82f6" }, g);
+    const t3 = txt(barX + barW + 8, barY + 7, pr.done ? "✔ 완료" : `${pr.learned}/${pr.total}`, "node-sub", g);
+    if (pr.done) t3.setAttribute("style", "fill:#15803d;font-weight:800");
     g.addEventListener("click", () => selectLessonNode(n.id));
   });
 }
