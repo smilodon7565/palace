@@ -229,6 +229,7 @@ summary{cursor:pointer}
 .lesson-result{margin:9px 0;padding:7px 9px;border-left:3px solid #60a5fa;background:#eff6ff}
 .lesson-actions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 11px}
 .lesson-check{max-width:760px;margin:0 auto}
+.mol-fig{margin:12px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto}.mol-fig img{display:block;max-width:100%;height:auto;margin:0 auto}
 .q-hint{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;background:var(--warn-bg);color:#7c2d12;font-size:13.5px;line-height:1.65}
 .srs-badge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--primary-soft);font-size:12.5px;color:var(--muted)}
 .srs-badge b{color:var(--primary);font-size:13.5px}
@@ -312,14 +313,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1043"></script>
-<script src="data_past.js?v=2026.12.12-1043"></script>
-<script src="data_new2026.js?v=2026.12.12-1043"></script>
-<script src="data_essays.js?v=2026.12.12-1043"></script>
-<script src="data_review.js?v=2026.12.12-1043"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1043"></script>
-<script src="data_learning.js?v=2026.12.12-1043"></script>
-<script src="data_abbr.js?v=2026.12.12-1043"></script>
+<script src="data_core.js?v=2026.12.12-1144"></script>
+<script src="data_past.js?v=2026.12.12-1144"></script>
+<script src="data_new2026.js?v=2026.12.12-1144"></script>
+<script src="data_essays.js?v=2026.12.12-1144"></script>
+<script src="data_review.js?v=2026.12.12-1144"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1144"></script>
+<script src="data_learning.js?v=2026.12.12-1144"></script>
+<script src="data_abbr.js?v=2026.12.12-1144"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -753,6 +754,9 @@ function hlTerms(raw) {
   s = s.replace(/(↓)/g, '<span class="hl-dn">$1</span>');
   s = s.replace(/(\bX\b|불가|절대[^,. )]*|금지)/g, '<span class="hl-bad">$1</span>');
   return s;
+}
+function figureHtml(q) {
+  return q.figure ? `<figure class="mol-fig"><img src="${esc(q.figure)}" alt="${esc(q.figureAlt || "구조식")}" loading="lazy"></figure>` : "";
 }
 function formatRichExplain(raw) {
   if (!raw) return "";
@@ -1598,6 +1602,7 @@ function renderQuizTab() {
     </div>
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
     ${formatRichExplain(q.explain)}
+    ${figureHtml(q)}
     ${renderChoiceNotes(q)}
     ${evidenceLine(q)}
     ${renderQuestionSlides(q.code)}
@@ -1739,6 +1744,7 @@ function renderEssayTab() {
         <div class="ans-title">✅ 모범 핵심: ${esc(q.ansText)}</div>
         ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
         ${formatRichExplain(q.explain)}
+        ${figureHtml(q)}
         ${evidenceLine(q)}
         ${prevMissed.length ? `<div class="warn-box">지난번에 놓친 채점 포인트 · ${prevMissed.map(esc).join(" · ")}</div>` : ""}
         <div style="margin-top:12px">

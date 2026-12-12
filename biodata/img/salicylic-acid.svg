@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="살리실산 구조식"><rect width="760" height="350" fill="#ffffff"/>
+<line x1="380.0" y1="176.0" x2="428.5" y2="204.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="428.5" y1="204.0" x2="428.5" y2="260.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="428.5" y1="260.0" x2="380.0" y2="288.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="380.0" y1="288.0" x2="331.5" y2="260.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="331.5" y1="260.0" x2="331.5" y2="204.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="331.5" y1="204.0" x2="380.0" y2="176.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="421.0" y1="213.0" x2="421.0" y2="251.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="376.0" y1="277.0" x2="343.0" y2="258.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="343.0" y1="206.0" x2="376.0" y2="187.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="380.0" y1="176.0" x2="380.0" y2="120.0" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="380.0" y1="120.0" x2="342.8" y2="98.5" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="383.2" y1="114.4" x2="346.0" y2="92.9" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="380.0" y1="120.0" x2="415.5" y2="99.5" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="428.5" y1="204.0" x2="464.0" y2="183.5" stroke="#1f2937" stroke-width="3.0" stroke-linecap="round"/>
+<text x="331.5" y="100.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#c0392b">O</text>
+<text x="434.5" y="100.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#c0392b">OH</text>
+<text x="483.0" y="184.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#c0392b">OH</text>
+<text x="348.8" y="254.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">1</text>
+<text x="380.0" y="272.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">2</text>
+<text x="411.2" y="254.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">3</text>
+<text x="411.2" y="218.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">4</text>
+<text x="380.0" y="200.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">5</text>
+<text x="348.8" y="218.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">6</text>
+<text x="396.0" y="140.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">7</text>
+<text x="309.5" y="80.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">8</text>
+<text x="456.5" y="82.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">9</text>
+<text x="507.0" y="166.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">10</text>
+<text x="20" y="318" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">파란 숫자 = SMILES c1ccc(c(c1)C(=O)O)O 에 적힌 원자 순서입니다.</text>
+<text x="20" y="338" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">1~6 벤젠 고리 탄소 · 7 카복실 탄소 · 8 C=O의 산소 · 9 카복실의 OH · 10 고리에 붙은 OH</text>
+<text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">살리실산 (2-하이드록시벤조산)</text>
+<text x="20" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">고리의 이웃한 두 탄소(4, 5번)에 OH와 COOH가 붙어 있고, 수소는 그리지 않습니다.</text>
+</svg>
