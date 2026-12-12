@@ -277,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.12-0949"></script>
-<script src="study-core.js?v=2026.12.12-0949"></script>
-<script src="data_core.js?v=2026.12.12-0949"></script>
-<script src="data_terms.js?v=2026.12.12-0949"></script>
-<script src="data_deep.js?v=2026.12.12-0949"></script>
-<script src="data_figures.js?v=2026.12.12-0949"></script>
-<script src="data_story_quiz.js?v=2026.12.12-0949"></script>
-<script src="data_questions.js?v=2026.12.12-0949"></script>
+<script src="config.js?v=2026.12.12-1010"></script>
+<script src="study-core.js?v=2026.12.12-1010"></script>
+<script src="data_core.js?v=2026.12.12-1010"></script>
+<script src="data_terms.js?v=2026.12.12-1010"></script>
+<script src="data_deep.js?v=2026.12.12-1010"></script>
+<script src="data_figures.js?v=2026.12.12-1010"></script>
+<script src="data_story_quiz.js?v=2026.12.12-1010"></script>
+<script src="data_questions.js?v=2026.12.12-1010"></script>
 <script>
 (function () {
   "use strict";
@@ -688,8 +688,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function formatStoryHtml(text) {
     var h = esc(text);
-    // **강조** 마크다운 → 노란 형광 하이라이트
+    // **강조** 마크다운 → 노란 형광 하이라이트, `식/코드` → 깔끔한 인라인 식 표시
     h = h.replace(/\*\*([^*]+)\*\*/g, '<mark class="hl">$1</mark>');
+    h = h.replace(/`([^`]+)`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;">$1</code>');
     // 핵심 방향·비교·수치·가역/비가역 자동 강조
     h = h.replace(/(가역적|비가역적|1차 열전이|2차 열전이|열역학적으로 안정|열역학적으로 불안정|나노미터|1\s*nm\s*~\s*1\s*μm|190[–\-]220\s*nm|250[–\-]300\s*nm|75\s*:\s*25|Tg\s*[↑↓]|Tm|CMC|HLB|DLVO|Schulze-Hardy|Hofmeister|Coacervation|Bancroft|Cellactose|Poloxamer|Hypromellose|하이프로멜로오스|Terpolymer|삼원중합체|unfolding|folding)/g, '<strong class="kw">$1</strong>');
     h = h.replace(/(오답 함정|재분산 불가|비가역|활성 소실)/g, '<strong class="kw-bad">$1</strong>');
@@ -1943,7 +1944,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.12-0949";
+      var cur = "2026.12.12-1010";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
