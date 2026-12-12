@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-2051"></script>
-<script src="data_past.js?v=2026.12.12-2051"></script>
-<script src="data_new2026.js?v=2026.12.12-2051"></script>
-<script src="data_essays.js?v=2026.12.12-2051"></script>
-<script src="data_review.js?v=2026.12.12-2051"></script>
-<script src="data_choice_notes.js?v=2026.12.12-2051"></script>
-<script src="data_learning.js?v=2026.12.12-2051"></script>
-<script src="data_abbr.js?v=2026.12.12-2051"></script>
-<script src="data_wrong.js?v=2026.12.12-2051"></script>
-<script src="data_alt.js?v=2026.12.12-2051"></script>
+<script src="data_core.js?v=2026.12.12-2055"></script>
+<script src="data_past.js?v=2026.12.12-2055"></script>
+<script src="data_new2026.js?v=2026.12.12-2055"></script>
+<script src="data_essays.js?v=2026.12.12-2055"></script>
+<script src="data_review.js?v=2026.12.12-2055"></script>
+<script src="data_choice_notes.js?v=2026.12.12-2055"></script>
+<script src="data_learning.js?v=2026.12.12-2055"></script>
+<script src="data_abbr.js?v=2026.12.12-2055"></script>
+<script src="data_wrong.js?v=2026.12.12-2055"></script>
+<script src="data_alt.js?v=2026.12.12-2055"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -376,7 +376,7 @@ const SUBJECT_KEY = "biodata2";
 const EXAM_ISO = "2026-12-14T10:00:00+09:00";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
 const IS_LOCAL_HOST = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
-const SRS_INTERVALS_MS = [1, 5, 20, 60, 240, 720, 1440, 4320].map(minutes => minutes * 60_000);
+const SRS_INTERVALS_MS = [5, 20, 60, 240, 720, 1440, 4320].map(minutes => minutes * 60_000);
 const RETRY_MS = 30_000;
 const SRS_MAX = SRS_INTERVALS_MS.length;
 function fmtSpan(ms) {
@@ -1772,7 +1772,7 @@ function renderQuizTab() {
     ${renderQuestionSlides(q.code)}
     ${showSelfGrade ? `<div class="btn-row" style="margin-top:12px">
       <button class="btn btn-ok" onclick="selfGradeQ('${q.id}','perfect')">✅ 완벽히 맞힘</button>
-      <button class="btn btn-warn" onclick="selfGradeQ('${q.id}','fuzzy')">🤔 헷갈림 (1분 후)</button>
+      <button class="btn btn-warn" onclick="selfGradeQ('${q.id}','fuzzy')">🤔 헷갈림 (5분 후)</button>
       <button class="btn btn-bad" onclick="selfGradeQ('${q.id}','wrong')">❌ 틀림·못 품</button>
     </div>` : ""}
     ${(q.related && q.related.length) ? `<div class="related-bar"><span>🔗 같이 볼 문제:</span>${q.related.map(rc => `<button class="rel-link" onclick="jumpToCode('${esc(rc)}')">${esc(rc)}</button>`).join("")}</div>` : ""}
@@ -1921,7 +1921,7 @@ function renderEssayTab() {
         ${renderQuestionSlides(q.code)}
         <div class="btn-row" style="margin-top:12px">
           <button class="btn btn-ok" onclick="gradeEssay('${q.id}','perfect')">✅ 완벽히 서술</button>
-          <button class="btn btn-warn" onclick="gradeEssay('${q.id}','fuzzy')">🤔 일부 빠뜨림 (1분 후)</button>
+          <button class="btn btn-warn" onclick="gradeEssay('${q.id}','fuzzy')">🤔 일부 빠뜨림 (5분 후)</button>
           <button class="btn btn-bad" onclick="gradeEssay('${q.id}','wrong')">❌ 못 씀 (다시 복습)</button>
         </div>
       </div>`}
@@ -1976,7 +1976,7 @@ function renderReviewTab() {
   </div></details>
   <div class="card" style="margin-bottom:14px">
     <button class="btn btn-primary" data-concept-due onclick="startConceptSession()">개념 누적 복습 (${conceptDue().length})</button>
-    <h3 style="margin:12px 0 8px">실전 문제 복습 (1분 → 5분 → 20분 → 1시간 → 4시간 → 12시간 → 1일 → 3일)</h3>
+    <h3 style="margin:12px 0 8px">실전 문제 복습 (5분 → 20분 → 1시간 → 4시간 → 12시간 → 1일 → 3일)</h3>
     <div class="btn-row" style="margin-top:0">
       <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueQs.some(q => q.kind === "mc")?"":"disabled"}>객관식 복습</button>
       <button class="btn btn-primary" onclick="startReviewQueue('due','essay')" ${dueQs.some(q => q.kind === "essay")?"":"disabled"}>서술 복습</button>
