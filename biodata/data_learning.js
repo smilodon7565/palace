@@ -1084,3 +1084,195 @@
     ]
   });
 })();
+
+// ===== 학습 순서 교정 (2026-12-12) =====
+// 앞에서 배우지 않은 용어·문제·그림이 먼저 나오던 곳을 바로잡는다. 단락·문항 ID는 그대로 둔다(학습 기록 유지).
+// 예외: 'missing' 문항은 RO5를 배우기 전에 나와 '경구 후보 거르기' 단락으로 옮겼으므로 ID가 바뀐다.
+(() => {
+  const L = window.BD_LEARNING;
+  const S = (node, id) => {
+    const s = (L[node] || []).find(x => x.id === id);
+    if (!s) throw new Error(`교정 대상 단락 없음 ${node}:${id}`);
+    return s;
+  };
+  const Q = (node, id, qid) => {
+    const q = S(node, id).questions.find(x => x.id === qid);
+    if (!q) throw new Error(`교정 대상 문항 없음 ${node}:${id}:${qid}`);
+    return q;
+  };
+  const terms = (node, id, list) => {
+    const s = S(node, id);
+    list.forEach(t => {
+      const i = s.terms.findIndex(x => x[0] === t[0]);
+      if (i >= 0) s.terms[i] = t; else s.terms.push(t);
+    });
+  };
+  const set = (node, id, props) => Object.assign(S(node, id), props);
+  const before = (node, id, beforeId) => {
+    const arr = L[node];
+    const from = arr.findIndex(x => x.id === id);
+    const [item] = arr.splice(from, 1);
+    arr.splice(arr.findIndex(x => x.id === beforeId), 0, item);
+  };
+  const moveQuestion = (node, fromId, qid, toId) => {
+    const from = S(node, fromId);
+    const i = from.questions.findIndex(x => x.id === qid);
+    if (i < 0) throw new Error(`이동 대상 문항 없음 ${qid}`);
+    S(node, toId).questions.push(...from.questions.splice(i, 1));
+  };
+
+  // ── 8주 · 서열 데이터
+  set("w08-1", "sequence", { slide: null });
+  set("w08-1", "strand", {
+    explanation: "DNA·RNA 가닥의 양 끝을 5′(파이브 프라임)과 3′(쓰리 프라임)이라 부르며, 가닥에는 방향이 있습니다. DNA 두 가닥은 서로 반대 방향입니다. RNA를 만드는 효소(RNA 중합효소)가 주형 가닥을 3′→5′로 읽으면 RNA는 5′→3′로 자랍니다. 같은 방향으로 쓴 코딩 DNA와 mRNA는 T가 U로 바뀌는 것을 제외하면 순서가 같습니다. 번역에서는 mRNA를 세 글자(코돈)씩 읽습니다. 예를 들어 AUG는 메싸이오닌(Met)이며 번역을 시작하는 신호, GCC는 알라닌(Ala), UAA는 번역을 멈추는 종결 코돈입니다.",
+    takeaway: "코딩 가닥은 mRNA와 같은 순서(T→U)이고, 주형 가닥은 실제로 읽히는 상보 가닥입니다. 번역에서는 mRNA를 코돈 세 글자씩 읽으며 AUG에서 시작해 UAA 같은 종결 코돈에서 멈춥니다."
+  });
+  terms("w08-1", "strand", [
+    ["RNA 중합효소", "DNA의 주형 가닥을 읽어 RNA를 합성하는 효소"],
+    ["5′·3′", "DNA·RNA 가닥 양 끝의 이름. 가닥의 방향을 나타냄"],
+    ["시작·종결 코돈", "AUG(Met, 번역 시작), UAA·UAG·UGA(번역 종결)"]
+  ]);
+  terms("w08-1", "fold", [
+    ["잔기", "단백질을 이루는 아미노산 하나(서열 속 한 자리)"],
+    ["리간드", "표적 단백질에 결합하는 작은 분자. 약 후보가 여기에 해당"]
+  ]);
+  Q("w08-1", "structure", "archive").reason = "PDB는 3차원 구조 자료를 모읍니다. 유전자 발현 같은 측정 자료는 GEO라는 다른 저장소에 있습니다(8주 두 번째 주제에서 배웁니다).";
+
+  terms("w08-2", "geo-access", [
+    ["큐레이션", "사람이 검토해 기준에 맞게 정리한 것"],
+    ["BLAST", "서열을 정렬해 비슷한 서열을 찾는 방법(이 문제에서는 GEO 분석 경로가 아닌 오답 보기)"]
+  ]);
+
+  // ── 9주 · SMILES: 개념 지도(화학정보학 개관)를 맨 앞으로
+  before("w09-1", "chem-scope", "smiles");
+  terms("w09-1", "morgan", [["동률", "이웃 합이 같아 순위를 가를 수 없는 상태(다음 단락에서 자세히)"]]);
+  terms("w09-1", "chem-scope", [
+    ["SMILES·InChI", "분자를 한 줄 문자열로 적는 표기(1D). 이 단원의 다음 단락부터 차례로 배움"],
+    ["IC₅₀·Ki", "약이 표적의 활성을 절반으로 줄이는 농도 / 약이 표적에 붙는 세기를 나타내는 상수. 둘 다 낮을수록 강함"],
+    ["PubChem·ChEMBL", "화합물과 생물활성 시험 결과를 모아 둔 공개 데이터베이스(9주 세 번째 주제에서 배움)"],
+    ["logP·RO5·QED", "지용성 수치 / 먹는 약 후보를 거르는 경험칙 / 약물다움을 0~1 점수로 나타낸 값 (9주 두 번째 주제에서 배움)"]
+  ]);
+
+  // ── 9주 · 분자 기술자·RO5
+  terms("w09-2", "chem-properties", [["MW", "분자량(Molecular Weight). 분자를 이루는 원자 질량의 합"]]);
+  set("w09-2", "chem-properties", {
+    takeaway: "분자량과 극성은 흡수의 단서입니다. ADME는 흡수·분포·대사·배설, ADMET에서 T는 독성입니다."
+  });
+  moveQuestion("w09-2", "chem-properties", "missing", "rule-of-five");
+  set("w09-2", "rule-of-five", {
+    situation: "새 약 후보를 합성하기 전에, 입으로 먹는 약으로 쓸 만한지 숫자 몇 개로 미리 걸러 볼 수 있을까요?",
+    explanation: "RO5(Rule of Five, 리핀스키의 5의 법칙)는 알약처럼 입으로 먹는 약(경구약)이 장에서 잘 흡수될지를 가늠하는 경험칙입니다. 앞에서 배운 네 가지 숫자, 즉 분자량(MW)·지용성(logP)·수소결합 주개 수(HBD)·받개 수(HBA)가 너무 크지 않아야 흡수에 유리하다고 봅니다. 강의 기준은 MW ≤ 500, logP ≤ 5, HBD ≤ 5, HBA ≤ 10이며, 기준값이 모두 5의 배수여서 ‘Five’라고 부릅니다. 기준을 초과한 항목 하나를 위반 1개로 세고, 경계값과 같으면 통과입니다. 이 수치로 실제 약의 성공 여부를 결정할 수는 없습니다."
+  });
+  terms("w09-2", "rule-of-five", [
+    ["RO5", "Rule of Five. Lipinski가 정리한, 먹는 약의 흡수 가능성을 보는 경험칙(네 가지 물성의 경계)"],
+    ["MW", "분자량. RO5에서는 500이 경계"],
+    ["logP", "지용성 지표(앞 단락). RO5에서는 5가 경계"],
+    ["HBD / HBA", "수소결합 주개 / 받개 수(앞 단락). 경계는 각각 5 / 10"],
+    ["경구약", "입으로 먹는 약"]
+  ]);
+  terms("w09-2", "ro5-rule", [
+    ["cLogP", "계산으로 구한 logP"],
+    ["TPSA", "위상적 극성 표면적. 분자에서 극성(O·N 등) 부분이 차지하는 표면적. 클수록 막을 통과하기 어려움"]
+  ]);
+
+  // ── 9주 · DB·표적 사례
+  terms("w09-3", "identity-and-evidence", [
+    ["Alisertib", "세포분열에 관여하는 효소 AURKA를 막는 약물 후보. 이 단원 실습의 예시 약물"],
+    ["AURKA", "Aurora kinase A. 세포분열 때 작동하는 키나아제(인산기를 옮기는 효소)"]
+  ]);
+  terms("w09-3", "chembl-chain", [
+    ["Ispinesib / KIF11", "Ispinesib은 세포분열 단백질 KIF11(Eg5)을 막는 약물 후보"],
+    ["Ki", "억제제가 표적에 붙는 세기를 나타내는 상수(낮을수록 강함). IC₅₀와는 다른 지표"]
+  ]);
+  terms("w09-3", "expression", [
+    ["Volcano plot", "가로축 log₂FC(변화 크기), 세로축 −log₁₀(q)(통계적 확신)로 유전자를 점으로 찍은 그림. 오른쪽 위일수록 크게 늘었고 확실함"]
+  ]);
+  terms("w09-3", "pose-reading", [["직접 결합", "분자가 표적과 물리적으로 붙는지를 실험으로 확인한 것(11주에서 자세히)"]]);
+  const ctl = S("w09-3", "control");
+  ctl.explanation = "도킹은 표적 단백질의 결합 자리(포켓)에 작은 분자를 컴퓨터로 끼워 넣어 보는 계산이고, 그 결과로 얻은 분자의 놓인 위치와 방향을 포즈라고 합니다(11주에서 자세히 배웁니다). " + ctl.explanation;
+  terms("w09-3", "control", [
+    ["도킹", "표적 단백질 포켓에 분자를 컴퓨터로 끼워 넣어 보는 계산"],
+    ["포즈", "도킹 결과로 얻은 분자의 놓인 위치·방향"],
+    ["수용체", "여기서는 분자가 결합할 표적 단백질"]
+  ]);
+
+  // ── 11주 · 스크리닝
+  terms("w11-1", "pipeline-roles", [
+    ["in silico", "컴퓨터 안에서 하는 계산·시뮬레이션(실험실 안의 in vitro와 대비)"],
+    ["유효물질(Hit)·선도물질(Lead)", "표적에 처음 활성을 보인 후보 / 그것을 개선한 후보 (11주 다섯 번째 단락에서 자세히)"],
+    ["QSAR", "분자 구조와 활성의 관계를 학습해 새 분자의 활성을 예측하는 방법 (11주 두 번째 주제)"]
+  ]);
+  terms("w11-1", "screen", [["MD", "분자동역학. 시간에 따른 분자의 움직임을 계산하는 무거운 시뮬레이션"]]);
+  terms("w11-1", "hts-vs-vs", [
+    ["파마코포어", "활성에 필요한 결합 특징(수소결합 자리·소수성 부분 등)의 공간 배치"],
+    ["과적합", "학습 자료에는 잘 맞지만 새 자료에는 틀리는 상태 (12주에서 자세히)"]
+  ]);
+  terms("w11-2", "lbvs-sbvs-table", [
+    ["모핵", "분자의 뼈대가 되는 핵심 고리 골격(scaffold)"],
+    ["QSAR/ML", "구조와 활성의 관계를 학습하는 방법 (다음 단락들에서 자세히)"],
+    ["적용 범위", "모델이 학습한 구조 영역. 그 밖의 분자는 예측을 믿기 어려움"],
+    ["분자동역학(MD)", "시간에 따른 분자의 움직임을 계산하는 시뮬레이션 (11주 세 번째 주제)"]
+  ]);
+  const sim = S("w11-2", "similarity");
+  sim.explanation = "분자 지문(fingerprint)은 분자에 어떤 부분구조가 있는지를 0과 1의 자리(비트)로 적은 줄입니다. 1은 있음, 0은 없음입니다. 두 분자의 지문을 겹쳐 보면 얼마나 닮았는지 셀 수 있습니다. " + sim.explanation;
+  terms("w11-2", "qsar-interpret", [["pIC₅₀", "IC₅₀를 몰 농도로 바꾼 뒤 −log₁₀를 취한 값. 클수록 활성이 강함 (12주에서 자세히)"]]);
+
+  // ── 11주 · 도킹·MD
+  terms("w11-3", "docking-motion", [["Local / Blind 도킹", "Local은 결합 부위를 미리 지정해 그 주변만, Blind는 단백질 전체 표면을 탐색"]]);
+  terms("w11-3", "docking-steps", [
+    ["염다리", "반대 전하를 띤 부위 사이의 상호작용"],
+    ["입체 충돌(steric clash)", "원자가 비현실적으로 가까이 겹치는 배치"],
+    ["cation–π", "양이온과 방향족 고리 사이의 상호작용"]
+  ]);
+  terms("w11-3", "validation", [["Kendall의 τ", "두 순위의 일치도. −1(완전히 반대)에서 +1(완전히 같은 순서) 사이이며 0 부근은 일치가 약함"]]);
+  set("w11-3", "benchmark", { slide: "w11_p25" });
+  const wet = S("w11-3", "wet-lab");
+  wet.explanation += " 반대로 먼저 활성이 확인된 화합물이 어느 표적에 붙는지 거꾸로 찾는 접근을 표적 낚시(Target fishing)라고 하며, 이때의 계산 예측도 후보 목록일 뿐 실험으로 확인해야 합니다.";
+  terms("w11-3", "wet-lab", [["Target fishing", "활성 화합물을 먼저 얻고, 그것이 결합하는 표적 단백질을 거꾸로 찾는 접근"]]);
+
+  // ── 12주 · AI 기초
+  terms("w12-1", "signals", [
+    ["토큰", "SMILES를 읽을 때 나눈 글자 단위(원자 기호·괄호·숫자 하나)"],
+    ["K-means", "특징이 비슷한 것끼리 K개 무리로 묶는 대표적인 군집화 방법(정답 라벨 불필요)"],
+    ["사전학습·미세조정", "먼저 라벨 없이 분자 표현을 배운 뒤(사전학습), 적은 양의 활성 라벨 자료로 목적에 맞게 다듬는 것(미세조정)"]
+  ]);
+  terms("w12-1", "baseline-families", [["SVM", "두 부류를 가르는 경계를 찾는 분류 모델 (12주 세 번째 주제)"]]);
+  terms("w12-1", "loss", [["시험셋", "학습에 쓰지 않고 마지막 성능 확인에만 쓰는 자료"]]);
+  terms("w12-1", "inputs-and-baseline", [
+    ["GNN", "분자를 원자(점)와 결합(선)의 그래프로 읽는 신경망 (13주)"],
+    ["RF", "Random Forest. 여러 결정나무의 결과를 합치는 모델 (12주 세 번째 주제)"]
+  ]);
+
+  // ── 12주 · 자료 준비: 세 세트의 역할을 먼저, 표준화의 이유를 먼저
+  terms("w12-2", "duplicates", [["학습셋·시험셋", "모델이 배우는 자료 / 배운 뒤 성능을 확인하는 자료"]]);
+  before("w12-2", "split-roles", "splits");
+  before("w12-2", "scale-why", "pipeline-evaluation");
+  Q("w12-2", "splits", "tuning").prompt = "모델의 설정 후보 중 하나를 선택할 때 볼 점수는?";
+  terms("w12-2", "split-roles", [["RMSE", "회귀 예측 오차 제곱평균의 제곱근. 작을수록 예측이 정확함"]]);
+  terms("w12-2", "pipeline-evaluation", [["AURKB 선택성", "AURKA를 막는 정도에 비해 가까운 효소 AURKB는 덜 막는 정도"]]);
+
+  // ── 12주 · 모델
+  const forest = S("w12-3", "forest");
+  forest.explanation = "결정나무는 ‘이 특징값이 경계보다 큰가?’ 같은 질문을 차례로 던져(분기) 자료를 나누는 모델입니다. 나무 하나는 학습 자료 일부에 민감해 흔들리기 쉽습니다. " + forest.explanation;
+  terms("w12-3", "forest", [["결정나무", "특징값에 대한 질문을 차례로 던져 자료를 나누는 모델"]]);
+  const margin = S("w12-3", "margin");
+  margin.explanation = "SVM(서포트 벡터 머신)은 두 부류(예: 활성·비활성)를 가르는 경계를 찾는 분류 모델입니다. " + margin.explanation;
+  set("w12-3", "margin", { slide: null });
+  set("w12-3", "generalize", { slide: "w12_p21" });
+  terms("w12-3", "aurka-design", [
+    ["ECFP", "원자 주변 부분구조를 고정 길이 비트열로 기록한 분자 지문 (13주 첫 단락)"],
+    ["GNN", "분자를 그래프로 읽는 신경망 (13주)"],
+    ["PR-AUC", "PR 곡선 아래 면적. 활성이 드문 자료의 평가에 쓰임 (13주)"],
+    ["95% CI", "같은 실험을 반복할 때 참값이 들어갈 것으로 기대되는 95% 신뢰구간"],
+    ["DMSO", "시료를 녹이는 용매. 음성 대조로 사용"]
+  ]);
+
+  // ── 13주
+  const asp = S("w13-1", "aspirin-rep");
+  asp.explanation += " 입력 방식에 따라 읽는 모델도 다릅니다. SMILES 문자열의 짧은 구간 패턴을 훑는 CNN, 순서를 따라 기억을 넘기며 읽는 RNN, 결합을 따라 이웃 정보를 모으는 GNN이 대표적이며, 다음 단락들에서 하나씩 배웁니다.";
+  terms("w13-1", "aspirin-rep", [["CNN·RNN·GNN", "문자열 구간 패턴 / 순서 기억 / 결합 이웃 정보를 읽는 신경망 세 종류 (뒤에서 하나씩 배움)"]]);
+  terms("w13-1", "metrics", [["TP·FP·FN·TN", "TP: 활성을 활성으로 맞힘 / FP: 비활성을 활성이라 잘못 고름 / FN: 활성을 놓침 / TN: 비활성을 비활성으로 맞힘"]]);
+  set("w13-1", "metrics", { slide: null });
+  set("w13-1", "th17-validation", { slide: null });
+  set("w13-1", "psoriasis-evidence", { slide: null });
+})();
