@@ -1508,3 +1508,21 @@
     ["NF", "반경별로 학습하는 지문"],
     ["AttentiveFP", "원자·분자 수준의 이중 어텐션"]] }]);
 })();
+
+// ===== 해설 정리표 3차 (2026-12-12) =====
+(() => {
+  const s = window.BD_LEARNING["w09-1"].find(x => x.id === "chem-scope");
+  const add = (qid, tables) => {
+    const q = s.questions.find(x => x.id === qid);
+    if (!q) throw new Error(`정리표 대상 없음 ${qid}`);
+    q.sum = tables;
+  };
+  add("file-3d", [{ title: "분자를 나타내는 방식 비교", head: ["이름", "종류", "담는 것", "용도"], rows: [
+    ["SMILES", "문자열 표기", "구조를 한 줄 문자열로", "입력·교환"],
+    ["InChI", "문자열 표기", "규칙으로 만든 표준 식별자", "표준 식별"],
+    ["InChIKey", "문자열(해시)", "InChI를 27자로 줄인 키", "DB 검색·중복 확인"],
+    ["Molfile · SDF · MOL2", "3D 구조 파일 형식", "원자 좌표와 결합, 속성 데이터", "3차원 구조 저장 ← 정답"]] }]);
+  add("db-pair", [{ title: "분야별 대표 데이터베이스", head: ["분야", "대표 DB", "담는 것"], rows: [
+    ["생물정보학", "GenBank · UniProt · PDB", "서열(유전자·단백질)과 3차원 구조"],
+    ["화학정보학", "PubChem · ChEMBL", "화합물과 생물활성 시험 결과"]] }]);
+})();

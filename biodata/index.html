@@ -225,6 +225,7 @@ summary{cursor:pointer}
 .lesson-terms dt{font-weight:700}
 .lesson-terms dd{margin:0;color:#334155}
 .abbr-head{margin:10px 0 0;font-weight:700}.lesson-terms.abbr{background:#f8fafc;border:1px dashed var(--line);margin-top:4px}
+.abbr-table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13px}.abbr-table caption{text-align:left;font-weight:800;font-size:13px;margin-bottom:4px}.abbr-table th,.abbr-table td{border-top:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.abbr-table th{white-space:nowrap;width:1%;color:var(--ink)}.abbr-en{display:block;color:var(--muted);font-size:12px}.abbr-ko{display:block;font-weight:600}
 .abbr-line{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}.abbr-line b{color:var(--ink)}
 .lesson-result{margin:9px 0;padding:7px 9px;border-left:3px solid #60a5fa;background:#eff6ff}
 .lesson-actions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 11px}
@@ -317,14 +318,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1448"></script>
-<script src="data_past.js?v=2026.12.12-1448"></script>
-<script src="data_new2026.js?v=2026.12.12-1448"></script>
-<script src="data_essays.js?v=2026.12.12-1448"></script>
-<script src="data_review.js?v=2026.12.12-1448"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1448"></script>
-<script src="data_learning.js?v=2026.12.12-1448"></script>
-<script src="data_abbr.js?v=2026.12.12-1448"></script>
+<script src="data_core.js?v=2026.12.12-1457"></script>
+<script src="data_past.js?v=2026.12.12-1457"></script>
+<script src="data_new2026.js?v=2026.12.12-1457"></script>
+<script src="data_essays.js?v=2026.12.12-1457"></script>
+<script src="data_review.js?v=2026.12.12-1457"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1457"></script>
+<script src="data_learning.js?v=2026.12.12-1457"></script>
+<script src="data_abbr.js?v=2026.12.12-1457"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1220,7 +1221,7 @@ function summaryHtml(q) {
 }
 function questionAbbrHtml(q) {
   const rows = abbrRows([q.prompt, ...(q.options || []), ...(q.answers || []), q.reason].join(" "));
-  return rows.length ? `<p class="abbr-line"><b>약어</b> ${rows.map(([a, en, ko]) => `${esc(a)} = ${esc(en)}(${esc(ko)})`).join(" · ")}</p>` : "";
+  return rows.length ? `<table class="abbr-table"><caption>약어 풀이</caption><tbody>${rows.map(([a, en, ko]) => `<tr><th scope="row">${esc(a)}</th><td><span class="abbr-en">${esc(en)}</span><span class="abbr-ko">${esc(ko)}</span></td></tr>`).join("")}</tbody></table>` : "";
 }
 function lessonHtml(step, index) {
   const due = step.questions.filter(q => isDue(q.id)).length;
