@@ -313,14 +313,14 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-1144"></script>
-<script src="data_past.js?v=2026.12.12-1144"></script>
-<script src="data_new2026.js?v=2026.12.12-1144"></script>
-<script src="data_essays.js?v=2026.12.12-1144"></script>
-<script src="data_review.js?v=2026.12.12-1144"></script>
-<script src="data_choice_notes.js?v=2026.12.12-1144"></script>
-<script src="data_learning.js?v=2026.12.12-1144"></script>
-<script src="data_abbr.js?v=2026.12.12-1144"></script>
+<script src="data_core.js?v=2026.12.12-1155"></script>
+<script src="data_past.js?v=2026.12.12-1155"></script>
+<script src="data_new2026.js?v=2026.12.12-1155"></script>
+<script src="data_essays.js?v=2026.12.12-1155"></script>
+<script src="data_review.js?v=2026.12.12-1155"></script>
+<script src="data_choice_notes.js?v=2026.12.12-1155"></script>
+<script src="data_learning.js?v=2026.12.12-1155"></script>
+<script src="data_abbr.js?v=2026.12.12-1155"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -1772,9 +1772,11 @@ function gradeEssay(qid, qual) {
   const q = Q_BY_ID[qid];
   if (!q || !ui.eRevealed || getEssayList()[ui.eIdx]?.id !== qid) return;
   const checkedCnt = (q.checks || []).filter((_, ci) => !!ui.eChecks[ci]).length;
-  if (qual === "perfect" && checkedCnt !== (q.checks || []).length) {
-    alert("빠진 채점 포인트가 있으면 ‘일부 빠뜨림’을 선택하세요.");
-    return;
+  const totalChecks = (q.checks || []).length;
+  if (qual === "perfect" && checkedCnt !== totalChecks) {
+    const left = totalChecks - checkedCnt;
+    if (!confirm(`‘완벽히 서술’은 채점 포인트를 모두 체크했을 때만 기록됩니다. 아직 체크하지 않은 항목이 ${left}개 있습니다.\n\n모두 맞혔다면 [확인]을 눌러 전부 체크하고 완벽히 서술로 기록하고, 빠진 것이 있으면 [취소]를 누른 뒤 빠진 항목만 빼고 체크하여 ‘일부 빠뜨림’을 선택하세요.`)) return;
+    (q.checks || []).forEach((_, ci) => { ui.eChecks[ci] = true; });
   }
   const missed = (q.checks || []).filter((_, ci) => !ui.eChecks[ci]);
   recordAttempt(q, qual !== "wrong", false, qual === "wrong" ? -1 : 0, qual, missed);
