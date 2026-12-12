@@ -277,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.12-0849"></script>
-<script src="study-core.js?v=2026.12.12-0849"></script>
-<script src="data_core.js?v=2026.12.12-0849"></script>
-<script src="data_terms.js?v=2026.12.12-0849"></script>
-<script src="data_deep.js?v=2026.12.12-0849"></script>
-<script src="data_figures.js?v=2026.12.12-0849"></script>
-<script src="data_story_quiz.js?v=2026.12.12-0849"></script>
-<script src="data_questions.js?v=2026.12.12-0849"></script>
+<script src="config.js?v=2026.12.12-0949"></script>
+<script src="study-core.js?v=2026.12.12-0949"></script>
+<script src="data_core.js?v=2026.12.12-0949"></script>
+<script src="data_terms.js?v=2026.12.12-0949"></script>
+<script src="data_deep.js?v=2026.12.12-0949"></script>
+<script src="data_figures.js?v=2026.12.12-0949"></script>
+<script src="data_story_quiz.js?v=2026.12.12-0949"></script>
+<script src="data_questions.js?v=2026.12.12-0949"></script>
 <script>
 (function () {
   "use strict";
@@ -382,12 +382,38 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
     });
     if (!due.length) {
-      alert("지금 복습 기한이 된 개념 확인 문제가 없습니다.\n개념 묶음을 열어 '✅ 이 묶음 개념 확인 풀기'를 먼저 풀어보세요!");
+      alert("지금 복습 기한이 된 개념 확인 문제가 없습니다.\n개념 묶음을 열어 '✅ 개념 확인 풀기'를 먼저 풀어보세요!");
       return;
     }
     var list = shuffleArr(due).slice(0, 15);
+    var cntLabel = list.length < due.length ? (list.length + "/" + due.length + "문항") : (list.length + "문항");
     CQ_SESSION = {
-      title: "🧠 누적 개념 복습 (" + list.length + "문항)",
+      title: "🧠 개념 확인 복습 (" + cntLabel + ")",
+      gid: null,
+      items: list,
+      idx: 0,
+      ok: 0,
+      bad: 0,
+      answered: false,
+      isOk: false,
+      picked: null,
+      prep: prepareCqItem(list[0])
+    };
+    document.getElementById("cq-modal").classList.add("open");
+    renderCqModal();
+  };
+
+  window.startConceptWrongQuiz = function () {
+    var wrong = ALL_CONCEPT_CHECKS.filter(function (c) {
+      return CORE.isWrongActive(c.qid, STATE);
+    });
+    if (!wrong.length) {
+      alert("현재 오답 상태인 개념 확인 문제가 없습니다.");
+      return;
+    }
+    var list = shuffleArr(wrong).slice(0, 15);
+    CQ_SESSION = {
+      title: "❌ 개념 확인 오답 복습 (" + list.length + "문항)",
       gid: null,
       items: list,
       idx: 0,
@@ -887,9 +913,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
     var ownChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === g.id; });
     var cqPassed = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var cqDueOwn = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); }).length;
     var otherDueCnt = ALL_CONCEPT_CHECKS.filter(function (c) {
       return c.gid !== g.id && STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
     }).length;
+    var gExamQs = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && g.qIds && g.qIds.indexOf(q.id) >= 0; });
+    var gExamSolved = gExamQs.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+    var gExamDue = gExamQs.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+    var isDone = !!STATE.completed[g.id];
     var list = GROUPS.filter(function (x) { return UI.chFilter === "all" || String(x.ch) === String(UI.chFilter); });
     var curPos = -1;
     for (var i = 0; i < list.length; i++) if (list[i].id === g.id) { curPos = i; break; }
@@ -906,7 +937,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     html += '<span class="badge">' + g.ch + '장</span>';
     if (g.maxFreq >= 3) html += '<span class="badge freq">' + (g.maxFreq >= 4 ? '★' : '◆') + g.maxFreq + '개년 빈출</span>';
     html += '<span class="badge ' + (cqPassed === ownChecks.length && ownChecks.length ? 'ok' : '') + '">개념 확인 ' + cqPassed + '/' + ownChecks.length + '</span>';
-    html += '<span class="badge">관련 족보 ' + g.qCount + '문항</span>';
+    html += '<span class="badge ' + (gExamSolved === gExamQs.length && gExamQs.length ? 'ok' : '') + '">족보 풀이 ' + gExamSolved + '/' + gExamQs.length + '</span>';
+    if (cqDueOwn > 0) html += '<span class="badge due">🔁 개념복습 ' + cqDueOwn + '</span>';
+    if (gExamDue > 0) html += '<span class="badge due">🔁 족보복습 ' + gExamDue + '</span>';
+    html += '<button class="chip' + (isDone ? ' active' : '') + '" style="margin-left:auto;padding:3px 10px;font-size:11px;" onclick="toggleCompleteGroup(\'' + g.id + '\', event)">' + (isDone ? '✅ 학습 완료' : '⬜ 완료 표시') + '</button>';
     html += '</div>';
     html += '<div class="focus-title">' + esc(g.title) + '</div>';
 
@@ -989,15 +1023,27 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         var isDone = !!STATE.completed[g.id];
         var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
         var ownChecks = ALL_CONCEPT_CHECKS.filter(function (ck) { return ck.gid === g.id; });
+        var cqPassed = ownChecks.filter(function (ck) { return STATE.qSrs[ck.qid] && STATE.qSrs[ck.qid].lastCorrect; }).length;
         var cqDue = ownChecks.filter(function (ck) { return STATE.qSrs[ck.qid] && CORE.isDue(ck.qid, STATE, now); }).length;
+        var gExamQs = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && g.qIds && g.qIds.indexOf(q.id) >= 0; });
+        var examSolved = gExamQs.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+        var examDue = gExamQs.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+
+        var cqAllDone = ownChecks.length > 0 && cqPassed === ownChecks.length;
+        var examAllDone = gExamQs.length > 0 && examSolved === gExamQs.length;
+        var cqStyle = cqAllDone ? 'color:#059669;font-weight:700;' : (cqPassed > 0 ? 'color:#2563eb;font-weight:600;' : '');
+        var exStyle = examAllDone ? 'color:#059669;font-weight:700;' : (examSolved > 0 ? 'color:#2563eb;font-weight:600;' : '');
 
         html += '<button class="topic-tile' + (isDone ? ' done' : '') + '" onclick="openConceptTopic(\'' + g.id + '\')">';
         html += '<div class="topic-tile-title">' + (isDone ? '✅ ' : '') + esc(g.title) + '</div>';
         html += '<div class="topic-tile-meta">';
         if (g.maxFreq >= 3) html += '<span style="color:#b45309;font-weight:700;">★' + g.maxFreq + '개년</span>';
         if (figs.length) html += '<span style="color:#6d28d9;font-weight:600;">📊 그림</span>';
-        if (cqDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 복습 ' + cqDue + '</span>';
-        else html += '<span>확인 ' + ownChecks.length + ' · 족보 ' + g.qCount + '</span>';
+        html += '<span style="' + cqStyle + '">확인 ' + cqPassed + '/' + ownChecks.length + (cqAllDone ? '✓' : '') + '</span>';
+        if (gExamQs.length > 0) html += '<span style="' + exStyle + '">족보 ' + examSolved + '/' + gExamQs.length + (examAllDone ? '✓' : '') + '</span>';
+        if (cqDue > 0 && examDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 개념 ' + cqDue + '·족보 ' + examDue + '</span>';
+        else if (cqDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 개념복습 ' + cqDue + '</span>';
+        else if (examDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 족보복습 ' + examDue + '</span>';
         html += '</div></button>';
       });
       html += '</div></section>';
@@ -1618,7 +1664,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   // ===== EXAM: REVIEW (초단기 누적 SRS 그래프 + 범주별 접기) =====
   function countAllDue() {
     var now = Date.now();
-    var c = 0;
+    var c = countConceptDue();
     SORTED_QUESTIONS.forEach(function (q) { if (!q.ungradable && CORE.isDue(q.id, STATE, now)) c++; });
     CHECK_QS.forEach(function (q) { if (CORE.isDue(q.id, STATE, now)) c++; });
     CALC_DRILLS.forEach(function (q) { if (CORE.isDue(q.id, STATE, now)) c++; });
@@ -1667,6 +1713,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var dueExam = gradable.filter(function (q) { return CORE.isDue(q.id, STATE, now); });
     var wrongExam = gradable.filter(function (q) { return CORE.isWrongActive(q.id, STATE); });
 
+    var solvedConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var dueConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); });
+    var wrongConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); });
+
+    var dueDrill = CHECK_QS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length + CALC_DRILLS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+    var dueTerm = TERMS.filter(function (t) { return CORE.isDue("term:" + t.id, STATE, now); }).length;
+    var totalDue = dueConcept.length + dueExam.length + dueDrill + dueTerm;
+    var totalWrong = wrongConcept.length + wrongExam.length;
+
     // SRS Stage distribution (0~7)
     var stageLabels = ["1분", "5분", "20분", "1시간", "4시간", "12시간", "1일", "3일"];
     var stageCounts = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -1676,15 +1731,21 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     });
     var maxStage = Math.max.apply(null, stageCounts.concat([1]));
 
+    var dueBreak = [];
+    if (dueConcept.length) dueBreak.push("개념 " + dueConcept.length);
+    if (dueExam.length) dueBreak.push("족보 " + dueExam.length);
+    if (dueDrill) dueBreak.push("드릴 " + dueDrill);
+    if (dueTerm) dueBreak.push("용어 " + dueTerm);
+
     var html = '<div class="stat-grid">';
+    html += '<div class="stat-box"><div class="stat-num">' + solvedConcept + '/' + ALL_CONCEPT_CHECKS.length + '</div><div class="stat-lbl">개념 확인 풀이</div></div>';
     html += '<div class="stat-box"><div class="stat-num">' + solvedCnt + '/' + gradable.length + '</div><div class="stat-lbl">족보 풀이</div></div>';
-    html += '<div class="stat-box"><div class="stat-num" style="color:var(--warn)">' + dueExam.length + '</div><div class="stat-lbl">지금 복습 대기</div></div>';
-    html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + wrongExam.length + '</div><div class="stat-lbl">현재 오답</div></div>';
-    html += '<div class="stat-box"><div class="stat-num">' + (STATE.logs || []).length + '</div><div class="stat-lbl">누적 풀이 로그</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--warn)">' + totalDue + '</div><div class="stat-lbl">지금 복습 대기' + (dueBreak.length ? ('<br><span style="font-size:10px;">(' + dueBreak.join(' · ') + ')</span>') : '') + '</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + totalWrong + '</div><div class="stat-lbl">현재 오답<br><span style="font-size:10px;">(누적 로그 ' + (STATE.logs || []).length + ')</span></div></div>';
     html += '</div>';
 
     // Bar graph
-    html += '<div class="card"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">📊 초단기 누적 SRS 단계 분포 (해생형)</div>';
+    html += '<div class="card"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">📊 초단기 누적 SRS 단계 분포 (개념확인 + 족보 + 드릴 + 용어 전체)</div>';
     html += '<div class="bar-chart">';
     for (var i = 0; i < 8; i++) {
       var pct = Math.round((stageCounts[i] / maxStage) * 100);
@@ -1692,22 +1753,48 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += '</div>';
     html += '<div class="btn-row">';
-    if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">❌ 틀린 ' + wrongExam.length + '문제 바로 풀기</button>';
-    if (dueExam.length > 0) html += '<button class="btn primary" onclick="startExamReviewQueue(false)">🔁 지금 복습 ' + dueExam.length + '문제 시작</button>';
+    if (dueConcept.length > 0) html += '<button class="btn primary" onclick="startConceptDueQuiz()">🧠 개념 확인 복습 (' + dueConcept.length + '문제)</button>';
+    if (dueExam.length > 0) html += '<button class="btn ok" onclick="startExamReviewQueue(false)">📝 족보 복습 (' + dueExam.length + '문제)</button>';
+    if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">❌ 개념 오답 (' + wrongConcept.length + ')</button>';
+    if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">❌ 족보 오답 (' + wrongExam.length + ')</button>';
     html += '</div></div>';
 
-    // Details fold by category
-    html += '<details class="rev-fold" open><summary><span>📝 족보 복습 대기 (' + dueExam.length + ')</span><span class="badge due">' + dueExam.length + '문항</span></summary><div class="rev-inner">';
-    if (!dueExam.length) html += '<p style="font-size:13px;color:var(--muted);">지금 복습할 족보가 없습니다. 새 문제를 풀면 1분 뒤부터 자동 누적됩니다.</p>';
-    else html += '<button class="btn primary" onclick="startExamReviewQueue(false)">복습 큐 열기</button>';
+    // 1. 개념 확인 복습 대기
+    html += '<details class="rev-fold"' + (dueConcept.length > 0 ? ' open' : '') + '><summary><span>🧠 개념 확인 복습 대기 (' + dueConcept.length + ')</span><span class="badge' + (dueConcept.length ? ' due' : '') + '">' + dueConcept.length + '문항</span></summary><div class="rev-inner">';
+    if (!dueConcept.length) {
+      html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 개념 확인 문제가 없습니다. 개념 탭에서 확인 문제를 풀면 1분 뒤부터 자동 누적됩니다.</p>';
+    } else {
+      var byGrp = {};
+      dueConcept.forEach(function (c) { byGrp[c.gid] = (byGrp[c.gid] || 0) + 1; });
+      html += '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">';
+      Object.keys(byGrp).forEach(function (gid) {
+        var gObj = GROUPS.filter(function (x) { return x.id === gid; })[0];
+        if (gObj) html += '<div>• ' + gObj.ch + '장 · ' + esc(gObj.title) + ' (' + byGrp[gid] + '문항)</div>';
+      });
+      html += '</div><div class="btn-row" style="margin-top:6px;">';
+      html += '<button class="btn primary" onclick="startConceptDueQuiz()">개념 확인 복습 시작 (' + dueConcept.length + '문항)</button>';
+      if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">오답만 풀기 (' + wrongConcept.length + ')</button>';
+      html += '</div>';
+    }
     html += '</div></details>';
 
-    var dueDrill = CHECK_QS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length + CALC_DRILLS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
-    html += '<details class="rev-fold"><summary><span>⚡ 즉각 확인·계산 드릴 대기 (' + dueDrill + ')</span><span class="badge">' + dueDrill + '문항</span></summary><div class="rev-inner">';
+    // 2. 족보 복습 대기
+    html += '<details class="rev-fold"' + (dueExam.length > 0 ? ' open' : '') + '><summary><span>📝 족보 복습 대기 (' + dueExam.length + ')</span><span class="badge' + (dueExam.length ? ' due' : '') + '">' + dueExam.length + '문항</span></summary><div class="rev-inner">';
+    if (!dueExam.length) html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 족보가 없습니다. 새 문제를 풀면 1분 뒤부터 자동 누적됩니다.</p>';
+    else {
+      html += '<div class="btn-row" style="margin-top:0;">';
+      html += '<button class="btn ok" onclick="startExamReviewQueue(false)">족보 복습 큐 열기 (' + dueExam.length + '문항)</button>';
+      if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">틀린 족보만 풀기 (' + wrongExam.length + ')</button>';
+      html += '</div>';
+    }
+    html += '</div></details>';
+
+    // 3. 즉각 확인·계산 드릴 대기
+    html += '<details class="rev-fold"><summary><span>⚡ 즉각 확인·계산 드릴 대기 (' + dueDrill + ')</span><span class="badge' + (dueDrill ? ' due' : '') + '">' + dueDrill + '문항</span></summary><div class="rev-inner">';
     html += '<button class="btn" onclick="selectGroup(\'practice\');selectSub(\'drill\')">드릴 탭으로 이동</button></div></details>';
 
-    var dueTerm = TERMS.filter(function (t) { return CORE.isDue("term:" + t.id, STATE, now); }).length;
-    html += '<details class="rev-fold"><summary><span>🔤 용어 단답 대기 (' + dueTerm + ')</span><span class="badge">' + dueTerm + '개</span></summary><div class="rev-inner">';
+    // 4. 용어 단답 대기
+    html += '<details class="rev-fold"><summary><span>🔤 용어 단답 대기 (' + dueTerm + ')</span><span class="badge' + (dueTerm ? ' due' : '') + '">' + dueTerm + '개</span></summary><div class="rev-inner">';
     html += '<button class="btn" onclick="selectGroup(\'practice\');selectSub(\'termquiz\')">용어 퀴즈로 이동</button></div></details>';
 
     return html;
@@ -1856,7 +1943,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.12-0849";
+      var cur = "2026.12.12-0949";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
