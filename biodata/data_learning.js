@@ -1276,3 +1276,93 @@
   set("w13-1", "th17-validation", { slide: null });
   set("w13-1", "psoriasis-evidence", { slide: null });
 })();
+
+
+// ===== 해설 정리표 (2026-12-12): 보기·질문에 나온 것이 각각 어디에 속하는지 표로 정리 =====
+(() => {
+  const L = window.BD_LEARNING;
+  const sum = (node, step, qid, tables) => {
+    const s = (L[node] || []).find(x => x.id === step);
+    const q = s && s.questions.find(x => x.id === qid);
+    if (!q) throw new Error(`정리표 대상 없음 ${node}:${step}:${qid}`);
+    q.sum = tables;
+  };
+  sum("w09-1", "chem-scope", "method-pair", [
+    { title: "분야별 대표 비교 방법", head: ["분야", "비교 대상", "대표 방법"], rows: [
+      ["생물정보학", "DNA·단백질 서열", "서열정렬(BLAST)"],
+      ["화학정보학", "분자 구조", "Fingerprint similarity(지문 유사도)"]] },
+    { title: "보기에 나온 것은 각각 무엇이고 어디에 속하나", head: ["보기에 나온 것", "무엇인가", "속하는 곳"], rows: [
+      ["서열정렬(BLAST)", "두 서열을 나란히 놓고 닮은 정도를 찾음", "생물정보학의 서열 비교"],
+      ["Fingerprint similarity", "분자 지문을 겹쳐 닮은 정도(Tanimoto)를 셈", "화학정보학의 분자 비교"],
+      ["도킹", "표적 단백질 포켓에 분자를 끼워 보는 계산", "구조 기반 스크리닝(11주)"],
+      ["분자동역학(MD)", "시간에 따른 분자의 움직임 계산", "구조 기반 정밀 분석(11주)"],
+      ["RO5", "먹는 약 후보를 네 가지 물성으로 거르는 경험칙", "분자 물성 평가(9주)"],
+      ["QED", "약물다움을 0~1 점수로 나타낸 값", "분자 물성 평가(9주)"]] }
+  ]);
+  sum("w08-1", "target-modalities", "pairs", [
+    { title: "접근별로 건드리는 층위", head: ["접근", "건드리는 층위", "하는 일"], rows: [
+      ["유전자 편집", "DNA(원본)", "DNA 원본을 고친다"],
+      ["mRNA 백신", "RNA(사본)", "RNA 사본을 전달한다"],
+      ["siRNA", "RNA", "특정 RNA를 침묵시킨다"],
+      ["안티센스", "RNA", "특정 RNA를 침묵시킨다"]] }
+  ]);
+  sum("w08-2", "geo-access", "prefix-pair", [
+    { title: "GEO 접두어", head: ["접두어", "가리키는 것"], rows: [
+      ["GSE", "연구(Series) 묶음"], ["GSM", "시료(Sample) 하나"],
+      ["GPL", "측정 플랫폼(Platform)"], ["GDS", "GEO가 정리한 큐레이션 데이터셋"]] }
+  ]);
+  sum("w09-1", "search-key", "compare-ids", [
+    { title: "구조 표기 세 가지", head: ["표기", "성격", "주된 용도"], rows: [
+      ["SMILES", "구조를 적은 문자열", "구조 입력·계산 프로그램 간 교환"],
+      ["InChI", "계층별 표준 식별자", "구조를 표준 방식으로 식별"],
+      ["InChIKey", "InChI를 27자로 줄인 해시", "웹 검색·DB 연결·중복 확인"]] }
+  ]);
+  sum("w09-3", "databases", "pubchem-vs-chembl", [
+    { title: "두 데이터베이스 비교", head: ["항목", "PubChem", "ChEMBL"], rows: [
+      ["운영 기관", "미국 NCBI/NLM", "EMBL-EBI"],
+      ["핵심 기록", "Substance · Compound · BioAssay", "Molecule · Target · Assay · Activity · Document"]] }
+  ]);
+  sum("w09-3", "chembl-chain", "record-roles", [
+    { title: "ChEMBL 기록 종류", head: ["기록", "담는 것"], rows: [
+      ["Molecule", "분자(화합물) 자체"], ["Target", "표적(단백질 등)"],
+      ["Assay", "시험(실험) 설정"], ["Activity", "시험 결과 한 줄: 값·단위·비교기호(예: IC₅₀=1.2 nM)"],
+      ["Document", "출처 원문헌"]] }
+  ]);
+  sum("w11-1", "hts-vs-vs", "verify", [
+    { title: "HTS와 VS의 검증 단계", head: ["방법", "무엇을 하나", "검증 방식"], rows: [
+      ["HTS", "실제 화합물을 실험으로 대량 시험", "재시험과 독립적인 검증 시험"],
+      ["VS", "컴퓨터로 후보를 계산해 고름", "실제 합성 후 활성 검증"]] }
+  ]);
+  sum("w11-2", "lbvs-sbvs-table", "descriptor-dim", [
+    { title: "기술자 차원별 예시", head: ["차원", "예시"], rows: [
+      ["1D", "구조 조각 목록·지문"], ["2D", "그래프 불변량"],
+      ["3D", "양자화학·크기·입체·표면·부피 기술자"]] }
+  ]);
+  sum("w11-3", "docking-motion", "blind-pitfall", [
+    { title: "Local과 Blind 도킹", head: ["방식", "탐색 범위", "주의점"], rows: [
+      ["Local", "결합 부위를 지정해 그 주변만", "포켓을 잘못 지정하면 진짜 결합부위를 놓침"],
+      ["Blind", "단백질 전체 표면", "가짜 포켓·순위 오류·계산 비용 증가"]] }
+  ]);
+  sum("w11-3", "kendall-md", "scale", [
+    { title: "도킹과 MD의 규모", head: ["방법", "규모", "성격"], rows: [
+      ["도킹", "수천 개 이상 화합물의 우선순위화", "규모가 크고 근사적"],
+      ["MD", "복합체 한두 건의 장시간 정밀 분석", "소수를 시간에 따라 정밀하게"]] }
+  ]);
+  sum("w12-2", "split-roles", "roles", [
+    { title: "세 가지 자료 세트의 역할", head: ["세트", "역할", "언제 쓰나"], rows: [
+      ["학습 세트", "모델이 배우는 자료", "학습 중"],
+      ["검증 세트", "모델·설정·임계값을 비교해 하나를 선택", "개발 중 여러 번"],
+      ["시험 세트", "선택이 끝난 뒤 성능을 최종 확인", "마지막에 한 번"]] }
+  ]);
+  sum("w13-1", "aspirin-rep", "cnn-rnn-gnn-map", [
+    { title: "분자를 읽는 세 신경망", head: ["모델", "입력을 읽는 방식", "비유"], rows: [
+      ["CNN", "SMILES의 짧은 구간 패턴(작은 필터)", "돋보기로 훑기"],
+      ["RNN", "순서대로 읽으며 기억을 넘김", "앞 글자를 기억하며 읽기"],
+      ["GNN", "결합을 따라 이웃 원자 정보를 모음", "이웃에게 물어보기"]] }
+  ]);
+  sum("w13-1", "graph-models", "fingerprints", [
+    { title: "그래프 모델 두 가지", head: ["모델", "특징"], rows: [
+      ["NF", "반경별 원자 환경을 지문에 누적"],
+      ["AttentiveFP", "이웃과 분자 수준의 두 어텐션으로 읽음"]] }
+  ]);
+})();
