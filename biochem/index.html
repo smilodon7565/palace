@@ -83,6 +83,15 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .lesson-link{display:flex;align-items:flex-start;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.45;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .lesson-link[aria-current="true"]{background:#edf4ff;border-color:var(--primary);font-weight:750}
 .lesson-link-number{flex:none;color:var(--primary);font-variant-numeric:tabular-nums}
+.lesson-link-text{flex:1;min-width:0}
+.study-progress{display:inline-block;padding:1px 6px;border-radius:5px;background:#eef1f6;color:#475569;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.5}
+.lesson-link .study-progress{display:table;margin-top:3px}
+.study-progress.is-progress{background:#fff2d5;color:#854800}
+.study-progress.is-complete{background:#e4f5ea;color:#17643b}
+.node-chip-bar .study-progress{display:table;margin:3px auto 0}
+.topic-recap{margin:0 0 12px}
+.topic-recap>summary{cursor:pointer;font-size:14px;font-weight:800}
+.topic-recap>summary + div{margin-top:10px}
 .lesson-questions{margin-top:10px}
 .lesson-questions>summary{font-size:14px;font-weight:800;cursor:pointer;color:#1e4588}
 .lesson-questions .cq-box{margin-top:8px}
@@ -321,20 +330,21 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-0946"></script>
-<script src="data_ch18.js?v=2026.12.12-0946"></script>
-<script src="data_ch19.js?v=2026.12.12-0946"></script>
-<script src="data_ch20_22.js?v=2026.12.12-0946"></script>
-<script src="data_clicker.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_a.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_b.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_c.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_d.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_e.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_f.js?v=2026.12.12-0946"></script>
-<script src="data_lessons_g.js?v=2026.12.12-0946"></script>
-<script src="data_notes.js?v=2026.12.12-0946"></script>
-<script src="data_terms.js?v=2026.12.12-0946"></script>
+<script src="data_core.js?v=2026.12.12-0959"></script>
+<script src="data_ch18.js?v=2026.12.12-0959"></script>
+<script src="data_ch19.js?v=2026.12.12-0959"></script>
+<script src="data_ch20_22.js?v=2026.12.12-0959"></script>
+<script src="data_clicker.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_a.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_b.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_c.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_d.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_e.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_f.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_g.js?v=2026.12.12-0959"></script>
+<script src="data_lessons_h.js?v=2026.12.12-0959"></script>
+<script src="data_notes.js?v=2026.12.12-0959"></script>
+<script src="data_terms.js?v=2026.12.12-0959"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -643,6 +653,7 @@ function resetStudyProgress() {
   state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "reset", qid: "", ok: false, isCorrect: false, idk: false, isIdk: false, chosen: null, selected: null });
   syncState.needReplace = true;
   ui.lastUndo = null; ui.reviewQueue = null; ui.cReviewQueue = null;
+  ui.cqAns = {}; ui.cqQueue = null;
   rebuildQuizSnap(); rebuildClickerSnap(); resetQView(); resetCView();
   saveState(); render();
 }
@@ -670,6 +681,7 @@ const ui = {
   lessonByNode: {},
   openLessonQuestions: new Set(),
   maskSummary: false,
+  recapNode: null,
   // Drill
   drillSub: "switch", drillGuideCollapsed: false,
   swIdx: 0, swPicked: null,
@@ -876,14 +888,27 @@ function jumpNodeToQuiz(nodeId, target) {
 
 // ========== 5b. 레슨(스토리+용어 풀이)과 개념 확인 문제 ==========
 const LESSONS = window.BIOCHEM_LESSONS || {};
-const CQ_ITEMS = {}, CQ_BY_NODE = {};
+const CQ_ITEMS = {}, CQ_BY_NODE = {}, CQ_BY_LESSON = {};
 Object.keys(LESSONS).forEach(nid => LESSONS[nid].forEach((L, pi) => (L.cq || []).forEach((c, qi) => {
   const id = `CQ:${nid}:${pi + 1}:${qi + 1}`;
   const it = { id, nodeId: nid, p: pi + 1, kind: c[0], q: c[1], exp: c[3], source: c[4]?.source };
   if (c[0] === "mc") { it.opts = c[2]; it.ans = c[2][0]; } else it.ans = !!c[2];
   CQ_ITEMS[id] = it; (CQ_BY_NODE[nid] = CQ_BY_NODE[nid] || []).push(id);
+  const lessonKey = `${nid}-${pi + 1}`;
+  (CQ_BY_LESSON[lessonKey] = CQ_BY_LESSON[lessonKey] || []).push(id);
 })));
 const CQ_IDS = Object.keys(CQ_ITEMS);
+function cqProgress(ids) {
+  const total = ids.length;
+  const attempted = ids.filter(id => state.qSrs[id]).length;
+  if (!total) return { label: "문제 없음", tone: "", count: "" };
+  if (!attempted) return { label: "학습 전", tone: "", count: `0/${total}` };
+  if (attempted === total) return { label: "학습 완료", tone: "is-complete", count: `${attempted}/${total}` };
+  return { label: "학습 중", tone: "is-progress", count: `${attempted}/${total}` };
+}
+function progressBadge({ label, tone, count }) {
+  return `<span class="study-progress ${tone}">${label}${count ? ` · ${count}` : ""}</span>`;
+}
 const SRS_GROUPS = {
   concept: CQ_IDS,
   quiz: KOREAN_QUESTIONS.filter(q => !q.ungradable).map(q => q.id),
@@ -927,7 +952,9 @@ function cqHtml(it) {
     }).join("");
   }
   const fb = a ? `<div class="cq-fb ${a.ok ? "ok" : "no"}">${a.ok ? "⭕ 정답" : "❌ 오답"}${it.kind === "ox" ? ` (정답: ${it.ans ? "O" : "X"})` : ""} — ${hlTerms(it.exp)}${it.source ? `<div class="cq-prog">근거 · ${esc(it.source)}</div>` : ""}</div>` : "";
-  return `<div class="cq">${srsBadge(it.id)}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)}</div><div class="cq-opts">${opts}</div>${fb}</div>`;
+  const s = state.qSrs[it.id];
+  const attemptLabel = !s ? "미풀이" : s.lastOk === true ? "푼 문제 · 최근 정답" : s.lastOk === false ? "푼 문제 · 최근 오답" : "푼 문제";
+  return `<div class="cq">${srsBadge(it.id)}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)} <span class="study-progress ${s ? (s.lastOk === false ? "is-progress" : "is-complete") : ""}">${attemptLabel}</span></div><div class="cq-opts">${opts}</div>${fb}</div>`;
 }
 function answerCq(id, v) {
   const it = CQ_ITEMS[id]; if (!it || ui.cqAns[id]) return;
@@ -955,13 +982,16 @@ function renderLessons(n) {
   const pi = ui.lessonByNode[n.id] ?? 0;
   const L = Ls[pi];
   const key = `${n.id}-${pi + 1}`;
-  const questions = (L.cq || []).map((_, qi) => CQ_ITEMS[`CQ:${n.id}:${pi + 1}:${qi + 1}`]);
-  const answered = questions.filter(q => ui.cqAns[q.id]).length;
+  const questionIds = CQ_BY_LESSON[key] || [];
+  const progress = cqProgress(questionIds);
   return `<div class="sec-head"><h3 id="lesson-index" class="lesson-index" tabindex="-1">단락 목차</h3>
       <button class="btn-xs" onclick="resetCqNode('${n.id}')">🔄 이 주제 다시 풀기</button></div>
+    <p class="cq-prog">개념 확인을 모두 한 번 이상 풀면 학습 완료로 표시됩니다.</p>
     <nav class="lesson-menu" aria-label="단락 목차">
       ${Ls.map((item, index) => `<button class="lesson-link" aria-current="${pi === index}" onclick="selectLesson('${n.id}',${index})">
-        <span class="lesson-link-number">${index + 1}.</span><span>${esc(item.t.replace(/^[①-⑳]\s*/, ""))}</span>
+        <span class="lesson-link-number">${index + 1}.</span><span class="lesson-link-text">${esc(item.t.replace(/^[①-⑳]\s*/, ""))}
+          ${progressBadge(cqProgress(CQ_BY_LESSON[`${n.id}-${index + 1}`] || []))}
+        </span>
       </button>`).join("")}
     </nav>
     <article class="lesson" id="lesson-${key}" aria-labelledby="lesson-heading-${key}">
@@ -970,9 +1000,9 @@ function renderLessons(n) {
       <ol class="lesson-steps">${L.steps.map(x => `<li>${hlTerms(x)}</li>`).join("")}</ol>
       ${renderLessonDiagram(L.diagram)}
       <div class="lesson-terms"><div class="lt-title">📖 용어 풀이</div>${L.terms.map(t => `<div class="lt"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div>
-      ${questions.length ? `<details class="lesson-questions" ${ui.openLessonQuestions.has(key) ? "open" : ""}>
-        <summary onclick="ui.openLessonQuestions[this.parentElement.open ? 'delete' : 'add']('${key}')">개념 확인 ${questions.length}문제${answered ? ` · 이번에 푼 것 ${answered}/${questions.length}` : ""}</summary>
-        <div class="cq-box">${questions.map(cqHtml).join("")}</div>
+      ${questionIds.length ? `<details class="lesson-questions" ${ui.openLessonQuestions.has(key) ? "open" : ""}>
+        <summary onclick="ui.openLessonQuestions[this.parentElement.open ? 'delete' : 'add']('${key}')">개념 확인 ${progressBadge(progress)}</summary>
+        <div class="cq-box">${questionIds.map(id => cqHtml(CQ_ITEMS[id])).join("")}</div>
       </details>` : ""}
       <nav class="lesson-navigation" aria-label="단락 이동">
         <button class="btn-xs" ${pi === 0 ? "disabled" : ""} onclick="selectLesson('${n.id}',${pi - 1})">← 이전 단락</button>
@@ -1070,7 +1100,7 @@ function renderMapTab() {
     </div>
     ${ui.mapCollapsed ? `
       <div class="node-chip-bar">
-        ${MAP_NODES.map(x => `<button class="fbtn ${x.id===n.id?"active":""}" onclick="ui.selNode='${x.id}';renderMapTab()">${x.ch}장·${esc(x.name)}</button>`).join("")}
+        ${MAP_NODES.map(x => `<button class="fbtn ${x.id===n.id?"active":""}" onclick="ui.selNode='${x.id}';renderMapTab()">${x.ch}장·${esc(x.name)}${progressBadge(cqProgress(CQ_BY_NODE[x.id] || []))}</button>`).join("")}
       </div>` : `<div class="map-svg-wrap"><svg class="bodymap" id="body-svg" viewBox="0 0 980 710"></svg></div>`}
   </section>
 
@@ -1084,7 +1114,7 @@ function renderMapTab() {
           ${n.wr ? `<span class="badge b-freq3">✎ 서술·단답 출제</span>` : ""}
         </div>
         <h2 class="node-title">${esc(n.name)}</h2>
-        <div class="node-meta">실전 풀이 <b>${solvedCnt}/${nodeQs.length}</b>${wrongCnt ? ` · <b style="color:var(--bad)">오답 ${wrongCnt}</b>` : ""}${ckCnt ? ` · 영문 Clicker ${ckCnt}문항` : ""}</div>
+        <div class="node-meta">개념 확인 ${progressBadge(cqProgress(CQ_BY_NODE[n.id] || []))} · 실전 풀이 <b>${solvedCnt}/${nodeQs.length}</b>${wrongCnt ? ` · <b style="color:var(--bad)">오답 ${wrongCnt}</b>` : ""}${ckCnt ? ` · 영문 Clicker ${ckCnt}문항` : ""}</div>
       </div>
       <div class="btn-row" style="margin-top:0">
         <button class="btn btn-primary" onclick="jumpNodeToQuiz('${n.id}','quiz')">🎯 이 주제 문제 풀기 (${nodeQs.length})</button>
@@ -1110,13 +1140,13 @@ function renderMapTab() {
           ${n.story.map(p => `<p class="story-p">${hlTerms(p)}</p>`).join("")}
         </div>` : "")}
 
-        <div class="sec-head">
-          <h3>📖 핵심 개념 정리 (키워드 요약)</h3>
-          <button class="btn-xs" onclick="ui.maskSummary=!ui.maskSummary;renderMapTab()">${ui.maskSummary ? "👀 전체 보이기" : "🙈 가리고 떠올리기"}</button>
-        </div>
-        <div class="${ui.maskSummary ? "masked" : ""}">
-          ${renderSummaryBlocks(n.summary)}
-        </div>
+        <details class="topic-recap" ${ui.recapNode === n.id ? "open" : ""}>
+          <summary onclick="ui.recapNode=this.parentElement.open ? null : '${n.id}'">📖 주제 전체 복습 요약</summary>
+          <div class="sec-head">
+            <button class="btn-xs" onclick="ui.maskSummary=!ui.maskSummary;renderMapTab()">${ui.maskSummary ? "👀 전체 보이기" : "🙈 가리고 떠올리기"}</button>
+          </div>
+          <div class="${ui.maskSummary ? "masked" : ""}">${renderSummaryBlocks(n.summary)}</div>
+        </details>
 
         <div class="end-summary">
           <div class="end-summary-title">🏁 시험 직전 10초 핵심 키워드 마무리</div>
@@ -1179,9 +1209,9 @@ function drawBodyMap() {
     el("rect", { x: cx - w/2, y: n.y - h/2, width: w, height: h, fill, stroke, class: "node-rect" }, g);
     const t1 = txt(cx, n.y - 5, `${n.ch}장 · ${n.name}`, "node-label", g);
     t1.setAttribute("text-anchor", "middle");
-    const cnt = KOREAN_QUESTIONS.filter(q => q.nodeId === n.id).length;
+    const progress = cqProgress(CQ_BY_NODE[n.id] || []);
     const mk = state.nodeMarks[n.id] ? ` · ${state.nodeMarks[n.id]}` : "";
-    const t2 = txt(cx, n.y + 15, `실전 ${cnt}문항${n.yrs>=2?" · 2년연속":" · 종강확정"}${mk}`, "node-sub", g);
+    const t2 = txt(cx, n.y + 15, `${progress.label} · 개념 ${progress.count}${mk}`, "node-sub", g);
     t2.setAttribute("text-anchor", "middle");
     g.addEventListener("click", () => { ui.selNode = n.id; renderMapTab(); });
   });

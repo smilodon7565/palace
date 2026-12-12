@@ -8,15 +8,15 @@ window.BIOCHEM_MAP_NODES = [
     lecQuote: "10-27: ACC 효소명 꼭 암기, 에너지 부족 시 AMPK가 ACC를 인산화해 불활성화",
     warn: "24-27·25-41 단골 함정: 속도결정효소는 FAS가 아니라 ACC! 장소는 미토콘드리아 아닌 세포질!",
     story: [
-      "에너지가 남아돌면 간과 지방조직의 세포질에서 탄수화물 유래 Acetyl-CoA를 모아 지방산(팔미테이트 C16)을 합성합니다. 미토콘드리아 안의 Acetyl-CoA는 시트르산 셔틀을 타고 세포질로 나오며, 여기서 속도결정효소인 Acetyl-CoA carboxylase(ACC)가 비오틴과 ATP를 써서 Malonyl-CoA를 만들면서 합성이 본격 시작됩니다.",
+      "에너지가 남아돌면 간과 지방조직의 세포질에서 탄수화물 유래 Acetyl-CoA를 모아 지방산(팔미테이트 C16)을 합성합니다. 미토콘드리아의 아세틸기 2탄소는 시트르산에 실려 세포질로 나온 뒤 Acetyl-CoA로 재생됩니다. 여기서 속도결정효소인 Acetyl-CoA carboxylase(ACC)가 비오틴과 ATP를 써서 Malonyl-CoA를 만들면서 합성이 본격 시작됩니다.",
       "이후 거대한 효소 복합체인 지방산 생성효소(FAS, ACP 팔 포함)가 Malonyl-CoA에서 2탄소씩 이어 붙이며 '축합 → 환원 → 탈수 → 환원'의 4단계를 7번 반복합니다(환원 단계마다 PPP 유래 NADPH 사용, 총 14 NADPH 소모). 포유류는 C9 너머에 이중결합을 못 넣으므로 linoleate와 α-linolenate는 식이로 꼭 먹어야 하는 필수지방산입니다.",
-      "지방산 합성과 β-산화가 동시에 돌면 헛수고(futile cycle)가 되므로 정교하게 조절됩니다. 식후 인슐린·구연산·LXR 활성화·Insig 분해(SREBP 활성화)는 지질 합성을 촉진하고, 공복·운동 시 글루카곤·에피네프린·AMPK 활성화는 ACC를 인산화해 불활성화하며, Malonyl-CoA 자체가 카르니틴 셔틀(CAT1)을 막아 β-산화를 동시에 차단합니다."
+      "지방산 합성과 β-산화가 동시에 돌면 헛수고(futile cycle)가 되므로 정교하게 조절됩니다. 시트르산은 기존 ACC를 활성화하고, 식후의 인슐린–SREBP-1c 신호는 FAS 등 합성 효소의 발현을 늘립니다. 공복·운동 시 지방조직에서 저장 TAG 동원이 늘고, 간에서 ACC 활성이 떨어지면 Malonyl-CoA가 줄어 CAT1 억제가 약해집니다."
     ],
     summary: [
       "장소·재료: 세포질, Acetyl-CoA(시트르산 셔틀) + Malonyl-CoA + NADPH(14분자, PPP 유래) → Palmitate(C16)",
       "속도결정단계(RDS): Acetyl-CoA carboxylase(ACC, 비오틴 의존) → Acetyl-CoA를 Malonyl-CoA로 전환",
       "FAS 4단계 순서: 축합(Condensation) → 환원(Reduction, NADPH) → 탈수(Dehydration) → 환원(Reduction, NADPH)",
-      "조절: 촉진=인슐린·시트르산·LXR·Insig 분해(SREBP) / 억제=글루카곤·에피네프린·AMPK(ACC 인산화)·팔미토일-CoA"
+      "조절: 식후 인슐린–SREBP-1c → FAS 발현↑ / 시트르산 → ACC 활성↑, 팔미토일-CoA·AMPK → ACC 활성↓ / 공복·운동 → 지방조직 TAG 동원↑, 간의 말로닐-CoA↓ → CPT1 억제 완화"
     ]
   },
   {
@@ -26,7 +26,7 @@ window.BIOCHEM_MAP_NODES = [
     lecQuote: "10-27: 55쪽 4단계 핵심 경로와 스타틴·SREBP 중요 / 11-3: 지단백 크기·조성 및 FH·NPC 둘 다 중요",
     warn: "24-31·25-46: 콜레스테롤은 에너지원으로 분해 불가! 담즙산·비타민D·스테로이드 호르몬(핵수용체) 전환",
     story: [
-      "콜레스테롤의 모든 탄소는 Acetyl-CoA에서 출발하며, 교수님이 55쪽 핵심 4단계로 짚어주신 'Acetyl-CoA → Mevalonate → Isoprene → Squalene → Cholesterol' 흐름을 기억하면 됩니다(중간 세부 물질은 암기 불필요). 속도결정효소는 HMG-CoA reductase이며 고지혈증 약인 스타틴(statin)이 이 효소를 경쟁적으로 억제합니다. 세포 내 콜레스테롤이 부족하면 Insig가 분해되면서 SCAP-SREBP가 핵으로 이동해 지질 합성 유전자와 LDL 수용체 발현을 올립니다.",
+      "콜레스테롤의 모든 탄소는 Acetyl-CoA에서 출발하며, 교수님이 55쪽 핵심 4단계로 짚어주신 'Acetyl-CoA → Mevalonate → Isoprene → Squalene → Cholesterol' 흐름을 기억하면 됩니다(중간 세부 물질은 암기 불필요). 속도결정효소는 HMG-CoA reductase이며 고지혈증 약인 스타틴(statin)이 이 효소를 경쟁적으로 억제합니다. ER 스테롤이 부족하면 SCAP이 SREBP를 골지로 옮깁니다. 골지에서 잘려 나온 SREBP의 조절 부분이 핵으로 들어가 콜레스테롤 합성 효소와 LDL 수용체 발현을 높입니다.",
       "콜레스테롤과 중성지방(TAG)은 물에 안 녹아 지단백질(Lipoprotein, DNA는 당연히 없음)에 실려 이동합니다. 크기가 가장 크고 밀도가 낮은 Chylomicron은 소장 식이 TAG를 나르고, 간에서 만든 TAG는 VLDL → IDL → 콜레스테롤 에스터가 주성분인 LDL(간→말초 배달, ApoB-100)로 변합니다. 반대로 가장 작고 밀도가 높은 HDL은 말초의 남는 콜레스테롤을 간으로 회수(역수송)합니다.",
       "LDL이 세포에 들어갈 때는 ApoB-100이 LDL 수용체에 결합해 내포작용으로 들어가는데, LDL 수용체 유전자 결함으로 혈중 LDL이 치솟는 병이 가족성 고콜레스테롤혈증(FH)이고, 라이소좀에서 콜레스테롤을 빼내지 못해 축적되는 병이 니만-피크병 C형(NPC)입니다. 콜레스테롤은 에너지원으로는 못 쓰지만 담즙산·비타민 D·스테로이드 호르몬(프레그네놀론→프로게스테론 경유, 핵수용체 작용)의 원료가 됩니다."
     ],
@@ -154,12 +154,12 @@ window.BIOCHEM_MAP_NODES = [
     lecQuote: "11-10: 글리신 분해 3경로, PKU(PAH·BBB 경쟁), 알캅톤뇨증, MSUD(BCAA 3종) 꼭 기억 강조",
     warn: "24-주9·25-38: SAM(S-adenosylmethionine)은 메틸기 전달 조효소! 순수 케톤생성 아미노산은 Leu·Lys 2개!",
     story: [
-      "아미노기를 뗀 20개 아미노산의 탄소 골격은 6대 주요 대사산물(Pyruvate, Acetyl-CoA, α-KG, Succinyl-CoA, Fumarate, OAA)로 모입니다. 이때 Leucine과 Lysine 단 2개는 포도당을 전혀 못 만드는 순수 케톤생성 아미노산입니다. 탄소 1개를 옮기는 반응에는 3대 조효소가 쓰입니다: CO₂(가장 산화)는 Biotin, 중간 산화상태는 Tetrahydrofolate(THF), 그리고 DNA 메틸화 등 생체 메틸기(-CH₃) 전달은 S-adenosylmethionine(SAM)이 담당합니다. 비타민 B12가 결핍(내인성 인자 부족 등)되면 메틸-THF가 재생되지 못해 악성빈혈(거대적아구성 빈혈·신경증상)이 옵니다.",
+      "아미노기를 뗀 20개 아미노산의 탄소 골격은 6대 주요 대사산물(Pyruvate, Acetyl-CoA, α-KG, Succinyl-CoA, Fumarate, OAA)로 모입니다. 이때 Leucine과 Lysine 단 2개는 포도당을 전혀 못 만드는 순수 케톤생성 아미노산입니다. 탄소 1개를 옮기는 반응에는 3대 조효소가 쓰입니다: CO₂(가장 산화)는 Biotin, 중간 산화상태는 Tetrahydrofolate(THF), 그리고 DNA 메틸화 등 생체 메틸기(-CH₃) 전달은 S-adenosylmethionine(SAM)이 담당합니다. 비타민 B12가 부족하면 엽산이 메틸-THF에 갇혀 거대적아구성 빈혈이 생길 수 있습니다. 악성빈혈은 내인자 부족으로 B12 흡수가 저하되는 경우입니다.",
       "글리신(Gly)은 3가지 길로 분해됩니다: ① 세린→피루브산 전환 ② 글리신 절단효소(CO₂ + NH₄⁺ + 메틸렌-THF) ③ D-아미노산 산화효소로 glyoxylate → oxalate가 되는데, 이 옥살산이 과하면 신장에 Calcium oxalate 결석을 만듭니다.",
       "유전성 아미노산 대사질환 3대장을 꼭 구분하세요. 페닐케톤뇨증(PKU)은 Phenylalanine hydroxylase(PAH) 결핍으로 Phe→Tyr 전환이 막혀 페닐피루브산 등이 쌓이고 뇌 아미노산 수송(BBB)을 방해해 지적장애를 일으키므로 아스파탐(다이어트 소다)을 피해야 합니다. 알캅톤뇨증은 티로신 분해 효소인 homogentisate 1,2-dioxygenase 결핍(흑색 소변)이고, 단풍당뇨증(MSUD)은 말초에서 분해되는 분지사슬 아미노산(BCAA: Val, Ile, Leu)의 BCKDH 결핍으로 단풍시럽 냄새 소변이 나옵니다."
     ],
     summary: [
-      "일탄소 3조효소: Biotin(CO₂) · THF(중간 산화상태) · SAM(S-adenosylmethionine, 생체 메틸기 전달) / B12 결핍 = 악성빈혈(메틸-THF 트랩)",
+      "일탄소 3조효소: Biotin(CO₂) · THF(중간 산화상태) · SAM(S-adenosylmethionine, 생체 메틸기 전달) / B12 결핍 → 메틸-THF 트랩·거대적아구성 빈혈 / 악성빈혈 → 내인자 부족으로 B12 흡수 저하",
       "글리신 분해 3경로: ① 세린→피루브산 ② 글리신 절단효소(CO₂+NH₄⁺+메틸렌-THF) ③ D-아미노산 산화효소→글리옥실산→옥살산(Ca-oxalate 결석)",
       "PKU & 알캅톤뇨증: PKU = PAH 결핍(Phe→Tyr 차단, BBB 경쟁·지적장애, 아스파탐/다이어트 소다 금지) / 알캅톤뇨증 = homogentisate 1,2-dioxygenase 결핍",
       "MSUD(단풍당뇨증): 분지사슬 아미노산(Val, Ile, Leu) 분해 효소 BCKDH 결핍 / 순수 케톤생성 아미노산 = Leu, Lys"
@@ -200,7 +200,7 @@ window.BIOCHEM_MAP_NODES = [
       "호르몬 2대 분류: 수용성(인슐린·글루카곤·에피네프린 → 표면 수용체, 빠름) vs 지용성(스테로이드·T₄·레티노산 → 핵수용체, 전사 조절)",
       "1학기 GPCR vs RTK(1문항 예고): GPCR(7TM, Gα-GTP → AC/cAMP/PKA 또는 PLC/IP₃·DAG) vs RTK(이량체·자가인산화 → PI3K/AKT·MAPK)",
       "뇌하수체 구분: 전엽(ACTH, TSH, FSH, LH, GH, Prolactin) vs 후엽(Oxytocin, Vasopressin/ADH) / 억제성=Somatostatin, Dopamine(PIH)",
-      "세포 간 신호: 직접 접촉(PD-1/PD-L1·키트루다), 분비 인자(내분비·주변분비·자가분비), 세포외 소포(EV·암 전이 Seed-and-Soil)"
+      "세포 간 신호: 직접 접촉(PD-1/PD-L1·키트루다), 분비 인자(내분비·주변분비·자가분비), 세포외 소포(EV에 단백질·RNA 등 탑재)"
     ]
   },
   {
@@ -230,7 +230,7 @@ window.BIOCHEM_MAP_NODES = [
     story: [
       "강의의 GLUT2 모델에서는 식후 혈당이 오르면 췌장 β세포로 포도당이 들어가 대사되면서 세포 내 ATP/ADP 비율이 높아집니다. 이 ATP가 세포막의 ATP-민감성 K⁺ 통로(KATP)를 닫으면 막이 탈분극되고, 전압의존성 Ca²⁺ 통로가 열려 Ca²⁺가 유입되면서 인슐린 소포가 방출됩니다. 당뇨약 설포닐유레아(톨부타마이드 등)는 바로 이 KATP 통로를 직접 막아 인슐린 분비를 촉진합니다. 분비된 인슐린은 근육과 지방세포에서 GLUT4 수송체를 세포막으로 올려 혈당을 흡수시킵니다.",
       "당뇨병은 원인부터 다릅니다. 제1형 당뇨병(약 5%)은 자가면역으로 췌장 β세포가 파괴되어 인슐린이 절대 부족해지므로 지방 분해와 케톤체 생성이 폭주해 당뇨병성 케톤산증(DKA) 위험이 매우 높습니다. 제2형 당뇨병(90% 이상)은 비만 등으로 인슐린 저항성이 생겨 분비가 있어도 표적 조직이 반응하지 않는 상태입니다.",
-      "반대로 저혈당·스트레스 시 나오는 글루카곤과 에피네프린은 간 글리코겐 분해·포도당신생·지방 분해를 촉진해 혈당을 올리고, 코르티솔(당질코르티코이드)은 장기 스트레스에서 근육 단백질 분해와 간 포도당신생을 자극합니다."
+      "저혈당 시 글루카곤은 간의 글리코겐 분해와 포도당신생을 촉진합니다. 스트레스·운동 때 에피네프린은 간·근육의 글리코겐과 지방조직의 지방을 동원하고, 코르티솔(당질코르티코이드)은 장기 스트레스에서 근육 단백질 분해와 간 포도당신생을 자극합니다."
     ],
     summary: [
       "인슐린 분비: 혈당↑ → β세포 GLUT2 → ATP↑ → KATP 채널 폐쇄 → 탈분극 → Ca²⁺ 유입 → 인슐린 방출 (약물: 설포닐유레아/톨부타마이드)",
@@ -251,7 +251,7 @@ window.BIOCHEM_MAP_NODES = [
       "식이지질이 유전자 발현을 조절할 때는 핵수용체 PPAR이 RXR과 이형이량체(heterodimer)를 이루어 작동합니다. 교수님이 \"지금 알아두세요\"라며 설명한 약물 짝입니다(피오글리타존은 \"주요 약물은 아니다\"라고 언급): 고중성지방혈증 약 피브레이트(fibrate)는 간·근육의 지방산 산화를 올리는 PPARα 작용제이고, 당뇨병 인슐린 감수성 개선제 피오글리타존(pioglitazone, TZD)은 지방세포 분화·인슐린 감수성을 올리는 PPARγ 작용제입니다."
     ],
     summary: [
-      "아디포카인: 렙틴(시상하부 α-MSH↑·식욕 억제) / 아디포넥틴(AdipoR1/R2 → AMPK↑ · 인슐린 감수성↑, 비만 시 감소)",
+      "아디포카인: 렙틴(시상하부 α-MSH↑·식욕 억제) / 아디포넥틴(골격근 AdipoR1–AMPK / 간 AdipoR2–PPAR, 인슐린 감수성↑)",
       "AMPK(에너지 센서): AMP↑ 감지 → 동화 억제(ACC↓·HMG-CoA reductase↓) + 이화 촉진(GLUT4↑·β-산화↑) / 메트포르민 연계",
       "PPAR 핵수용체: RXR과 이형이량체 형성해 지질·당 대사 유전자 전사 조절",
       "PPAR 필수 약물: PPARα 작용제 = 피브레이트(Fibrate, 지방산 산화↑·TG↓) / PPARγ 작용제 = 피오글리타존(Pioglitazone, 인슐린 감수성↑)"
