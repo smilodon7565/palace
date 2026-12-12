@@ -76,7 +76,7 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .end-summary-title{font-size:12px;font-weight:900;color:#15803d;margin-bottom:7px}
 .hl-term{background:linear-gradient(transparent 58%,#fef08a 58%);font-weight:800;padding:0 2px;border-radius:3px;cursor:help}
 
-.lesson{background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.lesson{background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:14px 16px;margin-bottom:16px;scroll-margin-top:16px}
 .lesson-h{font-size:16px;font-weight:900;margin-bottom:6px;word-break:keep-all}
 .lesson-hook{background:#fff7e0;border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.6;margin-bottom:10px;word-break:keep-all}
 .lesson-steps{margin:0 0 10px;padding-left:22px;font-size:14.5px;line-height:1.8;word-break:keep-all}
@@ -104,7 +104,23 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .cq:first-of-type{border-top:0}
 .cq-q{font-size:14.5px;font-weight:700;line-height:1.55;margin-bottom:6px;word-break:keep-all}
 .cq-tag{background:#e0e7ff;color:#3730a3;border-radius:6px;font-size:11px;padding:1px 6px;margin-right:4px}
-.cq-lv{float:right;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:6px}
+.srs-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin:0 0 6px;color:var(--muted);font-size:12px}
+.srs-stage{font-weight:800;color:#1e4588;background:#edf4ff;border:1px solid #ccdcf7;border-radius:6px;padding:1px 7px}
+.srs-next[data-due="true"]{color:var(--bad);font-weight:700}
+.srs-chart{margin-bottom:14px}
+.srs-chart h3{margin:0 0 5px}
+.srs-chart-summary,.srs-key{margin:0 0 10px;color:var(--muted);font-size:13px}
+.srs-key{display:flex;gap:6px 15px;flex-wrap:wrap}
+.srs-key span::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:2px;background:#5a78ad;margin-right:5px}
+.srs-key .srs-key-due::before{background:#ad4b05}
+.srs-chart-rows{display:grid;gap:6px}
+.srs-chart-row{display:grid;grid-template-columns:6.9em minmax(0,1fr) 3.2em minmax(7.8em,auto);gap:8px;align-items:center;font-size:13px;line-height:1.35}
+.srs-track{height:12px;display:flex;overflow:hidden;border-radius:4px;background:#e8edf5}
+.srs-track .due{background:#ad4b05}
+.srs-track .waiting{background:#5a78ad}
+.srs-count{text-align:right;font-variant-numeric:tabular-nums}
+.srs-row-next{font-size:12px;color:var(--muted)}
+@media(max-width:480px){.srs-chart-row{grid-template-columns:6.9em minmax(0,1fr) 3.2em;gap:3px 8px}.srs-row-next{grid-column:2/-1}}
 .cq-opts{display:flex;flex-wrap:wrap;gap:6px}
 .cq-opt{flex:1 1 46%;min-width:150px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14px;line-height:1.45}
 .cq-opt.ox{flex:0 0 90px;text-align:center;font-weight:900;font-size:16px}
@@ -294,20 +310,20 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-0839"></script>
-<script src="data_ch18.js?v=2026.12.12-0839"></script>
-<script src="data_ch19.js?v=2026.12.12-0839"></script>
-<script src="data_ch20_22.js?v=2026.12.12-0839"></script>
-<script src="data_clicker.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_a.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_b.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_c.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_d.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_e.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_f.js?v=2026.12.12-0839"></script>
-<script src="data_lessons_g.js?v=2026.12.12-0839"></script>
-<script src="data_notes.js?v=2026.12.12-0839"></script>
-<script src="data_terms.js?v=2026.12.12-0839"></script>
+<script src="data_core.js?v=2026.12.12-0908"></script>
+<script src="data_ch18.js?v=2026.12.12-0908"></script>
+<script src="data_ch19.js?v=2026.12.12-0908"></script>
+<script src="data_ch20_22.js?v=2026.12.12-0908"></script>
+<script src="data_clicker.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_a.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_b.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_c.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_d.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_e.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_f.js?v=2026.12.12-0908"></script>
+<script src="data_lessons_g.js?v=2026.12.12-0908"></script>
+<script src="data_notes.js?v=2026.12.12-0908"></script>
+<script src="data_terms.js?v=2026.12.12-0908"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -531,34 +547,65 @@ function importStudyData(ev) {
 
 // ========== 3. SRS 기록 및 되돌리기 ==========
 function isFinalNightMode() { return !!state.finalNight; }
-function isDue(qid) {
+function srsLevel(s) {
+  return Math.max(0, Math.min(SRS_MAX_LV, Math.trunc(Number(s.lv ?? s.level) || 0)));
+}
+function srsDueAt(s) {
+  const value = s.nextDue ?? s.nextReview;
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : Date.parse(value) || 0;
+}
+function isDue(qid, now = Date.now()) {
   const s = state.qSrs[qid];
   if (!s) return false;
   if (isFinalNightMode()) return (s.lastAt || 0) < (state.finalNightAt || 0);
-  return Date.now() >= (s.nextDue || 0);
+  return now >= srsDueAt(s);
+}
+function srsDuration(ms) {
+  const seconds = Math.max(1, Math.ceil(ms / 1000));
+  const units = [[86400, "일"], [3600, "시간"], [60, "분"], [1, "초"]];
+  const index = units.findIndex(([size]) => seconds >= size);
+  const [size, label] = units[index];
+  const remaining = seconds % size;
+  const smaller = units[index + 1];
+  return `${Math.floor(seconds / size)}${label}${smaller && remaining >= smaller[0] ? ` ${Math.floor(remaining / smaller[0])}${smaller[1]}` : ""}`;
+}
+function srsNextText(id, now) {
+  const s = state.qSrs[id];
+  if (!s) return "첫 채점 후 예약";
+  if (isDue(id, now)) return "지금 복습";
+  if (isFinalNightMode()) return "전날 밤 모드에서 복습 완료";
+  return `${srsDuration(srsDueAt(s) - now)} 뒤 복습`;
+}
+function srsBadge(id, ungradable = false) {
+  if (ungradable) return '<div class="srs-meta">채점 제외 · 복습 단계 없음</div>';
+  const s = state.qSrs[id];
+  const level = s ? `Lv.${srsLevel(s)} / ${SRS_MAX_LV}` : "첫 풀이";
+  return `<div class="srs-meta"><span class="srs-stage">${level}</span><span class="srs-next" data-srs-question="${esc(id)}" data-due="${isDue(id)}">${srsNextText(id, Date.now())}</span></div>`;
 }
 function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   const prevSrs = state.qSrs[q.id] ? JSON.parse(JSON.stringify(state.qSrs[q.id])) : null;
   const hadSolved = state.solvedExam.includes(q.id);
   const hadComp = state.completed.includes(q.id);
   const s = state.qSrs[q.id] || { lv: 0, wrong: 0, right: 0, lastAt: 0, nextDue: 0 };
+  const level = srsLevel(s);
   const now = Date.now();
   if (ok && qual !== "fuzzy") {
     // 맞음: 한 단계 상승 (v1.1: 틀린 이력은 지우지 않고 wrongCount/lastWrong 유지)
-    s.lv = Math.min(SRS_MAX_LV, (s.lv || 0) + 1);
+    s.lv = Math.min(SRS_MAX_LV, level + 1);
     s.right = (s.right || 0) + 1;
     s.nextDue = now + SRS_INTERVALS_MS[s.lv - 1];
   } else if (qual === "fuzzy") {
-    s.lv = Math.max(1, Math.min(s.lv || 1, 2));
+    s.lv = Math.max(1, Math.min(level, 2));
     s.nextDue = now + SRS_INTERVALS_MS[1];
   } else {
     // 틀림: 완전 리셋 금지 — 1단계 하향, 30초 뒤 재출제
-    s.lv = Math.max(0, (s.lv || 0) - 1);
-    s.wrong = (s.wrong || 0) + 1;
+    s.lv = Math.max(0, level - 1);
+    s.wrong = (s.wrong ?? s.wrongCount ?? 0) + 1;
     s.lastWrong = now;
     s.nextDue = now + WRONG_RETRY_MS;
   }
-  s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong || 0;
+  s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong ?? s.wrongCount ?? 0;
   s.lastAt = now;
   s.lastOk = !!ok;
   s.lastQual = qual || (ok ? "perfect" : "wrong");
@@ -742,11 +789,11 @@ function updateHeader() {
   const gradableQs = ALL_QUESTIONS.filter(q => !q.ungradable);
   const gradableTotal = gradableQs.length;
   const solved = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
-  const mastered = gradableQs.filter(q => state.qSrs[q.id] && (state.qSrs[q.id].lv || 0) >= MASTER_LV).length;
-  const due = gradableQs.filter(q => isDue(q.id)).length;
+  const mastered = gradableQs.filter(q => state.qSrs[q.id] && srsLevel(state.qSrs[q.id]) >= MASTER_LV).length;
+  const due = gradableQs.filter(q => isDue(q.id)).length + cqDueIds().length;
   const hs = document.getElementById("header-stats");
   if (hs) {
-    hs.innerHTML = `<span>풀이 <b>${solved}/${gradableTotal}</b></span><span>마스터 <b>${mastered}</b></span><span>복습 <b>${due}</b></span>`;
+    hs.innerHTML = `<span>풀이 <b>${solved}/${gradableTotal}</b></span><span>마스터 <b>${mastered}</b></span><span>복습 <b data-srs-count="all">${due}</b></span>`;
   }
   const tabs = [
     { id: "map", label: "🗺️ 대사 지도·개념", badge: `${MAP_NODES.length}` },
@@ -757,18 +804,18 @@ function updateHeader() {
   ];
   const nav = document.getElementById("nav-tabs");
   if (nav) {
-    nav.innerHTML = tabs.map(t => `<button class="tab-btn ${ui.tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">${t.label} <span class="tab-badge">${t.badge}</span></button>`).join("");
+    nav.innerHTML = tabs.map(t => `<button class="tab-btn ${ui.tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">${t.label} <span class="tab-badge"${t.id === "review" ? ' data-srs-count="all"' : ""}>${t.badge}</span></button>`).join("");
   }
 }
 
-function setTab(t) {
+function setTab(t, scrollToTop = true) {
   ui.tab = t;
   ui.reviewQueue = null; ui.cReviewQueue = null;
   if (t === "quiz") { rebuildQuizSnap(); resetQView(); }
   if (t === "clicker") { rebuildClickerSnap(); resetCView(); }
   if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
   render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function toggleFinalNight() {
   state.finalNight = !state.finalNight;
@@ -824,6 +871,11 @@ Object.keys(LESSONS).forEach(nid => LESSONS[nid].forEach((L, pi) => (L.cq || [])
   CQ_ITEMS[id] = it; (CQ_BY_NODE[nid] = CQ_BY_NODE[nid] || []).push(id);
 })));
 const CQ_IDS = Object.keys(CQ_ITEMS);
+const SRS_GROUPS = {
+  concept: CQ_IDS,
+  quiz: KOREAN_QUESTIONS.filter(q => !q.ungradable).map(q => q.id),
+  clicker: CLICKER_QUESTIONS.filter(q => !q.ungradable).map(q => q.id)
+};
 function cqOpts(it) {
   // id+세션 시드로 고정된 섞기(다시 그려도 순서 유지)
   let h = ui.cqSeed >>> 0; for (const ch of it.id) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
@@ -835,9 +887,10 @@ function cqNodeName(nid) { const n = MAP_NODES.find(x => x.id === nid); return n
 function recordCq(it, ok, chosen) {
   const now = Date.now();
   const s = state.qSrs[it.id] || { lv: 0, wrong: 0, right: 0, lastAt: 0, nextDue: 0 };
-  if (ok) { s.lv = Math.min(SRS_MAX_LV, (s.lv || 0) + 1); s.right = (s.right || 0) + 1; s.nextDue = now + SRS_INTERVALS_MS[s.lv - 1]; }
-  else { s.lv = Math.max(0, (s.lv || 0) - 1); s.wrong = (s.wrong || 0) + 1; s.lastWrong = now; s.nextDue = now + WRONG_RETRY_MS; }
-  s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong || 0; s.lastAt = now; s.lastOk = !!ok; s.lastQual = ok ? "perfect" : "wrong";
+  const level = srsLevel(s);
+  if (ok) { s.lv = Math.min(SRS_MAX_LV, level + 1); s.right = (s.right || 0) + 1; s.nextDue = now + SRS_INTERVALS_MS[s.lv - 1]; }
+  else { s.lv = Math.max(0, level - 1); s.wrong = (s.wrong ?? s.wrongCount ?? 0) + 1; s.lastWrong = now; s.nextDue = now + WRONG_RETRY_MS; }
+  s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong ?? s.wrongCount ?? 0; s.lastAt = now; s.lastOk = !!ok; s.lastQual = ok ? "perfect" : "wrong";
   state.qSrs[it.id] = s;
   state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "concept", qid: it.id, code: "개념확인", ch: it.nodeId.split("-")[0], kind: it.kind,
     topicId: it.nodeId, topicTitle: cqNodeName(it.nodeId), ok: !!ok, isCorrect: !!ok, idk: false, isIdk: false, chosen, selected: chosen, qual: s.lastQual, missedChecks: [] });
@@ -845,8 +898,7 @@ function recordCq(it, ok, chosen) {
   saveState();
 }
 function cqHtml(it) {
-  const a = ui.cqAns[it.id], s = state.qSrs[it.id];
-  const badge = s ? `<span class="cq-lv" title="누적 복습 단계">복습 Lv.${s.lv || 0}</span>` : "";
+  const a = ui.cqAns[it.id];
   let opts;
   if (it.kind === "mc") {
     opts = cqOpts(it).map((o, i) => {
@@ -862,7 +914,7 @@ function cqHtml(it) {
     }).join("");
   }
   const fb = a ? `<div class="cq-fb ${a.ok ? "ok" : "no"}">${a.ok ? "⭕ 정답" : "❌ 오답"}${it.kind === "ox" ? ` (정답: ${it.ans ? "O" : "X"})` : ""} — ${hlTerms(it.exp)}${it.source ? `<div class="cq-prog">근거 · ${esc(it.source)}</div>` : ""}</div>` : "";
-  return `<div class="cq">${badge}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)}</div><div class="cq-opts">${opts}</div>${fb}</div>`;
+  return `<div class="cq">${srsBadge(it.id)}<div class="cq-q">${it.kind === "ox" ? '<span class="cq-tag">O/X</span>' : ""}${esc(it.q)}</div><div class="cq-opts">${opts}</div>${fb}</div>`;
 }
 function answerCq(id, v) {
   const it = CQ_ITEMS[id]; if (!it || ui.cqAns[id]) return;
@@ -892,7 +944,7 @@ function renderLessons(n) {
   return `<div class="sec-head"><h3>🧭 스토리로 이해하기 (단락마다 개념 확인)</h3>
       <button class="btn-xs" onclick="resetCqNode('${n.id}')">🔄 이 주제 다시 풀기</button></div>
     <div class="cq-prog">읽고 → 바로 확인 문제로 꺼내 보기. 풀이 기록은 복습 탭의 개념확인 큐에 쌓입니다. · 이번에 푼 것 ${answered}/${ids.length} (정답 ${right})</div>
-    ${Ls.map((L, pi) => `<div class="lesson">
+    ${Ls.map((L, pi) => `<div class="lesson" id="lesson-${n.id}-${pi + 1}">
       <div class="lesson-h">${esc(L.t)}</div>
       <div class="lesson-hook">💡 ${esc(L.hook)}</div>
       <ol class="lesson-steps">${L.steps.map(x => `<li>${hlTerms(x)}</li>`).join("")}</ol>
@@ -918,6 +970,13 @@ function startCqQueue(mode) {
 }
 function endCqQueue() { ui.cqQueue = null; ui.cqIdx = 0; render(); }
 function nextCq() { ui.cqIdx++; render(); scrollTo(0, 0); }
+function openCqLesson(id) {
+  const { nodeId, p } = CQ_ITEMS[id];
+  ui.cqQueue = null;
+  ui.selNode = nodeId;
+  setTab("map", false);
+  document.getElementById(`lesson-${nodeId}-${p}`)?.scrollIntoView({ block: "start" });
+}
 function renderCqRunner() {
   const q = ui.cqQueue, total = q.length;
   if (ui.cqIdx >= total) {
@@ -931,17 +990,17 @@ function renderCqRunner() {
   return `<div class="card"><div class="cq-prog">🧠 개념확인 복습 ${ui.cqIdx + 1} / ${total} · 📍 ${esc(cqNodeName(it.nodeId))} ${it.p}단락 · 키보드: 1~4 선택, Enter 다음</div>
     <div class="cq-box">${cqHtml(it)}</div>
     <div class="btn-row">${a ? `<button class="btn btn-primary" onclick="nextCq()">${ui.cqIdx + 1 >= total ? "마치기 ✓" : "다음 →"}</button>` : ""}
-      <button class="btn btn-soft" onclick="ui.cqQueue=null;ui.selNode='${it.nodeId}';setTab('map')">📖 이 개념 다시 읽기</button>
+      <button class="btn btn-soft" onclick="openCqLesson('${it.id}')">📖 이 단락 다시 읽기</button>
       <button class="btn" onclick="endCqQueue()">그만하기</button></div></div>`;
 }
 function cqReviewCardHtml() {
   const due = cqDueIds().length, wr = cqWrongIds().length, seen = CQ_IDS.filter(id => state.qSrs[id]).length, fresh = CQ_IDS.length - seen;
-  const mast = CQ_IDS.filter(id => state.qSrs[id] && state.qSrs[id].lv >= MASTER_LV).length;
+  const mast = CQ_IDS.filter(id => state.qSrs[id] && srsLevel(state.qSrs[id]) >= MASTER_LV).length;
   return `<div class="card" style="margin-bottom:14px">
     <h3 style="margin:0 0 6px">🧠 개념확인 누적 복습 <small style="color:var(--muted);font-weight:600">(지도 탭 단락별 확인 문제 ${CQ_IDS.length}개)</small></h3>
     <div class="cq-prog">풀어본 ${seen}/${CQ_IDS.length} · 안 푼 것 ${fresh} · 마스터 ${mast}. 맞히면 간격이 늘고(1분→5분→20분→1시간→…), 틀리면 한 단계 내려가 30초 뒤 다시 나옵니다.</div>
     <div class="btn-row" style="margin-top:0">
-      <button class="btn btn-primary" onclick="startCqQueue('due')" ${due ? "" : "disabled"}>🟧 지금 복습할 것 (${due})</button>
+      <button class="btn btn-primary" data-srs-queue onclick="startCqQueue('due')" ${due ? "" : "disabled"}>🟧 지금 복습할 것 (<span data-srs-count="concept">${due}</span>)</button>
       <button class="btn btn-bad" onclick="startCqQueue('wrong')" ${wr ? "" : "disabled"}>🟥 틀린 것 (${wr})</button>
       <button class="btn" onclick="startCqQueue('new')" ${fresh ? "" : "disabled"}>🆕 안 푼 것 (${fresh})</button>
     </div></div>`;
@@ -1452,6 +1511,7 @@ function renderQuizTab() {
         <span style="font-size:12px;color:var(--muted)">${ui.qIdx + 1}/${list.length}</span>
       </div>
     </div>
+    ${srsBadge(q.id, q.ungradable)}
     <p class="q-stem">${esc(q.q)}</p>
     ${interactHtml}
     ${ansHtml}
@@ -1595,6 +1655,7 @@ function renderClickerTab() {
       </div>
       <span style="font-size:12px;color:var(--muted)">${ui.cIdx + 1}/${list.length}</span>
     </div>
+    ${srsBadge(q.id, q.ungradable)}
     <p class="q-stem">${esc(q.q)}</p>
     ${(ui.cShowKo && !ui.cRevealed) ? `<div class="ko-box">🇰🇷 ${esc(q.ko)}</div>` : ""}
     ${choicesHtml}
@@ -1635,32 +1696,111 @@ function moveClicker(delta) {
 }
 
 // ========== 10. 탭 5: D-9 복습 · 실전 모의시험 ==========
+function reviewSchedule(now) {
+  const rows = Array.from({ length: SRS_MAX_LV + 1 }, () => ({ due: 0, pending: 0, next: Infinity }));
+  const counts = { concept: 0, quiz: 0, clicker: 0 };
+  let scheduled = 0, next = Infinity;
+  for (const [group, ids] of Object.entries(SRS_GROUPS)) {
+    for (const id of ids) {
+      const s = state.qSrs[id];
+      if (!s) continue;
+      scheduled++;
+      const row = rows[srsLevel(s)];
+      if (isDue(id, now)) {
+        row.due++;
+        counts[group]++;
+      } else {
+        row.pending++;
+        if (!isFinalNightMode()) {
+          row.next = Math.min(row.next, srsDueAt(s));
+          next = Math.min(next, row.next);
+        }
+      }
+    }
+  }
+  counts.all = counts.quiz + counts.clicker + counts.concept;
+  return { rows, counts, next, scheduled };
+}
+function reviewCountdown(timestamp, now) {
+  return Number.isFinite(timestamp) ? `<span data-srs-until="${timestamp}">${srsDuration(timestamp - now)} 뒤</span>` : "—";
+}
+function reviewChartHtml(schedule, now) {
+  const { rows, counts, next, scheduled } = schedule;
+  if (!scheduled) return '<h3>복습 단계 분포</h3><p class="srs-chart-summary">첫 문제를 채점하면 여기에 단계와 다음 복습 시간이 표시됩니다.</p>';
+  const night = isFinalNightMode();
+  const max = Math.max(1, ...rows.map(row => row.due + row.pending));
+  return `<h3>복습 단계 분포</h3>
+    <p class="srs-chart-summary">개념 확인 · 족보 · Clicker ${scheduled}문제 · 지금 복습 ${counts.all}문제${night ? " · 전날 밤 모드" : ""}${Number.isFinite(next) ? ` · 다음 복습 ${reviewCountdown(next, now)}` : ""}</p>
+    <div class="srs-key"><span class="srs-key-due">지금 복습</span><span>${night ? "복습 완료" : "예약 대기"}</span></div>
+    <p class="srs-chart-summary">단계 옆은 기본 복습 간격, 오른쪽은 해당 단계에서 가장 빠른 실제 예약입니다.</p>
+    <div class="srs-chart-rows">${rows.map(({ due, pending, next: rowNext }, level) => {
+      const interval = level ? srsDuration(SRS_INTERVALS_MS[level - 1]) : srsDuration(WRONG_RETRY_MS);
+      return `<div class="srs-chart-row">
+        <strong>Lv.${level} <small>· ${interval}</small></strong>
+        <div class="srs-track" role="img" aria-label="지금 복습 ${due}문제, ${night ? "복습 완료" : "예약 대기"} ${pending}문제">
+          <span class="due" style="width:${due / max * 100}%"></span><span class="waiting" style="width:${pending / max * 100}%"></span>
+        </div>
+        <span class="srs-count">${due + pending}문제</span>
+        <span class="srs-row-next">${Number.isFinite(rowNext) ? `다음 ${reviewCountdown(rowNext, now)}` : due ? "지금 복습" : "—"}</span>
+      </div>`;
+    }).join("")}</div>`;
+}
+function refreshSrsDisplay() {
+  if (document.hidden) return;
+  const now = Date.now();
+  for (const el of document.querySelectorAll("[data-srs-question]")) {
+    const id = el.dataset.srsQuestion;
+    const label = srsNextText(id, now);
+    if (el.textContent !== label) el.textContent = label;
+    el.dataset.due = String(isDue(id, now));
+  }
+  const chart = document.getElementById("srs-chart");
+  if (!chart) return;
+  if (now >= Number(chart.dataset.next)) {
+    const schedule = reviewSchedule(now);
+    chart.dataset.next = String(schedule.next);
+    chart.innerHTML = reviewChartHtml(schedule, now);
+    for (const el of document.querySelectorAll("[data-srs-count]")) {
+      const count = schedule.counts[el.dataset.srsCount];
+      el.textContent = count;
+      const button = el.closest("[data-srs-queue]");
+      if (button) button.disabled = count === 0;
+    }
+  } else {
+    for (const el of chart.querySelectorAll("[data-srs-until]")) {
+      const label = `${srsDuration(Number(el.dataset.srsUntil) - now)} 뒤`;
+      if (el.textContent !== label) el.textContent = label;
+    }
+  }
+}
 function renderReviewTab() {
   if (ui.cqQueue) { document.getElementById("app").innerHTML = renderCqRunner(); return; }
   const gradableTotal = ALL_QUESTIONS.filter(q => !q.ungradable).length;
   const solvedGradable = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
-  const dueQs = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
   const wrongQs = ALL_QUESTIONS.filter(q => !q.ungradable && isWrongQ(q.id));
-  const dueKo = dueQs.filter(q => q.tier !== "clicker"), dueCk = dueQs.filter(q => q.tier === "clicker");
   const wrongKo = wrongQs.filter(q => q.tier !== "clicker"), wrongCk = wrongQs.filter(q => q.tier === "clicker");
-  const mastered = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && state.qSrs[q.id].lv >= MASTER_LV);
+  const mastered = ALL_QUESTIONS.filter(q => !q.ungradable && state.qSrs[q.id] && srsLevel(state.qSrs[q.id]) >= MASTER_LV);
   const weakNodes = MAP_NODES.filter(n => state.nodeMarks[n.id] === "✕" || state.nodeMarks[n.id] === "△");
+  const now = Date.now();
+  const schedule = reviewSchedule(now);
+  const { quiz: dueKo, clicker: dueCk } = schedule.counts;
 
   const html = `
   <div class="stat-grid">
     <div class="stat-box"><div class="k">전체 풀이 진도</div><div class="v">${solvedGradable} / ${gradableTotal}</div></div>
-    <div class="stat-box"><div class="k">마스터 (Lv.3+)</div><div class="v" style="color:var(--ok)">${mastered.length}</div></div>
-    <div class="stat-box"><div class="k">지금 복습 필요</div><div class="v" style="color:var(--warn)">${dueQs.length}</div></div>
-    <div class="stat-box"><div class="k">오답 누적 (Lv.0)</div><div class="v" style="color:var(--bad)">${wrongQs.length}</div></div>
+    <div class="stat-box"><div class="k">실전 마스터 (Lv.${MASTER_LV}+)</div><div class="v" style="color:var(--ok)">${mastered.length}</div></div>
+    <div class="stat-box"><div class="k">지금 복습 필요</div><div class="v" style="color:var(--warn)" data-srs-count="all">${schedule.counts.all}</div></div>
+    <div class="stat-box"><div class="k">최근 실전 풀이 오답</div><div class="v" style="color:var(--bad)">${wrongQs.length}</div></div>
   </div>
 
+  <section id="srs-chart" class="card srs-chart" data-next="${schedule.next}">${reviewChartHtml(schedule, now)}</section>
   ${cqReviewCardHtml()}
   <div class="card" style="margin-bottom:14px">
     <h3 style="margin:0 0 8px">🔁 압축 복습 (1분 → 5분 → 20분 → 1시간 → 4시간 → 12시간 → 1일 → 3일)</h3>
     <div class="btn-row" style="margin-top:0">
-      <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueKo.length?"":"disabled"}>🟧 족보 복습 큐 (${dueKo.length})</button>
+      <button class="btn btn-primary" data-srs-queue onclick="startReviewQueue('due')" ${dueKo?"":"disabled"}>🟧 족보 복습 큐 (<span data-srs-count="quiz">${dueKo}</span>)</button>
       <button class="btn btn-bad" onclick="startReviewQueue('wrong')" ${wrongKo.length?"":"disabled"}>🟥 족보 오답 큐 (${wrongKo.length})</button>
-      <button class="btn btn-primary" onclick="startReviewQueue('due','clicker')" ${dueCk.length?"":"disabled"}>🇬🇧 Clicker 복습 큐 (${dueCk.length})</button>
+      <button class="btn btn-primary" data-srs-queue onclick="startReviewQueue('due','clicker')" ${dueCk?"":"disabled"}>🇬🇧 Clicker 복습 큐 (<span data-srs-count="clicker">${dueCk}</span>)</button>
       <button class="btn btn-bad" onclick="startReviewQueue('wrong','clicker')" ${wrongCk.length?"":"disabled"}>🇬🇧 Clicker 오답 큐 (${wrongCk.length})</button>
       <button class="btn" onclick="toggleFinalNight()">${isFinalNightMode() ? "🌙 전날 밤 모드 끄기" : "🌙 전날 밤 전 문항 복습 ON"}</button>
     </div>
@@ -1785,6 +1925,7 @@ function renderMockBody() {
       <span class="q-code">${ui.mockIdx+1}번 · ${esc(q.ch)}장 ${isEng ? "🇬🇧 Clicker" : kindLabel(q.kind, q.multi)}</span>
       <span class="badge b-ppt">${esc(q.code)}</span>
     </div>
+    ${srsBadge(q.id, q.ungradable)}
     <p class="q-stem">${esc(q.q)}</p>
     <div class="choice-list">${q.choices.map((c, i) => {
       const p = ui.mockAns[q.id];
@@ -1865,6 +2006,7 @@ document.addEventListener("keydown", e => {
 });
 
 render();
+setInterval(refreshSrsDisplay, 1000);
 scheduleSync(false);
 </script>
 </body>
