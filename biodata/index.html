@@ -320,16 +320,16 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.12-2055"></script>
-<script src="data_past.js?v=2026.12.12-2055"></script>
-<script src="data_new2026.js?v=2026.12.12-2055"></script>
-<script src="data_essays.js?v=2026.12.12-2055"></script>
-<script src="data_review.js?v=2026.12.12-2055"></script>
-<script src="data_choice_notes.js?v=2026.12.12-2055"></script>
-<script src="data_learning.js?v=2026.12.12-2055"></script>
-<script src="data_abbr.js?v=2026.12.12-2055"></script>
-<script src="data_wrong.js?v=2026.12.12-2055"></script>
-<script src="data_alt.js?v=2026.12.12-2055"></script>
+<script src="data_core.js?v=2026.12.12-2057"></script>
+<script src="data_past.js?v=2026.12.12-2057"></script>
+<script src="data_new2026.js?v=2026.12.12-2057"></script>
+<script src="data_essays.js?v=2026.12.12-2057"></script>
+<script src="data_review.js?v=2026.12.12-2057"></script>
+<script src="data_choice_notes.js?v=2026.12.12-2057"></script>
+<script src="data_learning.js?v=2026.12.12-2057"></script>
+<script src="data_abbr.js?v=2026.12.12-2057"></script>
+<script src="data_wrong.js?v=2026.12.12-2057"></script>
+<script src="data_alt.js?v=2026.12.12-2057"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -377,7 +377,7 @@ const EXAM_ISO = "2026-12-14T10:00:00+09:00";
 const SYNC_URL = "http://127.0.0.1:8765/api/study-sync/v2";
 const IS_LOCAL_HOST = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
 const SRS_INTERVALS_MS = [5, 20, 60, 240, 720, 1440, 4320].map(minutes => minutes * 60_000);
-const RETRY_MS = 30_000;
+const RETRY_MS = 5 * 60_000;
 const SRS_MAX = SRS_INTERVALS_MS.length;
 function fmtSpan(ms) {
   const m = Math.round(ms / 60000);
@@ -403,7 +403,7 @@ function srsPreviewHtml(q) {
   const up = Math.min((lv || 0) + 1, SRS_MAX);
   const dots = Array.from({ length: SRS_MAX }, (_, i) => `<i class="${i < (lv || 0) ? "on" : ""}"></i>`).join("");
   return `<div class="srs-badge" aria-label="복습 단계 ${stage}"><span class="srs-dots">${dots}</span>
-    <b>${stage}</b><span>맞히면 ${up}단계 · ${fmtSpan(SRS_INTERVALS_MS[up - 1])} 뒤 복습 / 틀리면 ${Math.max(0, (lv || 0) - 1)}단계 · 곧바로 재도전</span></div>`;
+    <b>${stage}</b><span>맞히면 ${up}단계 · ${fmtSpan(SRS_INTERVALS_MS[up - 1])} 뒤 복습 / 틀리면 ${Math.max(0, (lv || 0) - 1)}단계 · 5분 뒤 재도전</span></div>`;
 }
 function srsResultHtml(r) {
   if (!r?.srs) return "";
