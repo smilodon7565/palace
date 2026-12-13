@@ -105,7 +105,7 @@ footer{margin-top:12px;text-align:center;line-height:1.6}
 <main id="scoreboard" hidden>
   <header><h1>🍚 기말고사 밥내기</h1><span class="sub" id="progress"></span><button type="button" id="logout">로그아웃</button></header>
   <div id="status"></div>
-  <div id="total"></div>
+  <div id="total" aria-label="학점 반영 누적 점수"></div>
   <div class="box"><table id="subjects"></table></div>
 
   <section id="dist-panel">
@@ -125,8 +125,8 @@ footer{margin-top:12px;text-align:center;line-height:1.6}
   </section>
 
   <footer class="sub">
-    1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>
-    7과목 합계 1위가 밥 사기 · 분포 등록 과목을 누르면 상세 그래프 표시
+    기본 배점: 1등 4 · 2등 3 · 3등 2 · 4등 1점 (공동 등수는 합해서 나눔)<br>
+    반영 점수 = 기본 배점 × 과목 학점 · 7과목 누적 1위가 밥 사기 · 분포 등록 과목을 누르면 상세 그래프 표시
   </footer>
 </main>
 <script type="module">
@@ -136,7 +136,16 @@ import {getDatabase, ref, get, goOffline} from "https://www.gstatic.com/firebase
 const firebaseConfig = {"apiKey":"AIzaSyBvr2Imn0Ob_rqAcWE3tHNIJyAS1a0riMY","authDomain":"palace-meal-bet.firebaseapp.com","projectId":"palace-meal-bet","appId":"1:637907810441:web:c9c5ee05a07df2bd802e58","databaseURL":"https://palace-meal-bet-default-rtdb.asia-southeast1.firebasedatabase.app"};
 
 let PEOPLE = [], COLORS = {}, SCORES = {}, DIST = {};
-const COURSE_NAMES = ["의약품분석학","생약학","해부생리학","바이오데이터사이언스","생화학","약품물리화학","유기화학"];
+const COURSE_CREDITS = Object.freeze({
+  "의약품분석학": 3,
+  "생약학": 3,
+  "해부생리학": 2,
+  "바이오데이터사이언스": 3,
+  "생화학": 2,
+  "약품물리화학": 2,
+  "유기화학": 3
+});
+const COURSE_NAMES = Object.keys(COURSE_CREDITS);
 const PALETTE = ["#2563eb","#e8790b","#059669","#a855f7"];
 const isScore = x => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 100000;
 function loadScoreboard(data) {
@@ -231,11 +240,11 @@ function rankSubject(s){
 function totals(scores){
   const sum = Object.fromEntries(PEOPLE.map(p => [p, 0]));
   let done = 0;
-  Object.values(scores).forEach(s => {
+  Object.entries(scores).forEach(([course, s]) => {
     const r = rankSubject(s);
     if(!r) return;
     done++;
-    PEOPLE.forEach(p => sum[p] += r[p].point);
+    PEOPLE.forEach(p => sum[p] += r[p].point * COURSE_CREDITS[course]);
   });
   return {sum, done};
 }
@@ -378,11 +387,11 @@ function render(){
       const r = rankSubject(s);
       const info = distSummary[name];
       const cls = [info ? "has-dist" : "", selectedSubject === name ? "active" : ""].filter(Boolean).join(" ");
-      return `<tr class="${cls}" data-subj="${name}"><th><div class="subj-name"><span>${SHORT[name] || name}</span>${info ? `<span class="dist-dot">📊</span>` : ""}</div></th>` +
+      return `<tr class="${cls}" data-subj="${name}"><th><div class="subj-name"><span>${SHORT[name] || name} <small class="sub">(${COURSE_CREDITS[name]}학점)</small></span>${info ? `<span class="dist-dot">📊</span>` : ""}</div></th>` +
         PEOPLE.map(p => {
           if(typeof s[p] !== "number") return `<td class="none">–</td>`;
           const ev = evalScore(s[p], info);
-          const ptHtml = r ? `<small class="pt">+${r[p].point}점</small>` : "";
+          const ptHtml = r ? `<small class="pt" title="${fmtNum(r[p].point)}점 × ${COURSE_CREDITS[name]}학점">+${fmtNum(r[p].point * COURSE_CREDITS[name])}점</small>` : "";
           const pctHtml = ev ? `<span class="pct ${ev.tier}">${fmtPct(ev)}</span>` : "";
           return `<td class="${r && r[p].rank === 1 ? "win" : ""}"><b>${s[p]}</b>${ptHtml}${pctHtml}</td>`;
         }).join("") + `</tr>`;
