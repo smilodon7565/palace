@@ -93,6 +93,8 @@ svg.bodymap{width:100%;min-width:680px;height:auto;max-height:470px;display:bloc
 .lesson-link .study-progress{display:table;margin-top:3px}
 .study-progress.is-progress{background:#fff2d5;color:#854800}
 .study-progress.is-complete{background:#e4f5ea;color:#17643b}
+.study-progress.is-wrong{background:var(--bad-bg);color:var(--bad)}
+.drill-picker .q-dot{width:auto;min-width:28px;padding:0 5px}
 .node-chip-bar .study-progress{display:table;margin:3px auto 0}
 .node-chip-bar .is-complete{background:#d8f5e4;color:#125c35;border-color:#168047}
 .node-chip-bar .is-progress{background:#fff7e6;color:#854800}
@@ -340,23 +342,23 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.13-1434"></script>
-<script src="data_ch18.js?v=2026.12.13-1434"></script>
-<script src="data_ch19.js?v=2026.12.13-1434"></script>
-<script src="data_ch20_22.js?v=2026.12.13-1434"></script>
-<script src="data_past_2023.js?v=2026.12.13-1434"></script>
-<script src="data_clicker.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_a.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_b.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_c.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_d.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_e.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_f.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_g.js?v=2026.12.13-1434"></script>
-<script src="data_lessons_h.js?v=2026.12.13-1434"></script>
-<script src="data_concept_variants.js?v=2026.12.13-1434"></script>
-<script src="data_notes.js?v=2026.12.13-1434"></script>
-<script src="data_terms.js?v=2026.12.13-1434"></script>
+<script src="data_core.js?v=2026.12.14-0047"></script>
+<script src="data_ch18.js?v=2026.12.14-0047"></script>
+<script src="data_ch19.js?v=2026.12.14-0047"></script>
+<script src="data_ch20_22.js?v=2026.12.14-0047"></script>
+<script src="data_past_2023.js?v=2026.12.14-0047"></script>
+<script src="data_clicker.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_a.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_b.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_c.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_d.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_e.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_f.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_g.js?v=2026.12.14-0047"></script>
+<script src="data_lessons_h.js?v=2026.12.14-0047"></script>
+<script src="data_concept_variants.js?v=2026.12.14-0047"></script>
+<script src="data_notes.js?v=2026.12.14-0047"></script>
+<script src="data_terms.js?v=2026.12.14-0047"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -602,8 +604,9 @@ function importStudyData(ev) {
       // v1.1 §4: 빈 {}·다른 과목·필드 타입 오류 백업은 거부 (기존 진도·로그 보호)
       if (!obj.storageKey && inc.subject !== SUBJECT_KEY) { alert("약품생화학2 백업 파일이 아닙니다 (과목 정보 없음)."); ev.target.value = ""; return; }
       if (inc.subject && inc.subject !== SUBJECT_KEY) { alert(`다른 과목 데이터입니다 (${inc.subject}).`); ev.target.value = ""; return; }
-      const known = ["completed","solvedExam","qSrs","logs"].filter(k => k in inc);
+      const known = ["completed","solvedExam","qSrs","logs","drillDone"].filter(k => k in inc);
       const badType = (("logs" in inc) && !Array.isArray(inc.logs)) || (("qSrs" in inc) && (typeof inc.qSrs !== "object" || inc.qSrs === null || Array.isArray(inc.qSrs)))
+        || (("drillDone" in inc) && (!inc.drillDone || typeof inc.drillDone !== "object" || Array.isArray(inc.drillDone)))
         || (("completed" in inc) && !(Array.isArray(inc.completed) || (inc.completed && typeof inc.completed === "object")))
         || (("solvedExam" in inc) && !(Array.isArray(inc.solvedExam) || (inc.solvedExam && typeof inc.solvedExam === "object")));
       if (!known.length || badType) { alert("불러오기 실패: 학습 기록 필드가 없거나 형식이 올바르지 않습니다. 기존 기록은 그대로 유지됩니다."); ev.target.value = ""; return; }
@@ -615,7 +618,11 @@ function importStudyData(ev) {
       merged.completed = Array.from(new Set([...toArrIds(state.completed), ...toArrIds(inc.completed)]));
       merged.solvedExam = Array.from(new Set([...toArrIds(state.solvedExam), ...incSolved]));
       merged.nodeMarks = Object.assign({}, inc.nodeMarks || {}, state.nodeMarks || {});
-      merged.drillDone = Object.assign({}, inc.drillDone || {}, state.drillDone || {});
+      merged.drillDone = { ...state.drillDone };
+      for (const [id, result] of Object.entries(inc.drillDone || {})) {
+        const current = merged.drillDone[id];
+        if (!current || drillTimestamp(result) > drillTimestamp(current)) merged.drillDone[id] = result;
+      }
       merged.finalNight = !!(state.finalNight || inc.finalNight);
       merged.finalNightAt = Math.max(state.finalNightAt || 0, inc.finalNightAt || 0) || (merged.finalNight ? Date.now() : 0);
       const srs = Object.assign({}, state.qSrs || {});
@@ -634,6 +641,7 @@ function importStudyData(ev) {
       state = merged;
       syncState.needReplace = true;
       ui.lastUndo = null;
+      clearDrillFeedback();
       saveState();
       render();
       const mergedSolvedValid = state.solvedExam.filter(id => Q_BY_ID[id] && !Q_BY_ID[id].ungradable).length;
@@ -684,6 +692,14 @@ function srsBadge(id, ungradable = false) {
   }
   return `<div class="srs-meta"><span class="srs-stage">${level}</span><span class="srs-next" data-srs-question="${esc(id)}" data-due="${isDue(id)}">${srsNextText(id, Date.now())}</span></div>`;
 }
+function appendStudyLog(entry) {
+  state.logs.push(entry);
+  if (state.logs.length > 2000) {
+    state.logs = state.logs.slice(-2000);
+    syncState.needReplace = true;
+    state.lastExportLogCount = Math.min(state.lastExportLogCount || 0, state.logs.length);
+  }
+}
 function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   const prevSrs = state.qSrs[q.id] ? JSON.parse(JSON.stringify(state.qSrs[q.id])) : null;
   const hadSolved = state.solvedExam.includes(q.id);
@@ -720,14 +736,14 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
     ok: !!ok, isCorrect: !!ok, idk: !!idk, isIdk: !!idk, chosen, selected: chosen,
     qual: s.lastQual, missedChecks: missedChecks || []
   };
-  state.logs.push(logEntry);
-  if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; state.lastExportLogCount = Math.min(state.lastExportLogCount || 0, state.logs.length); }
+  appendStudyLog(logEntry);
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, logTs: now };
   saveState();
 }
 function resetStudyProgress() {
   if (!confirm("풀이 진도·복습(SRS)·완료 표시를 초기화할까요?\n풀이 로그와 개념 표시(○△✕)는 보존됩니다. 먼저 📤 내보내기로 백업하는 것을 권장합니다.")) return;
   state.solvedExam = []; state.completed = []; state.qSrs = {}; state.drillDone = {};
+  clearDrillFeedback();
   state.finalNight = false; state.finalNightAt = 0;
   const now = Date.now();
   state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "reset", qid: "", ok: false, isCorrect: false, idk: false, isIdk: false, chosen: null, selected: null });
@@ -797,11 +813,10 @@ const ui = {
   maskSummary: false,
   recapNode: null,
   // Drill
-  drillSub: "switch", drillGuideCollapsed: false,
-  swIdx: 0, swPicked: null,
-  prIdx: 0, prPicked: null,
+  drillSub: "switch", drillGuideCollapsed: false, drillFilter: "all",
+  drillActive: {}, drillPicked: {}, drillUndo: null,
   atpInputs: {}, atpChecked: {},
-  ordIdx: 0, ordPicked: [], ordPool: [],
+  ordPicked: [], ordPool: null, ordResult: null,
   cmpMask: false,
   // Tab 3: Korean Past & Expected Quiz
   qCh: "all", qTier: "all", qStat: "all", qNode: null,
@@ -955,7 +970,6 @@ function setTab(t, scrollToTop = true) {
   ui.reviewQueue = null; ui.cReviewQueue = null;
   if (t === "quiz") { rebuildQuizSnap(); resetQView(); }
   if (t === "clicker") { rebuildClickerSnap(); resetCView(); }
-  if (t === "drill" && ui.drillSub === "order" && !ui.ordPool.length) initOrderDrill(ui.ordIdx);
   render();
   if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1084,11 +1098,10 @@ function recordCq(it, ok, chosen, manualCorrect = false) {
   else { s.lv = Math.max(0, level - 1); s.wrong = (s.wrong ?? s.wrongCount ?? 0) + 1; s.lastWrong = now; s.nextDue = now + WRONG_RETRY_MS; }
   s.level = s.lv; s.nextReview = s.nextDue; s.wrongCount = s.wrong ?? s.wrongCount ?? 0; s.lastAt = now; s.lastOk = !!ok; s.lastQual = ok ? "perfect" : "wrong";
   state.qSrs[it.id] = s;
-  state.logs.push({ ts: now, tsIso: new Date(now).toISOString(), type: "concept", qid: it.id, code: "개념확인", ch: it.nodeId.split("-")[0], kind: it.kind,
+  appendStudyLog({ ts: now, tsIso: new Date(now).toISOString(), type: "concept", qid: it.id, code: "개념확인", ch: it.nodeId.split("-")[0], kind: it.kind,
     topicId: it.nodeId, topicTitle: cqNodeName(it.nodeId), ok: !!ok, isCorrect: !!ok, idk: false, isIdk: false, chosen, selected: chosen,
     variantIndex: it.variantIndex, qual: s.lastQual, missedChecks: [], ...(manualCorrect ? { manualCorrect: true } : {}) });
   ui.lastUndo = { qid: it.id, prevSrs, hadSolved: state.solvedExam.includes(it.id), hadComp: state.completed.includes(it.id), logTs: now };
-  if (state.logs.length > 2000) { state.logs = state.logs.slice(-2000); syncState.needReplace = true; state.lastExportLogCount = Math.min(state.lastExportLogCount || 0, state.logs.length); }
   saveState();
 }
 function cqHtml(item) {
@@ -1456,127 +1469,225 @@ function drawBodyMap() {
 }
 
 // ========== 7. 탭 2: 생화학 특화 드릴 (4종) ==========
-function initOrderDrill(idx) {
-  ui.ordIdx = idx;
+const DRILL_GROUPS = { switch: SWITCH_DRILL, pair: PAIR_DRILL, atp: ATP_DRILLS, order: ORDER_DRILLS };
+const DRILL_FILTERS = [
+  ["all", "전체"], ["solved", "푼 문제"], ["new", "안 푼 문제"],
+  ["right", "최근 정답"], ["wrong", "최근 오답"]
+];
+function drillTimestamp(result) {
+  return typeof result === "number" ? result : Number(result?.ts) || 0;
+}
+function drillStatus(id) {
+  const result = state.drillDone[id];
+  if (!result) return "new";
+  return result.ok === false ? "wrong" : "right";
+}
+function drillMatches(id, filter = ui.drillFilter) {
+  const status = drillStatus(id);
+  return filter === "all" || (filter === "solved" ? status !== "new" : filter === status);
+}
+function drillBadge(id) {
+  const status = drillStatus(id);
+  const label = status === "right" ? "✓ 최근 정답" : status === "wrong" ? "✕ 최근 오답" : "안 푼 문제";
+  const tone = status === "right" ? "is-complete" : status === "wrong" ? "is-wrong" : "";
+  return progressBadge({ label, tone });
+}
+function clearDrillFeedback() {
+  ui.drillPicked = {};
+  ui.drillUndo = null;
+  ui.ordPool = null;
   ui.ordPicked = [];
-  const d = ORDER_DRILLS[idx];
-  ui.ordPool = d.items.map((text, i) => ({ text, i }));
-  for (let i = ui.ordPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ui.ordPool[i], ui.ordPool[j]] = [ui.ordPool[j], ui.ordPool[i]]; }
+  ui.ordResult = null;
+  ui.atpChecked = {};
+}
+function setDrillFilter(filter) {
+  ui.drillFilter = filter;
+  clearDrillFeedback();
+  render();
+}
+function setDrillSub(sub) {
+  if (ui.drillSub !== sub) clearDrillFeedback();
+  ui.drillSub = sub;
+  render();
+}
+function drillHasFeedback(kind, id) {
+  if (kind === "atp") return !!ui.atpChecked[id];
+  if (kind === "order") return ui.ordResult !== null;
+  return Number.isInteger(ui.drillPicked[kind]);
+}
+function drillList(kind) {
+  return DRILL_GROUPS[kind].filter(q => drillMatches(q.id) ||
+    ((kind === "atp" || ui.drillActive[kind] === q.id) && drillHasFeedback(kind, q.id)));
+}
+function initOrderDrill(d) {
+  ui.ordPicked = [];
+  ui.ordResult = null;
+  ui.ordPool = shuffle(d.items.map((text, i) => ({ text: text.replace(/^[①-⑳]\s*/, ""), i })));
+}
+function openDrillQuestion(kind, id) {
+  ui.drillActive[kind] = id;
+  delete ui.drillPicked[kind];
+  if (kind === "order") ui.ordPool = null;
+  ui.drillUndo = null;
+  render();
+}
+function recordDrill(kind, d, ok, selected, manualCorrect = false, previous = state.drillDone[d.id]) {
+  const ts = Date.now();
+  const entry = {
+    ts, tsIso: new Date(ts).toISOString(), type: "drill", kind, qid: d.id,
+    topicId: d.ch || "18", topicTitle: d.item || d.title || d.name,
+    ok, isCorrect: ok, idk: false, isIdk: false, chosen: selected, selected
+  };
+  if (manualCorrect) entry.manualCorrect = true;
+  state.drillDone[d.id] = { ts, ok };
+  appendStudyLog(entry);
+  ui.drillUndo = { kind, d, previous, entry };
+  saveState();
+}
+function correctDrill() {
+  const u = ui.drillUndo;
+  if (!u || u.entry.ok) return;
+  state.logs = state.logs.filter(l => l !== u.entry);
+  syncState.needReplace = true;
+  recordDrill(u.kind, u.d, true, u.entry.selected, true, u.previous ?? null);
+  render();
+}
+function undoDrill() {
+  const u = ui.drillUndo;
+  if (!u) return;
+  if (u.previous) state.drillDone[u.d.id] = u.previous;
+  else delete state.drillDone[u.d.id];
+  state.logs = state.logs.filter(l => l !== u.entry);
+  syncState.needReplace = true;
+  ui.drillUndo = null;
+  if (u.kind === "atp") delete ui.atpChecked[u.d.id];
+  else if (u.kind === "order") {
+    ui.ordResult = null;
+    ui.ordPool.push(ui.ordPicked.pop());
+  } else delete ui.drillPicked[u.kind];
+  saveState();
+  render();
+}
+function drillFeedbackControls(id) {
+  const u = ui.drillUndo;
+  if (u?.d.id !== id) return "";
+  return `<div class="btn-row">${u.entry.ok ? "" : '<button class="btn-xs" onclick="correctDrill()">✓ 맞았다고 처리</button>'}
+    <button class="btn-xs" onclick="undoDrill()">↩ 되돌리기</button></div>`;
+}
+function drillSequence(kind) {
+  const items = drillList(kind);
+  if (!items.length) return { items };
+  const index = Math.max(0, items.findIndex(x => x.id === ui.drillActive[kind]));
+  const d = items[index];
+  if (ui.drillActive[kind] !== d.id) {
+    ui.drillActive[kind] = d.id;
+    if (kind === "order") ui.ordPool = null;
+  }
+  return { items, d, index };
+}
+function drillPicker(kind, items, currentId) {
+  return `<div class="q-strip drill-picker" aria-label="드릴 문항 선택">${items.map(d => {
+    const status = drillStatus(d.id);
+    const num = DRILL_GROUPS[kind].indexOf(d) + 1;
+    const statusLabel = status === "right" ? "최근 정답" : status === "wrong" ? "최근 오답" : "안 푼 문제";
+    return `<button class="q-dot ${status === "right" ? "ok" : status === "wrong" ? "bad" : ""} ${d.id === currentId ? "cur" : ""}"
+      aria-current="${d.id === currentId}" title="${esc(d.item || d.title)} · ${statusLabel}"
+      aria-label="${num}번 · ${statusLabel}" onclick="openDrillQuestion('${kind}','${d.id}')">${num}${status === "right" ? " ✓" : status === "wrong" ? " ✕" : ""}</button>`;
+  }).join("")}</div>`;
+}
+function drillNavigation(kind, items, index) {
+  const previous = items[index - 1], next = items[index + 1];
+  return `<div class="btn-row" style="justify-content:center">
+    ${previous ? `<button class="btn" onclick="openDrillQuestion('${kind}','${previous.id}')">← 이전</button>` : ""}
+    ${next ? `<button class="btn btn-primary" onclick="openDrillQuestion('${kind}','${next.id}')">다음 →</button>` : ""}
+  </div>`;
+}
+function renderChoiceDrill(kind) {
+  const { items, d, index } = drillSequence(kind);
+  if (!d) return '<div class="card empty">해당 상태의 문항이 없습니다.</div>';
+  const picked = ui.drillPicked[kind];
+  const answered = Number.isInteger(picked);
+  const accepted = answered && drillStatus(d.id) === "right";
+  return `${drillPicker(kind, items, d.id)}<div class="card drill-card">
+    <div class="fbar"><span class="badge b-freq2">${d.ch}장</span>${drillBadge(d.id)}</div>
+    <div class="drill-q">${esc(d.item)}</div>
+    <div class="drill-opts">
+      ${d.options.map((opt, i) => {
+        const tone = !answered ? "" : i === d.ans ? "ok" : i === picked && !accepted ? "bad" : "";
+        return `<button class="drill-opt ${tone}" ${answered ? "disabled" : ""} onclick="pickDrillChoice('${kind}','${d.id}',${i})">${esc(opt)}</button>`;
+      }).join("")}
+    </div>
+    ${answered ? `<div class="ans-box" style="text-align:left;margin-top:16px" role="status">
+      <div class="ans-title">${accepted ? "✅ 정답 처리" : "❌ 오답 — 정답: " + esc(d.options[d.ans])}</div>
+      <div>${hlTerms(d.tip)}</div>${drillFeedbackControls(d.id)}
+    </div>` : ""}
+    ${drillNavigation(kind, items, index)}
+  </div>`;
+}
+function renderAtpDrills() {
+  const items = drillList("atp");
+  return `<div class="card" style="margin-bottom:14px">
+    <h3 style="margin:0 0 6px;font-size:15.5px">🧮 짝수 포화지방산 β-산화 순 ATP 계산기 <span class="badge b-freq6">공식: 14n − 6 (n=C/2)</span></h3>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">완전 산화 시 순 ATP를 입력하세요. CoA 유도체로 시작하면 2 ATP를 더합니다.</p>
+    <div class="atp-grid">
+      ${items.length ? items.map(a => {
+        const val = ui.atpInputs[a.id] ?? "";
+        const checked = ui.atpChecked[a.id];
+        const ok = drillStatus(a.id) === "right";
+        return `<div class="atp-card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px">${esc(a.name)} ${drillBadge(a.id)}</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">β-산화 ${a.rounds}회 · Acetyl-CoA ${a.acetyl}개 · 활성화 −2</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input class="atp-input" type="number" aria-label="${esc(a.name)} 순 ATP" placeholder="ATP" value="${esc(val)}" oninput="editAtpDrill('${a.id}',this)">
+            <button class="btn-xs" onclick="checkAtpDrill('${a.id}')">확인</button>
+          </div>
+          ${checked ? `<div class="atp-feedback" role="status"><span class="badge ${ok ? "b-srs-ok" : "b-srs-due"}">${ok ? "정답 처리" : "오답 · 정답: " + a.net}</span><div class="atp-note">${esc(a.note)}</div>${drillFeedbackControls(a.id)}</div>` : ""}
+        </div>`;
+      }).join("") : '<p class="empty">해당 상태의 ATP 계산 문제가 없습니다.</p>'}
+    </div></div>`;
+}
+function renderOrderDrill() {
+  const { items, d, index } = drillSequence("order");
+  if (!d) return '<div class="card empty">해당 상태의 순서 카드가 없습니다.</div>';
+  // An empty pool means all cards were selected. Only null means a new attempt.
+  if (ui.ordPool === null) initOrderDrill(d);
+  const done = ui.ordResult !== null;
+  const accepted = done && drillStatus(d.id) === "right";
+  return `<div class="card drill-card">
+    <h3 style="margin:0">순서 카드</h3>
+    ${drillPicker("order", items, d.id)}
+    <div class="drill-q" style="font-size:16.5px">${esc(d.title)} ${drillBadge(d.id)}</div>
+    <details style="font-size:13px"><summary>힌트 보기</summary>${esc(d.hint)}</details>
+    <div class="order-slot">
+      ${ui.ordPicked.length ? ui.ordPicked.map((x, i) => `<button class="order-chip picked" ${done ? "disabled" : ""} onclick="unpickOrder(${i})">${i + 1}. ${esc(x.text)}</button>`).join('<span aria-hidden="true">→</span>') : '<span>아래 카드를 순서대로 탭하세요.</span>'}
+    </div>
+    <div class="order-pool">${ui.ordPool.map((x, i) => `<button class="order-chip" onclick="pickOrder(${i})">${esc(x.text)}</button>`).join("")}</div>
+    ${done ? `<div class="ans-box" style="text-align:left" role="status">
+      <div class="ans-title">${accepted ? "✅ 정답 · 순서가 맞습니다" : "❌ 오답 · 순서가 다릅니다"}</div>
+      <div><b>정답 순서</b> ${d.items.map(x => esc(x.replace(/^[①-⑳]\s*/, ""))).join(" → ")}</div>
+      ${drillFeedbackControls(d.id)}
+    </div>` : ""}
+    <button class="btn" onclick="openDrillQuestion('order','${d.id}')">↻ 다시 섞기</button>
+    ${drillNavigation("order", items, index)}
+  </div>`;
 }
 function renderDrillTab() {
   const subs = [
     { id: "switch", label: `⚡ 장소·스위치 (${SWITCH_DRILL.length})` },
     { id: "pair", label: `💊 전구체·질환·약물 (${PAIR_DRILL.length})` },
-    { id: "atp", label: `🧮 ATP계산·순서` },
+    { id: "atp", label: "🧮 ATP계산·순서" },
     { id: "compare", label: `🧩 묶음 비교표 (${COMPARE_GROUPS.length})` }
   ];
+  const group = ui.drillSub;
+  const scope = group === "atp" ? [...ATP_DRILLS, ...ORDER_DRILLS] : DRILL_GROUPS[group];
+  const filters = scope ? `<div class="fbar" aria-label="드릴 풀이 상태">
+    ${DRILL_FILTERS.map(([id, label]) => `<button class="fbtn ${ui.drillFilter === id ? "active" : ""}" aria-pressed="${ui.drillFilter === id}" onclick="setDrillFilter('${id}')">${label} (${scope.filter(d => drillMatches(d.id, id)).length})</button>`).join("")}
+  </div>` : "";
   let body = "";
-  if (ui.drillSub === "switch") {
-    const d = SWITCH_DRILL[ui.swIdx % SWITCH_DRILL.length];
-    const done = Object.keys(state.drillDone).filter(k => k.startsWith("sw-")).length;
-    body = `<div class="card drill-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)">
-        <span class="badge b-freq2">${d.ch}장 · 장소/스위치</span>
-        <span>${ui.swIdx + 1} / ${SWITCH_DRILL.length} (누적 ${done})</span>
-      </div>
-      <div class="drill-q">${esc(d.item)}</div>
-      <div class="drill-opts">
-        ${d.options.map((opt, i) => {
-          let cls = "drill-opt";
-          if (ui.swPicked !== null) {
-            if (i === d.ans) cls += " ok";
-            else if (i === ui.swPicked) cls += " bad";
-          }
-          return `<button class="${cls}" onclick="pickSwitch(${i})">${esc(opt)}</button>`;
-        }).join("")}
-      </div>
-      ${ui.swPicked !== null ? `
-        <div class="ans-box" style="text-align:left;margin-top:16px">
-          <div class="ans-title">${ui.swPicked === d.ans ? "✅ 정답!" : "❌ 오답 — 정답: " + esc(d.options[d.ans])}</div>
-          <div style="font-size:14px;line-height:1.65">${hlTerms(d.tip)}</div>
-        </div>
-        <div class="btn-row" style="justify-content:center">
-          <button class="btn" onclick="ui.swIdx=(ui.swIdx-1+SWITCH_DRILL.length)%SWITCH_DRILL.length;ui.swPicked=null;render()">← 이전</button>
-          <button class="btn btn-primary" onclick="ui.swIdx=(ui.swIdx+1)%SWITCH_DRILL.length;ui.swPicked=null;render()">다음 드릴 →</button>
-        </div>` : ""}
-    </div>`;
-  } else if (ui.drillSub === "pair") {
-    const d = PAIR_DRILL[ui.prIdx % PAIR_DRILL.length];
-    const done = Object.keys(state.drillDone).filter(k => k.startsWith("pr-")).length;
-    body = `<div class="card drill-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)">
-        <span class="badge b-new">${d.ch}장 · 전구체/질환/약물</span>
-        <span>${ui.prIdx + 1} / ${PAIR_DRILL.length} (누적 ${done})</span>
-      </div>
-      <div class="drill-q">${esc(d.item)}</div>
-      <div class="drill-opts">
-        ${d.options.map((opt, i) => {
-          let cls = "drill-opt";
-          if (ui.prPicked !== null) {
-            if (i === d.ans) cls += " ok";
-            else if (i === ui.prPicked) cls += " bad";
-          }
-          return `<button class="${cls}" onclick="pickPair(${i})">${esc(opt)}</button>`;
-        }).join("")}
-      </div>
-      ${ui.prPicked !== null ? `
-        <div class="ans-box" style="text-align:left;margin-top:16px">
-          <div class="ans-title">${ui.prPicked === d.ans ? "✅ 정답!" : "❌ 오답 — 정답: " + esc(d.options[d.ans])}</div>
-          <div style="font-size:14px;line-height:1.65">${hlTerms(d.tip)}</div>
-        </div>
-        <div class="btn-row" style="justify-content:center">
-          <button class="btn" onclick="ui.prIdx=(ui.prIdx-1+PAIR_DRILL.length)%PAIR_DRILL.length;ui.prPicked=null;render()">← 이전</button>
-          <button class="btn btn-primary" onclick="ui.prIdx=(ui.prIdx+1)%PAIR_DRILL.length;ui.prPicked=null;render()">다음 드릴 →</button>
-        </div>` : ""}
-    </div>`;
-  } else if (ui.drillSub === "atp") {
-    if (!ui.ordPool.length) initOrderDrill(ui.ordIdx);
-    const d = ORDER_DRILLS[ui.ordIdx];
-    const doneOrd = ui.ordPicked.length === d.items.length;
-    const isOkOrd = doneOrd && ui.ordPicked.every((x, idx) => x.text === d.items[idx]);
-    body = `
-    <div class="card" style="margin-bottom:14px">
-      <h3 style="margin:0 0 6px;font-size:15.5px">🧮 짝수 포화지방산 β-산화 순 ATP 계산기 <span class="badge b-freq6">공식: 14n − 6 (n=C/2)</span></h3>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">각 지방산 완전 산화 시 순 ATP 몰수를 직접 입력해 확인하세요. (이미 CoA 유도체로 시작하면 +2 ATP!)</p>
-      <div class="atp-grid">
-        ${ATP_DRILLS.map(a => {
-          const val = ui.atpInputs[a.id] ?? "";
-          const chk = ui.atpChecked[a.id];
-          const ok = chk && Number(val) === a.net;
-          return `<div class="atp-card">
-            <div style="font-weight:800;font-size:14px;margin-bottom:6px">${esc(a.name)}</div>
-            <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">β-산화 ${a.rounds}회 · Acetyl-CoA ${a.acetyl}개 · 활성화 −2</div>
-            <div style="display:flex;gap:6px;align-items:center">
-              <input class="atp-input" type="number" placeholder="ATP" value="${esc(val)}" oninput="ui.atpInputs['${a.id}']=this.value;if(ui.atpChecked['${a.id}']){ui.atpChecked['${a.id}']=false;const card=this.closest('.atp-card');if(card){const b=card.querySelector('.badge');if(b)b.remove();const n=card.querySelector('.atp-note');if(n)n.remove();}}">
-              <button class="btn-xs" onclick="if(String(ui.atpInputs['${a.id}']??'').trim()===''){alert('ATP 숫자를 먼저 입력하세요.');return;}ui.atpChecked['${a.id}']=true;render()">확인</button>
-              ${chk ? `<span class="badge ${ok?"b-srs-ok":"b-srs-due"}">${ok?"정답!":"정답: "+a.net}</span>` : ""}
-            </div>
-            ${chk ? `<div class="atp-note" style="margin-top:8px;font-size:12px;color:#334155;line-height:1.5">${esc(a.note)}</div>` : ""}
-          </div>`;
-        }).join("")}
-      </div>
-    </div>
-    <div class="card drill-card">
-      <div class="fbar" style="justify-content:center">
-        ${ORDER_DRILLS.map((x, i) => `<button class="fbtn ${i===ui.ordIdx?"active":""}" onclick="initOrderDrill(${i});render()">${i+1}. ${esc(x.ch)}장</button>`).join("")}
-      </div>
-      <div class="drill-q" style="font-size:16.5px">${esc(d.title)}</div>
-      <div style="font-size:13px;color:var(--muted)">💡 ${esc(d.hint)}</div>
-      <div class="order-slot">
-        ${ui.ordPicked.length ? ui.ordPicked.map((x, idx) => `<button class="order-chip picked" onclick="unpickOrder(${idx})">${idx+1}. ${esc(x.text)}</button>`).join('<span style="color:var(--muted)">→</span>') : `<span style="color:var(--muted);font-size:13px">아래 카드를 순서대로 탭하세요</span>`}
-      </div>
-      <div class="order-pool">
-        ${ui.ordPool.map((x, idx) => `<button class="order-chip" onclick="pickOrder(${idx})">${esc(x.text)}</button>`).join("")}
-      </div>
-      ${doneOrd ? `<div class="ans-box" style="text-align:left">
-        <div class="ans-title">${isOkOrd ? "✅ 완벽한 순서!" : "❌ 순서가 다릅니다"}</div>
-        <div><b>정답:</b> ${d.items.map(esc).join(" → ")}</div>
-      </div>` : ""}
-      <div class="btn-row" style="justify-content:center">
-        <button class="btn" onclick="initOrderDrill(ui.ordIdx);render()">↻ 다시 섞기</button>
-        <button class="btn btn-primary" onclick="initOrderDrill((ui.ordIdx+1)%ORDER_DRILLS.length);render()">다음 순서 →</button>
-      </div>
-    </div>`;
+  if (group === "switch" || group === "pair") {
+    body = renderChoiceDrill(group);
+  } else if (group === "atp") {
+    body = renderAtpDrills() + renderOrderDrill();
   } else {
     body = `
     <div class="fbar">
@@ -1611,41 +1722,61 @@ function renderDrillTab() {
       </div>
       <div class="drill-intro-sub">긴 족보·복수정답·⑤ 답 없음 함정 문제를 풀기 전에, <b>박미소 교수님 시험에서 가장 자주 바꿔 내는 암기 포인트만 10~20초씩 빠르게 반복 훈련</b>하는 곳입니다.</div>
       <div class="drill-intro-grid">
-        <div class="drill-intro-item ${ui.drillSub==="switch"?"on":""}" onclick="ui.drillSub='switch';render()"><b>⚡ 장소·스위치 (${SWITCH_DRILL.length})</b>세포질 vs 미토콘드리아, 인슐린·LXR(ON) vs AMPK·글루카곤(OFF), CPS I vs II, 수용성 vs 핵수용체 2지선다 고속 훈련</div>
-        <div class="drill-intro-item ${ui.drillSub==="pair"?"on":""}" onclick="ui.drillSub='pair';render()"><b>💊 전구체·질환·약물 (${PAIR_DRILL.length})</b>Arg→NO·Gly→헴·GSH, PKU·MSUD·FH·NPC·Lesch-Nyhan, 스타틴·5-FU·MTX·PPAR 약물 표적 1:1 짝짓기</div>
-        <div class="drill-intro-item ${ui.drillSub==="atp"?"on":""}" onclick="ui.drillSub='atp';render()"><b>🧮 ATP계산·순서 (4+6)</b>β-산화 C14·16·18·20 순 ATP 직접 계산 + 지방산 합성/β-산화/콜레스테롤/요소회로/헴 분해 탭 순서 배열</div>
-        <div class="drill-intro-item ${ui.drillSub==="compare"?"on":""}" onclick="ui.drillSub='compare';render()"><b>🧩 묶음 비교표 (${COMPARE_GROUPS.length})</b>지방산 합성 vs β-산화, 지단백질 5종, 퓨린 vs 피리미딘, 일탄소 3조효소, 당뇨 1/2형 표를 <b>🙈 가리고 떠올리기</b></div>
+        <div class="drill-intro-item ${ui.drillSub==="switch"?"on":""}" onclick="setDrillSub('switch')"><b>⚡ 장소·스위치 (${SWITCH_DRILL.length})</b>세포질 vs 미토콘드리아, 인슐린·LXR(ON) vs AMPK·글루카곤(OFF), CPS I vs II, 수용성 vs 핵수용체 2지선다 고속 훈련</div>
+        <div class="drill-intro-item ${ui.drillSub==="pair"?"on":""}" onclick="setDrillSub('pair')"><b>💊 전구체·질환·약물 (${PAIR_DRILL.length})</b>Arg→NO·Gly→헴·GSH, PKU·MSUD·FH·NPC·Lesch-Nyhan, 스타틴·5-FU·MTX·PPAR 약물 표적 1:1 짝짓기</div>
+        <div class="drill-intro-item ${ui.drillSub==="atp"?"on":""}" onclick="setDrillSub('atp')"><b>🧮 ATP계산·순서 (4+6)</b>β-산화 C14·16·18·20 순 ATP 직접 계산 + 지방산 합성/β-산화/콜레스테롤/요소회로/헴 분해 탭 순서 배열</div>
+        <div class="drill-intro-item ${ui.drillSub==="compare"?"on":""}" onclick="setDrillSub('compare')"><b>🧩 묶음 비교표 (${COMPARE_GROUPS.length})</b>지방산 합성 vs β-산화, 지단백질 5종, 퓨린 vs 피리미딘, 일탄소 3조효소, 당뇨 1/2형 표를 <b>🙈 가리고 떠올리기</b></div>
       </div>
       <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 대사 지도에서 한 단원 스토리와 슬라이드를 본 직후, 이 드릴로 <b>장소·전구체·약물·ATP 공식만 2~3분 빠르게 굳히고</b> 🎯 족보·예상 실전으로 넘어가면 ⑤ 답 없음·복수정답 함정에 훨씬 덜 걸립니다.</div>
     </div>`;
 
   document.getElementById("app").innerHTML = `
     ${introHtml}
-    <div class="fbar">${subs.map(s => `<button class="fbtn ${ui.drillSub===s.id?"active":""}" onclick="ui.drillSub='${s.id}';render()">${s.label}</button>`).join("")}</div>
+    <div class="fbar">${subs.map(s => `<button class="fbtn ${ui.drillSub===s.id?"active":""}" onclick="setDrillSub('${s.id}')">${s.label}</button>`).join("")}</div>
+    ${filters}
     ${body}`;
 }
-function pickSwitch(i) {
-  if (ui.swPicked !== null) return;
-  const d = SWITCH_DRILL[ui.swIdx % SWITCH_DRILL.length];
-  ui.swPicked = i;
-  if (i === d.ans) { state.drillDone[d.id] = Date.now(); saveState(); }
+function pickDrillChoice(kind, id, index) {
+  const d = DRILL_GROUPS[kind].find(q => q.id === id);
+  if (!d || ui.drillActive[kind] !== id || drillHasFeedback(kind, id)) return;
+  ui.drillPicked[kind] = index;
+  recordDrill(kind, d, index === d.ans, index);
   render();
 }
-function pickPair(i) {
-  if (ui.prPicked !== null) return;
-  const d = PAIR_DRILL[ui.prIdx % PAIR_DRILL.length];
-  ui.prPicked = i;
-  if (i === d.ans) { state.drillDone[d.id] = Date.now(); saveState(); }
+function editAtpDrill(id, input) {
+  ui.atpInputs[id] = input.value;
+  if (ui.atpChecked[id]) {
+    delete ui.atpChecked[id];
+    input.closest(".atp-card").querySelector(".atp-feedback")?.remove();
+    if (ui.drillUndo?.d.id === id) ui.drillUndo = null;
+  }
+}
+function checkAtpDrill(id) {
+  const d = ATP_DRILLS.find(q => q.id === id);
+  const value = ui.atpInputs[id]?.trim();
+  if (!d || ui.atpChecked[id]) return;
+  if (!value || !Number.isFinite(Number(value))) { alert("ATP 숫자를 먼저 입력하세요."); return; }
+  ui.atpChecked[id] = true;
+  recordDrill("atp", d, Number(value) === d.net, Number(value));
   render();
 }
-function pickOrder(poolIdx) {
-  const item = ui.ordPool.splice(poolIdx, 1)[0];
-  if (item) ui.ordPicked.push(item);
+function pickOrder(poolIndex) {
+  if (ui.ordResult !== null || !ui.ordPool?.[poolIndex]) return;
+  const [item] = ui.ordPool.splice(poolIndex, 1);
+  ui.ordPicked.push(item);
+  if (!ui.ordPool.length) {
+    const d = ORDER_DRILLS.find(q => q.id === ui.drillActive.order);
+    // Repeated visible steps, such as FAS's two reductions, are interchangeable.
+    const ok = ui.ordPicked.every((x, index) => x.text === d.items[index].replace(/^[①-⑳]\s*/, ""));
+    ui.ordResult = ok;
+    recordDrill("order", d, ok, ui.ordPicked.map(x => x.i));
+  }
   render();
 }
-function unpickOrder(pickIdx) {
-  const item = ui.ordPicked.splice(pickIdx, 1)[0];
-  if (item) ui.ordPool.push(item);
+function unpickOrder(pickIndex) {
+  if (ui.ordResult !== null || !ui.ordPicked[pickIndex]) return;
+  const [item] = ui.ordPicked.splice(pickIndex, 1);
+  ui.ordPool.push(item);
   render();
 }
 
