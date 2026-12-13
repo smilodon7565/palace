@@ -67,16 +67,16 @@ window.BIOCHEM_CH18_QUESTIONS = [
   {
     id: "B18-24-30", code: "24-30", ch: "18", nodeId: "18-2", group: "β-산화 4단계 · 전자전달계 연계",
     kind: "mc", tier: "past", freq: 2, ppt: "18-1 31~35p",
-    q: "지방산 β-산화 4단계 중 미토콘드리아 전자전달계의 Ubiquinone(Q)으로 ETF → ETF:Q oxidoreductase를 거쳐 전자를 전달하는 분자(FADH₂)를 생성하는 단계는?",
+    q: "지방산 β-산화 4단계 중 미토콘드리아 호흡사슬의 복합체 I을 거치지 않고 유비퀴논(Q)으로 전자를 보내는 경로에 연결되는 단계는?",
     choices: [
-      "① 1단계: Acyl-CoA dehydrogenase (탈수소)",
-      "② 2단계: Enoyl-CoA hydratase (수화)",
-      "③ 3단계: β-hydroxyacyl-CoA dehydrogenase (탈수소)",
-      "④ 4단계: Thiolase (절단)",
-      "⑤ 답 없음"
+      "1단계: Acyl-CoA dehydrogenase (탈수소)",
+      "2단계: Enoyl-CoA hydratase (수화)",
+      "3단계: β-hydroxyacyl-CoA dehydrogenase (탈수소)",
+      "4단계: Thiolase (절단)",
+      "답 없음"
     ],
     ans: 0, ansText: "① (1단계 Acyl-CoA dehydrogenase)",
-    explain: "○ ① 1단계(acyl-CoA dehydrogenase)가 **FADH₂**를 만들어 ETF → ETF:Q oxidoreductase → **Ubiquinone(Q)**으로 전자를 전달합니다.\n※ 참고: 3단계(β-hydroxyacyl-CoA dehydrogenase)는 **NADH**를 만들어 **Complex I**으로 전달합니다(약사국시·25-45 출제).",
+    explain: "1단계의 Acyl-CoA dehydrogenase가 지방 아실-CoA에서 받은 전자로 결합된 FAD를 환원합니다. 전자는 ETF → ETF:Q oxidoreductase → **유비퀴논(Q)**으로 이동합니다.\n※ 참고: 3단계(β-hydroxyacyl-CoA dehydrogenase)는 **NADH**를 만들어 **Complex I**으로 전달합니다(약사국시·25-45 출제).",
     related: ["25-45", "25-4", "24-주10"]
   },
   {
@@ -274,18 +274,18 @@ window.BIOCHEM_CH18_QUESTIONS = [
     related: ["25-52", "신규-18-2"]
   },
   {
-    id: "B18-25-52", code: "25-52", ch: "18", nodeId: "18-4", group: "PIP₂ 전구체 (답 없음 함정)",
+    id: "B18-25-52", modified: true, lesson: 1, code: "25-52", ch: "18", nodeId: "18-4", group: "PIP₂ 전구체 (답 없음 함정)",
     kind: "mc", tier: "past", freq: 2, ppt: "18-2 6~7p", noAnsTrap: true,
     q: "Phospholipase C(PLC)에 의해 분해되어 Diacylglycerol(DAG)과 Inositol 1,4,5-trisphosphate(IP₃)를 생성하는 막 인지질 전구체는?",
     choices: [
-      "Phosphatidylcholine (PC)",
-      "Phosphatidylethanolamine (PE)",
-      "Phosphatidylserine (PS)",
       "Phosphatidic acid (PA)",
+      "Phosphatidylcholine (PC)",
+      "Phosphatidylserine (PS)",
+      "Phosphatidylglycerol (PG)",
       "답 없음"
     ],
     ans: 4, ansText: "⑤ 답 없음 (정답: PIP₂ = Phosphatidylinositol 4,5-bisphosphate)",
-    explain: "전구체는 **PIP₂(Phosphatidylinositol 4,5-bisphosphate)**입니다. 보기에 PIP₂가 없으므로 **⑤ 답 없음**이 정답입니다.",
+    explain: "PLC가 직접 자르는 기질은 **PIP₂(Phosphatidylinositol 4,5-bisphosphate)**입니다. PA(포스파티드산)는 PI와 PIP₂ 합성으로 이어질 수 있는 상류 중간체입니다. 복원본 선지 중 직접 기질이 없으므로 **⑤ 답 없음**입니다.",
     related: ["24-서3", "신규-18-2"]
   },
   // 강의 신규 예상 (18장)

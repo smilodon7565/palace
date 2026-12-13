@@ -13,7 +13,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
   {
     id: "B19-24-20", code: "24-20", ch: "19", nodeId: "19-2", group: "요소회로 직접 구성요소",
     kind: "mc", multi: true, tier: "past", freq: 2, ppt: "19-1 27~33p",
-    q: "요소회로(Urea cycle)의 직접적인 구성요소(중간체/기질)가 아닌 것을 모두 고르시오. (2024 기출 복수 체크 반영)",
+    q: "요소회로(Urea cycle)의 직접적인 구성요소(중간체/기질)가 아닌 것을 모두 고르시오. (2024 복원본 2쪽)",
     choices: [
       "Aspartate (Asp)",
       "Glutamate",
@@ -46,10 +46,9 @@ window.BIOCHEM_CH19_QUESTIONS = [
     q: "요소회로에서 방출되는 요소(Urea)의 두 질소(-NH₂) 기원이 되는 두 분자를 모두 고르시오.",
     choices: [
       "Carbamoyl phosphate",
-      "Alanine",
       "Glutamine",
-      "Aspartate",
-      "Glutamate"
+      "Glutarate",
+      "Aspartate"
     ],
     ans: [0, 3], ansText: "① Carbamoyl phosphate, ④ Aspartate",
     explain: "요소 1분자의 질소 2개는 ① 미토콘드리아의 **Carbamoyl phosphate**(NH₄⁺ 유래)와 ② 세포질의 **Aspartate**에서 각각 1개씩 공급됩니다.",
@@ -89,19 +88,20 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-37", "24-22"]
   },
   {
-    id: "B19-25-37", reconstructed: true, code: "25-37", ch: "19", nodeId: "19-2", group: "Argininosuccinate → Fumarate",
+    id: "B19-25-37", lesson: 3, code: "25-37", ch: "19", nodeId: "19-2", group: "Argininosuccinate → Fumarate",
     kind: "mc", tier: "past", freq: 2, ppt: "19-1 32~34p",
     q: "요소회로 중 Argininosuccinate가 분해될 때 생성되어 TCA 회로의 직접 중간체가 되는 물질은?",
     choices: [
-      "Citrate",
+      "Oxaloacetate",
       "Fumarate",
-      "Succinyl-CoA",
-      "Pyruvate",
-      "답 없음"
+      "Malate",
+      "α-Ketoglutarate",
+      "Succinyl-CoA"
     ],
     ans: 1, ansText: "② Fumarate",
-    explain: "Argininosuccinase가 Argininosuccinate를 **Arginine + Fumarate**로 절단합니다. (퓨린 IMP→AMP 전환에서도 동일한 Fumarate 부산물이 생성됩니다!)",
-    related: ["24-주8", "24-4", "24-22"]
+    explain: "Argininosuccinase가 Argininosuccinate를 **Arginine + Fumarate**로 절단합니다. 말산은 푸마르산의 다음 대사산물입니다. 퓨린의 IMP → AMP 경로에서도 푸마르산이 나옵니다.",
+    choiceNotes: ["TCA 중간체지만 이 절단 반응에서 생기지 않습니다.", "아르기닌과 함께 직접 생성됩니다.", "푸마르산에 물이 붙는 다음 반응에서 생깁니다.", "TCA 중간체지만 이 절단 반응에서 생기지 않습니다.", "TCA 중간체지만 이 절단 반응에서 생기지 않습니다."],
+    related: ["23-41", "24-주8", "24-4", "24-22"]
   },
 
   // 아미노기 전이 · PLP · GDH · Glc-Ala
@@ -216,9 +216,9 @@ window.BIOCHEM_CH19_QUESTIONS = [
     q: "일탄소 전달(One-carbon transfers)에 관여하는 보조인자를 모두 고르시오.",
     choices: [
       "Biotin",
-      "Pyridoxal phosphate (PLP)",
       "NAD⁺",
-      "FAD",
+      "Pyridoxal phosphate (PLP)",
+      "Lipoic acid (리포산)",
       "Tetrahydrofolate (THF)"
     ],
     ans: [0, 4], ansText: "① Biotin, ⑤ Tetrahydrofolate (※ 3총사: Biotin, THF, SAM)",
@@ -235,7 +235,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
     related: ["25-38", "24-24"]
   },
   {
-    id: "B19-25-38", code: "25-38", ch: "19", nodeId: "19-3", group: "SAM (DNA 메틸화)",
+    id: "B19-25-38", reconstructed: true, lesson: 1, code: "25-38", ch: "19", nodeId: "19-3", group: "SAM (DNA 메틸화)",
     kind: "mc", tier: "past", freq: 2, ppt: "19-2 11~12p",
     q: "DNA 등의 생체 메틸화(methylation) 반응에서 메틸기 공여체로 관여하는 조효소는?",
     choices: [
@@ -246,7 +246,7 @@ window.BIOCHEM_CH19_QUESTIONS = [
       "답 없음"
     ],
     ans: 2, ansText: "③ S-adenosylmethionine (SAM)",
-    explain: "※ 25년 족보 복원 지문에 '효소'로 잘못 적혀 있으나 SAM은 효소가 아니라 **메틸기 전달 조효소**입니다.",
+    explain: "25년 공유 복원본 6쪽은 ‘효소’를 묻고 답을 SAM으로 적었으며, 추가 풀이에서는 둘을 구분합니다. **DNA 메틸기전달효소(DNA methyltransferase)**가 반응을 촉매하고, **SAM**이 메틸기를 공여합니다. 앱의 문제는 공여체를 묻도록 보완했고, 선지는 연습용입니다.",
     related: ["24-주9", "24-24"]
   },
   {
