@@ -314,14 +314,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.13-1256"></script>
-<script src="study-core.js?v=2026.12.13-1256"></script>
-<script src="data_core.js?v=2026.12.13-1256"></script>
-<script src="data_terms.js?v=2026.12.13-1256"></script>
-<script src="data_deep.js?v=2026.12.13-1256"></script>
-<script src="data_figures.js?v=2026.12.13-1256"></script>
-<script src="data_story_quiz.js?v=2026.12.13-1256"></script>
-<script src="data_questions.js?v=2026.12.13-1256"></script>
+<script src="config.js?v=2026.12.14-0057"></script>
+<script src="study-core.js?v=2026.12.14-0057"></script>
+<script src="data_core.js?v=2026.12.14-0057"></script>
+<script src="data_terms.js?v=2026.12.14-0057"></script>
+<script src="data_deep.js?v=2026.12.14-0057"></script>
+<script src="data_figures.js?v=2026.12.14-0057"></script>
+<script src="data_story_quiz.js?v=2026.12.14-0057"></script>
+<script src="data_questions.js?v=2026.12.14-0057"></script>
 <script>
 (function () {
   "use strict";
@@ -683,6 +683,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     CQ_SESSION = {
       title: (gObj ? (gObj.ch + "장 · " + gObj.title) : "개념 확인") + " (" + modeLabel + " " + list.length + "문항)",
       gid: gid,
+      isReview: false,
       items: list.slice(),
       idx: 0,
       ok: 0,
@@ -713,6 +714,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     CQ_SESSION = {
       title: "🔁 오늘 권장 개념 복습 (" + list.length + "문항" + (due.length > list.length ? (" · 우선순위 선별") : "") + ")",
       gid: null,
+      isReview: true,
       items: list,
       idx: 0,
       ok: 0,
@@ -742,6 +744,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     CQ_SESSION = {
       title: "❌ 개념 확인 오답 복습 (" + list.length + "문항)",
       gid: null,
+      isReview: true,
       items: list,
       idx: 0,
       ok: 0,
@@ -789,8 +792,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (ok) CQ_SESSION.ok++;
     else {
       CQ_SESSION.bad++;
-      // 같은 세션 안 재출제는 문제 수로 셈: 4문제 뒤 1회만 재출제 (§2.3 #1)
-      if (!CQ_SESSION.requeued[item.qid]) {
+      // 복습 세션에서만 4문제 뒤 1회 재출제 (단락 개념 확인에서는 해당 문제만 깔끔하게 1회 풀이)
+      if (CQ_SESSION.isReview && !CQ_SESSION.requeued[item.qid]) {
         CQ_SESSION.requeued[item.qid] = true;
         var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
         CQ_SESSION.items.splice(ins, 0, item);
@@ -833,17 +836,22 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var box = document.getElementById("cq-box");
     if (!CQ_SESSION || !box) return;
     if (CQ_SESSION.idx >= CQ_SESSION.items.length) {
+      var isRev = !!CQ_SESSION.isReview;
       var dueNow = countConceptDue();
       var recNow = Math.min(REVIEW_CAP, dueNow);
-      var html = '<div class="fig-head"><strong>🎉 개념 확인 완료!</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
+      var html = '<div class="fig-head"><strong>' + (isRev ? '🎉 개념 복습 완료!' : '🎉 개념 확인 완료!') + '</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
       html += '<div class="stat-grid" style="margin-top:10px;">';
       html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + CQ_SESSION.ok + '</div><div class="stat-lbl">맞힘</div></div>';
-      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + CQ_SESSION.bad + '</div><div class="stat-lbl">틀림 (세션 내 재확인)</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + CQ_SESSION.bad + '</div><div class="stat-lbl">' + (isRev ? '틀림 (세션 내 재확인)' : '틀림 (복습 탭에 예약됨)') + '</div></div>';
       html += '</div>';
       html += '<div class="btn-row">';
-      if (recNow > 0) html += '<button class="btn primary" id="cq-enter-btn" onclick="startConceptDueQuiz()">🔁 권장 복습 이어하기 (' + recNow + '문항) [Enter]</button>';
+      if (isRev && recNow > 0) {
+        html += '<button class="btn primary" id="cq-enter-btn" onclick="startConceptDueQuiz()">🔁 권장 복습 이어하기 (' + recNow + '문항) [Enter]</button>';
+        html += '<button class="btn" id="cq-close-btn" onclick="closeConceptModal()">복습 화면으로 돌아가기</button>';
+      } else {
+        html += '<button class="btn primary" id="cq-close-btn" onclick="closeConceptModal()">' + (isRev ? '복습 화면으로 돌아가기 [Enter]' : '개념 화면으로 돌아가기 [Enter]') + '</button>';
+      }
       if (isMapQuizSuggested()) html += '<button class="btn" onclick="startMapQuiz()">🗺️ 1분 큰 틀 지도 점검</button>';
-      html += '<button class="btn" id="cq-close-btn" onclick="closeConceptModal()">개념 화면으로 돌아가기</button>';
       html += '</div>';
       box.innerHTML = html;
       return;
@@ -904,8 +912,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
     if (CQ_SESSION.answered) {
       var chInfo = getChInfo(item.ch);
+      var wrongMsg = CQ_SESSION.isReview
+        ? ('❌ 오답 — 4문제 뒤 1회 재확인 + ' + WRONG_LABEL + ' 뒤 복습 예약')
+        : ('❌ 오답 — 복습 탭에 예약됨 (' + WRONG_LABEL + ' 뒤)');
       html += '<div class="box ' + (CQ_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
-      html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : '❌ 오답 — 4문제 뒤 1회 재확인 + ' + WRONG_LABEL + ' 뒤 복습 예약') + '</div>';
+      html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : wrongMsg) + '</div>';
       html += esc(item.exp);
       html += '<div style="margin-top:6px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + item.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(item.groupTitle) + '</div>';
       html += '</div>';
@@ -2404,7 +2415,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.13-1256";
+      var cur = "2026.12.14-0057";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
