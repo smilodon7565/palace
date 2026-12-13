@@ -332,22 +332,22 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.13-0950"></script>
-<script src="data_ch18.js?v=2026.12.13-0950"></script>
-<script src="data_ch19.js?v=2026.12.13-0950"></script>
-<script src="data_ch20_22.js?v=2026.12.13-0950"></script>
-<script src="data_clicker.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_a.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_b.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_c.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_d.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_e.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_f.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_g.js?v=2026.12.13-0950"></script>
-<script src="data_lessons_h.js?v=2026.12.13-0950"></script>
-<script src="data_concept_variants.js?v=2026.12.13-0950"></script>
-<script src="data_notes.js?v=2026.12.13-0950"></script>
-<script src="data_terms.js?v=2026.12.13-0950"></script>
+<script src="data_core.js?v=2026.12.13-1001"></script>
+<script src="data_ch18.js?v=2026.12.13-1001"></script>
+<script src="data_ch19.js?v=2026.12.13-1001"></script>
+<script src="data_ch20_22.js?v=2026.12.13-1001"></script>
+<script src="data_clicker.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_a.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_b.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_c.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_d.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_e.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_f.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_g.js?v=2026.12.13-1001"></script>
+<script src="data_lessons_h.js?v=2026.12.13-1001"></script>
+<script src="data_concept_variants.js?v=2026.12.13-1001"></script>
+<script src="data_notes.js?v=2026.12.13-1001"></script>
+<script src="data_terms.js?v=2026.12.13-1001"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -718,6 +718,28 @@ function resetStudyProgress() {
   ui.lastUndo = null; ui.reviewQueue = null; ui.cReviewQueue = null;
   ui.cqAns = {}; ui.cqQueue = null;
   rebuildQuizSnap(); rebuildClickerSnap(); resetQView(); resetCView();
+  saveState(); render();
+}
+// 방금 틀린 답(실수·오타 등)을 맞은 것으로 바꿔 기록한다. 풀이 로그에는 manualCorrect 표시를 남긴다.
+function lastAttemptWrong() {
+  const u = ui.lastUndo;
+  const l = u && state.logs.find(x => x.ts === u.logTs && x.qid === u.qid);
+  return !!l && l.isCorrect === false;
+}
+function markCorrect() {
+  const u = ui.lastUndo;
+  if (!u || !lastAttemptWrong()) return;
+  const q = Q_BY_ID[u.qid];
+  const l = state.logs.find(x => x.ts === u.logTs && x.qid === u.qid);
+  if (!q || !l) return;
+  const chosen = l.chosen;
+  if (u.prevSrs) state.qSrs[u.qid] = u.prevSrs; else delete state.qSrs[u.qid];
+  if (!u.hadSolved) state.solvedExam = state.solvedExam.filter(x => x !== u.qid);
+  if (!u.hadComp) state.completed = state.completed.filter(x => x !== u.qid);
+  state.logs = state.logs.filter(x => !(x.ts === u.logTs && x.qid === u.qid));
+  syncState.needReplace = true;
+  recordAttempt(q, true, false, chosen, "perfect");
+  state.logs[state.logs.length - 1].manualCorrect = true;
   saveState(); render();
 }
 function undoLastAnswer(mode) {
@@ -1624,7 +1646,7 @@ function renderQuizTab() {
     ansHtml = `<div class="ans-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
         <div class="ans-title" style="margin-bottom:0">✅ 정답: ${esc(q.ansText)}</div>
-        ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer('quiz')">↩ 방금 답 되돌리기</button>` : ""}
+        ${canUndo ? `${lastAttemptWrong() ? `<button class="btn-xs" onclick="markCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn-xs" onclick="undoLastAnswer('quiz')">↩ 방금 답 되돌리기</button>` : ""}
       </div>
       ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
       ${formatRichExplain(q.explain)}
@@ -1795,7 +1817,7 @@ function renderClickerTab() {
   const ansHtml = ui.cRevealed ? `<div class="ans-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
       <div class="ans-title" style="margin-bottom:0">✅ Answer: ${esc(q.ansText)}</div>
-      ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer('clicker')">↩ 되돌리기</button>` : ""}
+      ${canUndo ? `${lastAttemptWrong() ? `<button class="btn-xs" onclick="markCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn-xs" onclick="undoLastAnswer('clicker')">↩ 되돌리기</button>` : ""}
     </div>
     <div class="ko-box" style="margin:6px 0 8px">🇰🇷 <b>문제 해석:</b> ${esc(q.ko)}</div>
     ${formatRichExplain(q.explain)}
