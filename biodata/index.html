@@ -165,6 +165,7 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
 .drill-opt:hover{border-color:var(--primary);background:var(--primary-soft)}
 .drill-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 .drill-opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.q-dot.due{box-shadow:0 0 0 2px var(--warn)}
 .dstat-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .dstat-sum{font-size:12.5px;color:var(--muted);margin-left:4px}
 .dchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:0 0 12px}
@@ -330,17 +331,17 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.14-0659"></script>
-<script src="data_past.js?v=2026.12.14-0659"></script>
-<script src="data_past25.js?v=2026.12.14-0659"></script>
-<script src="data_new2026.js?v=2026.12.14-0659"></script>
-<script src="data_essays.js?v=2026.12.14-0659"></script>
-<script src="data_review.js?v=2026.12.14-0659"></script>
-<script src="data_choice_notes.js?v=2026.12.14-0659"></script>
-<script src="data_learning.js?v=2026.12.14-0659"></script>
-<script src="data_abbr.js?v=2026.12.14-0659"></script>
-<script src="data_wrong.js?v=2026.12.14-0659"></script>
-<script src="data_alt.js?v=2026.12.14-0659"></script>
+<script src="data_core.js?v=2026.12.14-0702"></script>
+<script src="data_past.js?v=2026.12.14-0702"></script>
+<script src="data_past25.js?v=2026.12.14-0702"></script>
+<script src="data_new2026.js?v=2026.12.14-0702"></script>
+<script src="data_essays.js?v=2026.12.14-0702"></script>
+<script src="data_review.js?v=2026.12.14-0702"></script>
+<script src="data_choice_notes.js?v=2026.12.14-0702"></script>
+<script src="data_learning.js?v=2026.12.14-0702"></script>
+<script src="data_abbr.js?v=2026.12.14-0702"></script>
+<script src="data_wrong.js?v=2026.12.14-0702"></script>
+<script src="data_alt.js?v=2026.12.14-0702"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -416,6 +417,13 @@ function srsPreviewHtml(q) {
   const dots = Array.from({ length: SRS_MAX }, (_, i) => `<i class="${i < (lv || 0) ? "on" : ""}"></i>`).join("");
   return `<div class="srs-badge" aria-label="복습 단계 ${stage}"><span class="srs-dots">${dots}</span>
     <b>${stage}</b><span>맞히면 ${up}단계 · ${fmtSpan(SRS_INTERVALS_MS[up - 1])} 뒤 복습 / 틀리면 ${Math.max(0, (lv || 0) - 1)}단계 · 5분 뒤 재도전</span></div>`;
+}
+function srsLiveResultHtml(q) {
+  const u = ui.lastUndo;
+  const log = u && u.qid === q.id && state.logs.find(l => l.attemptId === u.attemptId);
+  if (!log) return "";
+  const before = u.prevSrs ? (u.prevSrs.level ?? u.prevSrs.lv ?? 0) : 0;
+  return srsResultHtml({ ok: log.isCorrect, srs: { before, after: srsLevelOf(q.id) || 0, due: (state.qSrs[q.id]?.nextReview || Date.now()) - Date.now() } });
 }
 function srsResultHtml(r) {
   if (!r?.srs) return "";
@@ -1867,9 +1875,10 @@ function pickOrder(poolIdx) {
 function unpickOrder(pickIdx) { const it = ui.ordPicked.splice(pickIdx, 1)[0]; if (it) ui.ordPool.push(it); render(); }
 
 // ========== 8. 탭 3: 족보 · 올해 신규 실전 (2024 보충 분리) ==========
-function computeQuizList() {
+function computeQuizList(statOverride) {
+  const qStat = statOverride || ui.qStat;
   return MC_QUESTIONS.filter(q => {
-    if (q.ungradable && (ui.qW !== "all" || ui.qStat !== "all")) return false;
+    if (q.ungradable && (ui.qW !== "all" || qStat !== "all")) return false;
     if (ui.qNode && q.nodeId !== ui.qNode) return false;
     if (ui.qW === "core" && q.tier === "past_sup") return false;
     if (ui.qW === "sup" && q.tier !== "past_sup") return false;
@@ -1877,9 +1886,10 @@ function computeQuizList() {
     if (ui.qTier === "past" && q.tier !== "past") return false;
     if (ui.qTier === "new2026" && q.tier !== "new2026") return false;
     if (ui.qTier === "past25" && !String(q.code).startsWith("25-")) return false;
-    if (ui.qStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
-    if (ui.qStat === "wrong" && !(isWrong(q.id))) return false;
-    if (ui.qStat === "due" && !isDue(q.id)) return false;
+    if (qStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
+    if (qStat === "wrong" && !(isWrong(q.id))) return false;
+    if (qStat === "due" && !isDue(q.id)) return false;
+    if (q.ungradable && qStat !== "all") return false;
     return true;
   });
 }
@@ -1933,7 +1943,7 @@ function renderQuizTab() {
     <span class="fsep"></span>
     ${[["all","전체"],["past","24 기출"],["past25","25 기출"],["new2026","26 신규예상"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
-    ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+    ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => [k, k === "all" ? l : `${l} ${computeQuizList(k).length}`]).map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
   </div>`;
 
   if (ui.qFinished) return renderCompletion("quiz");
@@ -1945,7 +1955,7 @@ function renderQuizTab() {
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
     const st = sx ? (isWrong(x.id) ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
-    return `<button class="q-dot ${st} ${i===ui.qIdx?"cur":""}" onclick="ui.qIdx=${i};resetQView();render()" title="${esc(x.code)}">${i+1}</button>`;
+    return `<button class="q-dot ${st} ${isDue(x.id) ? "due" : ""} ${i===ui.qIdx?"cur":""}" onclick="ui.qIdx=${i};resetQView();render()" title="${esc(x.code)}${isDue(x.id) ? " · 복습 시간 도래" : ""}">${i+1}</button>`;
   }).join("")}</div>`;
 
   const nums = "①②③④⑤";
@@ -1973,6 +1983,7 @@ function renderQuizTab() {
       <div class="ans-title" style="margin-bottom:0">${q.ungradable ? "채점 보류 · 참고 해설" : "✅ 정답:"} ${esc(items ? items.filter(x => x.right).map(x => x.text).join(" / ") : q.ansText)}</div>
       ${canUndo ? `${lastAttemptWrong() ? `<button class="btn-xs" onclick="markExamCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
     </div>
+    ${q.ungradable || ui.qPicked === "self" ? "" : srsLiveResultHtml(q)}
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
     ${view.alt ? `<div class="exp-line is-ok">${esc(view.alt.r)}</div><div class="exp-line">원래 문제(“${esc(q.q)}”)의 정답은 “${esc(q.ansText)}”입니다.</div>` : formatRichExplain(q.explain)}
     ${summaryHtml(q)}
@@ -2003,7 +2014,7 @@ function renderQuizTab() {
       </div>
     </div>
     <p class="q-stem">${esc(view.alt ? view.alt.q : q.q)}</p>${items ? `<p class="var-tag">🔀 변형 출제 · 질문이나 보기 구성을 복습 때마다 바꿔 냅니다 (아래 해설에서 원래 보기를 확인할 수 있습니다)</p>` : ""}
-    ${choicesHtml}${actionHtml}${ansHtml}
+    ${!ui.qRevealed && !q.ungradable ? srsPreviewHtml(q) : ""}${choicesHtml}${actionHtml}${ansHtml}
   </div>`;
   showStickyBar(`<button class="btn" onclick="moveQuiz(-1)" ${ui.qIdx===0?"disabled":""}>← 이전</button><span style="font-size:12.5px;color:var(--muted);font-weight:700">${esc(q.code)} (${ui.qIdx+1}/${list.length})</span><button class="btn btn-primary" onclick="moveQuiz(1)">다음 →</button>`);
 }
@@ -2101,7 +2112,7 @@ function renderEssayTab() {
   const strip = `<div class="q-strip">${list.map((x, i) => {
     const sx = state.qSrs[x.id];
     const st = sx ? (isWrong(x.id) ? "bad" : sx.lastQual === "fuzzy" ? "fuzzy" : "ok") : "";
-    return `<button class="q-dot ${st} ${i===ui.eIdx?"cur":""}" onclick="ui.eIdx=${i};ui.eRevealed=false;ui.eChecks={};render()" title="${esc(x.code)}">${i+1}</button>`;
+    return `<button class="q-dot ${st} ${isDue(x.id) ? "due" : ""} ${i===ui.eIdx?"cur":""}" onclick="ui.eIdx=${i};ui.eRevealed=false;ui.eChecks={};render()" title="${esc(x.code)}">${i+1}</button>`;
   }).join("")}</div>`;
 
   const card = `<div class="q-card">
@@ -2116,6 +2127,7 @@ function renderEssayTab() {
     <p class="q-stem">${esc(q.q)}</p>
     
     <textarea class="scratch" placeholder="키워드·공식·단계를 직접 백지에 써 본 뒤 모범답안을 열어 나란히 비교하세요..." oninput="saveEssayDraft('${q.id}',this.value)">${esc(ui.eDraft[q.id]||"")}</textarea>
+    ${!ui.eRevealed ? srsPreviewHtml(q) : ""}
     ${!ui.eRevealed ? `<div class="btn-row"><button class="btn btn-primary" onclick="ui.eRevealed=true;render()">👀 모범 답안 · 채점 체크리스트 보기</button></div>` : `
       <div class="ans-box">
         <div class="ans-title">✅ 모범 핵심: ${esc(q.ansText)}</div>
@@ -2175,6 +2187,9 @@ function renderReviewTab() {
   const dueQs = ALL_QUESTIONS.filter(q => !q.ungradable && isDue(q.id));
   const wrongQs = ALL_QUESTIONS.filter(q => isWrong(q.id));
   const mastered = ALL_QUESTIONS.filter(q => state.qSrs[q.id] && state.qSrs[q.id].lv >= 3);
+  const isPastQ = q => q.tier === "past" || q.tier === "past25";
+  const pastDue = dueQs.filter(q => q.kind === "mc" && isPastQ(q)).length;
+  const pastWrong = wrongQs.filter(q => q.kind === "mc" && !q.ungradable && isPastQ(q)).length;
   const weakNodes = MAP_NODES.filter(n => state.nodeMarks[n.id] === "✕" || state.nodeMarks[n.id] === "△");
   document.getElementById("app").innerHTML = `
   <details class="card"><summary>복습 현황 · 풀이 ${state.solvedExam.length}/${ALL_QUESTIONS.length} · 🔁 ${dueQs.length} · 틀림 ${wrongQs.length}</summary>
@@ -2190,6 +2205,8 @@ function renderReviewTab() {
     <div class="btn-row" style="margin-top:0">
       <button class="btn btn-primary" onclick="startReviewQueue('due')" ${dueQs.some(q => q.kind === "mc")?"":"disabled"}>객관식 복습</button>
       <button class="btn btn-primary" onclick="startReviewQueue('due','essay')" ${dueQs.some(q => q.kind === "essay")?"":"disabled"}>서술 복습</button>
+      <button class="btn btn-primary" onclick="startReviewQueue('due','mc','past')" ${pastDue ? "" : "disabled"}>📜 기출 복습 (${pastDue})</button>
+      <button class="btn btn-bad" onclick="startReviewQueue('wrong','mc','past')" ${pastWrong ? "" : "disabled"}>📜 기출 오답 (${pastWrong})</button>
       <button class="btn btn-bad" onclick="startReviewQueue('wrong')" ${wrongQs.some(q => q.kind === "mc")?"":"disabled"}>객관식 오답 바로 풀기</button>
       <button class="btn btn-bad" onclick="startReviewQueue('wrong','essay')" ${wrongQs.some(q => q.kind === "essay")?"":"disabled"}>서술 오답 바로 풀기</button>
       <button class="btn" onclick="setTab('compact')">시험 당일 압축</button>
@@ -2200,8 +2217,8 @@ function renderReviewTab() {
   </div>
   ${renderMockBody()}`;
 }
-function startReviewQueue(mode, kind = "mc") {
-  const pool = ALL_QUESTIONS.filter(q => q.kind === kind && !q.ungradable && (mode === "wrong" ? isWrong(q.id) : isDue(q.id)));
+function startReviewQueue(mode, kind = "mc", only) {
+  const pool = ALL_QUESTIONS.filter(q => q.kind === kind && !q.ungradable && (only !== "past" || q.tier === "past" || q.tier === "past25") && (mode === "wrong" ? isWrong(q.id) : isDue(q.id)));
   if (!pool.length) return;
   ui.reviewQueue = pool.map(q => q.id);
   ui.reviewRetries.clear();
