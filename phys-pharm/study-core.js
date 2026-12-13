@@ -65,13 +65,92 @@
       }
     }
 
-    function saveStateLocal(state) {
+    // 보조 저장소(IndexedDB): 브라우저 기본 저장공간(localStorage)이 가득 차거나 막혀도 풀이 기록이 사라지지 않게 같은 내용을 한 번 더 둔다.
+    var idbOk = false, lsOk = true;
+    function idbOpen() {
+      return new Promise(function (res, rej) {
+        try {
+          var r = global.indexedDB.open("pp_store", 1);
+          r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+          r.onsuccess = function () { res(r.result); };
+          r.onerror = function () { rej(r.error); };
+        } catch (e) { rej(e); }
+      });
+    }
+    function idbPut(json, lsFlag) {
+      return idbOpen().then(function (db) {
+        return new Promise(function (res, rej) {
+          var tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put({ json: json, lsOk: lsFlag, at: Date.now() }, STORAGE_KEY);
+          tx.oncomplete = function () { db.close(); res(); };
+          tx.onerror = function () { db.close(); rej(tx.error); };
+        });
+      }).then(function () { idbOk = true; }, function () { idbOk = false; }).then(updateBanner);
+    }
+    function idbGet() {
+      return idbOpen().then(function (db) {
+        return new Promise(function (res, rej) {
+          var rq = db.transaction("kv", "readonly").objectStore("kv").get(STORAGE_KEY);
+          rq.onsuccess = function () { db.close(); res(rq.result || null); };
+          rq.onerror = function () { db.close(); rej(rq.error); };
+        });
+      }).catch(function () { return null; });
+    }
+    // 저장공간 부족일 때, 다시 만들 수 있는 캐시(다른 앱의 *cache* 키)만 지우고 한 번 더 시도한다.
+    function freeCacheAndRetry(json) {
       try {
-        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        var ls = global.localStorage, freed = false;
+        for (var i = ls.length - 1; i >= 0; i--) {
+          var k = ls.key(i);
+          if (k && /cache/i.test(k) && k.indexOf(STORAGE_KEY) !== 0) { ls.removeItem(k); freed = true; }
+        }
+        if (!freed) return false;
+        ls.setItem(STORAGE_KEY, json);
         return true;
+      } catch (e) { return false; }
+    }
+    // 기본·보조 저장소가 모두 막혔을 때만 화면 아래에 빨간 안내를 띄운다.
+    function updateBanner() {
+      var d = global.document;
+      if (!d || !d.body) return;
+      var el = d.getElementById("save-fail-banner");
+      if (lsOk || idbOk) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+      if (el) return;
+      el = d.createElement("div");
+      el.id = "save-fail-banner";
+      el.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b91c1c;color:#fff;padding:8px 12px;font:600 13px/1.4 sans-serif;text-align:center";
+      el.textContent = "⚠️ 이 기기에 기록을 저장하지 못하고 있습니다. 새로고침하면 사라지니 내보내기로 백업하세요.";
+      d.body.appendChild(el);
+    }
+
+    function saveStateLocal(state) {
+      var json = JSON.stringify(state), ok = true;
+      try {
+        global.localStorage.setItem(STORAGE_KEY, json);
       } catch (e) {
-        return false;
+        ok = /quota/i.test((e && e.name) || "") ? freeCacheAndRetry(json) : false;
       }
+      lsOk = ok;
+      idbPut(json, ok);
+      updateBanner();
+      return ok;
+    }
+
+    // 시작할 때 호출: 기본 저장소에 마지막 저장이 실패했다면 보조 저장소의 기록을 불러와 cb로 넘긴다.
+    function restoreFromIdb(cb) {
+      idbGet().then(function (rec) {
+        if (!rec) {
+          try { var raw = global.localStorage.getItem(STORAGE_KEY); if (raw) idbPut(raw, true); } catch (e) {}
+          return;
+        }
+        if (rec.lsOk === false && rec.json) {
+          try {
+            var st = normalizeState(JSON.parse(rec.json));
+            try { global.localStorage.setItem(STORAGE_KEY, rec.json); } catch (e) {}
+            cb(st);
+          } catch (e) {}
+        }
+      });
     }
 
     function buildSummary(state) {
@@ -458,6 +537,7 @@
       createEmptyState: createEmptyState,
       loadState: loadState,
       saveStateLocal: saveStateLocal,
+      restoreFromIdb: restoreFromIdb,
       buildSummary: buildSummary,
       updateSrs: updateSrs,
       isFinalNight: isFinalNight,
