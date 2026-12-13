@@ -166,6 +166,7 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
 .drill-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 .drill-opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .q-dot.due{box-shadow:0 0 0 2px var(--warn)}
+.srs-panel{margin-bottom:12px}.srs-panel summary{cursor:pointer;font-size:13.5px}
 .dstat-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .dstat-sum{font-size:12.5px;color:var(--muted);margin-left:4px}
 .dchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:0 0 12px}
@@ -331,17 +332,17 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.14-0702"></script>
-<script src="data_past.js?v=2026.12.14-0702"></script>
-<script src="data_past25.js?v=2026.12.14-0702"></script>
-<script src="data_new2026.js?v=2026.12.14-0702"></script>
-<script src="data_essays.js?v=2026.12.14-0702"></script>
-<script src="data_review.js?v=2026.12.14-0702"></script>
-<script src="data_choice_notes.js?v=2026.12.14-0702"></script>
-<script src="data_learning.js?v=2026.12.14-0702"></script>
-<script src="data_abbr.js?v=2026.12.14-0702"></script>
-<script src="data_wrong.js?v=2026.12.14-0702"></script>
-<script src="data_alt.js?v=2026.12.14-0702"></script>
+<script src="data_core.js?v=2026.12.14-0735"></script>
+<script src="data_past.js?v=2026.12.14-0735"></script>
+<script src="data_past25.js?v=2026.12.14-0735"></script>
+<script src="data_new2026.js?v=2026.12.14-0735"></script>
+<script src="data_essays.js?v=2026.12.14-0735"></script>
+<script src="data_review.js?v=2026.12.14-0735"></script>
+<script src="data_choice_notes.js?v=2026.12.14-0735"></script>
+<script src="data_learning.js?v=2026.12.14-0735"></script>
+<script src="data_abbr.js?v=2026.12.14-0735"></script>
+<script src="data_wrong.js?v=2026.12.14-0735"></script>
+<script src="data_alt.js?v=2026.12.14-0735"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -432,17 +433,21 @@ function srsResultHtml(r) {
   return `<p class="srs-result"><b>${before}단계 → ${after}단계</b> (${move}) · 다음 복습 ${r.ok ? `${fmtRemain(due)}` : "곧바로 다시 나옴"}</p>`;
 }
 function srsChartHtml() {
-  const now = Date.now();
+  return srsChartFromRecs(CONCEPT_QUESTIONS.map(q => {
+    const lv = srsLevelOf(q.id);
+    return { lv, due: lv !== null && isDue(q.id), rem: lv === null ? 0 : state.qSrs[q.id].nextReview - Date.now() };
+  }));
+}
+function srsChartFromRecs(recs) {
   const cols = [{ label: "미학습", sub: "", n: 0, due: 0 }];
   for (let i = 0; i <= SRS_MAX; i++) cols.push({ label: i === 0 ? "0단계" : `${i}단계`, sub: i === 0 ? "오답" : fmtSpan(SRS_INTERVALS_MS[i - 1]), n: 0, due: 0 });
   const upcoming = [];
-  CONCEPT_QUESTIONS.forEach(q => {
-    const lv = srsLevelOf(q.id);
-    const c = cols[lv === null ? 0 : lv + 1];
+  recs.forEach(r => {
+    const c = cols[r.lv === null ? 0 : r.lv + 1];
     c.n++;
-    if (lv !== null) {
-      if (isDue(q.id)) c.due++;
-      else upcoming.push(state.qSrs[q.id].nextReview - now);
+    if (r.lv !== null) {
+      if (r.due) c.due++;
+      else upcoming.push(r.rem);
     }
   });
   const max = Math.max(1, ...cols.slice(1).map(c => c.n));
@@ -1622,26 +1627,86 @@ function drillStat(id) {
   if (r) return r.ok ? "ok" : "bad";
   return state.drillDone[id] ? "ok" : "new";
 }
+function drillSrs(id) {
+  const r = drillRes(id);
+  if (r) {
+    const lv = r.lv ?? (r.ok ? 1 : 0);
+    const next = r.next ?? (r.ts + (r.ok ? SRS_INTERVALS_MS[0] : RETRY_MS));
+    return { lv, next };
+  }
+  const t = state.drillDone[id];
+  return t ? { lv: 1, next: t + SRS_INTERVALS_MS[0] } : null;
+}
+function drillDueNow(id) { const x = drillSrs(id); return !!x && Date.now() >= x.next; }
 function drillRecord(id, ok) {
   const r = drillRes(id) || { n: 0, w: 0 };
-  state.drillDone["res:" + id] = { n: r.n + 1, w: r.w + (ok ? 0 : 1), ok: !!ok, ts: Date.now() };
-  if (ok) state.drillDone[id] = Date.now();
+  const prev = drillSrs(id)?.lv ?? 0;
+  const lv = ok ? Math.min(prev + 1, SRS_MAX) : Math.max(0, prev - 1);
+  const now = Date.now();
+  state.drillDone["res:" + id] = { n: r.n + 1, w: r.w + (ok ? 0 : 1), ok: !!ok, ts: now, lv, next: now + (ok ? SRS_INTERVALS_MS[lv - 1] : RETRY_MS) };
+  if (ok) state.drillDone[id] = now;
   saveState();
+}
+function allDrillIds() {
+  return [...MATCH_DRILL, ...CALC_TANIMOTO, ...CALC_RO5, ...CALC_PIC50, ...ORDER_DRILLS].map(x => x.id);
+}
+function drillRecs(ids) {
+  return ids.map(id => { const x = drillSrs(id); return x ? { lv: x.lv, due: Date.now() >= x.next, rem: x.next - Date.now() } : { lv: null, due: false, rem: 0 }; });
+}
+function drillDueSub() {
+  if (MATCH_DRILL.some(x => drillDueNow(x.id))) return "match";
+  if ([...CALC_TANIMOTO, ...CALC_RO5, ...CALC_PIC50].some(x => drillDueNow(x.id))) return "calc";
+  if (ORDER_DRILLS.some(x => drillDueNow(x.id))) return "order";
+  return null;
+}
+function startDrillReview() {
+  const sub = drillDueSub();
+  if (!sub) return;
+  ui.tab = "drill"; ui.drillSub = sub; ui.qFinished = false;
+  if (sub === "order" && !ui.ordPool.length && !ui.ordPicked.length) initOrderDrill(ui.ordIdx);
+  setDrillFilter("due");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function reviewPanel(title, recs, buttonsHtml, open) {
+  const due = recs.filter(r => r.due).length;
+  return `<details class="card srs-panel" ${open ? "open" : ""}><summary><b>📈 ${esc(title)} 복습 현황</b> · 지금 복습 <b style="color:var(--warn)">${due}</b> · 학습 ${recs.filter(r => r.lv !== null).length}/${recs.length}</summary>
+    ${srsChartFromRecs(recs)}<div class="btn-row" style="margin-top:8px">${buttonsHtml}</div></details>`;
+}
+function drillPanel(open) {
+  const recs = drillRecs(allDrillIds()), due = recs.filter(r => r.due).length;
+  return reviewPanel("드릴", recs, `<button class="btn btn-primary" ${due ? "" : "disabled"} onclick="startDrillReview()">🔁 복습할 드릴 풀기 (${due})</button>`, open);
+}
+function pastQs(kind) { return ALL_QUESTIONS.filter(q => q.kind === kind && !q.ungradable && (q.tier === "past" || q.tier === "past25")); }
+function pastRecs() {
+  return [...pastQs("mc"), ...pastQs("essay")].map(q => { const lv = srsLevelOf(q.id); return { lv, due: lv !== null && isDue(q.id), rem: lv === null ? 0 : state.qSrs[q.id].nextReview - Date.now() }; });
+}
+function pastPanel(open) {
+  const dm = pastQs("mc").filter(q => isDue(q.id)).length, de = pastQs("essay").filter(q => isDue(q.id)).length;
+  return reviewPanel("기출문제", pastRecs(), `<button class="btn btn-primary" ${dm ? "" : "disabled"} onclick="startReviewQueue('due','mc','past')">🔁 기출 객관식 복습 (${dm})</button>
+    <button class="btn btn-primary" ${de ? "" : "disabled"} onclick="startReviewQueue('due','essay','past')">🔁 기출 서술 복습 (${de})</button>`, open);
+}
+function conceptPanel(open) {
+  const due = conceptDue().length;
+  return reviewPanel("개념 확인문제", CONCEPT_QUESTIONS.map(q => { const lv = srsLevelOf(q.id); return { lv, due: lv !== null && isDue(q.id), rem: lv === null ? 0 : state.qSrs[q.id].nextReview - Date.now() }; }),
+    `<button class="btn btn-primary" ${due ? "" : "disabled"} onclick="startConceptSession()">🔁 개념 누적 복습 (${due})</button>`, open);
 }
 function drillPass(id) {
   const f = ui.dFilter, st = drillStat(id);
+  if (f === "due") return drillDueNow(id);
   return f === "all" || (f === "new" && st === "new") || (f === "done" && st !== "new") || f === st;
 }
 function drillTag(id) {
   const r = drillRes(id), st = drillStat(id);
   if (st === "new") return `<span class="dtag">🆕 안 푼 문제</span>`;
+  const x = drillSrs(id);
   const rec = r ? ` · 시도 ${r.n}회 · 오답 ${r.w}회` : "";
-  return st === "ok" ? `<span class="dtag ok">✅ 마지막에 맞힘${rec}</span>` : `<span class="dtag bad">❌ 마지막에 틀림${rec}</span>`;
+  const nx = x ? (Date.now() >= x.next ? " · 🟧 복습할 때" : ` · 다음 복습 ${fmtRemain(x.next - Date.now())}`) : "";
+  return st === "ok" ? `<span class="dtag ok">✅ 마지막에 맞힘${rec}${nx}</span>` : `<span class="dtag bad">❌ 마지막에 틀림${rec}${nx}</span>`;
 }
 function drillFilterBar(ids) {
-  const c = { all: ids.length, new: 0, done: 0, ok: 0, bad: 0 };
-  ids.forEach(id => { const st = drillStat(id); if (st === "new") c.new++; else { c.done++; c[st]++; } });
-  const F = [["all", "전체"], ["new", "🆕 안 푼 것"], ["done", "푼 것"], ["ok", "✅ 맞은 것"], ["bad", "❌ 틀린 것"]];
+  const c = { all: ids.length, new: 0, done: 0, ok: 0, bad: 0, due: 0 };
+  ids.forEach(id => { const st = drillStat(id); if (st === "new") c.new++; else { c.done++; c[st]++; } if (drillDueNow(id)) c.due++; });
+  const F = [["all", "전체"], ["due", "🟧 복습할 것"], ["new", "🆕 안 푼 것"], ["done", "푼 것"], ["ok", "✅ 맞은 것"], ["bad", "❌ 틀린 것"]];
   return `<div class="dstat-bar">${F.map(([k, l]) => `<button class="fbtn ${ui.dFilter === k ? "active" : ""}" onclick="setDrillFilter('${k}')">${l} ${c[k]}</button>`).join("")}</div>`;
 }
 function setDrillFilter(f) {
@@ -1856,7 +1921,7 @@ function renderDrillTab() {
         </div>`).join("")}
     </div>`;
   }
-  document.getElementById("app").innerHTML = `${introHtml}<div class="fbar">${subs.map(s => `<button class="fbtn ${ui.drillSub===s.id?"active":""}" onclick="ui.drillSub='${s.id}';render()">${s.label}</button>`).join("")}</div>${fbarHtml}${body}`;
+  document.getElementById("app").innerHTML = `${introHtml}${drillPanel(false)}<div class="fbar">${subs.map(s => `<button class="fbtn ${ui.drillSub===s.id?"active":""}" onclick="ui.drillSub='${s.id}';render()">${s.label}</button>`).join("")}</div>${fbarHtml}${body}`;
 }
 function pickMatch(i) {
   if (ui.mPicked !== null) return;
@@ -1947,7 +2012,7 @@ function renderQuizTab() {
   </div>`;
 
   if (ui.qFinished) return renderCompletion("quiz");
-  if (!list.length) { document.getElementById("app").innerHTML = filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다.</div>`; return; }
+  if (!list.length) { document.getElementById("app").innerHTML = pastPanel(false) + filterHtml + `<div class="card empty">조건에 맞는 문항이 없습니다.</div>`; return; }
   const q = list[ui.qIdx];
   const view = quizView(q);
   const items = view.items;
@@ -1999,7 +2064,7 @@ function renderQuizTab() {
     ${(q.related && q.related.length) ? `<div class="related-bar"><span>🔗 같이 볼 문제:</span>${q.related.map(rc => `<button class="rel-link" onclick="jumpToCode('${esc(rc)}')">${esc(rc)}</button>`).join("")}</div>` : ""}
   </div>` : "";
 
-  document.getElementById("app").innerHTML = filterHtml + strip + `<div class="q-card">
+  document.getElementById("app").innerHTML = pastPanel(false) + filterHtml + strip + `<div class="q-card">
     <div class="q-head">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="q-code">${esc(q.code)}</span>
@@ -2215,6 +2280,7 @@ function renderReviewTab() {
     </div>
     ${weakNodes.length ? `<div style="margin-top:12px;font-size:13px"><b>취약 개념 노드:</b> ${weakNodes.map(n => `<button class="rel-link" style="margin:2px" onclick="ui.selNode='${n.id}';setTab('map')">${n.w}주·${esc(n.name)} (${state.nodeMarks[n.id]})</button>`).join("")}</div>` : ""}
   </div>
+  ${conceptPanel(true)}${pastPanel(true)}${drillPanel(true)}
   ${renderMockBody()}`;
 }
 function startReviewQueue(mode, kind = "mc", only) {
