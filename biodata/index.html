@@ -320,17 +320,17 @@ summary{cursor:pointer}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.13-0947"></script>
-<script src="data_past.js?v=2026.12.13-0947"></script>
-<script src="data_past25.js?v=2026.12.13-0947"></script>
-<script src="data_new2026.js?v=2026.12.13-0947"></script>
-<script src="data_essays.js?v=2026.12.13-0947"></script>
-<script src="data_review.js?v=2026.12.13-0947"></script>
-<script src="data_choice_notes.js?v=2026.12.13-0947"></script>
-<script src="data_learning.js?v=2026.12.13-0947"></script>
-<script src="data_abbr.js?v=2026.12.13-0947"></script>
-<script src="data_wrong.js?v=2026.12.13-0947"></script>
-<script src="data_alt.js?v=2026.12.13-0947"></script>
+<script src="data_core.js?v=2026.12.13-1000"></script>
+<script src="data_past.js?v=2026.12.13-1000"></script>
+<script src="data_past25.js?v=2026.12.13-1000"></script>
+<script src="data_new2026.js?v=2026.12.13-1000"></script>
+<script src="data_essays.js?v=2026.12.13-1000"></script>
+<script src="data_review.js?v=2026.12.13-1000"></script>
+<script src="data_choice_notes.js?v=2026.12.13-1000"></script>
+<script src="data_learning.js?v=2026.12.13-1000"></script>
+<script src="data_abbr.js?v=2026.12.13-1000"></script>
+<script src="data_wrong.js?v=2026.12.13-1000"></script>
+<script src="data_alt.js?v=2026.12.13-1000"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BD_MAP_NODES || [];
@@ -739,16 +739,55 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, attemptId };
   saveState();
 }
-function undoLastAnswer() {
-  const u = ui.lastUndo;
-  if (!u) return;
+function revertAttempt(u) {
   if (u.prevSrs) state.qSrs[u.qid] = u.prevSrs; else delete state.qSrs[u.qid];
   if (!u.hadSolved) state.solvedExam = state.solvedExam.filter(x => x !== u.qid);
   if (!u.hadComp) state.completed = state.completed.filter(x => x !== u.qid);
   state.logs = state.logs.filter(l => l.attemptId !== u.attemptId);
   state.backupLogCount = Math.min(state.backupLogCount, state.logs.length);
   syncState.needReplace = true;
+}
+function undoLastAnswer() {
+  const u = ui.lastUndo;
+  if (!u) return;
+  revertAttempt(u);
   ui.lastUndo = null; ui.qPicked = null; ui.qRevealed = false;
+  saveState(); render();
+}
+// 방금 틀린 답(실수·오타 등)을 맞은 것으로 바꿔 기록한다. 풀이 로그에는 manualCorrect 표시를 남긴다.
+function lastAttemptWrong() {
+  const u = ui.lastUndo;
+  const log = u && state.logs.find(l => l.attemptId === u.attemptId);
+  return !!log && log.isCorrect === false;
+}
+function markExamCorrect() {
+  const u = ui.lastUndo;
+  if (!u || !lastAttemptWrong()) return;
+  const q = Q_BY_ID[u.qid];
+  const log = state.logs.find(l => l.attemptId === u.attemptId);
+  const chosen = log.chosen;
+  revertAttempt(u);
+  recordAttempt(q, true, false, chosen, "perfect");
+  state.logs[state.logs.length - 1].manualCorrect = true;
+  saveState(); render();
+}
+function markConceptCorrect() {
+  const session = ui.conceptSession;
+  const r = session?.result;
+  if (!r || r.ok || !r.undo) return;
+  const entry = session.queue[session.position];
+  const q = entry.q;
+  revertAttempt(r.undo);
+  const at = session.queue.findIndex((x, i) => i > session.position && x.origin === "retry" && x.q.id === q.id);
+  if (at >= 0) session.queue.splice(at, 1);
+  session.retries.set(q.id, Math.max(0, (session.retries.get(q.id) || 1) - 1));
+  session.wrong = Math.max(0, session.wrong - 1); session.correct++;
+  const before = r.srs?.before ?? 0;
+  recordAttempt(q, true, false, r.selected, "perfect");
+  state.logs[state.logs.length - 1].manualCorrect = true;
+  session.result = { ok: true, idk: false, selected: r.selected, manual: true,
+    srs: { before, after: srsLevelOf(q.id) || 0, due: (state.qSrs[q.id]?.nextReview || Date.now()) - Date.now() } };
+  ui.lastUndo = null;
   saveState(); render();
 }
 
@@ -1237,6 +1276,7 @@ function submitConceptAnswer(selected, idk = false) {
   }
   recordAttempt(q, ok, idk, storedAnswer, ok ? "perfect" : "wrong");
   session.result.srs = { before: beforeLevel, after: srsLevelOf(q.id) || 0, due: (state.qSrs[q.id]?.nextReview || Date.now()) - Date.now() };
+  session.result.undo = ui.lastUndo;
   ui.lastUndo = null;
   render();
   document.getElementById("next-concept")?.focus({ preventScroll: true });
@@ -1314,7 +1354,7 @@ function renderConceptSession() {
         ${srsResultHtml(result)}
         <p class="lesson-progress">${esc(NODE_BY_ID[reference.nodeId].name)} · ${esc(reference.title)}</p>
       </div>
-      <div class="btn-row"><button class="btn btn-primary" id="next-concept" onclick="nextConceptQuestion()">${session.position + 1 === session.queue.length ? "결과 보기" : "다음 문제"}</button></div>`}
+      <div class="btn-row">${!result.ok && result.undo ? `<button class="btn btn-soft" onclick="markConceptCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn btn-primary" id="next-concept" onclick="nextConceptQuestion()">${session.position + 1 === session.queue.length ? "결과 보기" : "다음 문제"}</button></div>`}
   </section>`;
 }
 function refreshConceptDue() {
@@ -1838,7 +1878,7 @@ function renderQuizTab() {
   const ansHtml = ui.qRevealed ? `<div class="ans-box">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
       <div class="ans-title" style="margin-bottom:0">${q.ungradable ? "채점 보류 · 참고 해설" : "✅ 정답:"} ${esc(items ? items.filter(x => x.right).map(x => x.text).join(" / ") : q.ansText)}</div>
-      ${canUndo ? `<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
+      ${canUndo ? `${lastAttemptWrong() ? `<button class="btn-xs" onclick="markExamCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn-xs" onclick="undoLastAnswer()">↩ 방금 답 되돌리기</button>` : ""}
     </div>
     ${q.warn ? `<div class="warn-box">⚠️ ${hlTerms(q.warn)}</div>` : ""}
     ${view.alt ? `<div class="exp-line is-ok">${esc(view.alt.r)}</div><div class="exp-line">원래 문제(“${esc(q.q)}”)의 정답은 “${esc(q.ansText)}”입니다.</div>` : formatRichExplain(q.explain)}
