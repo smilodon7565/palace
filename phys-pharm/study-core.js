@@ -215,8 +215,14 @@
     }
 
     // 표준 로그 기록 + SRS 반영
+    var lastUndo = null;
     function recordAttempt(state, opts) {
       var now = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
+      var undoInfo = {
+        opts: opts,
+        prevSrs: state.qSrs[opts.qid] ? JSON.parse(JSON.stringify(state.qSrs[opts.qid])) : null,
+        hadSolved: !!state.solvedExam[opts.qid]
+      };
       var entry = {
         ts: new Date(now).toISOString(),
         type: opts.type || "exam", // "basic" | "exam" | "term" | "calc" | "deep"
@@ -235,9 +241,51 @@
       if (opts.type === "exam" && !opts.skipSolvedExam) {
         state.solvedExam[opts.qid] = true;
       }
+      undoInfo.entry = entry;
+      lastUndo = undoInfo;
+      showMarkButton(!opts.isCorrect && !opts.skipSrs);
       saveStateLocal(state);
       scheduleSync(state, false);
       return entry;
+    }
+
+    // 방금 틀린 답(실수·오타 등)을 맞은 것으로 바꿔 기록한다. 로그에는 manualCorrect 표시를 남긴다. 바꾼 옵션을 돌려준다.
+    function markLastCorrect(state) {
+      var u = lastUndo;
+      if (!u || u.opts.isCorrect || u.opts.skipSrs) return null;
+      var i = state.logs.lastIndexOf(u.entry);
+      if (i < 0) return null;
+      state.logs.splice(i, 1);
+      if (u.prevSrs) state.qSrs[u.opts.qid] = u.prevSrs; else delete state.qSrs[u.opts.qid];
+      if (!u.hadSolved) delete state.solvedExam[u.opts.qid];
+      var o = {};
+      for (var k in u.opts) o[k] = u.opts[k];
+      o.isCorrect = true; o.isIdk = false;
+      var entry = recordAttempt(state, o);
+      entry.manualCorrect = true;
+      saveStateLocal(state);
+      showMarkButton(false);
+      return o;
+    }
+
+    // 화면 아래에 뜨는 "맞았다고 처리" 버튼 (틀린 직후에만, 90초 뒤 자동으로 사라짐)
+    var markTimer = null;
+    function showMarkButton(show) {
+      var d = global.document;
+      if (!d || !d.body) return;
+      var el = d.getElementById("mark-correct-btn");
+      if (markTimer) { clearTimeout(markTimer); markTimer = null; }
+      if (!show) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+      if (!el) {
+        el = d.createElement("button");
+        el.id = "mark-correct-btn";
+        el.type = "button";
+        el.textContent = "✓ 방금 문제 맞았다고 처리";
+        el.style.cssText = "position:fixed;right:12px;bottom:56px;z-index:99998;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 13px/1.2 sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer";
+        el.onclick = function () { if (typeof global.markLastCorrectUi === "function") global.markLastCorrectUi(); };
+        d.body.appendChild(el);
+      }
+      markTimer = setTimeout(function () { showMarkButton(false); }, 90000);
     }
 
     // 풀이 리셋 (로그와 단락 완료는 보존)
@@ -544,6 +592,7 @@
       isDue: isDue,
       isWrongActive: isWrongActive,
       recordAttempt: recordAttempt,
+      markLastCorrect: markLastCorrect,
       resetStudyProgress: resetStudyProgress,
       isLocalEnv: isLocalEnv,
       getUnsavedBackupCount: getUnsavedBackupCount,

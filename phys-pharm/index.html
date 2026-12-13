@@ -277,14 +277,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.13-0954"></script>
-<script src="study-core.js?v=2026.12.13-0954"></script>
-<script src="data_core.js?v=2026.12.13-0954"></script>
-<script src="data_terms.js?v=2026.12.13-0954"></script>
-<script src="data_deep.js?v=2026.12.13-0954"></script>
-<script src="data_figures.js?v=2026.12.13-0954"></script>
-<script src="data_story_quiz.js?v=2026.12.13-0954"></script>
-<script src="data_questions.js?v=2026.12.13-0954"></script>
+<script src="config.js?v=2026.12.13-1004"></script>
+<script src="study-core.js?v=2026.12.13-1004"></script>
+<script src="data_core.js?v=2026.12.13-1004"></script>
+<script src="data_terms.js?v=2026.12.13-1004"></script>
+<script src="data_deep.js?v=2026.12.13-1004"></script>
+<script src="data_figures.js?v=2026.12.13-1004"></script>
+<script src="data_story_quiz.js?v=2026.12.13-1004"></script>
+<script src="data_questions.js?v=2026.12.13-1004"></script>
 <script>
 (function () {
   "use strict";
@@ -1944,7 +1944,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.13-0954";
+      var cur = "2026.12.13-1004";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -1964,6 +1964,31 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     else if (UI.sub === "review") app.innerHTML = renderReview();
     else if (UI.sub === "compact") app.innerHTML = renderCompact();
   }
+
+  // 방금 틀린 문제를 맞았다고 처리 (공통 버튼에서 호출)
+  window.markLastCorrectUi = function () {
+    var o = CORE.markLastCorrect(STATE);
+    if (!o) return;
+    UI.drillOk = true; UI.termOk = true;
+    if (UI.lastResult) UI.lastResult = { ok: true, idk: false };
+    if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
+      CQ_SESSION.isOk = true; CQ_SESSION.picked = o.selected;
+      CQ_SESSION.bad = Math.max(0, CQ_SESSION.bad - 1); CQ_SESSION.ok++;
+      var it = CQ_SESSION.items[CQ_SESSION.idx];
+      if (it) {
+        var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === it.gid; });
+        if (own.length && own.every(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; })) {
+          STATE.completed[it.gid] = true;
+          CORE.saveStateLocal(STATE);
+        }
+      }
+      updateHeaderBadges();
+      renderCqModal();
+      return;
+    }
+    updateHeaderBadges();
+    render();
+  };
 
   // Expose hooks for headless regression test
   window.__PHYS_APP__ = {
