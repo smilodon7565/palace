@@ -187,9 +187,46 @@ details.extra-fold { margin-top: 10px; border: 1px solid var(--border); border-r
 details.extra-fold summary { padding: 8px 11px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
 details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
-/* Floating Brain Review Button */
-.float-btn.brain { background: var(--primary); color: #fff; border-color: var(--primary); }
-.float-btn.brain.due { background: var(--bad); border-color: var(--bad); }
+/* Floating Brain Review Button (압박 없는 차분한 톤) */
+.float-btn.brain { background: var(--surface); color: var(--primary); border-color: #bfdbfe; }
+.float-btn.brain.due { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Big-Picture Map & Breadcrumb (학습툴-개발가이드 §3) */
+.map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.map-title { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.map-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.map-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.map-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.map-stage-head { font-weight: 800; font-size: 12.5px; display: flex; align-items: center; gap: 5px; }
+.map-stage-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.map-nodes { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.map-node { text-align: left; width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 9px; background: var(--surface); transition: border-color .12s, transform .1s; }
+.map-node:hover { border-color: var(--primary); transform: translateY(-1px); }
+.map-node.st-none { border-color: #e2e8f0; background: #fff; }
+.map-node.st-mid { border-color: #93c5fd; background: #eff6ff; }
+.map-node.st-weak { border-color: #fca5a5; background: #fef2f2; }
+.map-node.st-strong { border-color: #86efac; background: #f0fdf4; }
+.map-node.active-ch { box-shadow: 0 0 0 2px var(--primary); }
+.map-node-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 800; font-size: 12.5px; }
+.map-node-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.map-node-stat { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10.5px; color: #475569; margin-top: 4px; }
+.map-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 8px; align-items: center; }
+.map-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; margin-right: 3px; }
+.breadcrumb { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; padding: 5px 9px; background: var(--surface2); border-radius: 8px; }
+.bc-link { border: 0; background: transparent; padding: 0; color: var(--primary); font-weight: 700; font-size: 11.5px; }
+.bc-link:hover { text-decoration: underline; }
+.bc-sep { color: #94a3b8; }
+.bc-cur { color: var(--text); font-weight: 700; }
+.adv-org { font-size: 12.5px; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 11px; margin: 8px 0 10px; line-height: 1.5; }
+.order-slots { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.order-slot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px dashed var(--primary); border-radius: 8px; background: var(--primary-bg); font-size: 13px; font-weight: 600; }
+.order-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.order-chip { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 13px; font-weight: 600; }
+.order-chip:hover { border-color: var(--primary); background: var(--primary-bg); }
+@media (max-width: 720px) {
+  .map-stages { grid-template-columns: 1fr; }
+}
 
 /* Chapter Grid Overview + Single Focus Study View (눈 편한 목차→집중 구조) */
 .ch-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
@@ -257,7 +294,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 <main id="app" class="container"></main>
 
 <div class="float-nav">
-  <button class="float-btn brain" id="btn-brain-rev" onclick="startConceptDueQuiz()">🧠 개념 복습 0</button>
+  <button class="float-btn brain" id="btn-brain-rev" onclick="startConceptDueQuiz()">🔁 권장 복습 0</button>
   <button class="float-btn" onclick="scrollToTop()">↑ 목차</button>
   <button class="float-btn" id="btn-return-pos" style="display:none" onclick="returnLastPos()">↩ 보던 곳</button>
 </div>
@@ -277,14 +314,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.13-1008"></script>
-<script src="study-core.js?v=2026.12.13-1008"></script>
-<script src="data_core.js?v=2026.12.13-1008"></script>
-<script src="data_terms.js?v=2026.12.13-1008"></script>
-<script src="data_deep.js?v=2026.12.13-1008"></script>
-<script src="data_figures.js?v=2026.12.13-1008"></script>
-<script src="data_story_quiz.js?v=2026.12.13-1008"></script>
-<script src="data_questions.js?v=2026.12.13-1008"></script>
+<script src="config.js?v=2026.12.13-1256"></script>
+<script src="study-core.js?v=2026.12.13-1256"></script>
+<script src="data_core.js?v=2026.12.13-1256"></script>
+<script src="data_terms.js?v=2026.12.13-1256"></script>
+<script src="data_deep.js?v=2026.12.13-1256"></script>
+<script src="data_figures.js?v=2026.12.13-1256"></script>
+<script src="data_story_quiz.js?v=2026.12.13-1256"></script>
+<script src="data_questions.js?v=2026.12.13-1256"></script>
 <script>
 (function () {
   "use strict";
@@ -323,7 +360,284 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     });
   });
 
-  var CQ_SESSION = null; // { title, items, idx, ok, bad, curOpts, answered, isOk, picked }
+  var CQ_SESSION = null; // { title, gid, items, idx, ok, bad, requeued, answered, isOk, picked, prep }
+  var MAP_SESSION = null; // 1분 큰 틀 지도 점검 세션
+  var REVIEW_CAP = CFG.reviewSessionCap || 10;
+  var WRONG_LABEL = CORE.formatIntervalLabel(CORE.WRONG_SEC || 600);
+
+  function getChInfo(ch) {
+    var list = CFG.chapters || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].ch) === String(ch)) return list[i];
+    }
+    return { ch: ch, stageLabel: "", title: ch + "장", short: ch + "장", role: "", oneLine: "", color: "#64748b" };
+  }
+
+  function renderBreadcrumb(ch, topicTitle, clickable) {
+    var info = getChInfo(ch);
+    var html = '<div class="breadcrumb">';
+    if (clickable) {
+      html += '<button class="bc-link" onclick="jumpToMapChapter(\'all\')">🗺️ 전체 지도</button>';
+      if (info.stageLabel) html += '<span class="bc-sep">›</span><span>' + esc(info.stageLabel) + '</span>';
+      html += '<span class="bc-sep">›</span><button class="bc-link" onclick="jumpToMapChapter(\'' + info.ch + '\')">' + info.ch + '장 ' + esc(info.title) + '</button>';
+    } else {
+      html += '<span>🗺️ ' + esc(info.stageLabel || "전체 지도") + '</span>';
+      html += '<span class="bc-sep">›</span><span>' + info.ch + '장 ' + esc(info.title) + '</span>';
+    }
+    if (topicTitle) {
+      html += '<span class="bc-sep">›</span><span class="bc-cur">' + esc(topicTitle) + '</span>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  window.jumpToMapChapter = function (ch) {
+    UI.grp = "learn";
+    UI.sub = "concepts";
+    UI.activeGroupId = null;
+    UI.chFilter = String(ch);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  function getChapterProgress(ch) {
+    var chGroups = GROUPS.filter(function (g) { return g.ch === ch; });
+    var gDone = chGroups.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+    var chChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.ch === ch; });
+    var cSolved = chChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var cWrong = chChecks.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); }).length;
+    var chExams = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && q.ch === ch; });
+    var eSolved = chExams.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+    var eWrong = chExams.filter(function (q) { return CORE.isWrongActive(q.id, STATE); }).length;
+    var totalItems = chChecks.length + chExams.length;
+    var solvedItems = cSolved + eSolved;
+    var wrongTotal = cWrong + eWrong;
+    var status = "none";
+    if (wrongTotal > 0) status = "weak";
+    else if (solvedItems === 0 && gDone === 0) status = "none";
+    else if (totalItems > 0 && solvedItems >= Math.ceil(totalItems * 0.85) && gDone >= Math.ceil(chGroups.length * 0.8)) status = "strong";
+    else status = "mid";
+    return {
+      ch: ch, gDone: gDone, gTotal: chGroups.length,
+      cSolved: cSolved, cTotal: chChecks.length,
+      eSolved: eSolved, eTotal: chExams.length,
+      wrongTotal: wrongTotal, status: status
+    };
+  }
+
+  // ===== 1분 큰 틀 지도 점검 퀴즈 (빈 지도 채우기 · 흐름 순서 · 장 간 연결) =====
+  var MAP_QUIZ_POOL = [
+    {
+      id: "mq_blank_16", kind: "blank",
+      prompt: "【빈 지도 채우기】 ① 원료·소재 단계에서 단백질 고차구조 분석(CD·NMR·X-ray)과 핵산의약품(siRNA/miRNA)·동결보호제를 다루는 장은?",
+      opts: ["16장 바이오의약품", "17장 고분자 과학", "21장 콜로이드 분산계", "22장 의약품 첨가제"],
+      ans: 0,
+      exp: "16장(바이오의약품)은 단백질·핵산 의약품의 구조 분석과 물리화학적 안정성(변성·흡착·동결보호)을 다룹니다."
+    },
+    {
+      id: "mq_blank_17", kind: "blank",
+      prompt: "【빈 지도 채우기】 ① 원료·소재 단계에서 결정성(Tm)·무정형(Tg), 가소제, 수평균/중량평균 분자량(Mn/Mw), 하이드로겔, PLGA/PEG를 다루는 장은?",
+      opts: ["17장 고분자 과학", "16장 바이오의약품", "20장 조분산계", "23장 경구용 고형제"],
+      ans: 0,
+      exp: "17장(고분자 과학)은 제형과 방출조절 첨가제의 소재가 되는 고분자의 열전이·분자량·겔 특성을 다룹니다."
+    },
+    {
+      id: "mq_blank_20", kind: "blank",
+      prompt: "【빈 지도 채우기】 ② 분산·입자 크기 단계에서 1 μm보다 큰 입자/액적(현탁제·유제·반고체)의 침강(Stokes)·응집계/해교계·HLB를 다루는 장은?",
+      opts: ["20장 조분산계", "21장 콜로이드 분산계", "17장 고분자 과학", "22장 의약품 첨가제"],
+      ans: 0,
+      exp: "20장(조분산계)은 1 μm 초과 크기의 현탁제·유제·연고/겔 기제의 물리적 안정화를 다룹니다."
+    },
+    {
+      id: "mq_blank_21", kind: "blank",
+      prompt: "【빈 지도 채우기】 ② 분산·입자 크기 단계에서 1 nm~1 μm 크기 입자의 광산란·브라운운동·DLVO/제타전위·미셀(CMC)·나노 입도 측정을 다루는 장은?",
+      opts: ["21장 콜로이드 분산계와 나노분체학", "20장 조분산계", "16장 바이오의약품", "23장 경구용 고형제"],
+      ans: 0,
+      exp: "21장(콜로이드·나노분체학)은 1 nm~1 μm 영역의 광학·동역학·전기적 성질과 나노 전달체·입도 측정법을 다룹니다."
+    },
+    {
+      id: "mq_blank_22_23", kind: "blank",
+      prompt: "【빈 지도 채우기】 ③ 처방·완제 제조 단계에서 QbD, 프리포뮬레이션(용해도·다형·압축성), BCS II/III 극복, 정제 품질시험(마손도·용출)을 다루는 장은?",
+      opts: ["23장 경구용 고형제", "22장 의약품 첨가제", "20장 조분산계", "17장 고분자 과학"],
+      ans: 0,
+      exp: "22장이 첨가제별 기능과 규제를 다룬다면, 23장(경구용 고형제)은 프리포뮬레이션부터 타정·방출·품질시험까지 완제 공정을 완성합니다."
+    },
+    {
+      id: "mq_order_pipeline", kind: "order",
+      prompt: "【흐름 순서 맞추기】 약품물리화학2 전체 3단계 파이프라인을 순서대로 배열하세요.",
+      correctOrder: ["① 원료·소재 (16·17장)", "② 분산·입자 크기 (20·21장)", "③ 처방·완제 제조 (22·23장)"],
+      exp: "원료·소재(바이오·고분자) → 크기별 분산 안정화(조분산·콜로이드) → 첨가제 조합과 고형제 제조·품질시험 순으로 이어집니다."
+    },
+    {
+      id: "mq_order_size", kind: "order",
+      prompt: "【흐름 순서 맞추기】 분산 입자 크기가 작은 것부터 큰 것 순으로 배열하세요.",
+      correctOrder: ["분자 분산 (< 1 nm, 용액)", "콜로이드 분산 (1 nm ~ 1 μm, 21장)", "조분산 (> 1 μm, 20장 현탁·유제)"],
+      exp: "입자 크기가 커질수록 브라운 운동·열역학적 안정성(21장)에서 중력 침강(Stokes 법칙, 20장) 지배로 넘어갑니다."
+    },
+    {
+      id: "mq_order_solid", kind: "order",
+      prompt: "【흐름 순서 맞추기】 ③ 완제 제조(22·23장)에서 경구용 정제를 개발하는 흐름을 순서대로 배열하세요.",
+      correctOrder: ["프리포뮬레이션 (용해도·pKa·다형·압축성)", "첨가제 선택 및 과립·타정·코팅 (22장)", "완제 품질시험 (균일성·경도·마손도·붕해·용출)"],
+      exp: "약물 원료 특성 파악(프리포뮬레이션) → 목적에 맞는 첨가제·성형 → 최종 품질시험(CQA 검증) 순서입니다."
+    },
+    {
+      id: "mq_link_17_22", kind: "link",
+      prompt: "【장 간 연결】 17장 고분자(예: HPMC·PEG·PLGA)가 22장 첨가제·23장 고형제에서 해결하는 핵심 역할은?",
+      opts: ["결합·코팅·서방출 조절 및 점도 증가", "단백질 2차 구조의 CD 파장 측정", "정제 마손도 시험기의 회전수 결정", "BCS Class I 약물의 분자량 감소"],
+      ans: 0,
+      exp: "17장에서 배운 고분자는 20장 현탁화제, 21장 입체 안정화제, 22·23장 결합제·코팅제·서방출 매트릭스로 그대로 이어집니다."
+    },
+    {
+      id: "mq_link_20_21", kind: "link",
+      prompt: "【장 간 연결】 20장 조분산계(현탁·유제)와 21장 콜로이드가 공통으로 공유하는 입자 안정화 원리는?",
+      opts: ["전기적 반발(DLVO·제타전위)과 고분자 입체적 안정화", "X-선 결정법을 이용한 3차 구조 해석", "타정 시 활택제의 1% 이하 첨가 규칙", "슈퍼붕해제의 수분 흡수 팽윤"],
+      ans: 0,
+      exp: "20장의 현탁·유제 응집/해교 제어와 21장의 콜로이드 안정화는 모두 DLVO 이론(전기적 반발)과 입체적 안정화 원리로 연결됩니다."
+    },
+    {
+      id: "mq_link_22_23", kind: "link",
+      prompt: "【장 간 연결】 22장의 '유동성(안식각)·압축성 지수(Carr/Hausner)'가 23장 고형제 제조에서 중요한 이유는?",
+      opts: ["타정기 다이(die)로 분말이 균일하게 흘러 들어가 정제 함량 균일성을 보장하기 때문", "단백질의 산화와 용기 흡착을 막기 때문", "유제의 o/w와 w/o 상반전을 판별하기 때문", "미셀의 임계미셀농도(CMC)를 높이기 때문"],
+      ans: 0,
+      exp: "22장의 분말 유동성·압축성 지표는 23장 타정 공정과 최종 품질시험(함량 균일성·경도·마손도)으로 직결됩니다."
+    }
+  ];
+
+  function isMapQuizSuggested() {
+    var mq = STATE.meta && STATE.meta.mapQuiz;
+    if (!mq || !mq.lastAt) return true;
+    var gapMs = (mq.perfectStreak >= 2 ? 24 : (mq.perfectStreak === 1 ? 12 : 4)) * 3600000;
+    return (Date.now() - mq.lastAt) >= gapMs;
+  }
+
+  window.startMapQuiz = function () {
+    var blanks = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "blank"; })).slice(0, 2);
+    var orders = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "order"; })).slice(0, 1);
+    var links = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "link"; })).slice(0, 1);
+    var items = blanks.concat(orders, links).map(function (it) {
+      if (it.kind === "order") {
+        return { item: it, pool: shuffleArr(it.correctOrder), pickedOrder: [] };
+      }
+      var correctTxt = it.opts[it.ans];
+      var sh = shuffleArr(it.opts);
+      return { item: it, opts: sh, ansIdx: sh.indexOf(correctTxt) };
+    });
+    MAP_SESSION = { items: items, idx: 0, ok: 0, bad: 0, answered: false, isOk: false, picked: null };
+    document.getElementById("cq-modal").classList.add("open");
+    renderMapQuizModal();
+  };
+
+  window.pickMapChoice = function (i) {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    MAP_SESSION.answered = true;
+    MAP_SESSION.picked = i;
+    MAP_SESSION.isOk = (i === cur.ansIdx);
+    if (MAP_SESSION.isOk) MAP_SESSION.ok++; else MAP_SESSION.bad++;
+    renderMapQuizModal();
+  };
+
+  window.pickMapOrderChip = function (txt) {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    if (cur.pickedOrder.indexOf(txt) >= 0) return;
+    cur.pickedOrder.push(txt);
+    if (cur.pickedOrder.length === cur.item.correctOrder.length) {
+      MAP_SESSION.answered = true;
+      MAP_SESSION.isOk = cur.pickedOrder.every(function (v, idx) { return v === cur.item.correctOrder[idx]; });
+      if (MAP_SESSION.isOk) MAP_SESSION.ok++; else MAP_SESSION.bad++;
+    }
+    renderMapQuizModal();
+  };
+
+  window.resetMapOrderPick = function () {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    MAP_SESSION.items[MAP_SESSION.idx].pickedOrder = [];
+    renderMapQuizModal();
+  };
+
+  window.nextMapQuiz = function () {
+    if (!MAP_SESSION) return;
+    MAP_SESSION.idx++;
+    MAP_SESSION.answered = false;
+    MAP_SESSION.picked = null;
+    if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+      STATE.meta = STATE.meta || {};
+      var prev = STATE.meta.mapQuiz || { perfectStreak: 0 };
+      var allGood = MAP_SESSION.bad === 0;
+      STATE.meta.mapQuiz = {
+        lastAt: Date.now(),
+        perfectStreak: allGood ? (prev.perfectStreak || 0) + 1 : 0
+      };
+      CORE.saveStateLocal(STATE);
+    }
+    renderMapQuizModal();
+  };
+
+  function renderMapQuizModal() {
+    var box = document.getElementById("cq-box");
+    if (!MAP_SESSION || !box) return;
+    if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+      var allGood = MAP_SESSION.bad === 0;
+      var html = '<div class="fig-head"><strong>🗺️ 1분 큰 틀 지도 점검 완료!</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
+      html += '<div class="stat-grid" style="margin-top:10px;">';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + MAP_SESSION.ok + '</div><div class="stat-lbl">맞힘</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + MAP_SESSION.bad + '</div><div class="stat-lbl">틀림</div></div>';
+      html += '</div>';
+      html += '<div class="box ' + (allGood ? 'box-ok' : 'box-easy') + '">' +
+        (allGood ? '큰 틀이 탄탄합니다! 다음 지도 점검 제안 간격을 자동으로 늘렸습니다.' : '헷갈린 연결 고리를 지도에서 한 번 훑고 본 진도로 넘어가세요.') + '</div>';
+      html += '<div class="btn-row"><button class="btn primary" id="cq-close-btn" onclick="closeConceptModal()">학습으로 돌아가기 [Enter]</button></div>';
+      box.innerHTML = html;
+      return;
+    }
+
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    var it = cur.item;
+    var html = '<div class="fig-head"><strong style="font-size:13px;">🗺️ 1분 큰 틀 지도 점검 (진도 방해 없는 짧은 리마인드)</strong><button class="chip" onclick="closeConceptModal()">닫기 ✕</button></div>';
+    html += '<div class="q-meta" style="margin-top:6px;"><span class="badge">' + (MAP_SESSION.idx + 1) + ' / ' + MAP_SESSION.items.length + '</span></div>';
+    html += '<div class="q-stem">' + esc(it.prompt) + '</div>';
+
+    if (it.kind === "order") {
+      html += '<div class="order-slots">';
+      for (var s = 0; s < it.correctOrder.length; s++) {
+        html += '<div class="order-slot"><span class="badge">' + (s + 1) + '</span><span>' + esc(cur.pickedOrder[s] || "아래 카드를 순서대로 클릭하세요") + '</span></div>';
+      }
+      html += '</div>';
+      if (!MAP_SESSION.answered) {
+        html += '<div class="order-pool">';
+        cur.pool.forEach(function (txt) {
+          var used = cur.pickedOrder.indexOf(txt) >= 0;
+          if (!used) html += '<button class="order-chip" onclick="pickMapOrderChip(\'' + esc(txt).replace(/'/g, "\\'") + '\')">' + esc(txt) + '</button>';
+        });
+        html += '</div>';
+        if (cur.pickedOrder.length > 0) {
+          html += '<div class="btn-row"><button class="btn" onclick="resetMapOrderPick()">순서 초기화</button></div>';
+        }
+      }
+    } else {
+      html += '<div class="opt-list">';
+      cur.opts.forEach(function (o, i) {
+        var cls = "opt-btn";
+        if (MAP_SESSION.answered) {
+          if (i === cur.ansIdx) cls += " correct";
+          else if (i === MAP_SESSION.picked) cls += " wrong";
+        }
+        html += '<button class="' + cls + '" ' + (MAP_SESSION.answered ? 'disabled' : '') + ' onclick="pickMapChoice(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+      });
+      html += '</div>';
+    }
+
+    if (MAP_SESSION.answered) {
+      html += '<div class="box ' + (MAP_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
+      html += '<div class="box-title">' + (MAP_SESSION.isOk ? '✅ 정확합니다!' : '💡 큰 틀 다시 확인') + '</div>';
+      if (it.kind === "order" && !MAP_SESSION.isOk) {
+        html += '<div style="margin-bottom:4px;"><strong>올바른 순서:</strong> ' + esc(it.correctOrder.join(" → ")) + '</div>';
+      }
+      html += esc(it.exp) + '</div>';
+      html += '<div class="btn-row"><button class="btn primary" id="cq-next-btn" onclick="nextMapQuiz()">다음 → [Enter]</button></div>';
+    }
+    box.innerHTML = html;
+  }
 
   function shuffleArr(arr) {
     var a = arr.slice();
@@ -350,28 +664,36 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     return { opts: null, ansIdx: null };
   }
 
-  window.startGroupConceptQuiz = function (gid) {
-    var now = Date.now();
+  // 새 진도가 먼저 (§2.3 #5): 단락 확인문제는 이 단락 문제만 깔끔하게 풀고, 안 푼 것만/틀린 것만/전체 선택 지원
+  window.startGroupConceptQuiz = function (gid, mode) {
     var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === gid; });
     if (!own.length) return;
-    // 앞 단락 누적 복습: 이미 공부해서 복습 기한(isDue)이 된 다른 묶음 문제 최대 8개 자동 혼합!
-    var dueOthers = ALL_CONCEPT_CHECKS.filter(function (c) {
-      return c.gid !== gid && STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
-    });
-    var mixed = own.concat(shuffleArr(dueOthers).slice(0, 8));
+    var list = own;
+    var modeLabel = "전체";
+    if (mode === "unsolved") {
+      list = own.filter(function (c) { return !STATE.qSrs[c.qid]; });
+      modeLabel = "안 푼 문제";
+      if (!list.length) list = own;
+    } else if (mode === "wrong") {
+      list = own.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); });
+      modeLabel = "틀린 문제";
+      if (!list.length) { alert("이 주제에 현재 틀린 개념 확인 문제가 없습니다."); return; }
+    }
     var gObj = GROUPS.filter(function (g) { return g.id === gid; })[0];
     CQ_SESSION = {
-      title: (gObj ? (gObj.ch + "장 · " + gObj.title) : "개념 확인") + (dueOthers.length ? (" (+누적 복습 " + Math.min(8, dueOthers.length) + ")") : ""),
+      title: (gObj ? (gObj.ch + "장 · " + gObj.title) : "개념 확인") + " (" + modeLabel + " " + list.length + "문항)",
       gid: gid,
-      items: mixed,
+      items: list.slice(),
       idx: 0,
       ok: 0,
       bad: 0,
+      requeued: {},
       answered: false,
       isOk: false,
       picked: null,
-      prep: prepareCqItem(mixed[0])
+      prep: prepareCqItem(list[0])
     };
+    MAP_SESSION = null;
     document.getElementById("cq-modal").classList.add("open");
     renderCqModal();
   };
@@ -382,28 +704,32 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
     });
     if (!due.length) {
-      alert("지금 복습 기한이 된 개념 확인 문제가 없습니다.\n개념 묶음을 열어 '✅ 개념 확인 풀기'를 먼저 풀어보세요!");
+      alert("지금 권장 복습할 개념 확인 문제가 없습니다.\n새 단락을 읽고 확인 문제를 풀면 " + WRONG_LABEL + " 이후부터 적당히 쌓입니다!");
       return;
     }
-    var list = shuffleArr(due).slice(0, 15);
-    var cntLabel = list.length < due.length ? (list.length + "/" + due.length + "문항") : (list.length + "문항");
+    // 틀린 것 + 오래된 것 우선 정렬 후 예산(REVIEW_CAP)만큼만 출제
+    due.sort(function (a, b) { return CORE.getReviewPriority(b.qid, STATE, now) - CORE.getReviewPriority(a.qid, STATE, now); });
+    var list = due.slice(0, REVIEW_CAP);
     CQ_SESSION = {
-      title: "🧠 개념 확인 복습 (" + cntLabel + ")",
+      title: "🔁 오늘 권장 개념 복습 (" + list.length + "문항" + (due.length > list.length ? (" · 우선순위 선별") : "") + ")",
       gid: null,
       items: list,
       idx: 0,
       ok: 0,
       bad: 0,
+      requeued: {},
       answered: false,
       isOk: false,
       picked: null,
       prep: prepareCqItem(list[0])
     };
+    MAP_SESSION = null;
     document.getElementById("cq-modal").classList.add("open");
     renderCqModal();
   };
 
   window.startConceptWrongQuiz = function () {
+    var now = Date.now();
     var wrong = ALL_CONCEPT_CHECKS.filter(function (c) {
       return CORE.isWrongActive(c.qid, STATE);
     });
@@ -411,7 +737,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       alert("현재 오답 상태인 개념 확인 문제가 없습니다.");
       return;
     }
-    var list = shuffleArr(wrong).slice(0, 15);
+    wrong.sort(function (a, b) { return CORE.getReviewPriority(b.qid, STATE, now) - CORE.getReviewPriority(a.qid, STATE, now); });
+    var list = wrong.slice(0, REVIEW_CAP);
     CQ_SESSION = {
       title: "❌ 개념 확인 오답 복습 (" + list.length + "문항)",
       gid: null,
@@ -419,17 +746,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       idx: 0,
       ok: 0,
       bad: 0,
+      requeued: {},
       answered: false,
       isOk: false,
       picked: null,
       prep: prepareCqItem(list[0])
     };
+    MAP_SESSION = null;
     document.getElementById("cq-modal").classList.add("open");
     renderCqModal();
   };
 
   window.closeConceptModal = function () {
     CQ_SESSION = null;
+    MAP_SESSION = null;
     document.getElementById("cq-modal").classList.remove("open");
     render();
   };
@@ -459,9 +789,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (ok) CQ_SESSION.ok++;
     else {
       CQ_SESSION.bad++;
-      // 틀린 문제는 같은 판 4문제 뒤 재출제 (최대 2회)
-      var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
-      if (CQ_SESSION.items.length < 30) CQ_SESSION.items.splice(ins, 0, item);
+      // 같은 세션 안 재출제는 문제 수로 셈: 4문제 뒤 1회만 재출제 (§2.3 #1)
+      if (!CQ_SESSION.requeued[item.qid]) {
+        CQ_SESSION.requeued[item.qid] = true;
+        var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
+        CQ_SESSION.items.splice(ins, 0, item);
+      }
     }
     CORE.recordAttempt(STATE, {
       type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: item.quizIdx,
@@ -501,13 +834,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (!CQ_SESSION || !box) return;
     if (CQ_SESSION.idx >= CQ_SESSION.items.length) {
       var dueNow = countConceptDue();
+      var recNow = Math.min(REVIEW_CAP, dueNow);
       var html = '<div class="fig-head"><strong>🎉 개념 확인 완료!</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
       html += '<div class="stat-grid" style="margin-top:10px;">';
       html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + CQ_SESSION.ok + '</div><div class="stat-lbl">맞힘</div></div>';
-      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + CQ_SESSION.bad + '</div><div class="stat-lbl">틀림 (재출제됨)</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + CQ_SESSION.bad + '</div><div class="stat-lbl">틀림 (세션 내 재확인)</div></div>';
       html += '</div>';
       html += '<div class="btn-row">';
-      if (dueNow > 0) html += '<button class="btn primary" id="cq-enter-btn" onclick="startConceptDueQuiz()">🧠 이어서 누적 복습 (' + dueNow + ') [Enter]</button>';
+      if (recNow > 0) html += '<button class="btn primary" id="cq-enter-btn" onclick="startConceptDueQuiz()">🔁 권장 복습 이어하기 (' + recNow + '문항) [Enter]</button>';
+      if (isMapQuizSuggested()) html += '<button class="btn" onclick="startMapQuiz()">🗺️ 1분 큰 틀 지도 점검</button>';
       html += '<button class="btn" id="cq-close-btn" onclick="closeConceptModal()">개념 화면으로 돌아가기</button>';
       html += '</div>';
       box.innerHTML = html;
@@ -515,13 +850,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
 
     var item = CQ_SESSION.items[CQ_SESSION.idx];
-    var isOther = CQ_SESSION.gid && item.gid !== CQ_SESSION.gid;
     var srs = STATE.qSrs[item.qid];
     var html = '<div class="fig-head"><strong style="font-size:13px;">' + esc(CQ_SESSION.title) + '</strong><button class="chip" onclick="closeConceptModal()">닫기 ✕</button></div>';
-    html += '<div class="q-meta" style="margin-top:6px;">';
+    html += renderBreadcrumb(item.ch, item.groupTitle, false);
+    html += '<div class="q-meta" style="margin-top:4px;">';
     html += '<span class="badge">' + (CQ_SESSION.idx + 1) + ' / ' + CQ_SESSION.items.length + '</span>';
-    html += '<span class="badge">' + item.ch + '장 · ' + esc(item.groupTitle) + '</span>';
-    if (isOther) html += '<span class="badge due">🔁 앞 단락 누적 복습</span>';
     if (srs) html += '<span class="badge">SRS ' + (srs.level + 1) + '단계</span>';
     html += '</div>';
     html += '<div class="q-stem">' + esc(item.stem) + '</div>';
@@ -570,10 +903,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
 
     if (CQ_SESSION.answered) {
+      var chInfo = getChInfo(item.ch);
       html += '<div class="box ' + (CQ_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
-      html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : '❌ 오답 — 4문제 뒤 다시 출제 + 30초 뒤 복습 예약') + '</div>';
-      html += esc(item.exp) + '</div>';
-      html += '<div class="btn-row"><button class="btn primary" id="cq-next-btn" onclick="nextCq()">다음 문제 → [Enter]</button></div>';
+      html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : '❌ 오답 — 4문제 뒤 1회 재확인 + ' + WRONG_LABEL + ' 뒤 복습 예약') + '</div>';
+      html += esc(item.exp);
+      html += '<div style="margin-top:6px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + item.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(item.groupTitle) + '</div>';
+      html += '</div>';
+      html += '<div class="btn-row">';
+      if (CORE.canUndoLast(item.qid)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '<button class="btn primary" id="cq-next-btn" onclick="nextCq()">다음 문제 → [Enter]</button>';
+      html += '</div>';
     }
     box.innerHTML = html;
   }
@@ -649,9 +988,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     termDraft: "",
     termOk: null,
     // Review queue
-    reviewQueue: null, // { items: [{kind, obj, qid}], idx, stats }
+    reviewQueue: null, // { items: [{kind, obj, qid}], idx, stats, requeued }
     lastScrollY: 0,
-    revFolds: { exam: true, drill: false, term: false }
+    revFolds: { exam: true, drill: false, term: false },
+    mapCollapsed: false
   };
 
   function resetQuestionUiState() {
@@ -732,8 +1072,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var brainBtn = document.getElementById("btn-brain-rev");
     if (brainBtn) {
       var cDue = countConceptDue();
-      brainBtn.textContent = "🧠 개념 복습 " + cDue;
-      brainBtn.classList.toggle("due", cDue > 0);
+      var cRec = Math.min(REVIEW_CAP, cDue);
+      brainBtn.textContent = cRec > 0 ? ("🔁 권장 복습 " + cRec) : "🔁 복습 없음";
+      brainBtn.classList.toggle("due", cRec > 0);
     }
   }
 
@@ -750,7 +1091,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       { id: "termquiz", label: "🎯 용어 단답 퀴즈" }
     ],
     exam: [
-      { id: "review", label: "🔁 초단기 누적 복습" },
+      { id: "review", label: "🔁 권장 복습 · 진도" },
       { id: "compact", label: "📋 D-1 압축 복습 (1장)" }
     ]
   };
@@ -838,10 +1179,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     var subs = SUB_MAP[UI.grp] || [];
     var dueTotal = countAllDue();
+    var recTotal = Math.min(REVIEW_CAP, dueTotal);
     var html = "";
     for (var j = 0; j < subs.length; j++) {
       var s = subs[j];
-      var extra = (s.id === "review" && dueTotal > 0) ? (" (" + dueTotal + ")") : "";
+      var extra = (s.id === "review" && recTotal > 0) ? (" (권장 " + recTotal + ")") : "";
       html += '<button class="sub-btn' + (UI.sub === s.id ? ' active' : '') + '" onclick="selectSub(\'' + s.id + '\')">' + esc(s.label + extra) + '</button>';
     }
     document.getElementById("subnav").innerHTML = html;
@@ -908,16 +1250,74 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  window.toggleMapCollapsed = function () {
+    UI.mapCollapsed = !UI.mapCollapsed;
+    render();
+  };
+
+  function renderMapCard() {
+    var stages = CFG.mapStages || [];
+    if (!stages.length) return "";
+    // 오늘 추천 시작점 찾기: 오답 있는 장(weak) > 진행 중(mid) > 안 한 장(none)
+    var chStats = CFG.chapters.map(function (c) { return { cfg: c, st: getChapterProgress(c.ch) }; });
+    var rec = chStats.filter(function (x) { return x.st.status === "weak"; })[0] ||
+              chStats.filter(function (x) { return x.st.status === "mid"; })[0] ||
+              chStats.filter(function (x) { return x.st.status === "none"; })[0] || chStats[0];
+
+    var html = '<section class="map-card">';
+    html += '<div class="map-head">';
+    html += '<div class="map-title">🗺️ 약품물리화학2 큰 틀 지도 <span style="font-size:11.5px;font-weight:600;color:var(--muted);">(① 소재 → ② 분산 → ③ 완제)</span></div>';
+    html += '<div class="map-actions">';
+    if (rec) {
+      html += '<button class="chip" style="border-color:var(--primary);color:var(--primary);" onclick="jumpToMapChapter(\'' + rec.cfg.ch + '\')">🎯 추천: ' + rec.cfg.ch + '장 ' + (rec.st.status === "weak" ? '(오답 ' + rec.st.wrongTotal + ')' : (rec.st.status === "mid" ? '(이어하기)' : '(시작)')) + '</button>';
+    }
+    html += '<button class="chip' + (isMapQuizSuggested() ? ' active' : '') + '" onclick="startMapQuiz()">🧭 1분 지도 점검</button>';
+    html += '<button class="chip" onclick="toggleMapCollapsed()">' + (UI.mapCollapsed ? '펼치기 ▾' : '접기 ▴') + '</button>';
+    html += '</div></div>';
+
+    if (!UI.mapCollapsed) {
+      html += '<div class="map-stages">';
+      stages.forEach(function (st, sIdx) {
+        html += '<div class="map-stage">';
+        html += '<div class="map-stage-head" style="color:' + st.color + '">' + esc(st.num + ' ' + st.title) + (sIdx < stages.length - 1 ? ' <span style="margin-left:auto;color:#94a3b8;">→</span>' : '') + '</div>';
+        html += '<div class="map-stage-sub">' + esc(st.sub) + '</div>';
+        html += '<div class="map-nodes">';
+        st.chapters.forEach(function (chNum) {
+          var c = getChInfo(chNum);
+          var p = getChapterProgress(chNum);
+          var isCur = String(UI.chFilter) === String(chNum);
+          var stLabel = p.status === "weak" ? ("❌ 오답 " + p.wrongTotal) : (p.status === "strong" ? "✅ 탄탄" : (p.status === "mid" ? "진행 중" : "미시작"));
+          html += '<button class="map-node st-' + p.status + (isCur ? ' active-ch' : '') + '" onclick="jumpToMapChapter(\'' + (isCur ? 'all' : chNum) + '\')">';
+          html += '<div class="map-node-top"><span>' + chNum + '장 ' + esc(c.title.split(" (")[0]) + '</span><span style="font-size:10.5px;font-weight:700;color:' + (p.status === "weak" ? 'var(--bad)' : (p.status === "strong" ? 'var(--ok)' : 'var(--muted)')) + '">' + stLabel + '</span></div>';
+          html += '<div class="map-node-role">' + esc(c.role) + '</div>';
+          html += '<div class="map-node-stat"><span>개념 ' + p.gDone + '/' + p.gTotal + '</span><span>확인 ' + p.cSolved + '/' + p.cTotal + '</span><span>족보 ' + p.eSolved + '/' + p.eTotal + '</span></div>';
+          html += '</button>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+      html += '<div class="map-legend">';
+      html += '<span><span class="map-dot" style="background:#cbd5e1"></span>안 함</span>';
+      html += '<span><span class="map-dot" style="background:#3b82f6"></span>진행 중</span>';
+      html += '<span><span class="map-dot" style="background:#ef4444"></span>약함(오답)</span>';
+      html += '<span><span class="map-dot" style="background:#22c55e"></span>강함</span>';
+      html += '<span style="margin-left:auto;">장 카드를 누르면 해당 장만 바로 필터링됩니다.</span>';
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
   function renderConceptFocusView(g) {
     var now = Date.now();
+    var chInfo = getChInfo(g.ch);
     var sq = STORY_QUIZ[g.id] || {};
     var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
     var ownChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === g.id; });
     var cqPassed = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var cqUnsolved = ownChecks.filter(function (c) { return !STATE.qSrs[c.qid]; }).length;
+    var cqWrong = ownChecks.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); }).length;
     var cqDueOwn = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); }).length;
-    var otherDueCnt = ALL_CONCEPT_CHECKS.filter(function (c) {
-      return c.gid !== g.id && STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
-    }).length;
     var gExamQs = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && g.qIds && g.qIds.indexOf(q.id) >= 0; });
     var gExamSolved = gExamQs.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
     var gExamDue = gExamQs.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
@@ -934,6 +1334,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     html += '</div></div>';
 
     html += '<div class="focus-card">';
+    html += renderBreadcrumb(g.ch, g.title, true);
     html += '<div class="q-meta">';
     html += '<span class="badge">' + g.ch + '장</span>';
     if (g.maxFreq >= 3) html += '<span class="badge freq">' + (g.maxFreq >= 4 ? '★' : '◆') + g.maxFreq + '개년 빈출</span>';
@@ -944,6 +1345,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     html += '<button class="chip' + (isDone ? ' active' : '') + '" style="margin-left:auto;padding:3px 10px;font-size:11px;" onclick="toggleCompleteGroup(\'' + g.id + '\', event)">' + (isDone ? '✅ 학습 완료' : '⬜ 완료 표시') + '</button>';
     html += '</div>';
     html += '<div class="focus-title">' + esc(g.title) + '</div>';
+    if (chInfo.oneLine) {
+      html += '<div class="adv-org">🧭 <strong>큰 틀 위치:</strong> ' + esc(chInfo.oneLine) + '</div>';
+    }
 
     // 1. 스토리라인 3단계
     if (sq.story && sq.story.length) {
@@ -975,7 +1379,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
 
     html += '<div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">';
-    html += '<button class="btn ok" onclick="startGroupConceptQuiz(\'' + g.id + '\')">✅ 개념 확인 풀기 (' + ownChecks.length + '문항' + (otherDueCnt ? (' + 누적 복습 ' + Math.min(8, otherDueCnt)) : '') + ')</button>';
+    if (cqUnsolved > 0 && cqUnsolved < ownChecks.length) {
+      html += '<button class="btn ok" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'unsolved\')">🆕 안 푼 ' + cqUnsolved + '문제만</button>';
+    }
+    if (cqWrong > 0) {
+      html += '<button class="btn bad" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'wrong\')">❌ 틀린 ' + cqWrong + '문제만</button>';
+    }
+    html += '<button class="btn ' + (cqUnsolved === ownChecks.length ? 'ok' : '') + '" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'all\')">✅ 개념 확인 ' + (cqUnsolved === ownChecks.length ? ('풀기 (' + ownChecks.length + '문항)') : ('전체 다시 풀기 (' + ownChecks.length + ')')) + '</button>';
     html += '<button class="btn primary" onclick="jumpToGroupExam(' + g.ch + ', \'' + esc(g.title).replace(/'/g, "\\'") + '\')">📝 이 주제 족보 풀기 (' + g.qCount + ')</button>';
     html += '</div></div>';
     return html;
@@ -990,7 +1400,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
     var now = Date.now();
     var compCount = GROUPS.filter(function (g) { return !!STATE.completed[g.id]; }).length;
-    var html = renderChapterChips();
+    var html = renderMapCard();
+    html += renderChapterChips();
     html += '<div class="filter-row">';
     html += '<input class="search-in" placeholder="주제·용어 검색..." value="' + esc(UI.search) + '" oninput="setSearch(this.value)">';
     html += '<span class="badge ok">학습 완료 ' + compCount + ' / ' + GROUPS.length + '</span>';
@@ -1187,7 +1598,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function renderQuestionCard(q, num, total, isReviewMode) {
     var srs = STATE.qSrs[q.id];
+    var chInfo = getChInfo(q.ch);
     var html = '<div class="card">';
+    html += renderBreadcrumb(q.ch, q.group, true);
     html += '<div class="q-meta">';
     html += '<span class="badge">' + num + ' / ' + total + '</span>';
     html += '<span class="badge">' + q.ch + '장 · ' + esc(q.code) + '</span>';
@@ -1198,7 +1611,6 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (srs) html += '<span class="badge ' + (srs.lastCorrect ? 'ok' : 'bad') + '">SRS ' + (srs.level + 1) + '단계 (오답 ' + (srs.wrongCount || 0) + ')</span>';
     html += '</div>';
 
-    html += '<div style="font-size:12px;color:var(--muted);">' + esc(q.group) + '</div>';
     html += '<div class="q-stem">' + esc(q.stem) + '</div>';
 
     if (q.ungradable) {
@@ -1301,9 +1713,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (UI.revealed) {
       if (UI.lastResult) {
         var rCls = UI.lastResult.ok ? "box-ok" : "box-warn";
-        html += '<div class="box ' + rCls + '"><div class="box-title">' + (UI.lastResult.ok ? '✅ 정답!' : (UI.lastResult.idk ? '🤔 모르겠음 — 30초 뒤 복습 예약' : '❌ 오답 — 30초 뒤 복습 예약')) + '</div>';
+        html += '<div class="box ' + rCls + '"><div class="box-title">' + (UI.lastResult.ok ? '✅ 정답!' : (UI.lastResult.idk ? ('🤔 모르겠음 — ' + WRONG_LABEL + ' 뒤 복습 예약') : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약'))) + '</div>';
         if (UI.inputDraft) html += '<div>내가 입력한 답: <strong>' + esc(UI.inputDraft) + '</strong></div>';
         html += '<div>정답: <strong>' + esc(q.answerText || q.answers.map(function (i) { return (i + 1) + ')'; }).join(', ')) + '</strong></div>';
+        html += '<div style="margin-top:5px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + q.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(q.group) + '</div>';
         html += '</div>';
       } else {
         html += '<div class="box box-ok"><div class="box-title">📌 모범 정답</div><strong>' + esc(q.answerText) + '</strong></div>';
@@ -1333,10 +1746,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     // Bottom prev/next controls
     html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
     if (isReviewMode) {
-      html += '<button class="btn" onclick="closeReviewQueue()">목록으로</button>';
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" onclick="closeReviewQueue()">목록으로</button>';
+      if (UI.submitted && CORE.canUndoLast(q.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '</div>';
       html += '<button class="btn primary" onclick="nextReviewItem()">다음 복습 →</button>';
     } else {
-      html += '<button class="btn" ' + (UI.qIdx <= 0 ? 'disabled' : '') + ' onclick="moveExam(-1)">← 이전</button>';
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" ' + (UI.qIdx <= 0 ? 'disabled' : '') + ' onclick="moveExam(-1)">← 이전</button>';
+      if (UI.submitted && CORE.canUndoLast(q.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '</div>';
       html += '<button class="btn primary" onclick="moveExam(1)">' + (UI.qIdx >= UI.qList.length - 1 ? '마치기 ✓' : '다음 →') + '</button>';
     }
     html += '</div>';
@@ -1450,9 +1867,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       if (ok) UI.reviewQueue.stats.ok++;
       else {
         UI.reviewQueue.stats.bad++;
-        // 해생형 초단기 규칙: 틀리면 같은 회차 안에서 4문제 뒤에 재출제
-        var insertAt = Math.min(UI.reviewQueue.idx + 4, UI.reviewQueue.items.length);
-        UI.reviewQueue.items.splice(insertAt, 0, UI.reviewQueue.items[UI.reviewQueue.idx]);
+        // 같은 세션 안 재출제는 문제 수로 셈: 4문제 뒤 1회만 재출제 (§2.3 #1)
+        UI.reviewQueue.requeued = UI.reviewQueue.requeued || {};
+        if (!UI.reviewQueue.requeued[q.id]) {
+          UI.reviewQueue.requeued[q.id] = true;
+          var insertAt = Math.min(UI.reviewQueue.idx + 4, UI.reviewQueue.items.length);
+          UI.reviewQueue.items.splice(insertAt, 0, UI.reviewQueue.items[UI.reviewQueue.idx]);
+        }
       }
     } else {
       if (ok) UI.sessionStats.ok++;
@@ -1507,6 +1928,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var item = list[UI.drillIdx];
 
     html += '<div class="card">';
+    html += renderBreadcrumb(item.ch, UI.drillMode === "calc" ? (item.title || "계산 드릴") : "즉각 확인", true);
     html += '<div class="q-meta"><span class="badge">' + (UI.drillIdx + 1) + ' / ' + list.length + '</span><span class="badge">' + item.ch + '장</span></div>';
 
     if (UI.drillMode === "calc") {
@@ -1542,12 +1964,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         html += '</div>';
       }
       if (UI.drillRevealed) {
-        html += '<div class="box ' + (UI.drillOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.drillOk ? '✅ 정답!' : '❌ 오답 — 30초 뒤 복습 예약') + '</div>' + esc(item.exp) + '</div>';
+        html += '<div class="box ' + (UI.drillOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.drillOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) + '</div>' + esc(item.exp) + '</div>';
       }
     }
 
     html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
-    html += '<button class="btn" ' + (UI.drillIdx <= 0 ? 'disabled' : '') + ' onclick="moveDrill(-1)">← 이전</button>';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" ' + (UI.drillIdx <= 0 ? 'disabled' : '') + ' onclick="moveDrill(-1)">← 이전</button>';
+    if (UI.drillSubmitted && CORE.canUndoLast(item.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+    html += '</div>';
     html += '<button class="btn primary" onclick="moveDrill(1)">다음 →</button>';
     html += '</div></div>';
     return html;
@@ -1611,6 +2035,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var t = UI.termList[UI.termIdx % UI.termList.length];
     var qText = UI.termDir === "en2ko" ? ("[" + t.en + "] 의 한글 용어 또는 약어는?") : ("[" + t.ko + "] 의 영어 이름 또는 약어는?");
     html += '<div class="card">';
+    html += renderBreadcrumb(t.ch, "용어 단답 퀴즈", true);
     html += '<div class="q-meta"><span class="badge">' + (UI.termIdx + 1) + ' / ' + UI.termList.length + '</span><span class="badge">' + t.ch + '장</span>';
     html += '<button class="chip" onclick="toggleTermDir()">방향: ' + (UI.termDir === "en2ko" ? "영→한" : "한→영") + '</button></div>';
     html += '<div class="q-stem">' + esc(qText) + '</div>';
@@ -1620,12 +2045,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div class="btn-row"><button class="btn primary" onclick="submitTermQuiz()">채점</button><button class="btn warn" onclick="idkTermQuiz()">모르겠어요</button></div>';
     }
     if (UI.termRevealed) {
-      html += '<div class="box ' + (UI.termOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.termOk ? '✅ 정답!' : '❌ 오답 — 30초 뒤 복습 예약') + '</div>';
+      html += '<div class="box ' + (UI.termOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.termOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) + '</div>';
       html += '<div><strong>' + esc(t.ko) + ' / ' + esc(t.en) + '</strong></div>';
       html += '<div class="term-ety">🌱 어원: ' + esc(t.etym) + '</div></div>';
     }
     html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
-    html += '<button class="btn" onclick="moveTermQuiz(-1)">← 이전</button>';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" onclick="moveTermQuiz(-1)">← 이전</button>';
+    if (UI.termSubmitted && CORE.canUndoLast("term:" + t.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+    html += '</div>';
     html += '<button class="btn primary" onclick="moveTermQuiz(1)">다음 →</button>';
     html += '</div></div>';
     return html;
@@ -1678,9 +2105,17 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var items = SORTED_QUESTIONS.filter(function (q) {
       if (q.ungradable) return false;
       return onlyWrong ? CORE.isWrongActive(q.id, STATE) : CORE.isDue(q.id, STATE, now);
-    }).map(function (q) { return { kind: "exam", obj: q, qid: q.id }; });
+    });
     if (!items.length) return;
-    UI.reviewQueue = { items: items, idx: 0, stats: { ok: 0, bad: 0 } };
+    // 틀린 것 + 오래된 것 우선 정렬, 일반 복습은 예산(REVIEW_CAP)만큼 끊어 출제
+    items.sort(function (a, b) { return CORE.getReviewPriority(b.id, STATE, now) - CORE.getReviewPriority(a.id, STATE, now); });
+    var picked = onlyWrong ? items : items.slice(0, REVIEW_CAP);
+    UI.reviewQueue = {
+      items: picked.map(function (q) { return { kind: "exam", obj: q, qid: q.id }; }),
+      idx: 0,
+      stats: { ok: 0, bad: 0 },
+      requeued: {}
+    };
     resetQuestionUiState();
     render();
   };
@@ -1719,72 +2154,83 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var wrongConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); });
 
     var dueDrill = CHECK_QS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length + CALC_DRILLS.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+    var solvedDrill = CHECK_QS.filter(function (q) { return STATE.qSrs[q.id] && STATE.qSrs[q.id].lastCorrect; }).length + CALC_DRILLS.filter(function (q) { return STATE.qSrs[q.id] && STATE.qSrs[q.id].lastCorrect; }).length;
+    var totalDrill = CHECK_QS.length + CALC_DRILLS.length;
     var dueTerm = TERMS.filter(function (t) { return CORE.isDue("term:" + t.id, STATE, now); }).length;
+    var solvedTerm = TERMS.filter(function (t) { return STATE.qSrs["term:" + t.id] && STATE.qSrs["term:" + t.id].lastCorrect; }).length;
     var totalDue = dueConcept.length + dueExam.length + dueDrill + dueTerm;
     var totalWrong = wrongConcept.length + wrongExam.length;
+    var recConcept = Math.min(REVIEW_CAP, dueConcept.length);
+    var recExam = Math.min(REVIEW_CAP, dueExam.length);
+    var recTotal = Math.min(REVIEW_CAP, totalDue);
 
-    // SRS Stage distribution (0~7)
-    var stageLabels = ["1분", "5분", "20분", "1시간", "4시간", "12시간", "1일", "3일"];
-    var stageCounts = [0, 0, 0, 0, 0, 0, 0, 0];
+    // SRS Stage distribution (config.js 동적 간격 반영)
+    var stageLabels = CORE.INTERVALS.map(function (s) { return CORE.formatIntervalLabel(s); });
+    var stageCounts = stageLabels.map(function () { return 0; });
     Object.keys(STATE.qSrs || {}).forEach(function (qid) {
-      var lv = Math.min(7, Math.max(0, STATE.qSrs[qid].level || 0));
+      var lv = Math.min(stageLabels.length - 1, Math.max(0, STATE.qSrs[qid].level || 0));
       stageCounts[lv]++;
     });
     var maxStage = Math.max.apply(null, stageCounts.concat([1]));
 
-    var dueBreak = [];
-    if (dueConcept.length) dueBreak.push("개념 " + dueConcept.length);
-    if (dueExam.length) dueBreak.push("족보 " + dueExam.length);
-    if (dueDrill) dueBreak.push("드릴 " + dueDrill);
-    if (dueTerm) dueBreak.push("용어 " + dueTerm);
+    var html = '';
+    var ddayDiff = Math.ceil((Date.parse(CFG.examDate) - now) / 86400000);
+    if (ddayDiff <= 1) {
+      html += '<div class="box box-warn" style="margin-top:0;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      html += '<span>💾 <strong>시험 직전 백업 권장:</strong> 혹시 모를 기기 초기화에 대비해 파일로 한 번 백업해 두세요.</span>';
+      html += '<button class="btn warn" onclick="handleExport()">📤 지금 백업 저장</button></div>';
+    }
 
-    var html = '<div class="stat-grid">';
-    html += '<div class="stat-box"><div class="stat-num">' + solvedConcept + '/' + ALL_CONCEPT_CHECKS.length + '</div><div class="stat-lbl">개념 확인 풀이</div></div>';
+    html += '<div class="stat-grid">';
+    html += '<div class="stat-box"><div class="stat-num">' + solvedConcept + '/' + ALL_CONCEPT_CHECKS.length + '</div><div class="stat-lbl">개념 확인</div></div>';
     html += '<div class="stat-box"><div class="stat-num">' + solvedCnt + '/' + gradable.length + '</div><div class="stat-lbl">족보 풀이</div></div>';
-    html += '<div class="stat-box"><div class="stat-num" style="color:var(--warn)">' + totalDue + '</div><div class="stat-lbl">지금 복습 대기' + (dueBreak.length ? ('<br><span style="font-size:10px;">(' + dueBreak.join(' · ') + ')</span>') : '') + '</div></div>';
+    html += '<div class="stat-box"><div class="stat-num">' + (solvedDrill + solvedTerm) + '/' + (totalDrill + TERMS.length) + '</div><div class="stat-lbl">드릴·용어</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--primary)">' + recTotal + '</div><div class="stat-lbl">오늘 권장 복습' + (totalDue > recTotal ? ('<br><span style="font-size:10px;">(대기 중 중요도순 ' + recTotal + '개)</span>') : '') + '</div></div>';
     html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + totalWrong + '</div><div class="stat-lbl">현재 오답<br><span style="font-size:10px;">(누적 로그 ' + (STATE.logs || []).length + ')</span></div></div>';
     html += '</div>';
 
     // Bar graph
-    html += '<div class="card"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">📊 초단기 누적 SRS 단계 분포 (개념확인 + 족보 + 드릴 + 용어 전체)</div>';
+    html += '<div class="card"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">📊 복습 간격 단계 분포 (틀린 것 + 오래된 것 우선 · 한 번에 최대 ' + REVIEW_CAP + '문항)</div>';
     html += '<div class="bar-chart">';
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < stageLabels.length; i++) {
       var pct = Math.round((stageCounts[i] / maxStage) * 100);
       html += '<div class="bar-col"><div class="bar-val">' + stageCounts[i] + '</div><div class="bar-fill" style="height:' + Math.max(3, pct) + '%"></div><div class="bar-lbl">' + stageLabels[i] + '</div></div>';
     }
     html += '</div>';
     html += '<div class="btn-row">';
-    if (dueConcept.length > 0) html += '<button class="btn primary" onclick="startConceptDueQuiz()">🧠 개념 확인 복습 (' + dueConcept.length + '문제)</button>';
-    if (dueExam.length > 0) html += '<button class="btn ok" onclick="startExamReviewQueue(false)">📝 족보 복습 (' + dueExam.length + '문제)</button>';
+    if (recConcept > 0) html += '<button class="btn primary" onclick="startConceptDueQuiz()">🔁 권장 개념 복습 (' + recConcept + '문항)</button>';
+    if (recExam > 0) html += '<button class="btn ok" onclick="startExamReviewQueue(false)">📝 권장 족보 복습 (' + recExam + '문항)</button>';
     if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">❌ 개념 오답 (' + wrongConcept.length + ')</button>';
     if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">❌ 족보 오답 (' + wrongExam.length + ')</button>';
+    html += '<button class="btn" onclick="startMapQuiz()">🧭 1분 큰 틀 지도 점검</button>';
     html += '</div></div>';
 
     // 1. 개념 확인 복습 대기
-    html += '<details class="rev-fold"' + (dueConcept.length > 0 ? ' open' : '') + '><summary><span>🧠 개념 확인 복습 대기 (' + dueConcept.length + ')</span><span class="badge' + (dueConcept.length ? ' due' : '') + '">' + dueConcept.length + '문항</span></summary><div class="rev-inner">';
+    html += '<details class="rev-fold"' + (dueConcept.length > 0 ? ' open' : '') + '><summary><span>🧠 개념 확인 복습 (권장 ' + recConcept + '문항)</span><span class="badge' + (dueConcept.length ? ' due' : '') + '">전체 ' + dueConcept.length + '</span></summary><div class="rev-inner">';
     if (!dueConcept.length) {
-      html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 개념 확인 문제가 없습니다. 개념 탭에서 확인 문제를 풀면 1분 뒤부터 자동 누적됩니다.</p>';
+      html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 개념 확인 문제가 없습니다. 새 단락 확인 문제를 풀면 ' + WRONG_LABEL + ' 뒤부터 적당히 쌓입니다.</p>';
     } else {
       var byGrp = {};
       dueConcept.forEach(function (c) { byGrp[c.gid] = (byGrp[c.gid] || 0) + 1; });
+      html += '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">밀려도 괜찮습니다. 틀린 문제와 오래된 문제부터 최대 ' + REVIEW_CAP + '문항씩 끊어 나옵니다.</div>';
       html += '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">';
       Object.keys(byGrp).forEach(function (gid) {
         var gObj = GROUPS.filter(function (x) { return x.id === gid; })[0];
         if (gObj) html += '<div>• ' + gObj.ch + '장 · ' + esc(gObj.title) + ' (' + byGrp[gid] + '문항)</div>';
       });
       html += '</div><div class="btn-row" style="margin-top:6px;">';
-      html += '<button class="btn primary" onclick="startConceptDueQuiz()">개념 확인 복습 시작 (' + dueConcept.length + '문항)</button>';
+      html += '<button class="btn primary" onclick="startConceptDueQuiz()">권장 개념 복습 시작 (' + recConcept + '문항)</button>';
       if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">오답만 풀기 (' + wrongConcept.length + ')</button>';
       html += '</div>';
     }
     html += '</div></details>';
 
     // 2. 족보 복습 대기
-    html += '<details class="rev-fold"' + (dueExam.length > 0 ? ' open' : '') + '><summary><span>📝 족보 복습 대기 (' + dueExam.length + ')</span><span class="badge' + (dueExam.length ? ' due' : '') + '">' + dueExam.length + '문항</span></summary><div class="rev-inner">';
-    if (!dueExam.length) html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 족보가 없습니다. 새 문제를 풀면 1분 뒤부터 자동 누적됩니다.</p>';
+    html += '<details class="rev-fold"' + (dueExam.length > 0 ? ' open' : '') + '><summary><span>📝 족보 복습 (권장 ' + recExam + '문항)</span><span class="badge' + (dueExam.length ? ' due' : '') + '">전체 ' + dueExam.length + '</span></summary><div class="rev-inner">';
+    if (!dueExam.length) html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 족보가 없습니다. 새 문제를 풀면 ' + WRONG_LABEL + ' 뒤부터 자동 누적됩니다.</p>';
     else {
       html += '<div class="btn-row" style="margin-top:0;">';
-      html += '<button class="btn ok" onclick="startExamReviewQueue(false)">족보 복습 큐 열기 (' + dueExam.length + '문항)</button>';
+      html += '<button class="btn ok" onclick="startExamReviewQueue(false)">권장 족보 복습 시작 (' + recExam + '문항)</button>';
       if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">틀린 족보만 풀기 (' + wrongExam.length + ')</button>';
       html += '</div>';
     }
@@ -1895,6 +2341,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       return;
     }
     var cqModal = document.getElementById("cq-modal");
+    if (cqModal && cqModal.classList.contains("open") && MAP_SESSION) {
+      if (e.key === "Escape") { closeConceptModal(); return; }
+      if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+        if (e.key === "Enter") { e.preventDefault(); closeConceptModal(); }
+        return;
+      }
+      var mCur = MAP_SESSION.items[MAP_SESSION.idx];
+      if (!MAP_SESSION.answered && mCur.item.kind !== "order" && /^[1-4]$/.test(e.key)) {
+        e.preventDefault(); pickMapChoice(parseInt(e.key, 10) - 1);
+      } else if (MAP_SESSION.answered && (e.key === "Enter" || e.key === "ArrowRight")) {
+        e.preventDefault(); nextMapQuiz();
+      }
+      return;
+    }
     if (cqModal && cqModal.classList.contains("open") && CQ_SESSION) {
       if (e.key === "Escape") { closeConceptModal(); return; }
       if (CQ_SESSION.idx >= CQ_SESSION.items.length) {
@@ -1944,7 +2404,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.13-1008";
+      var cur = "2026.12.13-1256";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -1965,10 +2425,67 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     else if (UI.sub === "compact") app.innerHTML = renderCompact();
   }
 
-  // 방금 틀린 문제를 맞았다고 처리 (공통 버튼에서 호출)
+  // 세션 내 재출제 큐에서 특정 qid 제거 헬퍼 (맞았다고 처리·되돌리기 시 재출제 취소)
+  function cancelRequeuedItem(qid) {
+    if (CQ_SESSION && CQ_SESSION.items) {
+      for (var i = CQ_SESSION.items.length - 1; i > CQ_SESSION.idx; i--) {
+        if (CQ_SESSION.items[i].qid === qid) {
+          CQ_SESSION.items.splice(i, 1);
+          break;
+        }
+      }
+      if (CQ_SESSION.requeued) delete CQ_SESSION.requeued[qid];
+    }
+    if (UI.reviewQueue && UI.reviewQueue.items) {
+      for (var j = UI.reviewQueue.items.length - 1; j > UI.reviewQueue.idx; j--) {
+        if (UI.reviewQueue.items[j].qid === qid) {
+          UI.reviewQueue.items.splice(j, 1);
+          break;
+        }
+      }
+      if (UI.reviewQueue.requeued) delete UI.reviewQueue.requeued[qid];
+    }
+  }
+
+  // 방금 푼 답 되돌리기 (기록 원복 후 같은 문제 다시 풀기 — 학습툴-개발가이드 §4 #6)
+  window.undoLastAttemptUi = function () {
+    var o = CORE.undoLastAttempt(STATE);
+    if (!o) return;
+    cancelRequeuedItem(o.qid);
+    if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
+      if (CQ_SESSION.isOk) CQ_SESSION.ok = Math.max(0, CQ_SESSION.ok - 1);
+      else CQ_SESSION.bad = Math.max(0, CQ_SESSION.bad - 1);
+      CQ_SESSION.answered = false;
+      CQ_SESSION.isOk = false;
+      CQ_SESSION.picked = null;
+      updateHeaderBadges();
+      renderCqModal();
+      return;
+    }
+    if (o.type === "exam") {
+      if (UI.reviewQueue) {
+        if (UI.lastResult && UI.lastResult.ok) UI.reviewQueue.stats.ok = Math.max(0, UI.reviewQueue.stats.ok - 1);
+        else UI.reviewQueue.stats.bad = Math.max(0, UI.reviewQueue.stats.bad - 1);
+      } else if (UI.lastResult) {
+        if (UI.lastResult.ok) UI.sessionStats.ok = Math.max(0, UI.sessionStats.ok - 1);
+        else if (UI.lastResult.idk) UI.sessionStats.idk = Math.max(0, UI.sessionStats.idk - 1);
+        else UI.sessionStats.bad = Math.max(0, UI.sessionStats.bad - 1);
+      }
+      resetQuestionUiState();
+    } else if (o.type === "calc" || o.type === "basic") {
+      resetDrillUiState();
+    } else if (o.type === "term") {
+      resetTermUiState();
+    }
+    updateHeaderBadges();
+    render();
+  };
+
+  // 방금 틀린 문제를 맞았다고 처리 (공통 버튼에서 호출, 재출제도 함께 취소)
   window.markLastCorrectUi = function () {
     var o = CORE.markLastCorrect(STATE);
     if (!o) return;
+    cancelRequeuedItem(o.qid);
     UI.drillOk = true; UI.termOk = true;
     if (UI.lastResult) UI.lastResult = { ok: true, idk: false };
     if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
@@ -1985,6 +2502,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       updateHeaderBadges();
       renderCqModal();
       return;
+    }
+    if (o.type === "exam" && UI.reviewQueue) {
+      UI.reviewQueue.stats.bad = Math.max(0, UI.reviewQueue.stats.bad - 1);
+      UI.reviewQueue.stats.ok++;
     }
     updateHeaderBadges();
     render();

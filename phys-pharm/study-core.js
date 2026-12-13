@@ -4,8 +4,8 @@
   "use strict";
 
   function createStudyCore(cfg) {
-    var INTERVALS = cfg.srsIntervalsSec || [60, 300, 1200, 3600, 14400, 43200, 86400, 259200];
-    var WRONG_SEC = cfg.wrongRetrySec || 30;
+    var INTERVALS = cfg.srsIntervalsSec || [600, 3600, 14400, 43200, 86400, 172800, 259200];
+    var WRONG_SEC = cfg.wrongRetrySec || 600;
     var STORAGE_KEY = cfg.storageKey;
     var SYNC_URL = cfg.syncUrl || "http://127.0.0.1:8765/api/study-sync/v2";
 
@@ -136,21 +136,37 @@
       return ok;
     }
 
-    // 시작할 때 호출: 기본 저장소에 마지막 저장이 실패했다면 보조 저장소의 기록을 불러와 cb로 넘긴다.
+    // 시작할 때 호출: 기본 저장소와 보조 저장소(IndexedDB)를 비교해 더 최신 기록이 있으면 복원한다.
     function restoreFromIdb(cb) {
       idbGet().then(function (rec) {
-        if (!rec) {
-          try { var raw = global.localStorage.getItem(STORAGE_KEY); if (raw) idbPut(raw, true); } catch (e) {}
+        var lsRaw = null;
+        try { lsRaw = global.localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (!rec || !rec.json) {
+          if (lsRaw) idbPut(lsRaw, true);
           return;
         }
-        if (rec.lsOk === false && rec.json) {
-          try {
-            var st = normalizeState(JSON.parse(rec.json));
+        try {
+          var idbSt = normalizeState(JSON.parse(rec.json));
+          var lsSt = lsRaw ? normalizeState(JSON.parse(lsRaw)) : null;
+          var shouldRestore = rec.lsOk === false || !lsSt ||
+            (idbSt.logs.length > lsSt.logs.length) ||
+            (Object.keys(idbSt.qSrs).length > Object.keys(lsSt.qSrs).length && idbSt.logs.length >= lsSt.logs.length);
+          if (shouldRestore) {
             try { global.localStorage.setItem(STORAGE_KEY, rec.json); } catch (e) {}
-            cb(st);
-          } catch (e) {}
-        }
+            cb(idbSt);
+          } else if (lsRaw && lsSt.logs.length > idbSt.logs.length) {
+            idbPut(lsRaw, true);
+          }
+        } catch (e) {}
       });
+    }
+
+    function formatIntervalLabel(sec) {
+      var s = Math.max(0, Math.round(sec || 0));
+      if (s < 60) return s + "초";
+      if (s < 3600) return Math.round(s / 60) + "분";
+      if (s < 86400) return Math.round(s / 3600) + "시간";
+      return Math.round(s / 86400) + "일";
     }
 
     function buildSummary(state) {
@@ -162,16 +178,27 @@
       };
     }
 
-    // 단일 SRS 업데이트 (해생형 초단기 누적 + 오답 시 1단계 하향, 완전 리셋 금지)
+    // 단일 SRS 업데이트 (시험일 남은 시간에 맞춰 간격 캡핑 + 오답 시 1단계 하향)
+    function capIntervalForExam(sec, nowMs) {
+      if (!cfg.examDate) return sec;
+      var examMs = Date.parse(cfg.examDate);
+      if (isNaN(examMs) || examMs <= nowMs) return sec;
+      var remainSec = Math.floor((examMs - nowMs) / 1000);
+      if (remainSec <= WRONG_SEC) return Math.min(sec, WRONG_SEC);
+      var maxAllowed = Math.max(WRONG_SEC, Math.floor(remainSec * 0.6));
+      return Math.min(sec, maxAllowed);
+    }
+
     function updateSrs(state, qid, isCorrect, nowMs) {
       var now = typeof nowMs === "number" ? nowMs : Date.now();
       var prev = state.qSrs[qid] || { level: 0, nextReview: 0, wrongCount: 0, lastWrong: null };
       var next;
       if (isCorrect) {
         var newLv = prev.lastSeen ? Math.min((prev.level || 0) + 1, INTERVALS.length - 1) : 0;
+        var intervalSec = capIntervalForExam(INTERVALS[newLv], now);
         next = {
           level: newLv,
-          nextReview: now + INTERVALS[newLv] * 1000,
+          nextReview: now + intervalSec * 1000,
           wrongCount: prev.wrongCount || 0,
           lastWrong: prev.lastWrong || null,
           lastSeen: now,
@@ -179,9 +206,10 @@
         };
       } else {
         var downLv = Math.max(0, (prev.level || 0) - 1);
+        var retrySec = capIntervalForExam(WRONG_SEC, now);
         next = {
           level: downLv,
-          nextReview: now + WRONG_SEC * 1000,
+          nextReview: now + retrySec * 1000,
           wrongCount: (prev.wrongCount || 0) + 1,
           lastWrong: now,
           lastSeen: now,
@@ -190,6 +218,20 @@
       }
       state.qSrs[qid] = next;
       return next;
+    }
+
+    // 복습 우선순위 점수 (높을수록 먼저 출제: 현재 오답 > 누적 오답 많음 > 오래 지난 것 > 낮은 단계)
+    function getReviewPriority(qid, state, nowMs) {
+      var now = typeof nowMs === "number" ? nowMs : Date.now();
+      var rec = state.qSrs && state.qSrs[qid];
+      if (!rec) return 0;
+      var score = 0;
+      if (rec.lastCorrect === false) score += 100000;
+      score += Math.min(50, rec.wrongCount || 0) * 1000;
+      var overdueMin = Math.max(0, (now - (rec.nextReview || 0)) / 60000);
+      score += Math.min(500, overdueMin);
+      score += (INTERVALS.length - Math.min(INTERVALS.length, rec.level || 0)) * 20;
+      return score;
     }
 
     // 단일 복습 판정 함수 (모든 탭·배지·큐가 이 함수 1개만 참조)
@@ -247,6 +289,26 @@
       saveStateLocal(state);
       scheduleSync(state, false);
       return entry;
+    }
+
+    // 방금 푼 답을 완전히 되돌린다(실수 클릭 시 다시 풀기용). 되돌린 옵션을 반환.
+    function undoLastAttempt(state) {
+      var u = lastUndo;
+      if (!u) return null;
+      var i = state.logs.lastIndexOf(u.entry);
+      if (i < 0) return null;
+      state.logs.splice(i, 1);
+      if (u.prevSrs) state.qSrs[u.opts.qid] = u.prevSrs; else delete state.qSrs[u.opts.qid];
+      if (!u.hadSolved) delete state.solvedExam[u.opts.qid];
+      lastUndo = null;
+      showMarkButton(false);
+      saveStateLocal(state);
+      scheduleSync(state, true);
+      return u.opts;
+    }
+
+    function canUndoLast(qid) {
+      return !!(lastUndo && (!qid || lastUndo.opts.qid === qid));
     }
 
     // 방금 틀린 답(실수·오타 등)을 맞은 것으로 바꿔 기록한다. 로그에는 manualCorrect 표시를 남긴다. 바꾼 옵션을 돌려준다.
@@ -581,17 +643,22 @@
     return {
       cfg: cfg,
       INTERVALS: INTERVALS,
+      WRONG_SEC: WRONG_SEC,
       syncState: syncState,
       createEmptyState: createEmptyState,
       loadState: loadState,
       saveStateLocal: saveStateLocal,
       restoreFromIdb: restoreFromIdb,
+      formatIntervalLabel: formatIntervalLabel,
       buildSummary: buildSummary,
       updateSrs: updateSrs,
+      getReviewPriority: getReviewPriority,
       isFinalNight: isFinalNight,
       isDue: isDue,
       isWrongActive: isWrongActive,
       recordAttempt: recordAttempt,
+      undoLastAttempt: undoLastAttempt,
+      canUndoLast: canUndoLast,
       markLastCorrect: markLastCorrect,
       resetStudyProgress: resetStudyProgress,
       isLocalEnv: isLocalEnv,
