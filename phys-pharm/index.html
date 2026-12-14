@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>약품물리화학2 기말 학습앱 (16·17·20·21·22·23장)</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-bg: #eff6ff;
+  --ok: #16a34a;
+  --ok-bg: #f0fdf4;
+  --bad: #dc2626;
+  --bad-bg: #fef2f2;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --prof: #7c3aed;
+  --prof-bg: #f5f3ff;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.55; overflow-x: hidden; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* Top Header */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 12px; }
+.topbar-row { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+.dday-pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--primary-bg); color: var(--primary); }
+.top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
+.backup-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; border: 1px solid #f59e0b; background: var(--warn-bg); color: #b45309; display: inline-flex; align-items: center; gap: 4px; }
+.backup-badge.ok { border-color: #bbf7d0; background: var(--ok-bg); color: var(--ok); }
+.more-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; }
+.more-menu { position: absolute; right: 0; top: 36px; width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 25px rgba(15,23,42,.12); padding: 6px; display: none; z-index: 60; }
+.more-menu.open { display: block; }
+.more-menu button, .more-menu a { width: 100%; text-align: left; display: block; padding: 8px 10px; border: 0; background: transparent; border-radius: 6px; font-size: 13px; color: var(--text); text-decoration: none; }
+.more-menu button:hover, .more-menu a:hover { background: var(--surface2); }
+.more-menu .danger { color: var(--bad); }
+
+/* 3-Group Nav */
+.nav-groups { max-width: 980px; margin: 8px auto 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-grp-btn { flex: 1; min-width: 95px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+.nav-grp-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.subnav { max-width: 980px; margin: 6px auto 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.sub-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); }
+.sub-btn.active { background: var(--primary-bg); color: var(--primary); border-color: var(--primary); }
+
+/* Update Banner */
+.update-banner { display: none; background: #1e293b; color: #fff; text-align: center; padding: 8px 12px; font-size: 13px; }
+.update-banner button { margin-left: 8px; padding: 3px 9px; border-radius: 6px; border: 0; background: #38bdf8; color: #0f172a; font-weight: 700; }
+
+/* Main container */
+.container { max-width: 980px; margin: 0 auto; padding: 12px 12px 84px; }
+
+/* Filter Bar */
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+.chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chip.warn { border-color: #fca5a5; color: var(--bad); background: var(--bad-bg); }
+.chip.warn.active { background: var(--bad); color: #fff; }
+.search-in { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 170px; flex: 1; background: var(--surface); }
+
+/* Cards & Collapsible (1-level default collapsed) */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; }
+.acc-head { width: 100%; border: 0; background: var(--surface); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+.acc-head:hover { background: var(--surface2); }
+.acc-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.acc-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+.acc-body { padding: 0 14px 14px; border-top: 1px solid var(--border); }
+
+.badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface2); color: var(--muted); white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.due { background: var(--warn-bg); color: var(--warn); }
+.badge.freq { background: #fef3c7; color: #92400e; }
+.badge.prof { background: var(--prof-bg); color: var(--prof); }
+.badge.src { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+/* Info Boxes */
+.box { padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; }
+.box-easy { background: var(--primary-bg); border-left: 3px solid var(--primary); }
+.box-prof { background: var(--prof-bg); border-left: 3px solid var(--prof); }
+.box-warn { background: var(--warn-bg); border-left: 3px solid var(--warn); }
+.box-ok { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+.box-title { font-weight: 800; font-size: 12px; margin-bottom: 4px; }
+.bullet-list { margin: 4px 0 0; padding-left: 18px; }
+.bullet-list li { margin-bottom: 4px; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin-top: 8px; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--surface2); font-weight: 700; }
+
+/* Question View */
+.q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.q-stem { font-size: 15px; font-weight: 700; margin: 8px 0 12px; white-space: pre-wrap; }
+.opt-list { display: flex; flex-direction: column; gap: 7px; }
+.opt-btn { width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 14px; display: flex; flex-direction: column; gap: 4px; transition: border-color .12s; }
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+.opt-btn.selected { border-color: var(--primary); background: var(--primary-bg); font-weight: 600; }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt-note { font-size: 12px; color: #334155; padding-top: 4px; border-top: 1px dashed rgba(100,116,139,.3); font-weight: 400; }
+
+/* Partial O/X Row */
+.ox-row { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; background: var(--surface); }
+.ox-row.correct { border-color: var(--ok); background: var(--ok-bg); }
+.ox-row.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.ox-controls { display: flex; gap: 6px; margin-top: 6px; }
+.ox-btn { padding: 4px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); font-weight: 700; font-size: 13px; }
+.ox-btn.picked { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Inputs */
+.ans-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--surface); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 700; }
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+.btn.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+.btn.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Progress / SRS Bar Graph */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+.stat-num { font-size: 20px; font-weight: 800; }
+.stat-lbl { font-size: 11px; color: var(--muted); }
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 92px; padding: 8px 4px 2px; border-bottom: 1px solid var(--border); }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.bar-fill { width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; background: var(--primary); min-height: 2px; }
+.bar-val { font-size: 10px; font-weight: 700; color: var(--text); }
+.bar-lbl { font-size: 10px; color: var(--muted); text-align: center; }
+
+/* Details fold in Review */
+details.rev-fold { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; }
+details.rev-fold summary { padding: 11px 14px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+details.rev-fold .rev-inner { padding: 0 14px 14px; border-top: 1px solid var(--border); }
+
+/* Floating nav */
+.float-nav { position: fixed; right: 14px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 45; }
+.float-btn { padding: 8px 11px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.95); box-shadow: 0 4px 12px rgba(15,23,42,.12); font-size: 12px; font-weight: 700; }
+
+/* Term Card */
+.term-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; margin-bottom: 8px; }
+.term-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.term-ko { font-weight: 800; font-size: 15px; }
+.term-en { font-size: 13px; color: var(--primary); font-weight: 600; }
+.term-ety { font-size: 12px; color: var(--prof); margin-top: 3px; }
+.term-def { font-size: 13px; margin-top: 4px; }
+
+/* Figure & Graph Box + Zoom Modal */
+.fig-box { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 10px; }
+.fig-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+.fig-title { font-weight: 700; font-size: 12px; color: var(--text); }
+.fig-svg { width: 100%; cursor: zoom-in; }
+.fig-svg svg { width: 100%; height: auto; display: block; }
+.fig-cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.zoom-modal { position: fixed; inset: 0; background: rgba(15,23,42,.75); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+.zoom-modal.open { display: flex; }
+.zoom-inner { background: #fff; border-radius: 12px; max-width: 920px; width: 100%; max-height: 90vh; overflow: auto; padding: 14px; }
+.zoom-inner svg { width: 100%; height: auto; display: block; }
+
+/* Storyline & Key Terms inside Concept Card (해부생리학 스타일 가독성) */
+.story-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.story-step { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 12px; }
+.story-step-title { font-weight: 800; font-size: 13px; color: #1e40af; margin-bottom: 5px; }
+.story-step-body { font-size: 13.5px; line-height: 1.72; color: #1e293b; white-space: pre-line; }
+.story-step.step-tip { background: #fffbeb; border-left-color: #d97706; }
+.story-step.step-tip .story-step-title { color: #92400e; }
+.hl { background: #fef08a; color: #0f172a; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+.kw { color: #1d4ed8; font-weight: 700; }
+.kw-bad { color: #dc2626; font-weight: 700; }
+.inline-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin-top: 10px; }
+.inline-term { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; }
+.inline-term-k { font-weight: 800; font-size: 12.5px; color: var(--prof); }
+.inline-term-v { font-size: 12px; color: #334155; margin-top: 2px; line-height: 1.45; }
+details.extra-fold { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+details.extra-fold summary { padding: 8px 11px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+details.extra-fold .extra-inner { padding: 0 11px 11px; }
+
+/* Floating Brain Review Button (압박 없는 차분한 톤) */
+.float-btn.brain { background: var(--surface); color: var(--primary); border-color: #bfdbfe; }
+.float-btn.brain.due { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Big-Picture Map & Breadcrumb (학습툴-개발가이드 §3) */
+.map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.map-title { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.map-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.map-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.map-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.map-stage-head { font-weight: 800; font-size: 12.5px; display: flex; align-items: center; gap: 5px; }
+.map-stage-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.map-nodes { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.map-node { text-align: left; width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 9px; background: var(--surface); transition: border-color .12s, transform .1s; }
+.map-node:hover { border-color: var(--primary); transform: translateY(-1px); }
+.map-node.st-none { border-color: #e2e8f0; background: #fff; }
+.map-node.st-mid { border-color: #93c5fd; background: #eff6ff; }
+.map-node.st-weak { border-color: #fca5a5; background: #fef2f2; }
+.map-node.st-strong { border-color: #86efac; background: #f0fdf4; }
+.map-node.active-ch { box-shadow: 0 0 0 2px var(--primary); }
+.map-node-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 800; font-size: 12.5px; }
+.map-node-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.map-node-stat { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10.5px; color: #475569; margin-top: 4px; }
+.map-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 8px; align-items: center; }
+.map-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; margin-right: 3px; }
+.breadcrumb { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; padding: 5px 9px; background: var(--surface2); border-radius: 8px; }
+.bc-link { border: 0; background: transparent; padding: 0; color: var(--primary); font-weight: 700; font-size: 11.5px; }
+.bc-link:hover { text-decoration: underline; }
+.bc-sep { color: #94a3b8; }
+.bc-cur { color: var(--text); font-weight: 700; }
+.adv-org { font-size: 12.5px; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 11px; margin: 8px 0 10px; line-height: 1.5; }
+.order-slots { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.order-slot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px dashed var(--primary); border-radius: 8px; background: var(--primary-bg); font-size: 13px; font-weight: 600; }
+.order-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.order-chip { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 13px; font-weight: 600; }
+.order-chip:hover { border-color: var(--primary); background: var(--primary-bg); }
+@media (max-width: 720px) {
+  .map-stages { grid-template-columns: 1fr; }
+}
+
+/* Chapter Grid Overview + Single Focus Study View (눈 편한 목차→집중 구조) */
+.ch-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.ch-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--surface2); }
+.ch-sec-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.ch-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.topic-tile { text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); transition: border-color .12s, background .12s; display: flex; flex-direction: column; gap: 5px; }
+.topic-tile:hover { border-color: var(--primary); background: var(--primary-bg); }
+.topic-tile.done { border-color: #86efac; background: #f0fdf4; }
+.topic-tile-title { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.35; }
+.topic-tile-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.focus-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.focus-title { font-size: 17px; font-weight: 800; margin: 6px 0 4px; line-height: 1.35; }
+
+/* Concept Quiz Modal (해부생리학 누적 복습 모달) */
+.cq-modal { position: fixed; inset: 0; background: rgba(15,23,42,.72); z-index: 95; display: none; align-items: center; justify-content: center; padding: 14px; }
+.cq-modal.open { display: flex; }
+.cq-box { background: var(--surface); border-radius: 12px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 16px; box-shadow: 0 20px 45px rgba(15,23,42,.28); }
+
+/* Coverage & Review Cycle Dashboard */
+.overall-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; cursor: pointer; }
+.overall-pill:hover { background: #dbeafe; }
+.cov-bar { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 5px 0 6px; }
+.cov-bar.sm { height: 7px; margin: 4px 0 2px; }
+.cov-seg { height: 100%; transition: width .2s ease; }
+.cov-seg.master { background: #16a34a; }
+.cov-seg.rev { background: #7c3aed; }
+.cov-seg.first { background: #3b82f6; }
+.cov-seg.wrong { background: #ef4444; }
+.cov-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.cov-row { padding: 7px 0; border-top: 1px solid var(--surface2); }
+.cov-row-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+.ch-prog-row { display: grid; grid-template-columns: minmax(120px, 1.3fr) 1fr 1fr; gap: 8px; align-items: center; padding: 8px 6px; border-top: 1px solid var(--surface2); font-size: 12px; }
+.ch-prog-btn { text-align: left; border: 0; background: transparent; padding: 0; font-weight: 700; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.ch-prog-btn:hover { color: var(--primary); text-decoration: underline; }
+@media (max-width: 640px) {
+  .ch-prog-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Inline Scientific Term Popover (점선 밑줄 용어 사전) */
+.term-tip { border-bottom: 1.5px dotted #6366f1; cursor: help; border-radius: 2px; transition: background .12s; }
+.term-tip:hover, .term-tip:focus { background: #e0e7ff; outline: none; }
+.term-pop { position: fixed; z-index: 120; max-width: 340px; width: calc(100vw - 24px); background: var(--surface); border: 1.5px solid #6366f1; border-radius: 11px; padding: 12px 14px; box-shadow: 0 14px 36px rgba(15,23,42,.22); display: none; font-size: 12.5px; line-height: 1.55; }
+.term-pop.open { display: block; }
+.term-pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.term-pop-title { font-weight: 800; font-size: 13.5px; color: #312e81; line-height: 1.3; }
+.term-pop-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #eef2ff; color: #4338ca; margin-bottom: 6px; }
+.term-pop-def { color: var(--text); margin-bottom: 6px; }
+.term-pop-easy { background: #f8fafc; border-left: 3px solid #6366f1; padding: 6px 8px; border-radius: 6px; color: #334155; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .brand { font-size: 14px; }
+  .q-stem { font-size: 14px; }
+  .opt-btn { font-size: 13px; padding: 9px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div id="update-banner" class="update-banner">
+  새 버전이 배포되었습니다.
+  <button onclick="location.reload()">새로고침</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <span>⚗️ 약품물리화학2</span>
+      <span id="dday-pill" class="dday-pill">D-5</span>
+      <button id="overall-pill" class="overall-pill" onclick="selectGroup('exam')" title="전체 학습 범위 및 복습 주기 현황 보기">진도 0%</button>
+    </div>
+    <div class="top-actions">
+      <button id="backup-badge" class="backup-badge ok" onclick="handleExport()" title="학습 기록 JSON 백업">💾 백업 완료</button>
+      <button class="more-btn" id="more-btn" onclick="toggleMoreMenu(event)">⋯</button>
+      <div id="more-menu" class="more-menu">
+        <button onclick="handleExport()">📤 학습 데이터 내보내기</button>
+        <button onclick="triggerImport()">📥 학습 데이터 불러오기</button>
+        <button onclick="toggleFinalNight()" id="btn-final-night">🌙 전날 밤 모드: OFF</button>
+        <a href="./약품물리화학_압축복습.html" target="_blank">📋 시험 당일 1장 압축 복습 열기</a>
+        <button class="danger" onclick="handleResetProgress()">🔄 풀이 리셋 (로그 보존)</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImportFile(event)">
+    </div>
+  </div>
+
+  <!-- 3-Group Navigation (가이드 v1.1 §2.1) -->
+  <nav class="nav-groups" aria-label="주 메뉴">
+    <button class="nav-grp-btn" data-grp="learn" onclick="selectGroup('learn')">📚 배우기</button>
+    <button class="nav-grp-btn" data-grp="practice" onclick="selectGroup('practice')">✏️ 문제 풀기</button>
+    <button class="nav-grp-btn" data-grp="exam" onclick="selectGroup('exam')">🎯 시험 대비</button>
+  </nav>
+  <div id="subnav" class="subnav"></div>
+</header>
+
+<main id="app" class="container"></main>
+
+<div class="float-nav">
+  <button class="float-btn brain" id="btn-brain-rev" onclick="startConceptDueQuiz()">🔁 권장 복습 0</button>
+  <button class="float-btn" onclick="scrollToTop()">↑ 목차</button>
+  <button class="float-btn" id="btn-return-pos" style="display:none" onclick="returnLastPos()">↩ 보던 곳</button>
+</div>
+
+<div id="cq-modal" class="cq-modal" onclick="closeConceptModal()">
+  <div class="cq-box" id="cq-box" onclick="event.stopPropagation()"></div>
+</div>
+
+<div id="zoom-modal" class="zoom-modal" onclick="closeFigureModal()">
+  <div class="zoom-inner" onclick="event.stopPropagation()">
+    <div class="fig-head">
+      <strong id="zoom-title"></strong>
+      <button class="btn" onclick="closeFigureModal()">닫기 ✕</button>
+    </div>
+    <div id="zoom-body"></div>
+    <div id="zoom-cap" class="fig-cap"></div>
+  </div>
+</div>
+
+<script src="config.js?v=2026.12.14-1841"></script>
+<script src="study-core.js?v=2026.12.14-1841"></script>
+<script src="data_core.js?v=2026.12.14-1841"></script>
+<script src="data_terms.js?v=2026.12.14-1841"></script>
+<script src="data_deep.js?v=2026.12.14-1841"></script>
+<script src="data_figures.js?v=2026.12.14-1841"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1841"></script>
+<script src="data_questions.js?v=2026.12.14-1841"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1841"></script>
+<div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+
+  var CFG = window.STUDY_CONFIG;
+  var CORE = window.createStudyCore(CFG);
+  var STATE = CORE.loadState();
+
+  // Data pools
+  var CHAPTER_META = window.PHYS_CHAPTER_META || {};
+  var GROUPS = window.PHYS_GROUPS || [];
+  var TERMS = window.PHYS_TERMS || [];
+  var CALC_DRILLS = window.PHYS_CALC_DRILLS || [];
+  var CHECK_QS = window.PHYS_CHECK_QUESTIONS || [];
+  var FIGURES = window.PHYS_FIGURES || [];
+  var STORY_QUIZ = window.PHYS_STORY_QUIZ || {};
+  var QUESTIONS = window.PHYS_QUESTIONS || [];
+
+  // Flatten all concept check items for cumulative SRS review
+  var ALL_CONCEPT_CHECKS = [];
+  GROUPS.forEach(function (g) {
+    var sq = STORY_QUIZ[g.id];
+    if (!sq || !sq.checks) return;
+    sq.checks.forEach(function (ck, idx) {
+      ALL_CONCEPT_CHECKS.push({
+        qid: "cq:" + g.id + ":" + (ck[4] == null ? idx : ck[4]),
+        gid: g.id,
+        ch: g.ch,
+        groupTitle: g.title,
+        quizIdx: idx,
+        kind: ck[0], // "mc" | "ox" | "short" | "calc" | "recall"
+        stem: ck[1],
+        payload: ck[2], // correct-first choices, boolean, short aliases, or numeric target
+        exp: ck[3] || ""
+      });
+    });
+  });
+
+  var CQ_SESSION = null; // { title, gid, items, idx, ok, bad, requeued, answered, isOk, picked, prep }
+  var MAP_SESSION = null; // 1분 큰 틀 지도 점검 세션
+  var REVIEW_CAP = CFG.reviewSessionCap || 10;
+  var WRONG_LABEL = CORE.formatIntervalLabel(CORE.WRONG_SEC || 600);
+
+  function getChInfo(ch) {
+    var list = CFG.chapters || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].ch) === String(ch)) return list[i];
+    }
+    return { ch: ch, stageLabel: "", title: ch + "장", short: ch + "장", role: "", oneLine: "", color: "#64748b" };
+  }
+
+  function renderBreadcrumb(ch, topicTitle, clickable) {
+    var info = getChInfo(ch);
+    var html = '<div class="breadcrumb">';
+    if (clickable) {
+      html += '<button class="bc-link" onclick="jumpToMapChapter(\'all\')">🗺️ 전체 지도</button>';
+      if (info.stageLabel) html += '<span class="bc-sep">›</span><span>' + esc(info.stageLabel) + '</span>';
+      html += '<span class="bc-sep">›</span><button class="bc-link" onclick="jumpToMapChapter(\'' + info.ch + '\')">' + info.ch + '장 ' + esc(info.title) + '</button>';
+    } else {
+      html += '<span>🗺️ ' + esc(info.stageLabel || "전체 지도") + '</span>';
+      html += '<span class="bc-sep">›</span><span>' + info.ch + '장 ' + esc(info.title) + '</span>';
+    }
+    if (topicTitle) {
+      html += '<span class="bc-sep">›</span><span class="bc-cur">' + esc(topicTitle) + '</span>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  window.jumpToMapChapter = function (ch) {
+    UI.grp = "learn";
+    UI.sub = "concepts";
+    UI.activeGroupId = null;
+    UI.chFilter = String(ch);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  function getChapterProgress(ch) {
+    var chGroups = GROUPS.filter(function (g) { return g.ch === ch; });
+    var gDone = chGroups.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+    var chChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.ch === ch; });
+    var cSolved = chChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var cWrong = chChecks.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); }).length;
+    var chExams = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && q.ch === ch; });
+    var eSolved = chExams.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+    var eWrong = chExams.filter(function (q) { return CORE.isWrongActive(q.id, STATE); }).length;
+    var totalItems = chChecks.length + chExams.length;
+    var solvedItems = cSolved + eSolved;
+    var wrongTotal = cWrong + eWrong;
+    var status = "none";
+    if (solvedItems === 0 && gDone === 0 && wrongTotal === 0) status = "none";
+    else if (totalItems > 0 && cSolved === chChecks.length && eSolved === chExams.length && gDone === chGroups.length && wrongTotal === 0) status = "strong";
+    else status = "mid";
+    var pct = totalItems ? Math.round((solvedItems / totalItems) * 100) : 0;
+    return {
+      ch: ch, gDone: gDone, gTotal: chGroups.length,
+      cSolved: cSolved, cTotal: chChecks.length,
+      eSolved: eSolved, eTotal: chExams.length,
+      wrongTotal: wrongTotal, status: status, pct: pct
+    };
+  }
+
+  // ===== 1분 큰 틀 지도 점검 퀴즈 (빈 지도 채우기 · 흐름 순서 · 장 간 연결) =====
+  var MAP_QUIZ_POOL = [
+    {
+      id: "mq_blank_16", kind: "blank",
+      prompt: "【빈 지도 채우기】 ① 원료·소재 단계에서 단백질 고차구조 분석(CD·NMR·X-ray)과 핵산의약품(siRNA/miRNA)·동결보호제를 다루는 장은?",
+      opts: ["16장 바이오의약품", "17장 고분자 과학", "21장 콜로이드 분산계", "22장 의약품 첨가제"],
+      ans: 0,
+      exp: "16장(바이오의약품)은 단백질·핵산 의약품의 구조 분석과 물리화학적 안정성(변성·흡착·동결보호)을 다룹니다."
+    },
+    {
+      id: "mq_blank_17", kind: "blank",
+      prompt: "【빈 지도 채우기】 ① 원료·소재 단계에서 결정성(Tm)·무정형(Tg), 가소제, 수평균/중량평균 분자량(Mn/Mw), 하이드로겔, PLGA/PEG를 다루는 장은?",
+      opts: ["17장 고분자 과학", "16장 바이오의약품", "20장 조분산계", "23장 경구용 고형제"],
+      ans: 0,
+      exp: "17장(고분자 과학)은 제형과 방출조절 첨가제의 소재가 되는 고분자의 열전이·분자량·겔 특성을 다룹니다."
+    },
+    {
+      id: "mq_blank_20", kind: "blank",
+      prompt: "【빈 지도 채우기】 ② 분산·입자 크기 단계에서 1 μm보다 큰 입자/액적(현탁제·유제·반고체)의 침강(Stokes)·응집계/해교계·HLB를 다루는 장은?",
+      opts: ["20장 조분산계", "21장 콜로이드 분산계", "17장 고분자 과학", "22장 의약품 첨가제"],
+      ans: 0,
+      exp: "20장(조분산계)은 1 μm 초과 크기의 현탁제·유제·연고/겔 기제의 물리적 안정화를 다룹니다."
+    },
+    {
+      id: "mq_blank_21", kind: "blank",
+      prompt: "【빈 지도 채우기】 ② 분산·입자 크기 단계에서 1 nm~1 μm 크기 입자의 광산란·브라운운동·DLVO/제타전위·미셀(CMC)·나노 입도 측정을 다루는 장은?",
+      opts: ["21장 콜로이드 분산계와 나노분체학", "20장 조분산계", "16장 바이오의약품", "23장 경구용 고형제"],
+      ans: 0,
+      exp: "21장(콜로이드·나노분체학)은 1 nm~1 μm 영역의 광학·동역학·전기적 성질과 나노 전달체·입도 측정법을 다룹니다."
+    },
+    {
+      id: "mq_blank_22_23", kind: "blank",
+      prompt: "【빈 지도 채우기】 ③ 처방·완제 제조 단계에서 QbD, 프리포뮬레이션(용해도·다형·압축성), BCS II/III 극복, 정제 품질시험(마손도·용출)을 다루는 장은?",
+      opts: ["23장 경구용 고형제", "22장 의약품 첨가제", "20장 조분산계", "17장 고분자 과학"],
+      ans: 0,
+      exp: "22장이 첨가제별 기능과 규제를 다룬다면, 23장(경구용 고형제)은 프리포뮬레이션부터 타정·방출·품질시험까지 완제 공정을 완성합니다."
+    },
+    {
+      id: "mq_order_pipeline", kind: "order",
+      prompt: "【흐름 순서 맞추기】 약품물리화학2 전체 3단계 파이프라인을 순서대로 배열하세요.",
+      correctOrder: ["① 원료·소재 (16·17장)", "② 분산·입자 크기 (20·21장)", "③ 처방·완제 제조 (22·23장)"],
+      exp: "원료·소재(바이오·고분자) → 크기별 분산 안정화(조분산·콜로이드) → 첨가제 조합과 고형제 제조·품질시험 순으로 이어집니다."
+    },
+    {
+      id: "mq_order_size", kind: "order",
+      prompt: "【흐름 순서 맞추기】 분산 입자 크기가 작은 것부터 큰 것 순으로 배열하세요.",
+      correctOrder: ["분자 분산 (< 1 nm, 용액)", "콜로이드 분산 (1 nm ~ 1 μm, 21장)", "조분산 (> 1 μm, 20장 현탁·유제)"],
+      exp: "입자 크기가 커질수록 브라운 운동·열역학적 안정성(21장)에서 중력 침강(Stokes 법칙, 20장) 지배로 넘어갑니다."
+    },
+    {
+      id: "mq_order_solid", kind: "order",
+      prompt: "【흐름 순서 맞추기】 ③ 완제 제조(22·23장)에서 경구용 정제를 개발하는 흐름을 순서대로 배열하세요.",
+      correctOrder: ["프리포뮬레이션 (용해도·pKa·다형·압축성)", "첨가제 선택 및 과립·타정·코팅 (22장)", "완제 품질시험 (균일성·경도·마손도·붕해·용출)"],
+      exp: "약물 원료 특성 파악(프리포뮬레이션) → 목적에 맞는 첨가제·성형 → 최종 품질시험(CQA 검증) 순서입니다."
+    },
+    {
+      id: "mq_link_17_22", kind: "link",
+      prompt: "【장 간 연결】 17장 고분자(예: HPMC·PEG·PLGA)가 22장 첨가제·23장 고형제에서 해결하는 핵심 역할은?",
+      opts: ["결합·코팅·서방출 조절 및 점도 증가", "단백질 2차 구조의 CD 파장 측정", "정제 마손도 시험기의 회전수 결정", "BCS Class I 약물의 분자량 감소"],
+      ans: 0,
+      exp: "17장에서 배운 고분자는 20장 현탁화제, 21장 입체 안정화제, 22·23장 결합제·코팅제·서방출 매트릭스로 그대로 이어집니다."
+    },
+    {
+      id: "mq_link_20_21", kind: "link",
+      prompt: "【장 간 연결】 20장 조분산계(현탁·유제)와 21장 콜로이드가 공통으로 공유하는 입자 안정화 원리는?",
+      opts: ["전기적 반발(DLVO·제타전위)과 고분자 입체적 안정화", "X-선 결정법을 이용한 3차 구조 해석", "타정 시 활택제의 1% 이하 첨가 규칙", "슈퍼붕해제의 수분 흡수 팽윤"],
+      ans: 0,
+      exp: "20장의 현탁·유제 응집/해교 제어와 21장의 콜로이드 안정화는 모두 DLVO 이론(전기적 반발)과 입체적 안정화 원리로 연결됩니다."
+    },
+    {
+      id: "mq_link_22_23", kind: "link",
+      prompt: "【장 간 연결】 22장의 '유동성(안식각)·압축성 지수(Carr/Hausner)'가 23장 고형제 제조에서 중요한 이유는?",
+      opts: ["타정기 다이(die)로 분말이 균일하게 흘러 들어가 정제 함량 균일성을 보장하기 때문", "단백질의 산화와 용기 흡착을 막기 때문", "유제의 o/w와 w/o 상반전을 판별하기 때문", "미셀의 임계미셀농도(CMC)를 높이기 때문"],
+      ans: 0,
+      exp: "22장의 분말 유동성·압축성 지표는 23장 타정 공정과 최종 품질시험(함량 균일성·경도·마손도)으로 직결됩니다."
+    }
+  ];
+
+  function isMapQuizSuggested() {
+    var mq = STATE.meta && STATE.meta.mapQuiz;
+    if (!mq || !mq.lastAt) return true;
+    var gapMs = (mq.perfectStreak >= 2 ? 24 : (mq.perfectStreak === 1 ? 12 : 4)) * 3600000;
+    return (Date.now() - mq.lastAt) >= gapMs;
+  }
+
+  window.startMapQuiz = function () {
+    var blanks = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "blank"; })).slice(0, 2);
+    var orders = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "order"; })).slice(0, 1);
+    var links = shuffleArr(MAP_QUIZ_POOL.filter(function (x) { return x.kind === "link"; })).slice(0, 1);
+    var items = blanks.concat(orders, links).map(function (it) {
+      if (it.kind === "order") {
+        return { item: it, pool: shuffleArr(it.correctOrder), pickedOrder: [] };
+      }
+      var correctTxt = it.opts[it.ans];
+      var sh = shuffleArr(it.opts);
+      return { item: it, opts: sh, ansIdx: sh.indexOf(correctTxt) };
+    });
+    MAP_SESSION = { items: items, idx: 0, ok: 0, bad: 0, answered: false, isOk: false, picked: null };
+    document.getElementById("cq-modal").classList.add("open");
+    renderMapQuizModal();
+  };
+
+  window.pickMapChoice = function (i) {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    MAP_SESSION.answered = true;
+    MAP_SESSION.picked = i;
+    MAP_SESSION.isOk = (i === cur.ansIdx);
+    if (MAP_SESSION.isOk) MAP_SESSION.ok++; else MAP_SESSION.bad++;
+    renderMapQuizModal();
+  };
+
+  window.pickMapOrderChip = function (txt) {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    if (cur.pickedOrder.indexOf(txt) >= 0) return;
+    cur.pickedOrder.push(txt);
+    if (cur.pickedOrder.length === cur.item.correctOrder.length) {
+      MAP_SESSION.answered = true;
+      MAP_SESSION.isOk = cur.pickedOrder.every(function (v, idx) { return v === cur.item.correctOrder[idx]; });
+      if (MAP_SESSION.isOk) MAP_SESSION.ok++; else MAP_SESSION.bad++;
+    }
+    renderMapQuizModal();
+  };
+
+  window.resetMapOrderPick = function () {
+    if (!MAP_SESSION || MAP_SESSION.answered) return;
+    MAP_SESSION.items[MAP_SESSION.idx].pickedOrder = [];
+    renderMapQuizModal();
+  };
+
+  window.nextMapQuiz = function () {
+    if (!MAP_SESSION) return;
+    MAP_SESSION.idx++;
+    MAP_SESSION.answered = false;
+    MAP_SESSION.picked = null;
+    if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+      STATE.meta = STATE.meta || {};
+      var prev = STATE.meta.mapQuiz || { perfectStreak: 0 };
+      var allGood = MAP_SESSION.bad === 0;
+      STATE.meta.mapQuiz = {
+        lastAt: Date.now(),
+        perfectStreak: allGood ? (prev.perfectStreak || 0) + 1 : 0
+      };
+      CORE.saveStateLocal(STATE);
+    }
+    renderMapQuizModal();
+  };
+
+  function renderMapQuizModal() {
+    var box = document.getElementById("cq-box");
+    if (!MAP_SESSION || !box) return;
+    if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+      var allGood = MAP_SESSION.bad === 0;
+      var html = '<div class="fig-head"><strong>🗺️ 1분 큰 틀 지도 점검 완료!</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
+      html += '<div class="stat-grid" style="margin-top:10px;">';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + MAP_SESSION.ok + '</div><div class="stat-lbl">맞힘</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + MAP_SESSION.bad + '</div><div class="stat-lbl">틀림</div></div>';
+      html += '</div>';
+      html += '<div class="box ' + (allGood ? 'box-ok' : 'box-easy') + '">' +
+        (allGood ? '큰 틀이 탄탄합니다! 다음 지도 점검 제안 간격을 자동으로 늘렸습니다.' : '헷갈린 연결 고리를 지도에서 한 번 훑고 본 진도로 넘어가세요.') + '</div>';
+      html += '<div class="btn-row"><button class="btn primary" id="cq-close-btn" onclick="closeConceptModal()">학습으로 돌아가기 [Enter]</button></div>';
+      box.innerHTML = html;
+      return;
+    }
+
+    var cur = MAP_SESSION.items[MAP_SESSION.idx];
+    var it = cur.item;
+    var html = '<div class="fig-head"><strong style="font-size:13px;">🗺️ 1분 큰 틀 지도 점검 (진도 방해 없는 짧은 리마인드)</strong><button class="chip" onclick="closeConceptModal()">닫기 ✕</button></div>';
+    html += '<div class="q-meta" style="margin-top:6px;"><span class="badge">' + (MAP_SESSION.idx + 1) + ' / ' + MAP_SESSION.items.length + '</span></div>';
+    html += '<div class="q-stem">' + esc(it.prompt) + '</div>';
+
+    if (it.kind === "order") {
+      html += '<div class="order-slots">';
+      for (var s = 0; s < it.correctOrder.length; s++) {
+        html += '<div class="order-slot"><span class="badge">' + (s + 1) + '</span><span>' + esc(cur.pickedOrder[s] || "아래 카드를 순서대로 클릭하세요") + '</span></div>';
+      }
+      html += '</div>';
+      if (!MAP_SESSION.answered) {
+        html += '<div class="order-pool">';
+        cur.pool.forEach(function (txt) {
+          var used = cur.pickedOrder.indexOf(txt) >= 0;
+          if (!used) html += '<button class="order-chip" onclick="pickMapOrderChip(\'' + esc(txt).replace(/'/g, "\\'") + '\')">' + esc(txt) + '</button>';
+        });
+        html += '</div>';
+        if (cur.pickedOrder.length > 0) {
+          html += '<div class="btn-row"><button class="btn" onclick="resetMapOrderPick()">순서 초기화</button></div>';
+        }
+      }
+    } else {
+      html += '<div class="opt-list">';
+      cur.opts.forEach(function (o, i) {
+        var cls = "opt-btn";
+        if (MAP_SESSION.answered) {
+          if (i === cur.ansIdx) cls += " correct";
+          else if (i === MAP_SESSION.picked) cls += " wrong";
+        }
+        html += '<button class="' + cls + '" ' + (MAP_SESSION.answered ? 'disabled' : '') + ' onclick="pickMapChoice(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+      });
+      html += '</div>';
+    }
+
+    if (MAP_SESSION.answered) {
+      html += '<div class="box ' + (MAP_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
+      html += '<div class="box-title">' + (MAP_SESSION.isOk ? '✅ 정확합니다!' : '💡 큰 틀 다시 확인') + '</div>';
+      if (it.kind === "order" && !MAP_SESSION.isOk) {
+        html += '<div style="margin-bottom:4px;"><strong>올바른 순서:</strong> ' + esc(it.correctOrder.join(" → ")) + '</div>';
+      }
+      html += esc(it.exp) + '</div>';
+      html += '<div class="btn-row"><button class="btn primary" id="cq-next-btn" onclick="nextMapQuiz()">다음 → [Enter]</button></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function countConceptDue() {
+    var now = Date.now();
+    return ALL_CONCEPT_CHECKS.filter(function (c) {
+      return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
+    }).length;
+  }
+
+  function prepareCqItem(item) {
+    if (item.kind === "mc") {
+      var correctText = item.payload[0];
+      var shuffled = shuffleArr(item.payload);
+      return { opts: shuffled, ansIdx: shuffled.indexOf(correctText) };
+    }
+    return { opts: null, ansIdx: null };
+  }
+
+  // 새 진도가 먼저 (§2.3 #5): 단락 확인문제는 이 단락 문제만 깔끔하게 풀고, 안 푼 것만/틀린 것만/전체 선택 지원
+  window.startGroupConceptQuiz = function (gid, mode) {
+    var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === gid; });
+    if (!own.length) return;
+    var list = own;
+    var modeLabel = "전체";
+    if (mode === "unsolved") {
+      list = own.filter(function (c) { return !STATE.qSrs[c.qid]; });
+      modeLabel = "안 푼 문제";
+      if (!list.length) list = own;
+    } else if (mode === "wrong") {
+      list = own.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); });
+      modeLabel = "틀린 문제";
+      if (!list.length) { alert("이 주제에 현재 틀린 개념 확인 문제가 없습니다."); return; }
+    }
+    var gObj = GROUPS.filter(function (g) { return g.id === gid; })[0];
+    CQ_SESSION = {
+      title: (gObj ? (gObj.ch + "장 · " + gObj.title) : "개념 확인") + " (" + modeLabel + " " + list.length + "문항)",
+      gid: gid,
+      isReview: false,
+      items: list.slice(),
+      idx: 0,
+      ok: 0,
+      bad: 0,
+      requeued: {},
+      answered: false,
+      isOk: false,
+      picked: null,
+      prep: prepareCqItem(list[0])
+    };
+    MAP_SESSION = null;
+    document.getElementById("cq-modal").classList.add("open");
+    renderCqModal();
+  };
+
+  window.startConceptDueQuiz = function () {
+    var now = Date.now();
+    var due = ALL_CONCEPT_CHECKS.filter(function (c) {
+      return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now);
+    });
+    if (!due.length) {
+      alert("지금 권장 복습할 개념 확인 문제가 없습니다.\n새 단락을 읽고 확인 문제를 풀면 " + WRONG_LABEL + " 이후부터 적당히 쌓입니다!");
+      return;
+    }
+    // 틀린 것 + 오래된 것 우선 정렬 후 예산(REVIEW_CAP)만큼만 출제
+    due.sort(function (a, b) { return CORE.getReviewPriority(b.qid, STATE, now) - CORE.getReviewPriority(a.qid, STATE, now); });
+    var list = due.slice(0, REVIEW_CAP);
+    CQ_SESSION = {
+      title: "🔁 오늘 권장 개념 복습 (" + list.length + "문항" + (due.length > list.length ? (" · 우선순위 선별") : "") + ")",
+      gid: null,
+      isReview: true,
+      items: list,
+      idx: 0,
+      ok: 0,
+      bad: 0,
+      requeued: {},
+      answered: false,
+      isOk: false,
+      picked: null,
+      prep: prepareCqItem(list[0])
+    };
+    MAP_SESSION = null;
+    document.getElementById("cq-modal").classList.add("open");
+    renderCqModal();
+  };
+
+  window.startConceptWrongQuiz = function () {
+    var now = Date.now();
+    var wrong = ALL_CONCEPT_CHECKS.filter(function (c) {
+      return CORE.isWrongActive(c.qid, STATE);
+    });
+    if (!wrong.length) {
+      alert("현재 오답 상태인 개념 확인 문제가 없습니다.");
+      return;
+    }
+    wrong.sort(function (a, b) { return CORE.getReviewPriority(b.qid, STATE, now) - CORE.getReviewPriority(a.qid, STATE, now); });
+    var list = wrong.slice(0, REVIEW_CAP);
+    CQ_SESSION = {
+      title: "❌ 개념 확인 오답 복습 (" + list.length + "문항)",
+      gid: null,
+      isReview: true,
+      items: list,
+      idx: 0,
+      ok: 0,
+      bad: 0,
+      requeued: {},
+      answered: false,
+      isOk: false,
+      picked: null,
+      prep: prepareCqItem(list[0])
+    };
+    MAP_SESSION = null;
+    document.getElementById("cq-modal").classList.add("open");
+    renderCqModal();
+  };
+
+  window.closeConceptModal = function () {
+    CQ_SESSION = null;
+    MAP_SESSION = null;
+    document.getElementById("cq-modal").classList.remove("open");
+    render();
+  };
+
+  window.answerCq = function (val) {
+    if (!CQ_SESSION || CQ_SESSION.answered) return;
+    var item = CQ_SESSION.items[CQ_SESSION.idx];
+    var isIdk = val === -1;
+    var ok = false;
+    if (!isIdk) {
+      if (typeof val === "string" && !val.trim()) return;
+      switch (item.kind) {
+        case "mc": ok = val === CQ_SESSION.prep.ansIdx; break;
+        case "ox": ok = val === item.payload; break;
+        case "short": ok = CORE.gradeShortAnswer(val, item.payload); break;
+        case "calc": ok = CORE.gradeCalculation(val, item.payload, 0.01); break;
+        case "recall":
+          if (!CQ_SESSION.revealed || typeof val !== "boolean") return;
+          ok = val;
+          break;
+      }
+    }
+
+    CQ_SESSION.answered = true;
+    CQ_SESSION.isOk = ok;
+    CQ_SESSION.picked = val;
+    if (ok) CQ_SESSION.ok++;
+    else {
+      CQ_SESSION.bad++;
+      // 복습 세션에서만 4문제 뒤 1회 재출제 (단락 개념 확인에서는 해당 문제만 깔끔하게 1회 풀이)
+      if (CQ_SESSION.isReview && !CQ_SESSION.requeued[item.qid]) {
+        CQ_SESSION.requeued[item.qid] = true;
+        var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
+        CQ_SESSION.items.splice(ins, 0, item);
+      }
+    }
+    CORE.recordAttempt(STATE, {
+      type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: item.quizIdx,
+      qid: item.qid, selected: val, isCorrect: ok, isIdk: isIdk
+    });
+    // 묶음 내 모든 개념 문제를 한 번 이상 맞혔으면 자동 완료 표시
+    var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === item.gid; });
+    if (own.length && own.every(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; })) {
+      STATE.completed[item.gid] = true;
+      CORE.saveStateLocal(STATE);
+    }
+    updateHeaderBadges();
+    renderCqModal();
+  };
+
+  window.revealCq = function () {
+    if (!CQ_SESSION || CQ_SESSION.answered) return;
+    CQ_SESSION.revealed = true;
+    renderCqModal();
+  };
+
+  window.selfGradeCq = function (isOk) {
+    if (!CQ_SESSION || CQ_SESSION.answered) return;
+    var item = CQ_SESSION.items[CQ_SESSION.idx];
+    CQ_SESSION.answered = true;
+    CQ_SESSION.isOk = !!isOk;
+    CQ_SESSION.picked = isOk ? "self_ok" : "self_bad";
+    if (isOk) CQ_SESSION.ok++;
+    else {
+      CQ_SESSION.bad++;
+      if (CQ_SESSION.isReview && !CQ_SESSION.requeued[item.qid]) {
+        CQ_SESSION.requeued[item.qid] = true;
+        var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
+        CQ_SESSION.items.splice(ins, 0, item);
+      }
+    }
+    CORE.recordAttempt(STATE, {
+      type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: item.quizIdx,
+      qid: item.qid, selected: CQ_SESSION.picked, isCorrect: !!isOk, isIdk: false
+    });
+    var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === item.gid; });
+    if (own.length && own.every(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; })) {
+      STATE.completed[item.gid] = true;
+      CORE.saveStateLocal(STATE);
+    }
+    updateHeaderBadges();
+    renderCqModal();
+  };
+
+  window.nextCq = function () {
+    if (!CQ_SESSION) return;
+    CQ_SESSION.idx++;
+    CQ_SESSION.answered = false;
+    CQ_SESSION.revealed = false;
+    CQ_SESSION.picked = null;
+    if (CQ_SESSION.idx < CQ_SESSION.items.length) {
+      CQ_SESSION.prep = prepareCqItem(CQ_SESSION.items[CQ_SESSION.idx]);
+    }
+    renderCqModal();
+  };
+
+  function renderCqModal() {
+    var box = document.getElementById("cq-box");
+    if (!CQ_SESSION || !box) return;
+    if (CQ_SESSION.idx >= CQ_SESSION.items.length) {
+      var isRev = !!CQ_SESSION.isReview;
+      var dueNow = countConceptDue();
+      var recNow = Math.min(REVIEW_CAP, dueNow);
+      var html = '<div class="fig-head"><strong>' + (isRev ? '🎉 개념 복습 완료!' : '🎉 개념 확인 완료!') + '</strong><button class="btn" onclick="closeConceptModal()">닫기 ✕</button></div>';
+      html += '<div class="stat-grid" style="margin-top:10px;">';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + CQ_SESSION.ok + '</div><div class="stat-lbl">맞힘</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + CQ_SESSION.bad + '</div><div class="stat-lbl">' + (isRev ? '틀림 (세션 내 재확인)' : '틀림 (복습 탭에 예약됨)') + '</div></div>';
+      html += '</div>';
+      html += '<div class="btn-row">';
+      if (isRev && recNow > 0) {
+        html += '<button class="btn primary" id="cq-enter-btn" onclick="startConceptDueQuiz()">🔁 권장 복습 이어하기 (' + recNow + '문항) [Enter]</button>';
+        html += '<button class="btn" id="cq-close-btn" onclick="closeConceptModal()">복습 화면으로 돌아가기</button>';
+      } else {
+        html += '<button class="btn primary" id="cq-close-btn" onclick="closeConceptModal()">' + (isRev ? '복습 화면으로 돌아가기 [Enter]' : '개념 화면으로 돌아가기 [Enter]') + '</button>';
+      }
+      if (isMapQuizSuggested()) html += '<button class="btn" onclick="startMapQuiz()">🗺️ 1분 큰 틀 지도 점검</button>';
+      html += '</div>';
+      box.innerHTML = html;
+      return;
+    }
+
+    var item = CQ_SESSION.items[CQ_SESSION.idx];
+    var srs = STATE.qSrs[item.qid];
+    var html = '<div class="fig-head"><strong style="font-size:13px;">' + esc(CQ_SESSION.title) + '</strong><button class="chip" onclick="closeConceptModal()">닫기 ✕</button></div>';
+    html += renderBreadcrumb(item.ch, item.groupTitle, false);
+    html += '<div class="q-meta" style="margin-top:4px;">';
+    html += '<span class="badge">' + (CQ_SESSION.idx + 1) + ' / ' + CQ_SESSION.items.length + '</span>';
+    if (srs) html += '<span class="badge">SRS ' + (srs.level + 1) + '단계</span>';
+    html += '</div>';
+    html += '<div class="q-stem">' + esc(item.stem) + '</div>';
+
+    var showAns = CQ_SESSION.answered || CQ_SESSION.revealed;
+    if (item.kind === "ox") {
+      html += '<div class="btn-row">';
+      html += '<button class="btn' + (showAns ? (item.payload === true ? ' ok' : (CQ_SESSION.picked === true ? ' bad' : '')) : '') + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(true)">⭕ O (맞다) [O]</button>';
+      html += '<button class="btn' + (showAns ? (item.payload === false ? ' ok' : (CQ_SESSION.picked === false ? ' bad' : '')) : '') + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(false)">❌ X (틀리다) [X]</button>';
+      html += '</div>';
+    } else if (item.kind === "mc") {
+      html += '<div class="opt-list">';
+      CQ_SESSION.prep.opts.forEach(function (o, i) {
+        var cls = "opt-btn";
+        var isCorrectOpt = i === CQ_SESSION.prep.ansIdx;
+        if (showAns) {
+          if (isCorrectOpt) cls += " correct";
+          else if (i === CQ_SESSION.picked) cls += " wrong";
+          var brief = lookupOptionBrief(o);
+          html += '<div class="' + cls + '" style="cursor:default">';
+          html += '<div>' + (i + 1) + ') ' + annotateGlossaryTerms(esc(o)) + '</div>';
+          if (brief) {
+            html += '<div class="opt-note">' + (isCorrectOpt ? '○ ' : '✕ ') + esc(brief) + '</div>';
+          }
+          html += '</div>';
+        } else {
+          html += '<button class="' + cls + '" onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+        }
+      });
+      html += '</div>';
+    }
+
+    if (item.kind === "short" || item.kind === "calc") {
+      if (showAns) {
+        if (CQ_SESSION.answered && CQ_SESSION.picked !== -1 && CQ_SESSION.picked !== "self_ok" && CQ_SESSION.picked !== "self_bad") {
+          html += '<div class="q-meta">내 답 ' + esc(CQ_SESSION.picked) + '</div>';
+        }
+      } else {
+        html += '<form class="btn-row" onsubmit="event.preventDefault(); answerCq(this.elements.answer.value)">';
+        html += '<input class="ans-input" name="answer" type="text" autocomplete="off" required aria-label="답 입력" placeholder="' +
+          (item.kind === "calc" ? '숫자·분수·과학적 표기' : '답을 입력하세요') + '">';
+        html += '<button class="btn primary" type="submit">채점</button></form>';
+      }
+    }
+
+    if (!CQ_SESSION.answered) {
+      if (CQ_SESSION.revealed) {
+        html += '<div class="box"><div class="box-title">👀 정답·해설 확인 (자가채점)</div>' + annotateGlossaryTerms(esc(item.exp)) + '</div>';
+        html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeCq(true)">✅ 맞혔어요 (정답 처리)</button>';
+        html += '<button class="btn bad" onclick="selfGradeCq(false)">❌ 틀렸어요 (복습 예약)</button></div>';
+      } else {
+        html += '<div class="btn-row">';
+        html += '<button class="btn" onclick="revealCq()">👀 정답 먼저 보기</button>';
+        html += '<button class="btn" onclick="answerCq(-1)">모르겠어요</button></div>';
+      }
+    }
+
+    if (CQ_SESSION.answered) {
+      var chInfo = getChInfo(item.ch);
+      var wrongMsg = CQ_SESSION.isReview
+        ? ('❌ 오답 — 4문제 뒤 1회 재확인 + ' + WRONG_LABEL + ' 뒤 복습 예약')
+        : ('❌ 오답 — 복습 탭에 예약됨 (' + WRONG_LABEL + ' 뒤)');
+      html += '<div class="box ' + (CQ_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
+      html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : wrongMsg) + '</div>';
+      html += annotateGlossaryTerms(esc(item.exp));
+      html += '<div style="margin-top:6px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + item.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(item.groupTitle) + '</div>';
+      html += '</div>';
+      html += '<div class="btn-row">';
+      if (CORE.canUndoLast(item.qid)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '<button class="btn primary" id="cq-next-btn" onclick="nextCq()">다음 문제 → [Enter]</button>';
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function findFiguresFor(ch, text) {
+    var hay = String(text || "").toLowerCase();
+    return FIGURES.filter(function (f) {
+      if (f.ch !== ch) return false;
+      return (f.match || []).some(function (kw) {
+        return hay.indexOf(kw.toLowerCase()) >= 0;
+      });
+    });
+  }
+
+  function renderFigureCard(fig) {
+    return '<div class="fig-box">' +
+      '<div class="fig-head"><span class="fig-title">📊 ' + esc(fig.title) + '</span>' +
+      '<button class="chip" onclick="openFigureModal(\'' + fig.id + '\')">🔍 확대</button></div>' +
+      '<div class="fig-svg" onclick="openFigureModal(\'' + fig.id + '\')">' + fig.svg + '</div>' +
+      '<div class="fig-cap">' + esc(fig.caption) + '</div></div>';
+  }
+
+  window.openFigureModal = function (fid) {
+    var fig = FIGURES.filter(function (f) { return f.id === fid; })[0];
+    if (!fig) return;
+    document.getElementById("zoom-title").textContent = "📊 " + fig.title;
+    document.getElementById("zoom-body").innerHTML = fig.svg;
+    document.getElementById("zoom-cap").textContent = fig.caption;
+    document.getElementById("zoom-modal").classList.add("open");
+  };
+  window.closeFigureModal = function () {
+    document.getElementById("zoom-modal").classList.remove("open");
+  };
+
+  // Default order puts gradable questions BEFORE ungradable so first item is never ungradable (가이드 §2.3)
+  var SORTED_QUESTIONS = QUESTIONS.slice().sort(function (a, b) {
+    if (!!a.ungradable !== !!b.ungradable) return a.ungradable ? 1 : -1;
+    return 0;
+  });
+
+  // UI state (always reset on tab/filter change — 가이드 §4)
+  var UI = {
+    grp: "learn",
+    sub: "concepts", // learn: concepts|terms|tables | practice: exam|drill|termquiz | exam: review|compact
+    chFilter: "all",
+    examFilter: "all", // all|unsolved|wrong|due|freq|calcshort
+    search: "",
+    activeGroupId: null, // null = 장별 목차 그리드, id = 해당 주제 집중 학습 뷰
+    qIdx: 0,
+    qList: [],
+    qDone: false,
+    sessionStats: { ok: 0, bad: 0, idk: 0 },
+    // Per-question transient state
+    selectedOpts: [],
+    oxPicked: {},
+    inputDraft: "",
+    revealed: false,
+    submitted: false,
+    lastResult: null,
+    // Drill / TermQuiz transient state
+    drillIdx: 0,
+    drillMode: "check", // check | calc
+    drillRevealed: false,
+    drillSubmitted: false,
+    drillPicked: null,
+    drillDraft: "",
+    drillOk: null,
+    termIdx: 0,
+    termList: [],
+    termDir: "en2ko",
+    termRevealed: false,
+    termSubmitted: false,
+    termDraft: "",
+    termOk: null,
+    // Review queue
+    reviewQueue: null, // { items: [{kind, obj, qid}], idx, stats, requeued }
+    lastScrollY: 0,
+    revFolds: { exam: true, drill: false, term: false },
+    mapCollapsed: false
+  };
+
+  function resetQuestionUiState() {
+    UI.selectedOpts = [];
+    UI.oxPicked = {};
+    UI.inputDraft = "";
+    UI.revealed = false;
+    UI.submitted = false;
+    UI.lastResult = null;
+  }
+
+  function resetDrillUiState() {
+    UI.drillRevealed = false;
+    UI.drillSubmitted = false;
+    UI.drillPicked = null;
+    UI.drillDraft = "";
+    UI.drillOk = null;
+  }
+
+  function resetTermUiState() {
+    UI.termRevealed = false;
+    UI.termSubmitted = false;
+    UI.termDraft = "";
+    UI.termOk = null;
+  }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ===== INLINE SCIENTIFIC TERM POPOVER DICTIONARY =====
+  var TERM_POP_MAP = {};
+  var TERM_POP_RE = null;
+  (function initTermPopoverDict() {
+    var keys = [];
+    (window.PHYS_GLOSSARY_POP || []).forEach(function (entry) {
+      (entry.keys || []).forEach(function (k) {
+        if (!k || TERM_POP_MAP[k]) return;
+        TERM_POP_MAP[k] = entry;
+        keys.push(k);
+      });
+    });
+    // data_terms.js 정본 용어 50개도 자동 병합
+    (TERMS || []).forEach(function (t) {
+      var entry = {
+        title: t.ko + (t.en ? (" (" + t.en + ")") : ""),
+        tag: "공식 과학 용어 (" + t.ch + "장)",
+        def: t.def || "",
+        easy: t.etym ? ("🌱 어원·이해: " + t.etym) : ""
+      };
+      var cands = [t.ko].concat(t.aliases || []);
+      cands.forEach(function (k) {
+        if (!k || k.length < 2 || TERM_POP_MAP[k]) return;
+        if (/^[a-zA-Z0-9\-\/]+$/.test(k) && k.length < 3) return;
+        TERM_POP_MAP[k] = entry;
+        keys.push(k);
+      });
+    });
+    keys.sort(function (a, b) { return b.length - a.length; });
+    if (keys.length) {
+      var escRe = keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+      TERM_POP_RE = new RegExp("(" + escRe.join("|") + ")", "g");
+    }
+  })();
+
+  var _termPopPinned = false;
+  var _termPopHideTimer = null;
+
+  function showTermPopAt(el, pin) {
+    var pop = document.getElementById("term-pop");
+    if (!pop || !el) return;
+    var k = el.getAttribute("data-tk");
+    var entry = TERM_POP_MAP[k];
+    if (!entry) return;
+    if (_termPopHideTimer) { clearTimeout(_termPopHideTimer); _termPopHideTimer = null; }
+    if (pin) _termPopPinned = true;
+    var html = '<div class="term-pop-head"><div class="term-pop-title">' + esc(entry.title) + '</div>' +
+      '<button class="chip" style="padding:1px 7px;font-size:11px;" onclick="closeTermPop()">✕</button></div>';
+    if (entry.tag) html += '<div class="term-pop-tag">📌 ' + esc(entry.tag) + '</div>';
+    if (entry.def) html += '<div class="term-pop-def">' + esc(entry.def) + '</div>';
+    if (entry.easy) html += '<div class="term-pop-easy">💡 ' + esc(entry.easy) + '</div>';
+    pop.innerHTML = html;
+    pop.classList.add("open");
+
+    // Position safely inside viewport
+    var rect = el.getBoundingClientRect();
+    var pw = pop.offsetWidth || 320;
+    var ph = pop.offsetHeight || 160;
+    var left = Math.min(window.innerWidth - pw - 12, Math.max(12, rect.left));
+    var top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - ph - 8);
+    }
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  }
+
+  window.openTermPop = function (el, ev) {
+    if (ev) ev.stopPropagation();
+    showTermPopAt(el, true);
+  };
+  window.hoverTermPop = function (el) {
+    if (_termPopPinned) return;
+    showTermPopAt(el, false);
+  };
+  window.leaveTermPop = function () {
+    if (_termPopPinned) return;
+    _termPopHideTimer = setTimeout(function () {
+      var pop = document.getElementById("term-pop");
+      if (pop && !_termPopPinned) pop.classList.remove("open");
+    }, 180);
+  };
+  window.closeTermPop = function () {
+    _termPopPinned = false;
+    var pop = document.getElementById("term-pop");
+    if (pop) pop.classList.remove("open");
+  };
+  document.addEventListener("click", function (ev) {
+    var pop = document.getElementById("term-pop");
+    if (!pop || !pop.classList.contains("open")) return;
+    if (pop.contains(ev.target) || (ev.target.closest && ev.target.closest(".term-tip"))) return;
+    closeTermPop();
+  });
+
+  function lookupOptionBrief(optText) {
+    var raw = String(optText || "").trim();
+    if (!raw || raw.length > 36) return "";
+    var briefs = window.PHYS_OPTION_BRIEFS || {};
+    var clean = raw.replace(/\s*\([^)]*\)/g, "").trim();
+    if (briefs[raw]) return briefs[raw];
+    if (briefs[clean]) return briefs[clean];
+    // 핵심 용어 키 매칭 (가장 긴 키 우선)
+    var bestKey = "", bestVal = "";
+    Object.keys(briefs).forEach(function (k) {
+      if (k.length >= 2 && (clean === k || clean.indexOf(k) === 0 || raw.indexOf(k) === 0)) {
+        if (k.length > bestKey.length) { bestKey = k; bestVal = briefs[k]; }
+      }
+    });
+    if (bestVal) return bestVal;
+    // TERM_POP_MAP 폴백 (24자 이하 단일 용어 선지)
+    if (clean.length <= 24) {
+      if (TERM_POP_MAP[raw]) return TERM_POP_MAP[raw].def;
+      if (TERM_POP_MAP[clean]) return TERM_POP_MAP[clean].def;
+    }
+    return "";
+  }
+
+  function annotateGlossaryTerms(htmlStr) {
+    if (!TERM_POP_RE) return htmlStr;
+    var parts = htmlStr.split(/(<[^>]+>)/g);
+    var inCode = false;
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg) continue;
+      if (seg.charAt(0) === "<") {
+        if (/^<code\b/i.test(seg)) inCode = true;
+        else if (/^<\/code>/i.test(seg)) inCode = false;
+        continue;
+      }
+      if (inCode) continue;
+      parts[i] = seg.replace(TERM_POP_RE, function (m, p1, offset, fullStr) {
+        // 2글자 한글 용어(변성·수가 등)가 다른 한글 단어 중간(요변성·개수가·흡수가 등)에 오매칭되는 것 방지
+        if (m.length <= 2 && /^[가-힣]+$/.test(m) && offset > 0 && /[가-힣]/.test(fullStr.charAt(offset - 1))) {
+          return m;
+        }
+        return '<span class="term-tip" data-tk="' + esc(m) + '" tabindex="0" role="button" onclick="openTermPop(this, event)" onmouseenter="hoverTermPop(this)" onmouseleave="leaveTermPop()">' + m + '</span>';
+      });
+    }
+    return parts.join("");
+  }
+
+  function formatStoryHtml(text) {
+    var h = esc(text);
+    // **강조** 마크다운 → 노란 형광 하이라이트, `식/코드` → 깔끔한 인라인 식 표시
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<mark class="hl">$1</mark>');
+    h = h.replace(/`([^`]+)`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;">$1</code>');
+    // 핵심 방향·비교·수치·가역/비가역 자동 강조
+    h = h.replace(/(가역적|비가역적|1차 열전이|2차 열전이|열역학적으로 안정|열역학적으로 불안정|나노미터|1\s*nm\s*~\s*1\s*μm|190[–\-]220\s*nm|250[–\-]300\s*nm|75\s*:\s*25|Tg\s*[↑↓]|Tm|CMC|HLB|DLVO|Schulze-Hardy|Hofmeister|Coacervation|Bancroft|Cellactose|Poloxamer|Hypromellose|하이프로멜로오스|Terpolymer|삼원중합체|unfolding|folding)/g, '<strong class="kw">$1</strong>');
+    h = h.replace(/(오답 함정|재분산 불가|비가역|활성 소실)/g, '<strong class="kw-bad">$1</strong>');
+    return annotateGlossaryTerms(h);
+  }
+
+  function cleanSlideMeta(text) {
+    return String(text || "")
+      .replace(/\s*\((?:PPT\s*)?S\d+(?:[–\-~·,\s]+S?\d+)*\)/g, "")
+      .replace(/\s*PPT\s+S\d+(?:[–\-~·,\s]+S?\d+)*/g, "")
+      .trim();
+  }
+
+  function calcPoolStats(qids, nowMs) {
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    var total = qids.length;
+    var seen = 0, passed1 = 0, rev12 = 0, mastered = 0, wrong = 0, due = 0;
+    for (var i = 0; i < total; i++) {
+      var qid = qids[i];
+      var rec = STATE.qSrs && STATE.qSrs[qid];
+      if (!rec) continue;
+      seen++;
+      if (CORE.isDue(qid, STATE, now)) due++;
+      if (!rec.lastCorrect) {
+        wrong++;
+      } else {
+        var lv = rec.level || 0;
+        if (lv >= 3) mastered++;
+        else if (lv >= 1) rev12++;
+        else passed1++;
+      }
+    }
+    var revPassed = rev12 + mastered;
+    return {
+      total: total,
+      seen: seen,
+      unseen: Math.max(0, total - seen),
+      passed1: passed1,
+      rev12: rev12,
+      mastered: mastered,
+      revPassed: revPassed,
+      wrong: wrong,
+      due: due,
+      seenPct: total ? Math.round((seen / total) * 100) : 0,
+      revPct: total ? Math.round((revPassed / total) * 100) : 0,
+      masterPct: total ? Math.round((mastered / total) * 100) : 0
+    };
+  }
+
+  function getOverallCoverageStats() {
+    var gradable = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable; });
+    var allIds = ALL_CONCEPT_CHECKS.map(function (c) { return c.qid; })
+      .concat(gradable.map(function (q) { return q.id; }))
+      .concat(CHECK_QS.map(function (q) { return q.id; }))
+      .concat(CALC_DRILLS.map(function (q) { return q.id; }))
+      .concat(TERMS.map(function (t) { return "term:" + t.id; }));
+    return calcPoolStats(allIds, Date.now());
+  }
+
+  function renderStackedBar(st, small) {
+    var tot = st.total || 1;
+    var wM = (st.mastered / tot) * 100;
+    var wR = (st.rev12 / tot) * 100;
+    var w1 = (st.passed1 / tot) * 100;
+    var wW = (st.wrong / tot) * 100;
+    return '<div class="cov-bar' + (small ? ' sm' : '') + '">' +
+      (wM > 0 ? '<div class="cov-seg master" style="width:' + wM.toFixed(2) + '%" title="장기 정착 3회+ (' + st.mastered + ')"></div>' : '') +
+      (wR > 0 ? '<div class="cov-seg rev" style="width:' + wR.toFixed(2) + '%" title="복습 2회독 (' + st.rev12 + ')"></div>' : '') +
+      (w1 > 0 ? '<div class="cov-seg first" style="width:' + w1.toFixed(2) + '%" title="1회독 완료 (' + st.passed1 + ')"></div>' : '') +
+      (wW > 0 ? '<div class="cov-seg wrong" style="width:' + wW.toFixed(2) + '%" title="현재 오답 (' + st.wrong + ')"></div>' : '') +
+      '</div>';
+  }
+
+  function updateHeaderBadges() {
+    var ddayEl = document.getElementById("dday-pill");
+    if (ddayEl) {
+      var diff = Math.ceil((Date.parse(CFG.examDate) - Date.now()) / 86400000);
+      ddayEl.textContent = diff > 0 ? ("D-" + diff) : (diff === 0 ? "D-DAY" : "종료");
+    }
+    var overallEl = document.getElementById("overall-pill");
+    if (overallEl) {
+      var ov = getOverallCoverageStats();
+      overallEl.textContent = "진도 " + ov.seenPct + "% (" + ov.seen + "/" + ov.total + ") · 2회독+ " + ov.revPct + "%";
+    }
+    var badgeEl = document.getElementById("backup-badge");
+    if (badgeEl) {
+      var unsaved = CORE.getUnsavedBackupCount(STATE);
+      if (CORE.isLocalEnv() && CORE.syncState.lastStatus === "synced") {
+        badgeEl.className = "backup-badge ok";
+        badgeEl.textContent = "☁️ 로컬 동기화됨";
+      } else if (unsaved > 0) {
+        badgeEl.className = "backup-badge";
+        badgeEl.textContent = "💾 미백업 " + unsaved + "문제";
+      } else {
+        badgeEl.className = "backup-badge ok";
+        badgeEl.textContent = "💾 백업 최신";
+      }
+    }
+    var fnBtn = document.getElementById("btn-final-night");
+    if (fnBtn) {
+      var fnOn = CORE.isFinalNight(STATE);
+      fnBtn.textContent = "🌙 전날 밤 모드: " + (fnOn ? "ON (전 문항)" : "OFF");
+    }
+    var brainBtn = document.getElementById("btn-brain-rev");
+    if (brainBtn) {
+      var cDue = countConceptDue();
+      var cRec = Math.min(REVIEW_CAP, cDue);
+      brainBtn.textContent = cRec > 0 ? ("🔁 권장 복습 " + cRec) : "🔁 복습 없음";
+      brainBtn.classList.toggle("due", cRec > 0);
+    }
+  }
+
+  // Navigation
+  var SUB_MAP = {
+    learn: [
+      { id: "concepts", label: "📖 개념 묶음 (58)" },
+      { id: "terms", label: "🔤 용어·어원 사전 (" + TERMS.length + ")" },
+      { id: "tables", label: "📊 비교표·8판 주의" }
+    ],
+    practice: [
+      { id: "exam", label: "📝 족보 실전 (" + QUESTIONS.length + ")" },
+      { id: "drill", label: "⚡ 즉각 확인·계산 드릴" },
+      { id: "termquiz", label: "🎯 용어 단답 퀴즈" }
+    ],
+    exam: [
+      { id: "review", label: "🔁 권장 복습 · 진도" },
+      { id: "compact", label: "📋 D-1 압축 복습 (1장)" }
+    ]
+  };
+
+  window.selectGroup = function (grp) {
+    UI.grp = grp;
+    UI.sub = SUB_MAP[grp][0].id;
+    UI.reviewQueue = null;
+    resetQuestionUiState();
+    resetDrillUiState();
+    resetTermUiState();
+    render();
+  };
+
+  window.selectSub = function (sub) {
+    UI.sub = sub;
+    UI.reviewQueue = null;
+    resetQuestionUiState();
+    resetDrillUiState();
+    resetTermUiState();
+    if (sub === "exam") rebuildExamList(true);
+    if (sub === "termquiz") rebuildTermList(true);
+    render();
+  };
+
+  window.setChFilter = function (ch) {
+    UI.chFilter = ch;
+    resetQuestionUiState();
+    resetDrillUiState();
+    resetTermUiState();
+    if (UI.sub === "exam") rebuildExamList(true);
+    if (UI.sub === "termquiz") rebuildTermList(true);
+    render();
+  };
+
+  window.setExamFilter = function (f) {
+    UI.examFilter = f;
+    resetQuestionUiState();
+    rebuildExamList(true);
+    render();
+  };
+
+  window.setSearch = function (val) {
+    UI.search = val;
+    render();
+  };
+
+  function getFilteredExamList() {
+    var now = Date.now();
+    return SORTED_QUESTIONS.filter(function (q) {
+      if (UI.chFilter !== "all" && String(q.ch) !== String(UI.chFilter)) return false;
+      if (UI.examFilter === "unsolved" && STATE.solvedExam[q.id]) return false;
+      if (UI.examFilter === "wrong" && !CORE.isWrongActive(q.id, STATE)) return false;
+      if (UI.examFilter === "due" && (q.ungradable || !CORE.isDue(q.id, STATE, now))) return false;
+      if (UI.examFilter === "freq" && (q.freq || 1) < 3) return false;
+      if (UI.examFilter === "calcshort" && q.type !== "calc" && q.type !== "short") return false;
+      return true;
+    });
+  }
+
+  function rebuildExamList(resetIdx) {
+    UI.qList = getFilteredExamList();
+    if (resetIdx) {
+      UI.qIdx = 0;
+      UI.qDone = false;
+      UI.sessionStats = { ok: 0, bad: 0, idk: 0 };
+    } else if (UI.qIdx >= UI.qList.length) {
+      UI.qIdx = Math.max(0, UI.qList.length - 1);
+    }
+    resetQuestionUiState();
+  }
+
+  function rebuildTermList(resetIdx) {
+    UI.termList = TERMS.filter(function (t) {
+      return UI.chFilter === "all" || String(t.ch) === String(UI.chFilter);
+    });
+    if (resetIdx) UI.termIdx = 0;
+    resetTermUiState();
+  }
+
+  function renderNav() {
+    var btns = document.querySelectorAll(".nav-grp-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-grp") === UI.grp);
+    }
+    var subs = SUB_MAP[UI.grp] || [];
+    var dueTotal = countAllDue();
+    var recTotal = Math.min(REVIEW_CAP, dueTotal);
+    var html = "";
+    for (var j = 0; j < subs.length; j++) {
+      var s = subs[j];
+      var extra = (s.id === "review" && recTotal > 0) ? (" (권장 " + recTotal + ")") : "";
+      html += '<button class="sub-btn' + (UI.sub === s.id ? ' active' : '') + '" onclick="selectSub(\'' + s.id + '\')">' + esc(s.label + extra) + '</button>';
+    }
+    document.getElementById("subnav").innerHTML = html;
+  }
+
+  function renderChapterChips() {
+    var html = '<div class="filter-row">';
+    html += '<button class="chip' + (UI.chFilter === "all" ? " active" : "") + '" onclick="setChFilter(\'all\')">전 범위</button>';
+    CFG.chapters.forEach(function (c) {
+      html += '<button class="chip' + (String(UI.chFilter) === String(c.ch) ? " active" : "") + '" onclick="setChFilter(\'' + c.ch + '\')">' + esc(c.short) + '</button>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // ===== LEARN: CONCEPTS (장별 묶음 목차 그리드 → 단일 주제 집중 뷰) =====
+  window.openConceptTopic = function (gid) {
+    UI.activeGroupId = gid;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.closeConceptTopic = function () {
+    UI.activeGroupId = null;
+    render();
+  };
+
+  window.moveConceptTopic = function (delta) {
+    var list = GROUPS.filter(function (g) {
+      return UI.chFilter === "all" || String(g.ch) === String(UI.chFilter);
+    });
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === UI.activeGroupId) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var next = idx + delta;
+    if (next >= 0 && next < list.length) {
+      UI.activeGroupId = list[next].id;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  window.toggleCompleteGroup = function (gid, ev) {
+    if (ev) ev.stopPropagation();
+    STATE.completed[gid] = !STATE.completed[gid];
+    CORE.saveStateLocal(STATE);
+    CORE.scheduleSync(STATE, false);
+    render();
+  };
+
+  window.jumpToGroupExam = function (ch, groupTitle) {
+    UI.grp = "practice";
+    UI.sub = "exam";
+    UI.chFilter = String(ch);
+    UI.examFilter = "all";
+    UI.qList = SORTED_QUESTIONS.filter(function (q) { return q.ch === ch && q.group === groupTitle; });
+    UI.qIdx = 0;
+    UI.qDone = false;
+    UI.sessionStats = { ok: 0, bad: 0, idk: 0 };
+    resetQuestionUiState();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.toggleMapCollapsed = function () {
+    UI.mapCollapsed = !UI.mapCollapsed;
+    render();
+  };
+
+  function renderMapCard() {
+    var stages = CFG.mapStages || [];
+    if (!stages.length) return "";
+    // 오늘 추천 시작점 찾기: 오답 있는 장(weak) > 진행 중(mid) > 안 한 장(none)
+    var chStats = CFG.chapters.map(function (c) { return { cfg: c, st: getChapterProgress(c.ch) }; });
+    var rec = chStats.filter(function (x) { return x.st.status === "mid"; })[0] ||
+              chStats.filter(function (x) { return x.st.status === "none"; })[0] || chStats[0];
+
+    var html = '<section class="map-card">';
+    html += '<div class="map-head">';
+    html += '<div class="map-title">🗺️ 약품물리화학2 큰 틀 지도 <span style="font-size:11.5px;font-weight:600;color:var(--muted);">(① 소재 → ② 분산 → ③ 완제)</span></div>';
+    html += '<div class="map-actions">';
+    if (rec) {
+      html += '<button class="chip" style="border-color:var(--primary);color:var(--primary);" onclick="jumpToMapChapter(\'' + rec.cfg.ch + '\')">🎯 추천: ' + rec.cfg.ch + '장 ' + (rec.st.status === "mid" ? ('(진행 ' + rec.st.pct + '%)') : (rec.st.status === "none" ? '(시작)' : '(복습)')) + '</button>';
+    }
+    html += '<button class="chip' + (isMapQuizSuggested() ? ' active' : '') + '" onclick="startMapQuiz()">🧭 1분 지도 점검</button>';
+    html += '<button class="chip" onclick="toggleMapCollapsed()">' + (UI.mapCollapsed ? '펼치기 ▾' : '접기 ▴') + '</button>';
+    html += '</div></div>';
+
+    if (!UI.mapCollapsed) {
+      html += '<div class="map-stages">';
+      stages.forEach(function (st, sIdx) {
+        html += '<div class="map-stage">';
+        html += '<div class="map-stage-head" style="color:' + st.color + '">' + esc(st.num + ' ' + st.title) + (sIdx < stages.length - 1 ? ' <span style="margin-left:auto;color:#94a3b8;">→</span>' : '') + '</div>';
+        html += '<div class="map-stage-sub">' + esc(st.sub) + '</div>';
+        html += '<div class="map-nodes">';
+        st.chapters.forEach(function (chNum) {
+          var c = getChInfo(chNum);
+          var p = getChapterProgress(chNum);
+          var isCur = String(UI.chFilter) === String(chNum);
+          var stLabel = p.status === "strong" ? "✅ 완료" : (p.status === "mid" ? ("진행 중 " + p.pct + "%") : "미시작");
+          var stColor = p.status === "strong" ? "var(--ok)" : (p.status === "mid" ? "var(--primary)" : "var(--muted)");
+          var barColor = p.status === "strong" ? "#22c55e" : "#3b82f6";
+          html += '<button class="map-node st-' + p.status + (isCur ? ' active-ch' : '') + '" onclick="jumpToMapChapter(\'' + (isCur ? 'all' : chNum) + '\')">';
+          html += '<div class="map-node-top"><span>' + chNum + '장 ' + esc(c.title.split(" (")[0]) + '</span><span style="display:inline-flex;align-items:center;gap:4px;"><span style="font-size:10.5px;font-weight:700;color:' + stColor + '">' + stLabel + '</span>' + (p.wrongTotal > 0 ? '<span style="background:#fee2e2;color:#b91c1c;padding:1px 5px;border-radius:999px;font-size:10px;font-weight:700;">❌ ' + p.wrongTotal + '</span>' : '') + '</span></div>';
+          html += '<div class="map-node-role">' + esc(c.role) + '</div>';
+          html += '<div class="map-node-stat"><span>개념 ' + p.gDone + '/' + p.gTotal + '</span><span>확인 ' + p.cSolved + '/' + p.cTotal + '</span><span>족보 ' + p.eSolved + '/' + p.eTotal + '</span></div>';
+          html += '<div style="height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:4px;"><div style="height:100%;width:' + p.pct + '%;background:' + barColor + ';"></div></div>';
+          html += '</button>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+      html += '<div class="map-legend">';
+      html += '<span><span class="map-dot" style="background:#cbd5e1"></span>안 함</span>';
+      html += '<span><span class="map-dot" style="background:#3b82f6"></span>진행 중</span>';
+      html += '<span><span class="map-dot" style="background:#22c55e"></span>완료(100%)</span>';
+      html += '<span style="color:#b91c1c;font-weight:600;">❌ 오답 수는 별도 배지로 표시</span>';
+      html += '<span style="margin-left:auto;">장 카드를 누르면 해당 장만 바로 필터링됩니다.</span>';
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  function renderConceptFocusView(g) {
+    var now = Date.now();
+    var chInfo = getChInfo(g.ch);
+    var sq = STORY_QUIZ[g.id] || {};
+    var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
+    var ownChecks = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === g.id; });
+    var cqPassed = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; }).length;
+    var cqUnsolved = ownChecks.filter(function (c) { return !STATE.qSrs[c.qid]; }).length;
+    var cqWrong = ownChecks.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); }).length;
+    var cqDueOwn = ownChecks.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); }).length;
+    var gExamQs = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && g.qIds && g.qIds.indexOf(q.id) >= 0; });
+    var gExamSolved = gExamQs.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+    var gExamDue = gExamQs.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+    var isDone = !!STATE.completed[g.id];
+    var list = GROUPS.filter(function (x) { return UI.chFilter === "all" || String(x.ch) === String(UI.chFilter); });
+    var curPos = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === g.id) { curPos = i; break; }
+
+    var html = '<div class="focus-bar">';
+    html += '<button class="btn" onclick="closeConceptTopic()">← 전체 목차로</button>';
+    html += '<div style="display:flex;gap:6px;">';
+    html += '<button class="btn" ' + (curPos <= 0 ? 'disabled' : '') + ' onclick="moveConceptTopic(-1)">← 이전 주제</button>';
+    html += '<button class="btn" ' + (curPos < 0 || curPos >= list.length - 1 ? 'disabled' : '') + ' onclick="moveConceptTopic(1)">다음 주제 →</button>';
+    html += '</div></div>';
+
+    html += '<div class="focus-card">';
+    html += renderBreadcrumb(g.ch, g.title, true);
+    html += '<div class="q-meta">';
+    html += '<span class="badge">' + g.ch + '장</span>';
+    if (g.maxFreq >= 3) html += '<span class="badge freq">' + (g.maxFreq >= 4 ? '★' : '◆') + g.maxFreq + '개년 빈출</span>';
+    html += '<span class="badge ' + (cqPassed === ownChecks.length && ownChecks.length ? 'ok' : '') + '">개념 확인 ' + cqPassed + '/' + ownChecks.length + '</span>';
+    html += '<span class="badge ' + (gExamSolved === gExamQs.length && gExamQs.length ? 'ok' : '') + '">족보 풀이 ' + gExamSolved + '/' + gExamQs.length + '</span>';
+    if (cqDueOwn > 0) html += '<span class="badge due">🔁 개념복습 ' + cqDueOwn + '</span>';
+    if (gExamDue > 0) html += '<span class="badge due">🔁 족보복습 ' + gExamDue + '</span>';
+    html += '<button class="chip' + (isDone ? ' active' : '') + '" style="margin-left:auto;padding:3px 10px;font-size:11px;" onclick="toggleCompleteGroup(\'' + g.id + '\', event)">' + (isDone ? '✅ 학습 완료' : '⬜ 완료 표시') + '</button>';
+    html += '</div>';
+    html += '<div class="focus-title">' + esc(g.title) + '</div>';
+    if (chInfo.oneLine) {
+      html += '<div class="adv-org">🧭 <strong>큰 틀 위치:</strong> ' + esc(chInfo.oneLine) + '</div>';
+    }
+    html += '<div style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">💡 <span style="border-bottom:1.5px dotted #6366f1;">점선 밑줄</span>이 있는 과학 용어를 클릭하거나 마우스를 올리면 공식 용어 여부·정확한 정의·쉬운 이해가 바로 뜹니다.</div>';
+
+    // 1. 스토리라인 3단계
+    if (sq.story && sq.story.length) {
+      html += '<div class="story-wrap">';
+      sq.story.forEach(function (st, sIdx) {
+        var tipCls = (sIdx === 2) ? ' step-tip' : '';
+        html += '<div class="story-step' + tipCls + '"><div class="story-step-title">' + esc(st.step) + '</div><div class="story-step-body">' + formatStoryHtml(st.body) + '</div></div>';
+      });
+      html += '</div>';
+    }
+    // 2. 핵심 용어 풀이 칩
+    if (sq.terms && sq.terms.length) {
+      html += '<div class="inline-terms">';
+      sq.terms.forEach(function (t) {
+        html += '<div class="inline-term"><div class="inline-term-k">🔤 ' + esc(t[0]) + '</div><div class="inline-term-v">' + formatStoryHtml(t[1]) + '</div></div>';
+      });
+      html += '</div>';
+    }
+    // 3. 도식/그래프
+    figs.forEach(function (fig) { html += renderFigureCard(fig); });
+    // 4. 교수님 강조
+    if (g.prof && g.prof.length) {
+      html += '<div class="box box-prof"><div class="box-title">🎓 교수님 수업 강조</div><ul class="bullet-list">';
+      g.prof.forEach(function (p) {
+        var cp = cleanSlideMeta(p);
+        if (cp) html += '<li>' + formatStoryHtml(cp) + '</li>';
+      });
+      html += '</ul></div>';
+    }
+
+    html += '<div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">';
+    if (cqUnsolved > 0 && cqUnsolved < ownChecks.length) {
+      html += '<button class="btn ok" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'unsolved\')">🆕 안 푼 ' + cqUnsolved + '문제만</button>';
+    }
+    if (cqWrong > 0) {
+      html += '<button class="btn bad" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'wrong\')">❌ 틀린 ' + cqWrong + '문제만</button>';
+    }
+    html += '<button class="btn ' + (cqUnsolved === ownChecks.length ? 'ok' : '') + '" onclick="startGroupConceptQuiz(\'' + g.id + '\', \'all\')">✅ 개념 확인 ' + (cqUnsolved === ownChecks.length ? ('풀기 (' + ownChecks.length + '문항)') : ('전체 다시 풀기 (' + ownChecks.length + ')')) + '</button>';
+    html += '<button class="btn primary" onclick="jumpToGroupExam(' + g.ch + ', \'' + esc(g.title).replace(/'/g, "\\'") + '\')">📝 이 주제 족보 풀기 (' + g.qCount + ')</button>';
+    html += '</div></div>';
+    return html;
+  }
+
+  function renderConcepts() {
+    if (UI.activeGroupId) {
+      var target = GROUPS.filter(function (g) { return g.id === UI.activeGroupId; })[0];
+      if (target) return renderConceptFocusView(target);
+      UI.activeGroupId = null;
+    }
+
+    var now = Date.now();
+    var compCount = GROUPS.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+    var html = renderMapCard();
+    html += renderChapterChips();
+    html += '<div class="filter-row">';
+    html += '<input class="search-in" placeholder="주제·용어 검색..." value="' + esc(UI.search) + '" oninput="setSearch(this.value)">';
+    html += '<span class="badge ok">학습 완료 ' + compCount + ' / ' + GROUPS.length + '</span>';
+    html += '</div>';
+
+    var renderedAny = false;
+    CFG.chapters.forEach(function (c) {
+      if (UI.chFilter !== "all" && String(UI.chFilter) !== String(c.ch)) return;
+      var chGroups = GROUPS.filter(function (g) {
+        if (g.ch !== c.ch) return false;
+        if (UI.search) {
+          var q = UI.search.toLowerCase();
+          var story = STORY_QUIZ[g.id] && STORY_QUIZ[g.id].story || [];
+          var hay = (g.title + " " + g.concept.join(" ") + " " +
+            story.map(function (step) { return step.body; }).join(" ")).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if (!chGroups.length) return;
+      renderedAny = true;
+
+      var chDone = chGroups.filter(function (g) { return !!STATE.completed[g.id]; }).length;
+      html += '<section class="ch-section">';
+      html += '<div class="ch-sec-head">';
+      html += '<div class="ch-sec-title"><span class="ch-dot" style="background:' + c.color + '"></span>' + c.ch + '장. ' + esc(c.title) + '</div>';
+      html += '<span class="badge">' + chDone + '/' + chGroups.length + ' 완료</span>';
+      html += '</div>';
+      html += '<div class="topic-grid">';
+      chGroups.forEach(function (g) {
+        var isDone = !!STATE.completed[g.id];
+        var figs = findFiguresFor(g.ch, g.title + " " + g.concept.join(" "));
+        var ownChecks = ALL_CONCEPT_CHECKS.filter(function (ck) { return ck.gid === g.id; });
+        var cqPassed = ownChecks.filter(function (ck) { return STATE.qSrs[ck.qid] && STATE.qSrs[ck.qid].lastCorrect; }).length;
+        var cqDue = ownChecks.filter(function (ck) { return STATE.qSrs[ck.qid] && CORE.isDue(ck.qid, STATE, now); }).length;
+        var gExamQs = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && g.qIds && g.qIds.indexOf(q.id) >= 0; });
+        var examSolved = gExamQs.filter(function (q) { return !!STATE.solvedExam[q.id]; }).length;
+        var examDue = gExamQs.filter(function (q) { return CORE.isDue(q.id, STATE, now); }).length;
+
+        var cqAllDone = ownChecks.length > 0 && cqPassed === ownChecks.length;
+        var examAllDone = gExamQs.length > 0 && examSolved === gExamQs.length;
+        var cqStyle = cqAllDone ? 'color:#059669;font-weight:700;' : (cqPassed > 0 ? 'color:#2563eb;font-weight:600;' : '');
+        var exStyle = examAllDone ? 'color:#059669;font-weight:700;' : (examSolved > 0 ? 'color:#2563eb;font-weight:600;' : '');
+
+        html += '<button class="topic-tile' + (isDone ? ' done' : '') + '" onclick="openConceptTopic(\'' + g.id + '\')">';
+        html += '<div class="topic-tile-title">' + (isDone ? '✅ ' : '') + esc(g.title) + '</div>';
+        html += '<div class="topic-tile-meta">';
+        if (g.maxFreq >= 3) html += '<span style="color:#b45309;font-weight:700;">★' + g.maxFreq + '개년</span>';
+        if (figs.length) html += '<span style="color:#6d28d9;font-weight:600;">📊 그림</span>';
+        html += '<span style="' + cqStyle + '">확인 ' + cqPassed + '/' + ownChecks.length + (cqAllDone ? '✓' : '') + '</span>';
+        if (gExamQs.length > 0) html += '<span style="' + exStyle + '">족보 ' + examSolved + '/' + gExamQs.length + (examAllDone ? '✓' : '') + '</span>';
+        if (cqDue > 0 && examDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 개념 ' + cqDue + '·족보 ' + examDue + '</span>';
+        else if (cqDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 개념복습 ' + cqDue + '</span>';
+        else if (examDue > 0) html += '<span style="color:#dc2626;font-weight:700;">🔁 족보복습 ' + examDue + '</span>';
+        html += '</div></button>';
+      });
+      html += '</div></section>';
+    });
+
+    if (!renderedAny) {
+      html += '<div class="card">검색 결과가 없습니다.</div>';
+    }
+    return html;
+  }
+
+  // ===== LEARN: TERMS =====
+  function renderTerms() {
+    var html = renderChapterChips();
+    html += '<div class="filter-row"><input class="search-in" placeholder="용어·약어·어원 검색 (예: HPMC, HLB, CMC)..." value="' + esc(UI.search) + '" oninput="setSearch(this.value)"></div>';
+    var list = TERMS.filter(function (t) {
+      if (UI.chFilter !== "all" && String(t.ch) !== String(UI.chFilter)) return false;
+      if (UI.search) {
+        var q = UI.search.toLowerCase();
+        var hay = (t.ko + " " + t.en + " " + (t.aliases || []).join(" ") + " " + t.etym + " " + t.def).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    list.forEach(function (t) {
+      html += '<div class="term-card">';
+      html += '<div class="term-head"><span class="badge">' + t.ch + '장</span><span class="term-ko">' + esc(t.ko) + '</span><span class="term-en">' + esc(t.en) + '</span></div>';
+      if (t.aliases && t.aliases.length) {
+        html += '<div style="font-size:11px;color:var(--muted);margin-top:2px;">별칭·약어: ' + esc(t.aliases.join(" · ")) + '</div>';
+      }
+      html += '<div class="term-ety">🌱 어원: ' + esc(t.etym) + '</div>';
+      html += '<div class="term-def">📖 ' + esc(t.def) + '</div>';
+      html += '</div>';
+    });
+    return html;
+  }
+
+  // ===== LEARN: TABLES & 8th EDITION CAUTIONS =====
+  function renderTables() {
+    var html = renderChapterChips();
+    CFG.chapters.forEach(function (c) {
+      if (UI.chFilter !== "all" && String(UI.chFilter) !== String(c.ch)) return;
+      var m = CHAPTER_META[c.ch];
+      if (!m) return;
+      html += '<div class="card">';
+      html += '<div class="q-meta"><span class="badge">' + c.ch + '장</span><strong>' + esc(m.title) + '</strong><span class="badge prof">' + esc(m.weight) + '</span></div>';
+      html += '<div class="box box-warn"><div class="box-title">⚠️ 8판 개정·강의 강조 주의</div>' + esc(m.caution8) + '</div>';
+      FIGURES.filter(function (f) { return f.ch === c.ch; }).forEach(function (fig) {
+        html += renderFigureCard(fig);
+      });
+      (m.tables || []).forEach(function (tb) {
+        html += '<div style="margin-top:12px;font-weight:700;font-size:13px;">' + esc(tb.title) + '</div>';
+        html += '<div class="tbl-wrap"><table class="cmp"><thead><tr>';
+        tb.headers.forEach(function (h) { html += '<th>' + esc(h) + '</th>'; });
+        html += '</tr></thead><tbody>';
+        tb.rows.forEach(function (r) {
+          html += '<tr>';
+          r.forEach(function (cell) { html += '<td>' + esc(cell) + '</td>'; });
+          html += '</tr>';
+        });
+        html += '</tbody></table></div>';
+      });
+      html += '</div>';
+    });
+    return html;
+  }
+
+  // ===== PRACTICE: EXAM (180 QUESTIONS) =====
+  function renderExam() {
+    if (!UI.qList.length && UI.examFilter === "all" && UI.chFilter === "all") {
+      rebuildExamList(true);
+    }
+    var now = Date.now();
+    var wrongCnt = SORTED_QUESTIONS.filter(function (q) { return CORE.isWrongActive(q.id, STATE); }).length;
+    var dueCnt = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable && CORE.isDue(q.id, STATE, now); }).length;
+
+    var html = renderChapterChips();
+    html += '<div class="filter-row">';
+    var filters = [
+      { id: "all", label: "전체" },
+      { id: "unsolved", label: "🆕 안 푼 문제" },
+      { id: "wrong", label: "❌ 틀린 것만 (" + wrongCnt + ")", warn: true },
+      { id: "due", label: "🔁 지금 복습 (" + dueCnt + ")" },
+      { id: "freq", label: "★ 빈출 3개년+" },
+      { id: "calcshort", label: "🧮 계산·단답" }
+    ];
+    filters.forEach(function (f) {
+      html += '<button class="chip' + (f.warn ? ' warn' : '') + (UI.examFilter === f.id ? ' active' : '') + '" onclick="setExamFilter(\'' + f.id + '\')">' + esc(f.label) + '</button>';
+    });
+    html += '</div>';
+
+    if (!UI.qList.length) {
+      html += '<div class="card">현재 필터에 해당하는 문항이 없습니다. <div class="btn-row"><button class="btn primary" onclick="setExamFilter(\'all\')">전체 문항 보기</button></div></div>';
+      return html;
+    }
+
+    if (UI.qDone) {
+      return html + renderExamDoneCard();
+    }
+
+    var q = UI.qList[UI.qIdx];
+    html += renderQuestionCard(q, UI.qIdx + 1, UI.qList.length, false);
+    return html;
+  }
+
+  function renderExamDoneCard() {
+    var st = UI.sessionStats;
+    var dueNow = countAllDue();
+    var html = '<div class="card">';
+    html += '<h3 style="margin:0 0 8px;">🎉 현재 문항 묶음을 모두 완료했습니다!</h3>';
+    html += '<div class="stat-grid">';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + st.ok + '</div><div class="stat-lbl">맞힘</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + st.bad + '</div><div class="stat-lbl">틀림</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--warn)">' + st.idk + '</div><div class="stat-lbl">모르겠음</div></div>';
+    html += '</div>';
+    html += '<div class="btn-row">';
+    if (st.bad + st.idk > 0) {
+      html += '<button class="btn bad" onclick="setExamFilter(\'wrong\')">❌ 틀린 문제만 바로 풀기</button>';
+    }
+    if (dueNow > 0) {
+      html += '<button class="btn primary" id="btn-done-continue" onclick="selectGroup(\'exam\')">🧠 이어서 복습 (' + dueNow + ') [Enter]</button>';
+    }
+    html += '<button class="btn" onclick="restartExamList()">처음부터 다시</button>';
+    html += '</div></div>';
+    return html;
+  }
+
+  window.restartExamList = function () {
+    UI.qIdx = 0;
+    UI.qDone = false;
+    UI.sessionStats = { ok: 0, bad: 0, idk: 0 };
+    resetQuestionUiState();
+    render();
+  };
+
+  function getTypeLabel(t) {
+    var m = { single: "단일 선택", multi: "복수 선택", ox_partial: "확인선지 O/X", calc: "계산 동치", short: "단답 입력", essay: "서술·자가채점", ungradable: "채점 보류(학습용)" };
+    return m[t] || t;
+  }
+
+  function renderQuestionCard(q, num, total, isReviewMode) {
+    var srs = STATE.qSrs[q.id];
+    var chInfo = getChInfo(q.ch);
+    var html = '<div class="card">';
+    html += renderBreadcrumb(q.ch, q.group, true);
+    html += '<div class="q-meta">';
+    html += '<span class="badge">' + num + ' / ' + total + '</span>';
+    html += '<span class="badge">' + q.ch + '장 · ' + esc(q.code) + '</span>';
+    html += '<span class="badge">' + esc(getTypeLabel(q.type)) + '</span>';
+    if (q.freq >= 3) html += '<span class="badge freq">' + (q.freq >= 4 ? '★' : '◆') + q.freq + '개년</span>';
+    if (q.ppt) html += '<span class="badge">PPT ' + esc(q.ppt) + '</span>';
+    html += '<span class="badge src">' + esc(q.source) + ' · ' + esc(q.verified) + '</span>';
+    if (srs) html += '<span class="badge ' + (srs.lastCorrect ? 'ok' : 'bad') + '">SRS ' + (srs.level + 1) + '단계 (오답 ' + (srs.wrongCount || 0) + ')</span>';
+    html += '</div>';
+
+    html += '<div class="q-stem">' + esc(cleanSlideMeta(q.stem)) + '</div>';
+
+    if (q.ungradable) {
+      html += '<div class="box box-warn"><div class="box-title">⚠️ 미복원 채점 보류 문항 (학습용)</div>원문 선지 일부가 복원되지 않아 자동 채점·SRS·모의시험에서 제외됩니다. 아래 정답 확인으로 개념만 점검하세요.</div>';
+      if (q.options && q.options.length) {
+        html += '<div class="opt-list" style="margin-top:8px;">';
+        q.options.forEach(function (o, i) {
+          html += '<div class="opt-btn" style="cursor:default">' + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
+        });
+        html += '</div>';
+      }
+      if (!UI.revealed) {
+        html += '<div class="btn-row"><button class="btn primary" onclick="revealUngradable()">해설 보기</button></div>';
+      }
+    } else if (q.type === "single" || q.type === "multi") {
+      html += '<div class="opt-list">';
+      q.options.forEach(function (o, i) {
+        var isSel = UI.selectedOpts.indexOf(i) >= 0;
+        var isAns = q.answers.indexOf(i) >= 0;
+        var cls = "opt-btn";
+        if (UI.revealed) {
+          if (isAns) cls += " correct";
+          else if (isSel && !isAns) cls += " wrong";
+        } else if (isSel) {
+          cls += " selected";
+        }
+        if (UI.revealed) {
+          var isNegQ = /옳지 않은|아닌 것|틀린 것|적절하지 않은/.test(q.stem || "");
+          var fallbackNote = isNegQ ? (isAns ? "✕ 틀린 서술 (정답)" : "○ 옳은 서술") : (isAns ? "○ 정답 선지" : "✕ 오답 선지");
+          var note = (q.choiceNotes && q.choiceNotes[String(i)]) || fallbackNote;
+          html += '<div class="' + cls + '" style="cursor:default">';
+          html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + annotateGlossaryTerms(esc(cleanSlideMeta(o))) + '</div>';
+          html += '<div class="opt-note">' + annotateGlossaryTerms(esc(note)) + '</div>';
+          html += '</div>';
+        } else {
+          html += '<button class="' + cls + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOption(' + i + ')">';
+          html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
+          html += '</button>';
+        }
+      });
+      html += '</div>';
+
+      if (!UI.submitted) {
+        if (UI.revealed) {
+          html += '<div class="btn-row">';
+          html += '<button class="btn ok" onclick="gradeEssaySelf(true)">✅ 맞혔어요 (정답 처리)</button>';
+          html += '<button class="btn bad" onclick="gradeEssaySelf(false)">❌ 틀렸어요 (복습 예약)</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="btn-row">';
+          if (q.type === "multi") {
+            html += '<button class="btn primary" ' + (UI.selectedOpts.length === 0 ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">정답 확인</button>';
+          }
+          html += '<button class="btn" onclick="revealEssay()">👀 정답 먼저 보기</button>';
+          html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
+          html += '</div>';
+        }
+      }
+    } else if (q.type === "ox_partial") {
+      html += '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">확인된 선지마다 O / X를 고르세요. (미복원 선지는 자동 제외)</div>';
+      var items = q.oxItems || [];
+      items.forEach(function (it) {
+        if (!it.restored) {
+          html += '<div class="ox-row" style="opacity:.6"><div>' + (it.idx + 1) + ') ' + esc(it.text) + ' <span class="badge">미복원 제외</span></div></div>';
+          return;
+        }
+        var picked = UI.oxPicked[it.idx];
+        var cls = "ox-row";
+        if (UI.revealed) {
+          cls += (picked === it.isTrue) ? " correct" : " wrong";
+        }
+        html += '<div class="' + cls + '">';
+        html += '<div>' + (it.idx + 1) + ') ' + esc(it.text) + '</div>';
+        html += '<div class="ox-controls">';
+        html += '<button class="ox-btn' + (picked === true ? ' picked' : '') + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOx(' + it.idx + ', true)">O</button>';
+        html += '<button class="ox-btn' + (picked === false ? ' picked' : '') + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOx(' + it.idx + ', false)">X</button>';
+        html += '</div>';
+        if (UI.revealed) {
+          html += '<div class="opt-note">정답: ' + (it.isTrue ? '○' : '✕') + (it.note ? (' — ' + annotateGlossaryTerms(esc(it.note))) : '') + '</div>';
+        }
+        html += '</div>';
+      });
+      var restoredCount = items.filter(function (x) { return x.restored; }).length;
+      var pickedCount = Object.keys(UI.oxPicked).length;
+      if (!UI.submitted) {
+        if (UI.revealed) {
+          html += '<div class="btn-row">';
+          html += '<button class="btn ok" onclick="gradeEssaySelf(true)">✅ 맞혔어요 (정답 처리)</button>';
+          html += '<button class="btn bad" onclick="gradeEssaySelf(false)">❌ 틀렸어요 (복습 예약)</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="btn-row">';
+          html += '<button class="btn primary" ' + (pickedCount < restoredCount ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">O/X 채점 (' + pickedCount + '/' + restoredCount + ')</button>';
+          html += '<button class="btn" onclick="revealEssay()">👀 정답 먼저 보기</button>';
+          html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
+          html += '</div>';
+        }
+      }
+    } else if (q.type === "calc" || q.type === "short") {
+      var ph = q.type === "calc" ? "숫자·분수·소수 입력 (예: 0.23, 2/7, 15.71)" : "단답 입력 (약자·한글·영어 별칭 인정)";
+      html += '<input class="ans-input" id="q-text-input" placeholder="' + ph + '" value="' + esc(UI.inputDraft) + '" ' + (UI.submitted ? 'disabled' : '') + ' oninput="onDraftInput(this.value)" onkeydown="if(event.key===\'Enter\')submitCurrentQuestion()">';
+      if (!UI.submitted) {
+        html += '<div class="btn-row">';
+        html += '<button class="btn primary" onclick="submitCurrentQuestion()">채점하기</button>';
+        html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
+        html += '</div>';
+      }
+    } else {
+      // essay (자가채점)
+      html += '<textarea class="ans-input" rows="3" placeholder="핵심 키워드를 적어본 뒤 정답을 확인하세요..." oninput="onDraftInput(this.value)">' + esc(UI.inputDraft) + '</textarea>';
+      if (!UI.revealed) {
+        html += '<div class="btn-row"><button class="btn primary" onclick="revealEssay()">정답·핵심 보기</button></div>';
+      } else if (!UI.submitted) {
+        html += '<div class="btn-row">';
+        html += '<button class="btn ok" onclick="gradeEssaySelf(true)">✅ 맞힘</button>';
+        html += '<button class="btn bad" onclick="gradeEssaySelf(false)">❌ 틀림 / 다시 복습</button>';
+        html += '</div>';
+      }
+    }
+
+    // Explanation panel after reveal
+    if (UI.revealed) {
+      if (UI.lastResult) {
+        var rCls = UI.lastResult.ok ? "box-ok" : "box-warn";
+        html += '<div class="box ' + rCls + '"><div class="box-title">' + (UI.lastResult.ok ? '✅ 정답!' : (UI.lastResult.idk ? ('🤔 모르겠음 — ' + WRONG_LABEL + ' 뒤 복습 예약') : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약'))) + '</div>';
+        if (UI.inputDraft) html += '<div>내가 입력한 답: <strong>' + esc(UI.inputDraft) + '</strong></div>';
+        html += '<div>정답: <strong>' + esc(q.answerText || q.answers.map(function (i) { return (i + 1) + ')'; }).join(', ')) + '</strong></div>';
+        html += '<div style="margin-top:5px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + q.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(q.group) + '</div>';
+        html += '</div>';
+      } else {
+        html += '<div class="box box-ok"><div class="box-title">📌 모범 정답</div><strong>' + esc(q.answerText) + '</strong></div>';
+      }
+
+      if (q.exp && q.exp.length) {
+        html += '<div class="box"><div class="box-title">📖 해설 <span style="font-size:11px;font-weight:500;color:var(--muted);">(점선 밑줄 용어 클릭/호버 시 상세 설명)</span></div><ul class="bullet-list">';
+        q.exp.forEach(function (e) { html += '<li>' + annotateGlossaryTerms(esc(e)) + '</li>'; });
+        html += '</ul></div>';
+      }
+      if (q.easy && q.easy.length) {
+        html += '<div class="box box-easy"><div class="box-title">💡 쉽게 풀기</div><ul class="bullet-list">';
+        q.easy.forEach(function (e) { html += '<li>' + annotateGlossaryTerms(esc(e)) + '</li>'; });
+        html += '</ul></div>';
+      }
+      if (q.prof && q.prof.length) {
+        html += '<div class="box box-prof"><div class="box-title">🎓 교수님 강조</div><ul class="bullet-list">';
+        q.prof.forEach(function (p) { html += '<li>' + annotateGlossaryTerms(esc(p)) + '</li>'; });
+        html += '</ul></div>';
+      }
+      var qFigs = findFiguresFor(q.ch, q.group + " " + q.stem);
+      if (qFigs.length) {
+        html += renderFigureCard(qFigs[0]);
+      }
+    }
+
+    // Bottom prev/next controls
+    html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
+    if (isReviewMode) {
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" onclick="closeReviewQueue()">목록으로</button>';
+      if (UI.submitted && CORE.canUndoLast(q.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '</div>';
+      html += '<button class="btn primary" onclick="nextReviewItem()">다음 복습 →</button>';
+    } else {
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" ' + (UI.qIdx <= 0 ? 'disabled' : '') + ' onclick="moveExam(-1)">← 이전</button>';
+      if (UI.submitted && CORE.canUndoLast(q.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+      html += '</div>';
+      html += '<button class="btn primary" onclick="moveExam(1)">' + (UI.qIdx >= UI.qList.length - 1 ? '마치기 ✓' : '다음 →') + '</button>';
+    }
+    html += '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function getActiveQuestion() {
+    if (UI.reviewQueue) {
+      var cur = UI.reviewQueue.items[UI.reviewQueue.idx];
+      return cur ? cur.obj : null;
+    }
+    return UI.qList[UI.qIdx] || null;
+  }
+
+  window.onDraftInput = function (v) { UI.inputDraft = v; };
+
+  window.pickOption = function (idx) {
+    if (UI.submitted) return;
+    var q = getActiveQuestion();
+    if (!q) return;
+    if (q.type === "single") {
+      UI.selectedOpts = [idx];
+      submitCurrentQuestion();
+    } else {
+      var pos = UI.selectedOpts.indexOf(idx);
+      if (pos >= 0) UI.selectedOpts.splice(pos, 1);
+      else UI.selectedOpts.push(idx);
+      render();
+    }
+  };
+
+  window.pickOx = function (idx, val) {
+    if (UI.submitted) return;
+    UI.oxPicked[idx] = val;
+    render();
+  };
+
+  window.revealUngradable = function () {
+    var q = getActiveQuestion();
+    if (!q) return;
+    UI.revealed = true;
+    UI.submitted = true;
+    CORE.recordAttempt(STATE, {
+      type: "exam", topicId: "ch" + q.ch, topicTitle: q.group, quizIdx: UI.qIdx,
+      qid: q.id, selected: null, isCorrect: true, isIdk: false, skipSrs: true, skipSolvedExam: true
+    });
+    render();
+  };
+
+  window.revealEssay = function () {
+    UI.revealed = true;
+    render();
+  };
+
+  window.gradeEssaySelf = function (isOk) {
+    if (UI.submitted) return;
+    var q = getActiveQuestion();
+    if (!q) return;
+    finalizeQuestionAttempt(q, isOk, false, UI.inputDraft);
+  };
+
+  window.markIdkCurrent = function () {
+    if (UI.submitted) return;
+    var q = getActiveQuestion();
+    if (!q) return;
+    finalizeQuestionAttempt(q, false, true, -1);
+  };
+
+  window.submitCurrentQuestion = function () {
+    if (UI.submitted) return;
+    var q = getActiveQuestion();
+    if (!q) return;
+    var ok = false;
+    var sel = null;
+
+    if (q.type === "single" || q.type === "multi") {
+      if (!UI.selectedOpts.length) return;
+      var sortedSel = UI.selectedOpts.slice().sort(function (a, b) { return a - b; });
+      var sortedAns = q.answers.slice().sort(function (a, b) { return a - b; });
+      ok = sortedSel.length === sortedAns.length && sortedSel.every(function (v, i) { return v === sortedAns[i]; });
+      sel = sortedSel;
+    } else if (q.type === "ox_partial") {
+      var restored = (q.oxItems || []).filter(function (x) { return x.restored; });
+      if (Object.keys(UI.oxPicked).length < restored.length) return;
+      ok = restored.every(function (x) { return UI.oxPicked[x.idx] === x.isTrue; });
+      sel = UI.oxPicked;
+    } else if (q.type === "calc") {
+      if (!String(UI.inputDraft || "").trim()) return; // 빈 입력 거절 (가이드 §4)
+      ok = CORE.gradeCalculation(UI.inputDraft, q.calcExpected, q.calcTol || 0.02);
+      sel = UI.inputDraft;
+    } else if (q.type === "short") {
+      if (!String(UI.inputDraft || "").trim()) return;
+      ok = CORE.gradeShortAnswer(UI.inputDraft, q.shortAliases || [q.answerText]);
+      sel = UI.inputDraft;
+    }
+    finalizeQuestionAttempt(q, ok, false, sel);
+  };
+
+  function finalizeQuestionAttempt(q, ok, idk, sel) {
+    UI.revealed = true;
+    UI.submitted = true;
+    UI.lastResult = { ok: ok, idk: idk };
+
+    CORE.recordAttempt(STATE, {
+      type: "exam", topicId: "ch" + q.ch, topicTitle: q.group, quizIdx: UI.qIdx,
+      qid: q.id, selected: sel, isCorrect: ok, isIdk: idk
+    });
+
+    if (UI.reviewQueue) {
+      if (ok) UI.reviewQueue.stats.ok++;
+      else {
+        UI.reviewQueue.stats.bad++;
+        // 같은 세션 안 재출제는 문제 수로 셈: 4문제 뒤 1회만 재출제 (§2.3 #1)
+        UI.reviewQueue.requeued = UI.reviewQueue.requeued || {};
+        if (!UI.reviewQueue.requeued[q.id]) {
+          UI.reviewQueue.requeued[q.id] = true;
+          var insertAt = Math.min(UI.reviewQueue.idx + 4, UI.reviewQueue.items.length);
+          UI.reviewQueue.items.splice(insertAt, 0, UI.reviewQueue.items[UI.reviewQueue.idx]);
+        }
+      }
+    } else {
+      if (ok) UI.sessionStats.ok++;
+      else if (idk) UI.sessionStats.idk++;
+      else UI.sessionStats.bad++;
+    }
+    render();
+  }
+
+  window.moveExam = function (delta) {
+    var next = UI.qIdx + delta;
+    if (next < 0) return;
+    if (next >= UI.qList.length) {
+      UI.qDone = true;
+      resetQuestionUiState();
+      render();
+      return;
+    }
+    UI.qIdx = next;
+    UI.qDone = false;
+    resetQuestionUiState();
+    render();
+  };
+
+  // ===== PRACTICE: DRILL (CHECK OX/MCQ + CALC) =====
+  window.setDrillMode = function (m) {
+    UI.drillMode = m;
+    UI.drillIdx = 0;
+    resetDrillUiState();
+    render();
+  };
+
+  function getDrillList() {
+    var pool = UI.drillMode === "calc" ? CALC_DRILLS : CHECK_QS;
+    return pool.filter(function (x) {
+      return UI.chFilter === "all" || String(x.ch) === String(UI.chFilter);
+    });
+  }
+
+  function renderDrill() {
+    var html = renderChapterChips();
+    html += '<div class="filter-row">';
+    html += '<button class="chip' + (UI.drillMode === "check" ? ' active' : '') + '" onclick="setDrillMode(\'check\')">⚡ 단원 즉각 확인 (OX·4지선다)</button>';
+    html += '<button class="chip' + (UI.drillMode === "calc" ? ' active' : '') + '" onclick="setDrillMode(\'calc\')">🧮 공식 계산 동치 드릴 (' + CALC_DRILLS.length + ')</button>';
+    html += '</div>';
+
+    var list = getDrillList();
+    if (!list.length) {
+      return html + '<div class="card">이 단원에 해당하는 드릴 문항이 없습니다.</div>';
+    }
+    if (UI.drillIdx >= list.length) UI.drillIdx = 0;
+    var item = list[UI.drillIdx];
+
+    html += '<div class="card">';
+    html += renderBreadcrumb(item.ch, UI.drillMode === "calc" ? (item.title || "계산 드릴") : "즉각 확인", true);
+    html += '<div class="q-meta"><span class="badge">' + (UI.drillIdx + 1) + ' / ' + list.length + '</span><span class="badge">' + item.ch + '장</span></div>';
+
+    if (UI.drillMode === "calc") {
+      html += '<div style="font-weight:800;font-size:15px;margin-bottom:4px;">' + esc(item.title) + '</div>';
+      html += '<div class="badge prof" style="margin-bottom:8px;display:inline-block;">공식: ' + esc(item.formula) + '</div>';
+      html += '<div class="q-stem">' + esc(item.prompt) + '</div>';
+      html += '<input class="ans-input" placeholder="숫자·분수·소수·과학적 표기 입력 (예: 0.23, 5e6)" value="' + esc(UI.drillDraft) + '" ' + (UI.drillSubmitted ? 'disabled' : '') + ' oninput="onDrillDraft(this.value)" onkeydown="if(event.key===\'Enter\')submitCalcDrill()">';
+      if (!UI.drillSubmitted) {
+        if (UI.drillRevealed) {
+          html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeDrill(true)">✅ 맞혔어요 (정답 처리)</button><button class="btn bad" onclick="selfGradeDrill(false)">❌ 틀렸어요 (복습 예약)</button></div>';
+        } else {
+          html += '<div class="btn-row"><button class="btn primary" onclick="submitCalcDrill()">동치 채점</button><button class="btn" onclick="revealDrillForSelf()">👀 정답 먼저 보기</button><button class="btn warn" onclick="idkDrill()">모르겠어요</button></div>';
+        }
+      }
+      if (UI.drillRevealed) {
+        var drTitle = UI.drillSubmitted ? (UI.drillOk ? '✅ 정답!' : '❌ 오답') : '👀 정답·풀이 확인 (자가채점)';
+        html += '<div class="box ' + (UI.drillSubmitted ? (UI.drillOk ? 'box-ok' : 'box-warn') : '') + '"><div class="box-title">' + drTitle + ' (정답: ' + esc(item.expected + (item.unit ? ' ' + item.unit : '')) + ')</div><ul class="bullet-list">';
+        item.steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
+        html += '</ul></div>';
+      }
+    } else {
+      html += '<div class="q-stem">' + esc(item.stem) + '</div>';
+      if (item.kind === "ox") {
+        html += '<div class="btn-row">';
+        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === true ? ' ok' : (UI.drillPicked === true ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(true)">⭕ O (맞다)</button>';
+        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === false ? ' ok' : (UI.drillPicked === false ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(false)">❌ X (틀리다)</button>';
+        html += '</div>';
+      } else {
+        html += '<div class="opt-list">';
+        item.options.forEach(function (o, i) {
+          var cls = "opt-btn";
+          if (UI.drillRevealed) {
+            if (i === item.answer) cls += " correct";
+            else if (i === UI.drillPicked) cls += " wrong";
+          }
+          html += '<button class="' + cls + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+        });
+        html += '</div>';
+      }
+      if (!UI.drillSubmitted) {
+        if (UI.drillRevealed) {
+          html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeDrill(true)">✅ 맞혔어요 (정답 처리)</button><button class="btn bad" onclick="selfGradeDrill(false)">❌ 틀렸어요 (복습 예약)</button></div>';
+        } else {
+          html += '<div class="btn-row"><button class="btn" onclick="revealDrillForSelf()">👀 정답 먼저 보기</button></div>';
+        }
+      }
+      if (UI.drillRevealed) {
+        var ckTitle = UI.drillSubmitted ? (UI.drillOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) : '👀 정답·해설 확인 (자가채점)';
+        html += '<div class="box ' + (UI.drillSubmitted ? (UI.drillOk ? 'box-ok' : 'box-warn') : '') + '"><div class="box-title">' + ckTitle + '</div>' + annotateGlossaryTerms(esc(item.exp)) + '</div>';
+      }
+    }
+
+    html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" ' + (UI.drillIdx <= 0 ? 'disabled' : '') + ' onclick="moveDrill(-1)">← 이전</button>';
+    if (UI.drillSubmitted && CORE.canUndoLast(item.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+    html += '</div>';
+    html += '<button class="btn primary" onclick="moveDrill(1)">다음 →</button>';
+    html += '</div></div>';
+    return html;
+  }
+
+  window.onDrillDraft = function (v) { UI.drillDraft = v; };
+  window.submitCalcDrill = function () {
+    if (UI.drillSubmitted) return;
+    var item = getDrillList()[UI.drillIdx];
+    if (!item || !String(UI.drillDraft || "").trim()) return;
+    var ok = CORE.gradeCalculation(UI.drillDraft, item.expected, item.tol || 0.02);
+    UI.drillOk = ok;
+    UI.drillRevealed = true;
+    UI.drillSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: "calc", topicId: "ch" + item.ch, topicTitle: item.title, quizIdx: UI.drillIdx,
+      qid: item.id, selected: UI.drillDraft, isCorrect: ok, isIdk: false
+    });
+    render();
+  };
+  window.revealDrillForSelf = function () {
+    if (UI.drillSubmitted) return;
+    UI.drillRevealed = true;
+    render();
+  };
+  window.selfGradeDrill = function (isOk) {
+    if (UI.drillSubmitted) return;
+    var item = getDrillList()[UI.drillIdx];
+    if (!item) return;
+    UI.drillOk = !!isOk;
+    UI.drillRevealed = true;
+    UI.drillSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: UI.drillMode === "calc" ? "calc" : "basic", topicId: "ch" + item.ch, topicTitle: item.title || "확인", quizIdx: UI.drillIdx,
+      qid: item.id, selected: isOk ? "self_ok" : "self_bad", isCorrect: !!isOk, isIdk: false
+    });
+    render();
+  };
+  window.idkDrill = function () {
+    if (UI.drillSubmitted) return;
+    var item = getDrillList()[UI.drillIdx];
+    if (!item) return;
+    UI.drillOk = false;
+    UI.drillRevealed = true;
+    UI.drillSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: UI.drillMode === "calc" ? "calc" : "basic", topicId: "ch" + item.ch, topicTitle: item.title || "확인", quizIdx: UI.drillIdx,
+      qid: item.id, selected: -1, isCorrect: false, isIdk: true
+    });
+    render();
+  };
+  window.submitCheckDrill = function (val) {
+    if (UI.drillSubmitted) return;
+    var item = getDrillList()[UI.drillIdx];
+    if (!item) return;
+    var ok = (val === item.answer);
+    UI.drillPicked = val;
+    UI.drillOk = ok;
+    UI.drillRevealed = true;
+    UI.drillSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: "basic", topicId: "ch" + item.ch, topicTitle: "즉각 확인", quizIdx: UI.drillIdx,
+      qid: item.id, selected: val, isCorrect: ok, isIdk: false
+    });
+    render();
+  };
+  window.moveDrill = function (d) {
+    var list = getDrillList();
+    UI.drillIdx = (UI.drillIdx + d + list.length) % list.length;
+    resetDrillUiState();
+    render();
+  };
+
+  // ===== PRACTICE: TERM QUIZ =====
+  function renderTermQuiz() {
+    if (!UI.termList.length) rebuildTermList(true);
+    var html = renderChapterChips();
+    if (!UI.termList.length) return html + '<div class="card">용어가 없습니다.</div>';
+    var t = UI.termList[UI.termIdx % UI.termList.length];
+    var qText = UI.termDir === "en2ko" ? ("[" + t.en + "] 의 한글 용어 또는 약어는?") : ("[" + t.ko + "] 의 영어 이름 또는 약어는?");
+    html += '<div class="card">';
+    html += renderBreadcrumb(t.ch, "용어 단답 퀴즈", true);
+    html += '<div class="q-meta"><span class="badge">' + (UI.termIdx + 1) + ' / ' + UI.termList.length + '</span><span class="badge">' + t.ch + '장</span>';
+    html += '<button class="chip" onclick="toggleTermDir()">방향: ' + (UI.termDir === "en2ko" ? "영→한" : "한→영") + '</button></div>';
+    html += '<div class="q-stem">' + esc(qText) + '</div>';
+    html += '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">힌트(뜻): ' + esc(t.def) + '</div>';
+    html += '<input class="ans-input" placeholder="정답 입력 (약자·한글·영어 별칭 인정)" value="' + esc(UI.termDraft) + '" ' + (UI.termSubmitted ? 'disabled' : '') + ' oninput="onTermDraft(this.value)" onkeydown="if(event.key===\'Enter\')submitTermQuiz()">';
+    if (!UI.termSubmitted) {
+      html += '<div class="btn-row"><button class="btn primary" onclick="submitTermQuiz()">채점</button><button class="btn warn" onclick="idkTermQuiz()">모르겠어요</button></div>';
+    }
+    if (UI.termRevealed) {
+      html += '<div class="box ' + (UI.termOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.termOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) + '</div>';
+      html += '<div><strong>' + esc(t.ko) + ' / ' + esc(t.en) + '</strong></div>';
+      html += '<div class="term-ety">🌱 어원: ' + esc(t.etym) + '</div></div>';
+    }
+    html += '<div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn" onclick="moveTermQuiz(-1)">← 이전</button>';
+    if (UI.termSubmitted && CORE.canUndoLast("term:" + t.id)) html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 방금 답 되돌리기</button>';
+    html += '</div>';
+    html += '<button class="btn primary" onclick="moveTermQuiz(1)">다음 →</button>';
+    html += '</div></div>';
+    return html;
+  }
+
+  window.toggleTermDir = function () { UI.termDir = UI.termDir === "en2ko" ? "ko2en" : "en2ko"; resetTermUiState(); render(); };
+  window.onTermDraft = function (v) { UI.termDraft = v; };
+  window.submitTermQuiz = function () {
+    if (UI.termSubmitted) return;
+    var t = UI.termList[UI.termIdx % UI.termList.length];
+    if (!t || !String(UI.termDraft || "").trim()) return;
+    var acc = [t.ko, t.en].concat(t.aliases || []);
+    var ok = CORE.gradeShortAnswer(UI.termDraft, acc);
+    UI.termOk = ok; UI.termRevealed = true; UI.termSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: "term", topicId: "ch" + t.ch, topicTitle: t.ko, quizIdx: UI.termIdx,
+      qid: "term:" + t.id, selected: UI.termDraft, isCorrect: ok, isIdk: false
+    });
+    render();
+  };
+  window.idkTermQuiz = function () {
+    if (UI.termSubmitted) return;
+    var t = UI.termList[UI.termIdx % UI.termList.length];
+    UI.termOk = false; UI.termRevealed = true; UI.termSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: "term", topicId: "ch" + t.ch, topicTitle: t.ko, quizIdx: UI.termIdx,
+      qid: "term:" + t.id, selected: -1, isCorrect: false, isIdk: true
+    });
+    render();
+  };
+  window.moveTermQuiz = function (d) {
+    UI.termIdx = (UI.termIdx + d + UI.termList.length) % UI.termList.length;
+    resetTermUiState();
+    render();
+  };
+
+  // ===== EXAM: REVIEW (초단기 누적 SRS 그래프 + 범주별 접기) =====
+  function countAllDue() {
+    var now = Date.now();
+    var c = countConceptDue();
+    SORTED_QUESTIONS.forEach(function (q) { if (!q.ungradable && CORE.isDue(q.id, STATE, now)) c++; });
+    CHECK_QS.forEach(function (q) { if (CORE.isDue(q.id, STATE, now)) c++; });
+    CALC_DRILLS.forEach(function (q) { if (CORE.isDue(q.id, STATE, now)) c++; });
+    TERMS.forEach(function (t) { if (CORE.isDue("term:" + t.id, STATE, now)) c++; });
+    return c;
+  }
+
+  window.startExamReviewQueue = function (onlyWrong) {
+    var now = Date.now();
+    var items = SORTED_QUESTIONS.filter(function (q) {
+      if (q.ungradable) return false;
+      return onlyWrong ? CORE.isWrongActive(q.id, STATE) : CORE.isDue(q.id, STATE, now);
+    });
+    if (!items.length) return;
+    // 틀린 것 + 오래된 것 우선 정렬, 일반 복습은 예산(REVIEW_CAP)만큼 끊어 출제
+    items.sort(function (a, b) { return CORE.getReviewPriority(b.id, STATE, now) - CORE.getReviewPriority(a.id, STATE, now); });
+    var picked = onlyWrong ? items : items.slice(0, REVIEW_CAP);
+    UI.reviewQueue = {
+      items: picked.map(function (q) { return { kind: "exam", obj: q, qid: q.id }; }),
+      idx: 0,
+      stats: { ok: 0, bad: 0 },
+      requeued: {}
+    };
+    resetQuestionUiState();
+    render();
+  };
+
+  window.closeReviewQueue = function () {
+    UI.reviewQueue = null;
+    resetQuestionUiState();
+    render();
+  };
+
+  window.nextReviewItem = function () {
+    if (!UI.reviewQueue) return;
+    UI.reviewQueue.idx++;
+    resetQuestionUiState();
+    if (UI.reviewQueue.idx >= UI.reviewQueue.items.length) {
+      UI.reviewQueue = null;
+    }
+    render();
+  };
+
+  function renderReview() {
+    if (UI.reviewQueue) {
+      var cur = UI.reviewQueue.items[UI.reviewQueue.idx];
+      if (!cur) { UI.reviewQueue = null; return renderReview(); }
+      return renderQuestionCard(cur.obj, UI.reviewQueue.idx + 1, UI.reviewQueue.items.length, true);
+    }
+
+    var now = Date.now();
+    var gradable = SORTED_QUESTIONS.filter(function (q) { return !q.ungradable; });
+    var dueExam = gradable.filter(function (q) { return CORE.isDue(q.id, STATE, now); });
+    var wrongExam = gradable.filter(function (q) { return CORE.isWrongActive(q.id, STATE); });
+    var dueConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return STATE.qSrs[c.qid] && CORE.isDue(c.qid, STATE, now); });
+    var wrongConcept = ALL_CONCEPT_CHECKS.filter(function (c) { return CORE.isWrongActive(c.qid, STATE); });
+
+    var cIds = ALL_CONCEPT_CHECKS.map(function (c) { return c.qid; });
+    var eIds = gradable.map(function (q) { return q.id; });
+    var dIds = CHECK_QS.map(function (q) { return q.id; }).concat(CALC_DRILLS.map(function (q) { return q.id; }));
+    var tIds = TERMS.map(function (t) { return "term:" + t.id; });
+    var allIds = cIds.concat(eIds, dIds, tIds);
+
+    var stAll = calcPoolStats(allIds, now);
+    var stConcept = calcPoolStats(cIds, now);
+    var stExam = calcPoolStats(eIds, now);
+    var stDrill = calcPoolStats(dIds, now);
+    var stTerm = calcPoolStats(tIds, now);
+
+    var dueDrill = stDrill.due;
+    var dueTerm = stTerm.due;
+    var totalDue = dueConcept.length + dueExam.length + dueDrill + dueTerm;
+    var totalWrong = stAll.wrong;
+    var recConcept = Math.min(REVIEW_CAP, dueConcept.length);
+    var recExam = Math.min(REVIEW_CAP, dueExam.length);
+    var recTotal = Math.min(REVIEW_CAP, totalDue);
+
+    // SRS Stage distribution (config.js 동적 간격 + 회독 라벨 반영)
+    var stageLabels = CORE.INTERVALS.map(function (s, idx) { return (idx + 1) + "회(" + CORE.formatIntervalLabel(s) + ")"; });
+    var stageCounts = stageLabels.map(function () { return 0; });
+    allIds.forEach(function (qid) {
+      var rec = STATE.qSrs && STATE.qSrs[qid];
+      if (!rec) return;
+      var lv = Math.min(stageLabels.length - 1, Math.max(0, rec.level || 0));
+      stageCounts[lv]++;
+    });
+    var maxStage = Math.max.apply(null, stageCounts.concat([1]));
+
+    var html = '';
+    var ddayDiff = Math.ceil((Date.parse(CFG.examDate) - now) / 86400000);
+    if (ddayDiff <= 1) {
+      html += '<div class="box box-warn" style="margin-top:0;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      html += '<span>💾 <strong>시험 직전 백업 권장:</strong> 혹시 모를 기기 초기화에 대비해 파일로 한 번 백업해 두세요.</span>';
+      html += '<button class="btn warn" onclick="handleExport()">📤 지금 백업 저장</button></div>';
+    }
+
+    // 0. 전체 범위 커버리지 & 복습 회독 현황 대시보드
+    html += '<div class="card">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">';
+    html += '<strong style="font-size:14px;">📈 전체 학습 범위 & 복습 주기(회독) 현황</strong>';
+    html += '<span class="badge ok">총 ' + stAll.total + '문항 중 ' + stAll.seen + '문항 학습 (' + stAll.seenPct + '%)</span>';
+    html += '</div>';
+
+    html += '<div class="stat-grid" style="margin-bottom:8px;">';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--primary)">' + stAll.seenPct + '%</div><div class="stat-lbl">전체 범위 풀이<br>(' + stAll.seen + '/' + stAll.total + ')</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:#7c3aed">' + stAll.revPct + '%</div><div class="stat-lbl">복습 2회독+<br>(' + stAll.revPassed + '/' + stAll.total + ')</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + stAll.masterPct + '%</div><div class="stat-lbl">장기 정착 3회+<br>(' + stAll.mastered + '/' + stAll.total + ')</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--warn)">' + recTotal + '</div><div class="stat-lbl">지금 권장 복습<br>(전체 대기 ' + totalDue + ')</div></div>';
+    html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + totalWrong + '</div><div class="stat-lbl">현재 오답<br>(누적 ' + (STATE.logs || []).length + '회)</div></div>';
+    html += '</div>';
+
+    html += renderStackedBar(stAll, false);
+    html += '<div class="cov-legend">';
+    html += '<span><span class="map-dot" style="background:#16a34a"></span>장기 정착 3회+ (' + stAll.mastered + ')</span>';
+    html += '<span><span class="map-dot" style="background:#7c3aed"></span>복습 2회독 (' + stAll.rev12 + ')</span>';
+    html += '<span><span class="map-dot" style="background:#3b82f6"></span>1회독 완료 (' + stAll.passed1 + ')</span>';
+    html += '<span><span class="map-dot" style="background:#ef4444"></span>현재 오답 (' + stAll.wrong + ')</span>';
+    html += '<span><span class="map-dot" style="background:#cbd5e1"></span>미풀이 (' + stAll.unseen + ')</span>';
+    html += '</div>';
+
+    var pools = [
+      { label: "🧠 개념 확인", st: stConcept },
+      { label: "📝 족보 실전", st: stExam },
+      { label: "⚡ 즉각 확인·드릴", st: stDrill },
+      { label: "🔤 용어 퀴즈", st: stTerm }
+    ];
+    html += '<div style="margin-top:10px;">';
+    pools.forEach(function (p) {
+      html += '<div class="cov-row">';
+      html += '<div class="cov-row-head"><strong>' + p.label + '</strong>';
+      html += '<span style="font-size:11.5px;color:var(--muted);">풀이 <b>' + p.st.seen + '/' + p.st.total + ' (' + p.st.seenPct + '%)</b> · 2회독+ <b style="color:#7c3aed">' + p.st.revPassed + '</b> · 정착 <b style="color:var(--ok)">' + p.st.mastered + '</b>' + (p.st.wrong ? (' · <b style="color:var(--bad)">오답 ' + p.st.wrong + '</b>') : '') + '</span></div>';
+      html += renderStackedBar(p.st, true);
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    // 0-2. 장별(16·17·20·21·22·23장) 범위 & 복습 회독 현황
+    html += '<div class="card">';
+    html += '<div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">📚 장별 학습 범위 & 복습 주기 현황 <span style="font-size:11px;font-weight:500;color:var(--muted);">(장을 누르면 해당 장으로 이동)</span></div>';
+    CFG.chapters.forEach(function (c) {
+      var chCids = ALL_CONCEPT_CHECKS.filter(function (x) { return x.ch === c.ch; }).map(function (x) { return x.qid; });
+      var chEids = gradable.filter(function (q) { return q.ch === c.ch; }).map(function (q) { return q.id; });
+      var stC = calcPoolStats(chCids, now);
+      var stE = calcPoolStats(chEids, now);
+      var stCh = calcPoolStats(chCids.concat(chEids), now);
+      html += '<div class="ch-prog-row">';
+      html += '<div><button class="ch-prog-btn" onclick="jumpToMapChapter(\'' + c.ch + '\')"><span class="ch-dot" style="background:' + c.color + ';margin-right:5px;"></span>' + c.ch + '장 ' + esc(c.title.split(" (")[0]) + '</button>';
+      html += '<div style="font-size:11px;color:var(--muted);margin-top:2px;">범위 ' + stCh.seenPct + '% (' + stCh.seen + '/' + stCh.total + ') · 2회독+ ' + stCh.revPct + '%</div></div>';
+      html += '<div><div style="font-size:11.5px;color:var(--muted);">개념 <b>' + stC.seen + '/' + stC.total + '</b> (2회+ ' + stC.revPassed + ') · 족보 <b>' + stE.seen + '/' + stE.total + '</b> (2회+ ' + stE.revPassed + ')</div>';
+      html += renderStackedBar(stCh, true) + '</div>';
+      html += '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">';
+      if (stCh.mastered > 0) html += '<span class="badge ok">정착 ' + stCh.mastered + '</span>';
+      if (stCh.due > 0) html += '<span class="badge due">복습대기 ' + stCh.due + '</span>';
+      if (stCh.wrong > 0) html += '<span class="badge bad">오답 ' + stCh.wrong + '</span>';
+      if (stCh.seen === 0) html += '<span class="badge">미시작</span>';
+      html += '</div></div>';
+    });
+    html += '</div>';
+
+    // Bar graph
+    html += '<div class="card"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">📊 복습 주기(회독) 단계별 분포 (틀린 것 + 오래된 것 우선 · 한 번에 최대 ' + REVIEW_CAP + '문항)</div>';
+    html += '<div class="bar-chart">';
+    for (var i = 0; i < stageLabels.length; i++) {
+      var pct = Math.round((stageCounts[i] / maxStage) * 100);
+      html += '<div class="bar-col"><div class="bar-val">' + stageCounts[i] + '</div><div class="bar-fill" style="height:' + Math.max(3, pct) + '%"></div><div class="bar-lbl">' + stageLabels[i] + '</div></div>';
+    }
+    html += '</div>';
+    html += '<div class="btn-row">';
+    if (recConcept > 0) html += '<button class="btn primary" onclick="startConceptDueQuiz()">🔁 권장 개념 복습 (' + recConcept + '문항)</button>';
+    if (recExam > 0) html += '<button class="btn ok" onclick="startExamReviewQueue(false)">📝 권장 족보 복습 (' + recExam + '문항)</button>';
+    if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">❌ 개념 오답 (' + wrongConcept.length + ')</button>';
+    if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">❌ 족보 오답 (' + wrongExam.length + ')</button>';
+    html += '<button class="btn" onclick="startMapQuiz()">🧭 1분 큰 틀 지도 점검</button>';
+    html += '</div></div>';
+
+    // 1. 개념 확인 복습 대기
+    html += '<details class="rev-fold"' + (dueConcept.length > 0 ? ' open' : '') + '><summary><span>🧠 개념 확인 복습 (권장 ' + recConcept + '문항)</span><span class="badge' + (dueConcept.length ? ' due' : '') + '">전체 ' + dueConcept.length + '</span></summary><div class="rev-inner">';
+    if (!dueConcept.length) {
+      html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 개념 확인 문제가 없습니다. 새 단락 확인 문제를 풀면 ' + WRONG_LABEL + ' 뒤부터 적당히 쌓입니다.</p>';
+    } else {
+      var byGrp = {};
+      dueConcept.forEach(function (c) { byGrp[c.gid] = (byGrp[c.gid] || 0) + 1; });
+      html += '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">밀려도 괜찮습니다. 틀린 문제와 오래된 문제부터 최대 ' + REVIEW_CAP + '문항씩 끊어 나옵니다.</div>';
+      html += '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">';
+      Object.keys(byGrp).forEach(function (gid) {
+        var gObj = GROUPS.filter(function (x) { return x.id === gid; })[0];
+        if (gObj) html += '<div>• ' + gObj.ch + '장 · ' + esc(gObj.title) + ' (' + byGrp[gid] + '문항)</div>';
+      });
+      html += '</div><div class="btn-row" style="margin-top:6px;">';
+      html += '<button class="btn primary" onclick="startConceptDueQuiz()">권장 개념 복습 시작 (' + recConcept + '문항)</button>';
+      if (wrongConcept.length > 0) html += '<button class="btn bad" onclick="startConceptWrongQuiz()">오답만 풀기 (' + wrongConcept.length + ')</button>';
+      html += '</div>';
+    }
+    html += '</div></details>';
+
+    // 2. 족보 복습 대기
+    html += '<details class="rev-fold"' + (dueExam.length > 0 ? ' open' : '') + '><summary><span>📝 족보 복습 (권장 ' + recExam + '문항)</span><span class="badge' + (dueExam.length ? ' due' : '') + '">전체 ' + dueExam.length + '</span></summary><div class="rev-inner">';
+    if (!dueExam.length) html += '<p style="font-size:13px;color:var(--muted);margin:0;">지금 복습할 족보가 없습니다. 새 문제를 풀면 ' + WRONG_LABEL + ' 뒤부터 자동 누적됩니다.</p>';
+    else {
+      html += '<div class="btn-row" style="margin-top:0;">';
+      html += '<button class="btn ok" onclick="startExamReviewQueue(false)">권장 족보 복습 시작 (' + recExam + '문항)</button>';
+      if (wrongExam.length > 0) html += '<button class="btn bad" onclick="startExamReviewQueue(true)">틀린 족보만 풀기 (' + wrongExam.length + ')</button>';
+      html += '</div>';
+    }
+    html += '</div></details>';
+
+    // 3. 즉각 확인·계산 드릴 대기
+    html += '<details class="rev-fold"><summary><span>⚡ 즉각 확인·계산 드릴 대기 (' + dueDrill + ')</span><span class="badge' + (dueDrill ? ' due' : '') + '">' + dueDrill + '문항</span></summary><div class="rev-inner">';
+    html += '<button class="btn" onclick="selectGroup(\'practice\');selectSub(\'drill\')">드릴 탭으로 이동</button></div></details>';
+
+    // 4. 용어 단답 대기
+    html += '<details class="rev-fold"><summary><span>🔤 용어 단답 대기 (' + dueTerm + ')</span><span class="badge' + (dueTerm ? ' due' : '') + '">' + dueTerm + '개</span></summary><div class="rev-inner">';
+    html += '<button class="btn" onclick="selectGroup(\'practice\');selectSub(\'termquiz\')">용어 퀴즈로 이동</button></div></details>';
+
+    return html;
+  }
+
+  // ===== EXAM: COMPACT (D-1 1페이지 압축 복습 인앱 뷰) =====
+  function renderCompact() {
+    var html = '<div class="card">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">';
+    html += '<strong>📋 시험 당일 1페이지 압축 복습 (출제 빈도 ★ 기준)</strong>';
+    html += '<a class="btn primary" href="./약품물리화학_압축복습.html" target="_blank" style="text-decoration:none;">새 창에서 1장 인쇄/열람 ↗</a>';
+    html += '</div>';
+    html += '<p style="font-size:12px;color:var(--muted);margin:6px 0 0;">새 사실 추가 없이 6개 장 3개년 이상 빈출 핵심 + 8판 주의 + 필수 공식만 압축했습니다.</p>';
+    html += '</div>';
+
+    CFG.chapters.forEach(function (c) {
+      var m = CHAPTER_META[c.ch];
+      var hot = GROUPS.filter(function (g) { return g.ch === c.ch && g.maxFreq >= 2; });
+      if (!hot.length) hot = GROUPS.filter(function (g) { return g.ch === c.ch; });
+      html += '<div class="card">';
+      html += '<div class="q-meta"><span class="badge">' + c.ch + '장</span><strong>' + esc(m.title) + '</strong></div>';
+      html += '<div style="font-size:12px;color:#b45309;margin-bottom:6px;">⚠️ ' + esc(m.caution8) + '</div>';
+      html += '<ul class="bullet-list" style="font-size:13px;">';
+      hot.forEach(function (g) {
+        var line = (g.easy && g.easy[0]) || (g.concept && g.concept[0]) || "";
+        html += '<li><strong>' + esc(g.title) + '</strong>' + (g.maxFreq >= 3 ? (' <span class="badge freq">★' + g.maxFreq + '개년</span>') : '') + (line ? (' — ' + esc(line)) : '') + '</li>';
+      });
+      html += '</ul></div>';
+    });
+    return html;
+  }
+
+  // ===== MENU ACTIONS =====
+  window.toggleMoreMenu = function (ev) {
+    if (ev) ev.stopPropagation();
+    document.getElementById("more-menu").classList.toggle("open");
+  };
+  document.addEventListener("click", function () {
+    var m = document.getElementById("more-menu");
+    if (m) m.classList.remove("open");
+  });
+
+  window.handleExport = function () {
+    CORE.exportStudyData(STATE);
+    updateHeaderBadges();
+  };
+  window.triggerImport = function () {
+    document.getElementById("import-file").click();
+  };
+  window.handleImportFile = function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = CORE.importStudyData(reader.result);
+      if (!res.ok) {
+        alert("불러오기 실패: " + res.error);
+      } else {
+        STATE = res.state;
+        alert("학습 데이터를 정상적으로 복원했습니다. (로그 " + STATE.logs.length + "건)");
+        render();
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  };
+
+  window.toggleFinalNight = function () {
+    STATE.meta = STATE.meta || {};
+    STATE.meta.finalNightOverride = !STATE.meta.finalNightOverride;
+    CORE.saveStateLocal(STATE);
+    render();
+  };
+
+  window.handleResetProgress = function () {
+    if (!confirm("풀이 진도와 SRS 복습 상태만 초기화할까요?\n(단락 완료 표시와 누적 풀이 로그는 보존됩니다.)")) return;
+    CORE.resetStudyProgress(STATE);
+    resetQuestionUiState();
+    render();
+  };
+
+  window.scrollToTop = function () {
+    UI.lastScrollY = window.scrollY || 0;
+    var btn = document.getElementById("btn-return-pos");
+    if (btn && UI.lastScrollY > 120) btn.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  window.returnLastPos = function () {
+    window.scrollTo({ top: UI.lastScrollY, behavior: "smooth" });
+  };
+
+  // Keyboard shortcuts (1~5, O/X, Enter on done, ignore when typing or zoom modal open)
+  document.addEventListener("keydown", function (e) {
+    var modal = document.getElementById("zoom-modal");
+    if (modal && modal.classList.contains("open")) {
+      if (e.key === "Escape") closeFigureModal();
+      return;
+    }
+    var cqModal = document.getElementById("cq-modal");
+    if (cqModal && cqModal.classList.contains("open") && MAP_SESSION) {
+      if (e.key === "Escape") { closeConceptModal(); return; }
+      if (MAP_SESSION.idx >= MAP_SESSION.items.length) {
+        if (e.key === "Enter") { e.preventDefault(); closeConceptModal(); }
+        return;
+      }
+      var mCur = MAP_SESSION.items[MAP_SESSION.idx];
+      if (!MAP_SESSION.answered && mCur.item.kind !== "order" && /^[1-4]$/.test(e.key)) {
+        e.preventDefault(); pickMapChoice(parseInt(e.key, 10) - 1);
+      } else if (MAP_SESSION.answered && (e.key === "Enter" || e.key === "ArrowRight")) {
+        e.preventDefault(); nextMapQuiz();
+      }
+      return;
+    }
+    if (cqModal && cqModal.classList.contains("open") && CQ_SESSION) {
+      if (e.key === "Escape") { closeConceptModal(); return; }
+      if (CQ_SESSION.idx >= CQ_SESSION.items.length) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          var b = document.getElementById("cq-enter-btn") || document.getElementById("cq-close-btn");
+          if (b) b.click();
+        }
+        return;
+      }
+      var cur = CQ_SESSION.items[CQ_SESSION.idx];
+      if (!CQ_SESSION.answered) {
+        if (cur.kind === "ox" && (e.key === "o" || e.key === "O")) { e.preventDefault(); answerCq(true); }
+        else if (cur.kind === "ox" && (e.key === "x" || e.key === "X")) { e.preventDefault(); answerCq(false); }
+        else if (cur.kind === "mc" && /^[1-4]$/.test(e.key)) { e.preventDefault(); answerCq(parseInt(e.key, 10) - 1); }
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
+        e.preventDefault();
+        nextCq();
+      }
+      return;
+    }
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+
+    if (UI.sub === "exam" && UI.qDone && e.key === "Enter") {
+      var btn = document.getElementById("btn-done-continue");
+      if (btn) { e.preventDefault(); btn.click(); }
+      return;
+    }
+    if ((UI.sub === "exam" && !UI.qDone) || UI.reviewQueue) {
+      var q = getActiveQuestion();
+      if (!q || q.ungradable) return;
+      if ((q.type === "single" || q.type === "multi") && !UI.submitted && /^[1-5]$/.test(e.key)) {
+        var idx = parseInt(e.key, 10) - 1;
+        if (idx < q.options.length) { e.preventDefault(); pickOption(idx); }
+      } else if (e.key === "ArrowRight" && UI.revealed) {
+        e.preventDefault();
+        if (UI.reviewQueue) nextReviewItem(); else moveExam(1);
+      } else if (e.key === "ArrowLeft" && !UI.reviewQueue) {
+        e.preventDefault();
+        moveExam(-1);
+      }
+    }
+  });
+
+  // Version check banner
+  function checkVersion() {
+    if (typeof fetch !== "function" || !CFG.versionUrl) return;
+    fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      var cur = "2026.12.14-1720";
+      if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
+        document.getElementById("update-banner").style.display = "block";
+      }
+    }).catch(function () {});
+  }
+
+  function render() {
+    updateHeaderBadges();
+    renderNav();
+    var app = document.getElementById("app");
+    if (UI.sub === "concepts") app.innerHTML = renderConcepts();
+    else if (UI.sub === "terms") app.innerHTML = renderTerms();
+    else if (UI.sub === "tables") app.innerHTML = renderTables();
+    else if (UI.sub === "exam") app.innerHTML = renderExam();
+    else if (UI.sub === "drill") app.innerHTML = renderDrill();
+    else if (UI.sub === "termquiz") app.innerHTML = renderTermQuiz();
+    else if (UI.sub === "review") app.innerHTML = renderReview();
+    else if (UI.sub === "compact") app.innerHTML = renderCompact();
+  }
+
+  // 세션 내 재출제 큐에서 특정 qid 제거 헬퍼 (맞았다고 처리·되돌리기 시 재출제 취소)
+  function cancelRequeuedItem(qid) {
+    if (CQ_SESSION && CQ_SESSION.items) {
+      for (var i = CQ_SESSION.items.length - 1; i > CQ_SESSION.idx; i--) {
+        if (CQ_SESSION.items[i].qid === qid) {
+          CQ_SESSION.items.splice(i, 1);
+          break;
+        }
+      }
+      if (CQ_SESSION.requeued) delete CQ_SESSION.requeued[qid];
+    }
+    if (UI.reviewQueue && UI.reviewQueue.items) {
+      for (var j = UI.reviewQueue.items.length - 1; j > UI.reviewQueue.idx; j--) {
+        if (UI.reviewQueue.items[j].qid === qid) {
+          UI.reviewQueue.items.splice(j, 1);
+          break;
+        }
+      }
+      if (UI.reviewQueue.requeued) delete UI.reviewQueue.requeued[qid];
+    }
+  }
+
+  // 방금 푼 답 되돌리기 (기록 원복 후 같은 문제 다시 풀기 — 학습툴-개발가이드 §4 #6)
+  window.undoLastAttemptUi = function () {
+    var o = CORE.undoLastAttempt(STATE);
+    if (!o) return;
+    cancelRequeuedItem(o.qid);
+    if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
+      if (CQ_SESSION.isOk) CQ_SESSION.ok = Math.max(0, CQ_SESSION.ok - 1);
+      else CQ_SESSION.bad = Math.max(0, CQ_SESSION.bad - 1);
+      CQ_SESSION.answered = false;
+      CQ_SESSION.isOk = false;
+      CQ_SESSION.picked = null;
+      updateHeaderBadges();
+      renderCqModal();
+      return;
+    }
+    if (o.type === "exam") {
+      if (UI.reviewQueue) {
+        if (UI.lastResult && UI.lastResult.ok) UI.reviewQueue.stats.ok = Math.max(0, UI.reviewQueue.stats.ok - 1);
+        else UI.reviewQueue.stats.bad = Math.max(0, UI.reviewQueue.stats.bad - 1);
+      } else if (UI.lastResult) {
+        if (UI.lastResult.ok) UI.sessionStats.ok = Math.max(0, UI.sessionStats.ok - 1);
+        else if (UI.lastResult.idk) UI.sessionStats.idk = Math.max(0, UI.sessionStats.idk - 1);
+        else UI.sessionStats.bad = Math.max(0, UI.sessionStats.bad - 1);
+      }
+      resetQuestionUiState();
+    } else if (o.type === "calc" || o.type === "basic") {
+      resetDrillUiState();
+    } else if (o.type === "term") {
+      resetTermUiState();
+    }
+    updateHeaderBadges();
+    render();
+  };
+
+  // 방금 틀린 문제를 맞았다고 처리 (공통 버튼에서 호출, 재출제도 함께 취소)
+  window.markLastCorrectUi = function () {
+    var o = CORE.markLastCorrect(STATE);
+    if (!o) return;
+    cancelRequeuedItem(o.qid);
+    UI.drillOk = true; UI.termOk = true;
+    if (UI.lastResult) UI.lastResult = { ok: true, idk: false };
+    if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
+      CQ_SESSION.isOk = true; CQ_SESSION.picked = o.selected;
+      CQ_SESSION.bad = Math.max(0, CQ_SESSION.bad - 1); CQ_SESSION.ok++;
+      var it = CQ_SESSION.items[CQ_SESSION.idx];
+      if (it) {
+        var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === it.gid; });
+        if (own.length && own.every(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; })) {
+          STATE.completed[it.gid] = true;
+          CORE.saveStateLocal(STATE);
+        }
+      }
+      updateHeaderBadges();
+      renderCqModal();
+      return;
+    }
+    if (o.type === "exam" && UI.reviewQueue) {
+      UI.reviewQueue.stats.bad = Math.max(0, UI.reviewQueue.stats.bad - 1);
+      UI.reviewQueue.stats.ok++;
+    }
+    updateHeaderBadges();
+    render();
+  };
+
+  // Expose hooks for headless regression test
+  window.__PHYS_APP__ = {
+    CORE: CORE,
+    getState: function () { return STATE; },
+    setState: function (s) { STATE = s; render(); },
+    UI: UI,
+    render: render,
+    getFilteredExamList: getFilteredExamList
+  };
+
+  rebuildExamList(true);
+  render();
+  checkVersion();
+  CORE.restoreFromIdb(function (s) { STATE = s; rebuildExamList(true); render(); });
+})();
+</script>
+</body>
+</html>
