@@ -346,15 +346,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-1655"></script>
-<script src="study-core.js?v=2026.12.14-1655"></script>
-<script src="data_core.js?v=2026.12.14-1655"></script>
-<script src="data_terms.js?v=2026.12.14-1655"></script>
-<script src="data_deep.js?v=2026.12.14-1655"></script>
-<script src="data_figures.js?v=2026.12.14-1655"></script>
-<script src="data_story_quiz.js?v=2026.12.14-1655"></script>
-<script src="data_questions.js?v=2026.12.14-1655"></script>
-<script src="data_glossary_pop.js?v=2026.12.14-1655"></script>
+<script src="config.js?v=2026.12.14-1708"></script>
+<script src="study-core.js?v=2026.12.14-1708"></script>
+<script src="data_core.js?v=2026.12.14-1708"></script>
+<script src="data_terms.js?v=2026.12.14-1708"></script>
+<script src="data_deep.js?v=2026.12.14-1708"></script>
+<script src="data_figures.js?v=2026.12.14-1708"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1708"></script>
+<script src="data_questions.js?v=2026.12.14-1708"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1708"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -938,11 +938,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div class="opt-list">';
       CQ_SESSION.prep.opts.forEach(function (o, i) {
         var cls = "opt-btn";
+        var isCorrectOpt = i === CQ_SESSION.prep.ansIdx;
         if (showAns) {
-          if (i === CQ_SESSION.prep.ansIdx) cls += " correct";
+          if (isCorrectOpt) cls += " correct";
           else if (i === CQ_SESSION.picked) cls += " wrong";
+          var brief = lookupOptionBrief(o);
+          html += '<div class="' + cls + '" style="cursor:default">';
+          html += '<div>' + (i + 1) + ') ' + annotateGlossaryTerms(esc(o)) + '</div>';
+          if (brief) {
+            html += '<div class="opt-note">' + (isCorrectOpt ? '○ ' : '✕ ') + esc(brief) + '</div>';
+          }
+          html += '</div>';
+        } else {
+          html += '<button class="' + cls + '" onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
         }
-        html += '<button class="' + cls + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
       });
       html += '</div>';
     }
@@ -1192,6 +1201,29 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (pop.contains(ev.target) || (ev.target.closest && ev.target.closest(".term-tip"))) return;
     closeTermPop();
   });
+
+  function lookupOptionBrief(optText) {
+    var raw = String(optText || "").trim();
+    if (!raw || raw.length > 36) return "";
+    var briefs = window.PHYS_OPTION_BRIEFS || {};
+    var clean = raw.replace(/\s*\([^)]*\)/g, "").trim();
+    if (briefs[raw]) return briefs[raw];
+    if (briefs[clean]) return briefs[clean];
+    // 핵심 용어 키 매칭 (가장 긴 키 우선)
+    var bestKey = "", bestVal = "";
+    Object.keys(briefs).forEach(function (k) {
+      if (k.length >= 2 && (clean === k || clean.indexOf(k) === 0 || raw.indexOf(k) === 0)) {
+        if (k.length > bestKey.length) { bestKey = k; bestVal = briefs[k]; }
+      }
+    });
+    if (bestVal) return bestVal;
+    // TERM_POP_MAP 폴백 (24자 이하 단일 용어 선지)
+    if (clean.length <= 24) {
+      if (TERM_POP_MAP[raw]) return TERM_POP_MAP[raw].def;
+      if (TERM_POP_MAP[clean]) return TERM_POP_MAP[clean].def;
+    }
+    return "";
+  }
 
   function annotateGlossaryTerms(htmlStr) {
     if (!TERM_POP_RE) return htmlStr;
@@ -2779,7 +2811,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1655";
+      var cur = "2026.12.14-1708";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
