@@ -36,6 +36,39 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tab-badge{font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.08)}
 .tab-btn.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
 
+.progress-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:15px 24px;padding:clamp(18px,4vw,32px);background:#152d4b;color:#fff;border-radius:var(--radius);margin-bottom:14px}
+.progress-hero h2{margin:0 0 12px;font-size:1.35rem}
+.progress-hero p{margin:3px 0 0;color:#d4e1f2;font-size:.9rem}
+.progress-hero strong{font-size:clamp(2.15rem,6vw,3.45rem);letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.progress-hero .progress-track{grid-column:1/-1;height:11px;background:#37516f}
+.progress-hero .progress-fill{background:#8bc7ff}
+.progress-legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin:12px 0;color:var(--muted);font-size:.82rem}
+.progress-legend span{display:inline-flex;align-items:center;gap:5px}
+.progress-legend i{width:10px;height:10px;border-radius:3px;background:#edf0f5}
+.progress-legend .progress-right,.progress-track .progress-right{background:#16805d}
+.progress-legend .progress-wrong,.progress-track .progress-wrong{background:#c24d35}
+.progress-legend .progress-unknown,.progress-track .progress-unknown{background:#687c9b}
+.progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px}
+.progress-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.progress-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.progress-card h3{margin:0;font-size:1rem}
+.progress-card-head b{font-size:1.27rem;color:#2454a2;font-variant-numeric:tabular-nums;line-height:1}
+.progress-meta{margin:7px 0;color:var(--muted);font-size:.83rem;line-height:1.5}
+.progress-track{display:flex;overflow:hidden;height:8px;border-radius:999px;background:#edf0f5}
+.progress-fill{background:#3567c6;height:100%;flex-shrink:0}
+.progress-rounds{display:grid;gap:6px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.progress-round{display:grid;grid-template-columns:minmax(0,auto) minmax(25px,1fr) minmax(3ch,auto);gap:9px;align-items:center;font-size:.8rem;color:var(--muted)}
+.progress-round b{text-align:right;font-variant-numeric:tabular-nums}
+.progress-card .btn-xs{margin-top:12px}
+.progress-detail{margin-top:14px}
+.progress-detail summary{font-weight:700;cursor:pointer}
+.progress-detail .progress-grid{margin-top:12px}
+.progress-topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.progress-topic{text-align:left;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px}
+.progress-topic:hover{border-color:var(--primary)}
+.progress-topic .progress-track{margin-top:6px}
+#order-drill{scroll-margin-top:145px}
+
 .container{max-width:1240px;margin:0 auto;padding:14px 14px 96px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 
@@ -342,23 +375,23 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.14-0047"></script>
-<script src="data_ch18.js?v=2026.12.14-0047"></script>
-<script src="data_ch19.js?v=2026.12.14-0047"></script>
-<script src="data_ch20_22.js?v=2026.12.14-0047"></script>
-<script src="data_past_2023.js?v=2026.12.14-0047"></script>
-<script src="data_clicker.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_a.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_b.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_c.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_d.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_e.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_f.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_g.js?v=2026.12.14-0047"></script>
-<script src="data_lessons_h.js?v=2026.12.14-0047"></script>
-<script src="data_concept_variants.js?v=2026.12.14-0047"></script>
-<script src="data_notes.js?v=2026.12.14-0047"></script>
-<script src="data_terms.js?v=2026.12.14-0047"></script>
+<script src="data_core.js?v=2026.12.14-1507"></script>
+<script src="data_ch18.js?v=2026.12.14-1507"></script>
+<script src="data_ch19.js?v=2026.12.14-1507"></script>
+<script src="data_ch20_22.js?v=2026.12.14-1507"></script>
+<script src="data_past_2023.js?v=2026.12.14-1507"></script>
+<script src="data_clicker.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_a.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_b.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_c.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_d.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_e.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_f.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_g.js?v=2026.12.14-1507"></script>
+<script src="data_lessons_h.js?v=2026.12.14-1507"></script>
+<script src="data_concept_variants.js?v=2026.12.14-1507"></script>
+<script src="data_notes.js?v=2026.12.14-1507"></script>
+<script src="data_terms.js?v=2026.12.14-1507"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -805,7 +838,7 @@ function undoLastAnswer(mode) {
 
 // ========== 4. UI 상태 ==========
 const ui = {
-  tab: "map",
+  tab: location.hash === "#progress" ? "progress" : "map",
   selNode: "19-2",
   mapCollapsed: false,
   lessonByNode: {},
@@ -951,6 +984,7 @@ function updateHeader() {
     hs.innerHTML = `<span>풀이 <b>${solved}/${gradableTotal}</b></span><span>마스터 <b>${mastered}</b></span>${ui.tab === "review" ? `<span>복습 <b data-srs-count="all">${due}</b></span>` : ""}`;
   }
   const tabs = [
+    { id: "progress", label: "📊 학습 진도" },
     { id: "map", label: "🗺️ 대사 지도·개념", badge: `${MAP_NODES.length}` },
     { id: "drill", label: "⚡ 생화학 드릴", badge: "4종" },
     { id: "quiz", label: "🎯 족보·예상 실전", badge: `${KOREAN_QUESTIONS.length}` },
@@ -959,7 +993,7 @@ function updateHeader() {
   ];
   const nav = document.getElementById("nav-tabs");
   if (nav) {
-    nav.innerHTML = tabs.map(t => `<button class="tab-btn ${ui.tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">${t.label}${t.badge ? ` <span class="tab-badge"${t.id === "review" ? ' data-srs-count="all"' : ""}>${t.badge}</span>` : ""}</button>`).join("");
+    nav.innerHTML = tabs.map(t => `<button class="tab-btn ${ui.tab === t.id ? "active" : ""}" aria-current="${ui.tab === t.id ? "page" : "false"}" onclick="setTab('${t.id}')">${t.label}${t.badge ? ` <span class="tab-badge"${t.id === "review" ? ' data-srs-count="all"' : ""}>${t.badge}</span>` : ""}</button>`).join("");
   }
 }
 
@@ -1653,7 +1687,7 @@ function renderOrderDrill() {
   if (ui.ordPool === null) initOrderDrill(d);
   const done = ui.ordResult !== null;
   const accepted = done && drillStatus(d.id) === "right";
-  return `<div class="card drill-card">
+  return `<div class="card drill-card" id="order-drill">
     <h3 style="margin:0">순서 카드</h3>
     ${drillPicker("order", items, d.id)}
     <div class="drill-q" style="font-size:16.5px">${esc(d.title)} ${drillBadge(d.id)}</div>
@@ -2462,6 +2496,152 @@ function renderMockBody() {
 }
 
 // ========== 11. 하단 고정바 · 단축키 · 메인 렌더 ==========
+// ========== 학습 진도 ==========
+const PROGRESS_DRILLS = [
+  ["switch", "장소·스위치"], ["pair", "전구체·질환·약물"], ["atp", "ATP 계산"], ["order", "순서 카드"]
+];
+
+function progressStatsById() {
+  const logged = new Map();
+  for (const log of state.logs) {
+    if (log.type === "reset") { logged.clear(); continue; }
+    if (!log.qid) continue;
+    const entry = logged.get(log.qid) || { count: 0, lastAt: 0 };
+    entry.count++;
+    const ts = Number(log.ts) || Date.parse(log.tsIso || log.ts) || 0;
+    if (ts >= entry.lastAt) {
+      entry.lastAt = ts;
+      entry.ok = log.isCorrect ?? log.ok;
+    }
+    logged.set(log.qid, entry);
+  }
+  const solved = new Set(state.solvedExam);
+  const drillIds = Object.values(DRILL_GROUPS).flatMap(items => items.map(item => item.id));
+  const drillSet = new Set(drillIds);
+  const ids = [...CQ_IDS, ...ALL_QUESTIONS.filter(q => !q.ungradable).map(q => q.id), ...drillIds];
+  return Object.fromEntries(ids.map(id => {
+    const log = logged.get(id);
+    const srs = state.qSrs[id];
+    const drill = drillSet.has(id) ? state.drillDone[id] : null;
+    const savedCount = (Number(srs?.right) || 0) + (Number(srs?.wrong ?? srs?.wrongCount) || 0);
+    // Saved totals overlap the logs. Old backups may have a summary even when logs are missing.
+    const count = Math.max(savedCount, log?.count || 0, (srs || drill || solved.has(id)) ? 1 : 0);
+    const savedOk = drill ? drillStatus(id) === "right" : srs?.lastOk;
+    const savedAt = drill ? drillTimestamp(drill) : (Number(srs?.lastAt) || 0);
+    const ok = log && (log.lastAt > savedAt || typeof savedOk !== "boolean") ? log.ok : savedOk;
+    return [id, { count, ok }];
+  }));
+}
+
+function summarizeProgress(ids, byId) {
+  const counts = ids.map(id => byId[id].count);
+  const tried = counts.filter(count => count > 0).length;
+  const right = ids.filter(id => byId[id].count && byId[id].ok === true).length;
+  const wrong = ids.filter(id => byId[id].count && byId[id].ok === false).length;
+  return { total: ids.length, tried, right, wrong, counts, rounds: counts.length ? Math.min(...counts) : 0 };
+}
+
+function progressPercent(count, total) {
+  if (!total) return "0%";
+  const percent = Math.floor(count * 1000 / total) / 10;
+  return `${percent || (count ? "<0.1" : 0)}%`;
+}
+
+function progressTrack(parts, total) {
+  return `<div class="progress-track" aria-hidden="true">${parts.map(([count, tone = ""]) => `<span class="progress-fill ${tone}" style="width:${total ? 100 * count / total : 0}%"></span>`).join("")}</div>`;
+}
+
+function progressCard(title, stats, action, button, note = "") {
+  const { total, tried, right, wrong, counts, rounds } = stats;
+  const unknown = tried - right - wrong;
+  const levels = [1, 2, 3];
+  if (rounds >= 3) levels.push(rounds + 1);
+  return `<article class="progress-card">
+    <div class="progress-card-head"><h3>${title}</h3><b>${esc(progressPercent(tried, total))}</b></div>
+    ${progressTrack([[right, "progress-right"], [wrong, "progress-wrong"], [unknown, "progress-unknown"]], total)}
+    <p class="progress-meta"><b>${tried}/${total}문항</b> · 미풀이 ${total - tried} · 최근 정답 ${right} · 오답 ${wrong}${unknown ? ` · 정오답 미기록 ${unknown}` : ""}</p>
+    <p class="progress-meta"><b>완료 ${rounds}회독</b>${note ? ` · ${note}` : ""}</p>
+    <div class="progress-rounds">
+      ${levels.map(level => {
+        const reached = counts.filter(count => count >= level).length;
+        return `<div class="progress-round"><span>${level}회독</span>${progressTrack([[reached]], total)}<b aria-label="${reached}/${total}문항">${esc(progressPercent(reached, total))}</b></div>`;
+      }).join("")}
+    </div>
+    <button class="btn-xs" onclick="${action}">${button} →</button>
+  </article>`;
+}
+
+function openProgressPractice(group, remaining) {
+  if (group === "concept") {
+    setTab(remaining ? "review" : "map");
+    if (remaining) startCqQueue("new");
+  } else if (group === "clicker") {
+    Object.assign(ui, { cScope: "all", cNode: null, cCh: "all", cStat: remaining ? "unsolved" : "all", cIdx: 0 });
+    setTab("clicker");
+  } else if (group === "past" || group === "new") {
+    Object.assign(ui, { qTier: group, qNode: null, qCh: "all", qStat: remaining ? "unsolved" : "all", qIdx: 0 });
+    setTab("quiz");
+  } else {
+    clearDrillFeedback();
+    ui.drillSub = group === "order" ? "atp" : group;
+    ui.drillFilter = remaining ? "new" : "all";
+    setTab("drill", group !== "order");
+    if (group === "order") document.getElementById("order-drill")?.scrollIntoView({ block: "start" });
+  }
+}
+
+function renderProgressTab() {
+  const byId = progressStatsById();
+  const total = summarizeProgress(Object.keys(byId), byId);
+  const gradable = KOREAN_QUESTIONS.filter(q => !q.ungradable);
+  const primary = [
+    ["concept", "개념 공부 · 확인문제", CQ_IDS],
+    ["past", "기출문제", gradable.filter(q => q.tier === "past").map(q => q.id)],
+    ["new", "강의 예상문제", gradable.filter(q => q.tier === "lecture_new").map(q => q.id)],
+    ["clicker", "영문 Clicker", CLICKER_QUESTIONS.filter(q => !q.ungradable).map(q => q.id), "핵심·보충 전체"]
+  ];
+  const drillGroups = PROGRESS_DRILLS.map(([key, label]) => [key, label, DRILL_GROUPS[key].map(q => q.id)]);
+  const cards = groups => groups.map(([key, label, ids, note]) => {
+    const stats = summarizeProgress(ids, byId);
+    const remaining = stats.tried < stats.total;
+    return progressCard(label, stats, `openProgressPractice('${key}', ${remaining})`, remaining ? "안 푼 문제 풀기" : "다시 보기", note);
+  }).join("");
+  const drill = summarizeProgress(drillGroups.flatMap(([, , ids]) => ids), byId);
+  document.getElementById("app").innerHTML = `
+    <section class="progress-hero" aria-labelledby="progress-title">
+      <div><h2 id="progress-title">학습 진도</h2><p>한 번 이상 푼 문항</p><p><b>${total.tried}/${total.total}문항</b> · 남은 ${total.total - total.tried}문항</p></div>
+      <strong>${esc(progressPercent(total.tried, total.total))}</strong>
+      ${progressTrack([[total.tried]], total.total)}
+    </section>
+    <div class="progress-legend" aria-label="막대 색상">
+      <span><i class="progress-right"></i>최근 정답</span><span><i class="progress-wrong"></i>최근 오답</span>
+      <span><i class="progress-unknown"></i>정오답 미기록</span><span><i></i>미풀이</span>
+    </div>
+    <div class="progress-grid">${cards(primary)}</div>
+    <details class="card progress-detail">
+      <summary>생화학 드릴 4종 · ${drill.tried}/${drill.total}문항 · ${esc(progressPercent(drill.tried, drill.total))} · 완료 ${drill.rounds}회독</summary>
+      <div class="progress-grid">${cards(drillGroups)}</div>
+    </details>
+    <details class="card progress-detail">
+      <summary>주제별 개념 확인 진도</summary>
+      <div class="progress-topic-list">
+        ${MAP_NODES.map(node => {
+          const topic = summarizeProgress(CQ_BY_NODE[node.id] || [], byId);
+          return `<button class="progress-topic" onclick="openMapTopic('${node.id}')"><b>${esc(node.name)}</b>
+            <div class="progress-meta">${topic.tried}/${topic.total}문항 · 완료 ${topic.rounds}회독</div>
+            ${progressTrack([[topic.tried]], topic.total)}
+          </button>`;
+        }).join("")}
+      </div>
+    </details>
+    <details class="card progress-detail">
+      <summary>진도와 회독 계산 기준</summary>
+      <p class="progress-meta">진도는 정오답과 관계없이 한 번이라도 답한 문항의 비율입니다. 2회독 40%는 전체 문항 중 40%를 두 번 이상 풀었다는 뜻입니다. 전 문항을 두 번씩 풀면 2회독 완료입니다.</p>
+      <p class="progress-meta">개념 공부는 본문을 읽은 시간 대신 확인문제 풀이로 집계합니다. 복습·모의에서 푼 답은 해당 유형에 반영됩니다. 채점 보류 문항과 읽기용 비교표는 집계에서 제외합니다.</p>
+      <p class="progress-meta">현재 기기에 저장된 기록과 불러온 백업을 집계합니다. 진도를 초기화하면 그 이후 기록부터 계산합니다. 오래된 풀이 로그가 없으면 저장된 문항별 기록만큼 집계되므로 회독 수가 실제보다 낮을 수 있습니다.</p>
+    </details>`;
+}
+
 function showStickyBar(html) {
   const bar = document.getElementById("sticky-bar");
   const inn = document.getElementById("sticky-in");
@@ -2477,6 +2657,7 @@ function render() {
   else if (ui.tab === "quiz") renderQuizTab();
   else if (ui.tab === "clicker") renderClickerTab();
   else if (ui.tab === "review") renderReviewTab();
+  else if (ui.tab === "progress") renderProgressTab();
 }
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeZoom(); return; }
