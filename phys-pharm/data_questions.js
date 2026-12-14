@@ -2446,6 +2446,7 @@ window.PHYS_QUESTIONS = [
       "난용성 약물을 유제로 경구투여 시 흡수를 높일 수 있다."
     ],
     "answers": [
+      2,
       3
     ],
     "answerText": "4), 5)",
@@ -2480,7 +2481,7 @@ window.PHYS_QUESTIONS = [
         "idx": 2,
         "text": "유제는 정맥투여할 수 있다.",
         "restored": true,
-        "isTrue": false,
+        "isTrue": true,
         "note": "○ 프로포폴(디프리반)처럼 정맥 주사용 유제가 있다 (S2–3 표 20-1)"
       },
       {
@@ -5618,8 +5619,8 @@ window.PHYS_QUESTIONS = [
       {
         "idx": 3,
         "text": "(안식각과 유동성 영향 문장)",
-        "restored": true,
-        "isTrue": false,
+        "restored": false,
+        "isTrue": null,
         "note": "○ 안식각이 작을수록 유동성이 좋다 (S19)"
       },
       {
@@ -5689,10 +5690,10 @@ window.PHYS_QUESTIONS = [
       },
       {
         "idx": 3,
-        "text": "",
-        "restored": true,
-        "isTrue": false,
-        "note": ""
+        "text": "(미복원)",
+        "restored": false,
+        "isTrue": null,
+        "note": "원문 선지 미복원"
       },
       {
         "idx": 4,
