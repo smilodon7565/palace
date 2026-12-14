@@ -346,15 +346,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-1643"></script>
-<script src="study-core.js?v=2026.12.14-1643"></script>
-<script src="data_core.js?v=2026.12.14-1643"></script>
-<script src="data_terms.js?v=2026.12.14-1643"></script>
-<script src="data_deep.js?v=2026.12.14-1643"></script>
-<script src="data_figures.js?v=2026.12.14-1643"></script>
-<script src="data_story_quiz.js?v=2026.12.14-1643"></script>
-<script src="data_questions.js?v=2026.12.14-1643"></script>
-<script src="data_glossary_pop.js?v=2026.12.14-1643"></script>
+<script src="config.js?v=2026.12.14-1655"></script>
+<script src="study-core.js?v=2026.12.14-1655"></script>
+<script src="data_core.js?v=2026.12.14-1655"></script>
+<script src="data_terms.js?v=2026.12.14-1655"></script>
+<script src="data_deep.js?v=2026.12.14-1655"></script>
+<script src="data_figures.js?v=2026.12.14-1655"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1655"></script>
+<script src="data_questions.js?v=2026.12.14-1655"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1655"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -849,8 +849,35 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   window.revealCq = function () {
     if (!CQ_SESSION || CQ_SESSION.answered) return;
-    if (CQ_SESSION.items[CQ_SESSION.idx].kind !== "recall") return;
     CQ_SESSION.revealed = true;
+    renderCqModal();
+  };
+
+  window.selfGradeCq = function (isOk) {
+    if (!CQ_SESSION || CQ_SESSION.answered) return;
+    var item = CQ_SESSION.items[CQ_SESSION.idx];
+    CQ_SESSION.answered = true;
+    CQ_SESSION.isOk = !!isOk;
+    CQ_SESSION.picked = isOk ? "self_ok" : "self_bad";
+    if (isOk) CQ_SESSION.ok++;
+    else {
+      CQ_SESSION.bad++;
+      if (CQ_SESSION.isReview && !CQ_SESSION.requeued[item.qid]) {
+        CQ_SESSION.requeued[item.qid] = true;
+        var ins = Math.min(CQ_SESSION.idx + 4, CQ_SESSION.items.length);
+        CQ_SESSION.items.splice(ins, 0, item);
+      }
+    }
+    CORE.recordAttempt(STATE, {
+      type: "concept", topicId: item.gid, topicTitle: item.groupTitle, quizIdx: item.quizIdx,
+      qid: item.qid, selected: CQ_SESSION.picked, isCorrect: !!isOk, isIdk: false
+    });
+    var own = ALL_CONCEPT_CHECKS.filter(function (c) { return c.gid === item.gid; });
+    if (own.length && own.every(function (c) { return STATE.qSrs[c.qid] && STATE.qSrs[c.qid].lastCorrect; })) {
+      STATE.completed[item.gid] = true;
+      CORE.saveStateLocal(STATE);
+    }
+    updateHeaderBadges();
     renderCqModal();
   };
 
@@ -901,27 +928,28 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     html += '</div>';
     html += '<div class="q-stem">' + esc(item.stem) + '</div>';
 
+    var showAns = CQ_SESSION.answered || CQ_SESSION.revealed;
     if (item.kind === "ox") {
       html += '<div class="btn-row">';
-      html += '<button class="btn' + (CQ_SESSION.answered ? (item.payload === true ? ' ok' : (CQ_SESSION.picked === true ? ' bad' : '')) : '') + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(true)">⭕ O (맞다) [O]</button>';
-      html += '<button class="btn' + (CQ_SESSION.answered ? (item.payload === false ? ' ok' : (CQ_SESSION.picked === false ? ' bad' : '')) : '') + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(false)">❌ X (틀리다) [X]</button>';
+      html += '<button class="btn' + (showAns ? (item.payload === true ? ' ok' : (CQ_SESSION.picked === true ? ' bad' : '')) : '') + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(true)">⭕ O (맞다) [O]</button>';
+      html += '<button class="btn' + (showAns ? (item.payload === false ? ' ok' : (CQ_SESSION.picked === false ? ' bad' : '')) : '') + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(false)">❌ X (틀리다) [X]</button>';
       html += '</div>';
     } else if (item.kind === "mc") {
       html += '<div class="opt-list">';
       CQ_SESSION.prep.opts.forEach(function (o, i) {
         var cls = "opt-btn";
-        if (CQ_SESSION.answered) {
+        if (showAns) {
           if (i === CQ_SESSION.prep.ansIdx) cls += " correct";
           else if (i === CQ_SESSION.picked) cls += " wrong";
         }
-        html += '<button class="' + cls + '" ' + (CQ_SESSION.answered ? 'disabled' : '') + ' onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+        html += '<button class="' + cls + '" ' + (showAns ? 'disabled' : '') + ' onclick="answerCq(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
       });
       html += '</div>';
     }
 
     if (item.kind === "short" || item.kind === "calc") {
-      if (CQ_SESSION.answered) {
-        if (CQ_SESSION.picked !== -1) {
+      if (showAns) {
+        if (CQ_SESSION.answered && CQ_SESSION.picked !== -1 && CQ_SESSION.picked !== "self_ok" && CQ_SESSION.picked !== "self_bad") {
           html += '<div class="q-meta">내 답 ' + esc(CQ_SESSION.picked) + '</div>';
         }
       } else {
@@ -933,13 +961,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
 
     if (!CQ_SESSION.answered) {
-      if (item.kind === "recall" && CQ_SESSION.revealed) {
-        html += '<div class="box"><div class="box-title">답안 확인</div>' + esc(item.exp) + '</div>';
-        html += '<div class="btn-row"><button class="btn ok" onclick="answerCq(true)">맞혔어요</button>';
-        html += '<button class="btn bad" onclick="answerCq(false)">다시 복습</button></div>';
+      if (CQ_SESSION.revealed) {
+        html += '<div class="box"><div class="box-title">👀 정답·해설 확인 (자가채점)</div>' + annotateGlossaryTerms(esc(item.exp)) + '</div>';
+        html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeCq(true)">✅ 맞혔어요 (정답 처리)</button>';
+        html += '<button class="btn bad" onclick="selfGradeCq(false)">❌ 틀렸어요 (복습 예약)</button></div>';
       } else {
         html += '<div class="btn-row">';
-        if (item.kind === "recall") html += '<button class="btn primary" onclick="revealCq()">답안 보기</button>';
+        html += '<button class="btn" onclick="revealCq()">👀 정답 먼저 보기</button>';
         html += '<button class="btn" onclick="answerCq(-1)">모르겠어요</button></div>';
       }
     }
@@ -1885,12 +1913,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '</div>';
 
       if (!UI.submitted) {
-        html += '<div class="btn-row">';
-        if (q.type === "multi") {
-          html += '<button class="btn primary" ' + (UI.selectedOpts.length === 0 ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">정답 확인</button>';
+        if (UI.revealed) {
+          html += '<div class="btn-row">';
+          html += '<button class="btn ok" onclick="gradeEssaySelf(true)">✅ 맞혔어요 (정답 처리)</button>';
+          html += '<button class="btn bad" onclick="gradeEssaySelf(false)">❌ 틀렸어요 (복습 예약)</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="btn-row">';
+          if (q.type === "multi") {
+            html += '<button class="btn primary" ' + (UI.selectedOpts.length === 0 ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">정답 확인</button>';
+          }
+          html += '<button class="btn" onclick="revealEssay()">👀 정답 먼저 보기</button>';
+          html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
+          html += '</div>';
         }
-        html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
-        html += '</div>';
       }
     } else if (q.type === "ox_partial") {
       html += '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">확인된 선지마다 O / X를 고르세요. (미복원 선지는 자동 제외)</div>';
@@ -1919,10 +1955,18 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       var restoredCount = items.filter(function (x) { return x.restored; }).length;
       var pickedCount = Object.keys(UI.oxPicked).length;
       if (!UI.submitted) {
-        html += '<div class="btn-row">';
-        html += '<button class="btn primary" ' + (pickedCount < restoredCount ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">O/X 채점 (' + pickedCount + '/' + restoredCount + ')</button>';
-        html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
-        html += '</div>';
+        if (UI.revealed) {
+          html += '<div class="btn-row">';
+          html += '<button class="btn ok" onclick="gradeEssaySelf(true)">✅ 맞혔어요 (정답 처리)</button>';
+          html += '<button class="btn bad" onclick="gradeEssaySelf(false)">❌ 틀렸어요 (복습 예약)</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="btn-row">';
+          html += '<button class="btn primary" ' + (pickedCount < restoredCount ? 'disabled' : '') + ' onclick="submitCurrentQuestion()">O/X 채점 (' + pickedCount + '/' + restoredCount + ')</button>';
+          html += '<button class="btn" onclick="revealEssay()">👀 정답 먼저 보기</button>';
+          html += '<button class="btn warn" onclick="markIdkCurrent()">모르겠어요</button>';
+          html += '</div>';
+        }
       }
     } else if (q.type === "calc" || q.type === "short") {
       var ph = q.type === "calc" ? "숫자·분수·소수 입력 (예: 0.23, 2/7, 15.71)" : "단답 입력 (약자·한글·영어 별칭 인정)";
@@ -2174,10 +2218,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div class="q-stem">' + esc(item.prompt) + '</div>';
       html += '<input class="ans-input" placeholder="숫자·분수·소수·과학적 표기 입력 (예: 0.23, 5e6)" value="' + esc(UI.drillDraft) + '" ' + (UI.drillSubmitted ? 'disabled' : '') + ' oninput="onDrillDraft(this.value)" onkeydown="if(event.key===\'Enter\')submitCalcDrill()">';
       if (!UI.drillSubmitted) {
-        html += '<div class="btn-row"><button class="btn primary" onclick="submitCalcDrill()">동치 채점</button><button class="btn warn" onclick="idkDrill()">모르겠어요</button></div>';
+        if (UI.drillRevealed) {
+          html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeDrill(true)">✅ 맞혔어요 (정답 처리)</button><button class="btn bad" onclick="selfGradeDrill(false)">❌ 틀렸어요 (복습 예약)</button></div>';
+        } else {
+          html += '<div class="btn-row"><button class="btn primary" onclick="submitCalcDrill()">동치 채점</button><button class="btn" onclick="revealDrillForSelf()">👀 정답 먼저 보기</button><button class="btn warn" onclick="idkDrill()">모르겠어요</button></div>';
+        }
       }
       if (UI.drillRevealed) {
-        html += '<div class="box ' + (UI.drillOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.drillOk ? '✅ 정답!' : '❌ 오답') + ' (정답: ' + esc(item.expected + (item.unit ? ' ' + item.unit : '')) + ')</div><ul class="bullet-list">';
+        var drTitle = UI.drillSubmitted ? (UI.drillOk ? '✅ 정답!' : '❌ 오답') : '👀 정답·풀이 확인 (자가채점)';
+        html += '<div class="box ' + (UI.drillSubmitted ? (UI.drillOk ? 'box-ok' : 'box-warn') : '') + '"><div class="box-title">' + drTitle + ' (정답: ' + esc(item.expected + (item.unit ? ' ' + item.unit : '')) + ')</div><ul class="bullet-list">';
         item.steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
         html += '</ul></div>';
       }
@@ -2185,8 +2234,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div class="q-stem">' + esc(item.stem) + '</div>';
       if (item.kind === "ox") {
         html += '<div class="btn-row">';
-        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === true ? ' ok' : (UI.drillPicked === true ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted ? 'disabled' : '') + ' onclick="submitCheckDrill(true)">⭕ O (맞다)</button>';
-        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === false ? ' ok' : (UI.drillPicked === false ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted ? 'disabled' : '') + ' onclick="submitCheckDrill(false)">❌ X (틀리다)</button>';
+        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === true ? ' ok' : (UI.drillPicked === true ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(true)">⭕ O (맞다)</button>';
+        html += '<button class="btn' + (UI.drillRevealed ? (item.answer === false ? ' ok' : (UI.drillPicked === false ? ' bad' : '')) : '') + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(false)">❌ X (틀리다)</button>';
         html += '</div>';
       } else {
         html += '<div class="opt-list">';
@@ -2196,12 +2245,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
             if (i === item.answer) cls += " correct";
             else if (i === UI.drillPicked) cls += " wrong";
           }
-          html += '<button class="' + cls + '" ' + (UI.drillSubmitted ? 'disabled' : '') + ' onclick="submitCheckDrill(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+          html += '<button class="' + cls + '" ' + (UI.drillSubmitted || UI.drillRevealed ? 'disabled' : '') + ' onclick="submitCheckDrill(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
         });
         html += '</div>';
       }
+      if (!UI.drillSubmitted) {
+        if (UI.drillRevealed) {
+          html += '<div class="btn-row"><button class="btn ok" onclick="selfGradeDrill(true)">✅ 맞혔어요 (정답 처리)</button><button class="btn bad" onclick="selfGradeDrill(false)">❌ 틀렸어요 (복습 예약)</button></div>';
+        } else {
+          html += '<div class="btn-row"><button class="btn" onclick="revealDrillForSelf()">👀 정답 먼저 보기</button></div>';
+        }
+      }
       if (UI.drillRevealed) {
-        html += '<div class="box ' + (UI.drillOk ? 'box-ok' : 'box-warn') + '"><div class="box-title">' + (UI.drillOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) + '</div>' + esc(item.exp) + '</div>';
+        var ckTitle = UI.drillSubmitted ? (UI.drillOk ? '✅ 정답!' : ('❌ 오답 — ' + WRONG_LABEL + ' 뒤 복습 예약')) : '👀 정답·해설 확인 (자가채점)';
+        html += '<div class="box ' + (UI.drillSubmitted ? (UI.drillOk ? 'box-ok' : 'box-warn') : '') + '"><div class="box-title">' + ckTitle + '</div>' + annotateGlossaryTerms(esc(item.exp)) + '</div>';
       }
     }
 
@@ -2226,6 +2283,24 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     CORE.recordAttempt(STATE, {
       type: "calc", topicId: "ch" + item.ch, topicTitle: item.title, quizIdx: UI.drillIdx,
       qid: item.id, selected: UI.drillDraft, isCorrect: ok, isIdk: false
+    });
+    render();
+  };
+  window.revealDrillForSelf = function () {
+    if (UI.drillSubmitted) return;
+    UI.drillRevealed = true;
+    render();
+  };
+  window.selfGradeDrill = function (isOk) {
+    if (UI.drillSubmitted) return;
+    var item = getDrillList()[UI.drillIdx];
+    if (!item) return;
+    UI.drillOk = !!isOk;
+    UI.drillRevealed = true;
+    UI.drillSubmitted = true;
+    CORE.recordAttempt(STATE, {
+      type: UI.drillMode === "calc" ? "calc" : "basic", topicId: "ch" + item.ch, topicTitle: item.title || "확인", quizIdx: UI.drillIdx,
+      qid: item.id, selected: isOk ? "self_ok" : "self_bad", isCorrect: !!isOk, isIdk: false
     });
     render();
   };
@@ -2704,7 +2779,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1643";
+      var cur = "2026.12.14-1655";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
