@@ -346,15 +346,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-1340"></script>
-<script src="study-core.js?v=2026.12.14-1340"></script>
-<script src="data_core.js?v=2026.12.14-1340"></script>
-<script src="data_terms.js?v=2026.12.14-1340"></script>
-<script src="data_deep.js?v=2026.12.14-1340"></script>
-<script src="data_figures.js?v=2026.12.14-1340"></script>
-<script src="data_story_quiz.js?v=2026.12.14-1340"></script>
-<script src="data_questions.js?v=2026.12.14-1340"></script>
-<script src="data_glossary_pop.js?v=2026.12.14-1340"></script>
+<script src="config.js?v=2026.12.14-1421"></script>
+<script src="study-core.js?v=2026.12.14-1421"></script>
+<script src="data_core.js?v=2026.12.14-1421"></script>
+<script src="data_terms.js?v=2026.12.14-1421"></script>
+<script src="data_deep.js?v=2026.12.14-1421"></script>
+<script src="data_figures.js?v=2026.12.14-1421"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1421"></script>
+<script src="data_questions.js?v=2026.12.14-1421"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1421"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -449,13 +449,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var status = "none";
     if (wrongTotal > 0) status = "weak";
     else if (solvedItems === 0 && gDone === 0) status = "none";
-    else if (totalItems > 0 && solvedItems >= Math.ceil(totalItems * 0.85) && gDone >= Math.ceil(chGroups.length * 0.8)) status = "strong";
+    else if (totalItems > 0 && cSolved === chChecks.length && eSolved === chExams.length && gDone === chGroups.length) status = "strong";
     else status = "mid";
+    var pct = totalItems ? Math.round((solvedItems / totalItems) * 100) : 0;
     return {
       ch: ch, gDone: gDone, gTotal: chGroups.length,
       cSolved: cSolved, cTotal: chChecks.length,
       eSolved: eSolved, eTotal: chExams.length,
-      wrongTotal: wrongTotal, status: status
+      wrongTotal: wrongTotal, status: status, pct: pct
     };
   }
 
@@ -1510,9 +1511,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
           var c = getChInfo(chNum);
           var p = getChapterProgress(chNum);
           var isCur = String(UI.chFilter) === String(chNum);
-          var stLabel = p.status === "weak" ? ("❌ 오답 " + p.wrongTotal) : (p.status === "strong" ? "✅ 탄탄" : (p.status === "mid" ? "진행 중" : "미시작"));
+          var stLabel = p.status === "weak" ? ("❌ 오답 " + p.wrongTotal) : (p.status === "strong" ? "✅ 완료" : (p.status === "mid" ? ("진행 중 " + p.pct + "%") : "미시작"));
+          var stColor = p.status === "weak" ? "var(--bad)" : (p.status === "strong" ? "var(--ok)" : (p.status === "mid" ? "var(--primary)" : "var(--muted)"));
           html += '<button class="map-node st-' + p.status + (isCur ? ' active-ch' : '') + '" onclick="jumpToMapChapter(\'' + (isCur ? 'all' : chNum) + '\')">';
-          html += '<div class="map-node-top"><span>' + chNum + '장 ' + esc(c.title.split(" (")[0]) + '</span><span style="font-size:10.5px;font-weight:700;color:' + (p.status === "weak" ? 'var(--bad)' : (p.status === "strong" ? 'var(--ok)' : 'var(--muted)')) + '">' + stLabel + '</span></div>';
+          html += '<div class="map-node-top"><span>' + chNum + '장 ' + esc(c.title.split(" (")[0]) + '</span><span style="font-size:10.5px;font-weight:700;color:' + stColor + '">' + stLabel + '</span></div>';
           html += '<div class="map-node-role">' + esc(c.role) + '</div>';
           html += '<div class="map-node-stat"><span>개념 ' + p.gDone + '/' + p.gTotal + '</span><span>확인 ' + p.cSolved + '/' + p.cTotal + '</span><span>족보 ' + p.eSolved + '/' + p.eTotal + '</span></div>';
           html += '</button>';
@@ -1524,7 +1526,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<span><span class="map-dot" style="background:#cbd5e1"></span>안 함</span>';
       html += '<span><span class="map-dot" style="background:#3b82f6"></span>진행 중</span>';
       html += '<span><span class="map-dot" style="background:#ef4444"></span>약함(오답)</span>';
-      html += '<span><span class="map-dot" style="background:#22c55e"></span>강함</span>';
+      html += '<span><span class="map-dot" style="background:#22c55e"></span>완료(100%)</span>';
       html += '<span style="margin-left:auto;">장 카드를 누르면 해당 장만 바로 필터링됩니다.</span>';
       html += '</div>';
     }
@@ -2692,7 +2694,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1340";
+      var cur = "2026.12.14-1421";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
