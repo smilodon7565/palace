@@ -240,11 +240,11 @@ window.PHYS_STORY_QUIZ = {
         "SDS로 음전하를 균일하게 씌워 분자량(크기) 순으로 분리하는 전기영동"
       ],
       [
-        "SEC (크기배제)",
+        "SEC (Size-Exclusion Chromatography · 크기배제)",
         "분자 크기가 클수록 컬럼에서 먼저 용출되는 크로마토그래피"
       ],
       [
-        "MS (질량분석)",
+        "MS (Mass Spectrometry · 질량분석)",
         "이온의 질량/전하비(m/z)로 분자량을 초정밀 측정"
       ],
       [
@@ -256,8 +256,8 @@ window.PHYS_STORY_QUIZ = {
         "단백질·양쪽성 물질의 순전하가 0이 되는 pH — 정전기 반발이 사라져 용해도가 최저가 되고 침전·응집하기 쉬움"
       ],
       [
-        "Mw (Weight-Average Molecular Weight · 중량평균 분자량)",
-        "질량 분율로 가중 평균낸 고분자 분자량 — 광산란법으로 측정하며 항상 Mw ≥ Mn"
+        "Mw (M=Molecular weight, w=weight · 중량평균 분자량)",
+        "질량(weight, 무게) 분율로 가중 평균낸 고분자 분자량 — 광산란법으로 측정하며 항상 Mw ≥ Mn"
       ]
     ],
     "checks": [
@@ -344,11 +344,11 @@ window.PHYS_STORY_QUIZ = {
         "단백질 결정을 이용해 원자 수준 3차·4차 구조를 정밀 규명"
       ],
       [
-        "NMR",
+        "NMR (Nuclear Magnetic Resonance · 핵자기공명)",
         "용액 상태에서 단백질의 3차 입체구조를 분석"
       ],
       [
-        "CD · FT-IR",
+        "CD (Circular Dichroism) · FT-IR (Fourier-Transform IR)",
         "단백질 2차 구조(α-helix/β-sheet) 변화를 빠르게 분석"
       ],
       [
@@ -662,7 +662,7 @@ window.PHYS_STORY_QUIZ = {
         "서로 다른 3가지 단량체로 이루어진 중합체 (11-4 강의 강조)"
       ],
       [
-        "IPN",
+        "IPN (Interpenetrating Polymer Network · 상호침투 고분자망)",
         "용해된 고분자 존재 하에 단량체를 중합·가교해 물리적으로 얽힌 이중 망상"
       ],
       [
@@ -741,7 +741,7 @@ window.PHYS_STORY_QUIZ = {
         "PEO(친수)-PPO(소수)-PEO(친수) 비이온성 삼중블록 공중합체"
       ],
       [
-        "MDR 억제",
+        "MDR 억제 (Multi-Drug Resistance · 다제내성)",
         "암세포의 다제내성(P-gp 유출펌프 등)을 억제하는 Poloxamer의 특이 작용"
       ],
       [
@@ -816,11 +816,11 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "Tm (용융온도)",
+        "Tm (T=Temperature, m=melting · 용융온도)",
         "결정성 고분자의 1차 열전이 — 부피 급증, DSC 흡열 피크"
       ],
       [
-        "Tg (유리전이온도)",
+        "Tg (T=Temperature, g=glass · 유리전이온도)",
         "무정형 고분자의 2차 열전이 — 유리상→고무상 점진 연화, DSC 기준선 이동"
       ],
       [
@@ -978,20 +978,28 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "Mn (수평균 분자량)",
+        "Mn (M=Molecular weight, n=number · 수평균 분자량)",
         "분자 개수 기준 평균 분자량 (삼투압법 등 총괄성으로 측정)"
       ],
       [
-        "Mw (중량평균 분자량)",
+        "Mw (M=Molecular weight, w=weight · 중량평균 분자량)",
         "분자 무게 기준 평균 분자량 (광산란법 측정, 항상 Mw ≥ Mn)"
       ],
       [
-        "PDI (다분산지수)",
+        "PDI (Polydispersity Index · 다분산지수)",
         "Mw / Mn (≥ 1). 1에 가까울수록 분자량 분포가 균일"
       ],
       [
-        "Mv (Viscosity-Average Molecular Weight · 점도평균 분자량)",
-        "고유점도([η]=KM^a)로 구하는 고분자 분자량 — 보통 Mn < Mv ≤ Mw 사이에 위치"
+        "Mv (M=Molecular weight, v=viscosity · 점도평균 분자량)",
+        "고유점도(viscosity, [η]=KM^a)로 구하는 고분자 분자량 — 보통 Mn < Mv ≤ Mw 사이에 위치"
+      ],
+      [
+        "Mz (M=Molecular weight, z=Zentrifuge 원심분리 · z-평균 분자량)",
+        "독일어 Zentrifuge(초원심분리)에서 유래한 고차 평균 분자량(ΣNiMi³/ΣNiMi²) — 고분자량 꼬리에 매우 민감"
+      ],
+      [
+        "Rg (R=Radius 반경, g=gyration 회전 · 회전반경)",
+        "고분자 사슬이 용액 속에서 차지하는 공간적 크기 지표(무게중심에서 각 세그먼트까지의 평균 거리) — 분자량 평균(Mn/Mw)과 구분"
       ]
     ],
     "checks": [
@@ -1149,8 +1157,8 @@ window.PHYS_STORY_QUIZ = {
         "관절액·세포외기질의 음이온성 생체 고분자 — CD44 수용체 표적 전달·점탄성 주사제에 활용"
       ],
       [
-        "CD44 (히알루론산 수용체)",
-        "종양·염증 세포 표면에 많이 발현되는 막 수용체 — 히알루론산(HA) 기반 표적 약물 전달의 표적"
+        "CD44 (Cluster of Differentiation 44 · 히알루론산 수용체)",
+        "세포 표면 분화 표지자(CD) 44번 — 종양·염증 세포에 많이 발현되어 히알루론산(HA) 표적 전달에 활용"
       ]
     ],
     "checks": [
@@ -1499,7 +1507,7 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "침강용적비 F",
+        "F = Vu / V0 (Fraction, u=ultimate 최종 / 0=초기 · 침강용적비)",
         "F = Vu / V0 (최종 침강 용적 / 초기 전체 용적). F=1이 이상적"
       ],
       [
@@ -2403,7 +2411,7 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "CMC (임계미셀농도)",
+        "CMC (Critical Micelle Concentration · 임계미셀농도)",
         "미셀이 형성되기 시작하는 최소 농도 — 표면장력 일정·탁도 급증"
       ],
       [
@@ -2499,8 +2507,8 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "Mw (Weight-Average Molecular Weight · 중량평균 분자량)",
-        "질량 분율로 가중 평균낸 고분자 분자량 — 광산란법으로 측정하며 항상 Mw ≥ Mn"
+        "Mw (M=Molecular weight, w=weight · 중량평균 분자량)",
+        "질량(weight, 무게) 분율로 가중 평균낸 고분자 분자량 — 광산란법으로 측정하며 항상 Mw ≥ Mn"
       ],
       [
         "CMC (Critical Micelle Concentration · 임계미셀농도)",
@@ -2555,12 +2563,12 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "Mn (Number-Average Molecular Weight · 수평균 분자량)",
-        "분자 수(개수)로 평균낸 고분자 분자량 — 삼투압법 등 총괄성으로 측정"
+        "Mn (M=Molecular weight, n=number · 수평균 분자량)",
+        "분자 수(number, 개수)로 평균낸 고분자 분자량 — 삼투압법 등 총괄성으로 측정"
       ],
       [
-        "Mv (Viscosity-Average Molecular Weight · 점도평균 분자량)",
-        "고유점도([η]=KM^a)로 구하는 고분자 분자량 — 보통 Mn < Mv ≤ Mw 사이에 위치"
+        "Mv (M=Molecular weight, v=viscosity · 점도평균 분자량)",
+        "고유점도(viscosity, [η]=KM^a)로 구하는 고분자 분자량 — 보통 Mn < Mv ≤ Mw 사이에 위치"
       ]
     ],
     "checks": [
@@ -3298,7 +3306,7 @@ window.PHYS_STORY_QUIZ = {
         "tan θ = 마찰계수. θ가 작을수록(≤30°) 유동성 우수"
       ],
       [
-        "CI · HR",
+        "CI (Carr's Compressibility Index) · HR (Hausner Ratio)",
         "CI = 100(ρtap−ρbulk)/ρtap (≤15% 우수), HR = ρtap/ρbulk (≤1.18 우수)"
       ]
     ],
@@ -4143,15 +4151,15 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "CQA (중요품질특성)",
+        "CQA (Critical Quality Attribute · 중요품질특성)",
         "최종 의약품이 충족해야 할 품질 기준 (함량·용출·안정성)"
       ],
       [
-        "CMA (중요원료특성)",
+        "CMA (Critical Material Attribute · 중요원료특성)",
         "품질에 영향을 주는 원료·첨가제의 물리화학적 특성 (입도·밀도)"
       ],
       [
-        "CPP (중요공정변수)",
+        "CPP (Critical Process Parameter · 중요공정변수)",
         "품질에 영향을 주는 제조 공정 조건 (타정압·혼합시간·온도)"
       ]
     ],
@@ -4243,12 +4251,12 @@ window.PHYS_STORY_QUIZ = {
         "의약품에서 실제 약리학적 치료 효과를 나타내는 주성분(첨가제와 구분)"
       ],
       [
-        "pKa (산해리상수 음의 로그)",
+        "pKa (p=−log, K=평형상수, a=acid · 산해리상수)",
         "약산·약염기가 50% 이온화되는 pH — pH와 pKa의 차이로 이온화 분율과 pH별 총 용해도를 계산"
       ],
       [
-        "log P (옥탄올-물 분배계수 로그값)",
-        "비이온형 약물의 지용성(친유성) 척도 — 높을수록 막 투과는 유리하지만 수용해도는 낮아짐"
+        "log P (P=Partition coefficient · 옥탄올-물 분배계수)",
+        "비이온형 약물이 물 대신 기름(옥탄올)에 얼마나 잘 분배되는지 나타내는 지용성 척도 — 높을수록 막 투과 유리·수용해도↓"
       ]
     ],
     "checks": [
@@ -4330,12 +4338,12 @@ window.PHYS_STORY_QUIZ = {
         "온도를 일정 속도로 올리며 시료가 흡수·방출하는 열 흐름을 재는 장비 — Tg(기준선 계단 이동)와 Tm(흡열 피크) 측정"
       ],
       [
-        "pKa (산해리상수 음의 로그)",
+        "pKa (p=−log, K=평형상수, a=acid · 산해리상수)",
         "약산·약염기가 50% 이온화되는 pH — pH와 pKa의 차이로 이온화 분율과 pH별 총 용해도를 계산"
       ],
       [
-        "log P (옥탄올-물 분배계수 로그값)",
-        "비이온형 약물의 지용성(친유성) 척도 — 높을수록 막 투과는 유리하지만 수용해도는 낮아짐"
+        "log P (P=Partition coefficient · 옥탄올-물 분배계수)",
+        "비이온형 약물이 물 대신 기름(옥탄올)에 얼마나 잘 분배되는지 나타내는 지용성 척도 — 높을수록 막 투과 유리·수용해도↓"
       ]
     ],
     "checks": [
@@ -4446,7 +4454,7 @@ window.PHYS_STORY_QUIZ = {
     ],
     "terms": [
       [
-        "pKa (산해리상수 음의 로그)",
+        "pKa (p=−log, K=평형상수, a=acid · 산해리상수)",
         "약산·약염기가 50% 이온화되는 pH — pH와 pKa의 차이로 이온화 분율과 pH별 총 용해도를 계산"
       ]
     ],

@@ -378,5 +378,61 @@ window.PHYS_GLOSSARY_POP = [
     tag: "공식 과학 용어 (시험 핵심)",
     def: "약물(API)과 공형성체(coformer)가 수소결합 등 비공유결합으로 하나의 결정 격자를 함께 이루는 결정성 고체.",
     easy: "이온화가 안 되는 중성 약물(염 형성 불가)에서도 용해도·안정성을 개선할 수 있는 BCS II군 전략입니다."
+  },
+  {
+    keys: ["Mn"],
+    title: "Mn (M = Molecular weight · n = number)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "수평균 분자량(Number-average molecular weight) = Σ(Ni·Mi) / ΣNi. 모든 분자를 개수(number) 기준으로 동등하게 1개씩 세어 평균낸 값.",
+    easy: "n은 number(개수)! 삼투압법 같은 총괄성(입자 수에 비례)으로 측정합니다."
+  },
+  {
+    keys: ["Mw"],
+    title: "Mw (M = Molecular weight · w = weight)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "중량평균 분자량(Weight-average molecular weight) = Σ(Ni·Mi²) / Σ(Ni·Mi). 각 분자의 무게(weight) 비율로 가중 평균낸 값.",
+    easy: "w는 weight(무게)! 무거운 사슬에 가중치가 커져 항상 Mw ≥ Mn이며 광산란법으로 측정합니다."
+  },
+  {
+    keys: ["Mv"],
+    title: "Mv (M = Molecular weight · v = viscosity)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "점도평균 분자량(Viscosity-average molecular weight). 고분자 용액의 고유점도([η] = K·M^a)로 구하는 평균 분자량.",
+    easy: "v는 viscosity(점도)! 보통 Mn < Mv ≤ Mw 사이에 위치합니다."
+  },
+  {
+    keys: ["Mz"],
+    title: "Mz (M = Molecular weight · z = 독일어 Zentrifuge)",
+    tag: "공식 기호·어원",
+    def: "초원심분리(독일어 Zentrifuge)에서 유래한 z-평균 분자량 = Σ(Ni·Mi³) / Σ(Ni·Mi²).",
+    easy: "z는 독일어 Zentrifuge(원심분리)의 첫 글자! 아주 무거운 고분자량 꼬리에 가장 민감해 Mn ≤ Mv ≤ Mw ≤ Mz."
+  },
+  {
+    keys: ["Rg"],
+    title: "Rg (R = Radius · g = gyration)",
+    tag: "공식 기호·어원",
+    def: "회전반경(Radius of gyration). 고분자 사슬이 용액 속에서 차지하는 3차원 공간적 크기 지표.",
+    easy: "R은 Radius(반경), g는 gyration(회전)! 분자량 평균(Mn/Mw)이 아니라 '공간적 크기' 표현입니다."
+  },
+  {
+    keys: ["PDI"],
+    title: "PDI (Poly + Dispersity + Index · 다분산지수)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "Mw / Mn 비율. 고분자 사슬 길이(분자량)가 얼마나 고른지 나타내는 지수.",
+    easy: "Poly(여러) + Dispersity(퍼짐) + Index(지수). 모든 사슬 크기가 같으면 PDI = 1, 분포가 넓을수록 1보다 큽니다."
+  },
+  {
+    keys: ["Tg"],
+    title: "Tg (T = Temperature · g = glass)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "유리전이온도(Glass transition temperature). 무정형 고분자가 유리상(glass)에서 고무상(rubber)으로 바뀌는 2차 열전이 온도.",
+    easy: "T는 Temperature(온도), g는 glass(유리)! 유리처럼 딱딱하던 사슬이 말랑해지기 시작하는 온도입니다."
+  },
+  {
+    keys: ["Tm"],
+    title: "Tm (T = Temperature · m = melting)",
+    tag: "공식 기호·어원 (시험 핵심)",
+    def: "용융온도(Melting temperature). 결정성 고분자의 결정이 녹아 액체가 되는 1차 열전이 온도.",
+    easy: "T는 Temperature(온도), m은 melting(녹음)! 항상 Tg < Tm."
   }
 ];
