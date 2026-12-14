@@ -308,11 +308,11 @@ window.PHYS_QUESTIONS = [
     "type": "multi",
     "stem": "제약용 고분자(Polymers for Pharmaceutical Applications)의 약제학적 기능으로 옳은 것을 모두 고르시오.",
     "options": [
-      "정제의 맛 차폐(taste masking) 및 필름 코팅(film forming)",
+      "정제의 맛 차폐 및 필름 코팅 형성",
       "유효성분과 공유결합하여 새로운 약리 수용체 친화력을 직접 창출",
-      "매트릭스·막 시스템을 이용한 약물 방출 제어(controlled release)",
-      "액제·현탁제의 점도 및 유동성 조절(rheology modifier)",
-      "빛·산소·위산 등으로부터 유효성분 보호 및 안정화(drug protection)"
+      "매트릭스·막 시스템을 이용한 약물 방출 제어",
+      "액제·현탁제의 점도 및 유동성 조절",
+      "빛·산소·위산 등으로부터 유효성분 보호 및 안정화"
     ],
     "answers": [
       0,
@@ -2256,9 +2256,9 @@ window.PHYS_QUESTIONS = [
     "stem": "유제(emulsion)의 대표적인 두 형태(o/w형과 w/o형)에 대한 비교 설명으로 옳은 것을 모두 고르시오.",
     "options": [
       "정맥주사용 지방유제는 혈액과 혼화되어야 하므로 w/o형으로 제조한다.",
-      "o/w형(수중유형)은 기름이 분산상(내상), 물이 연속상(외상)으로 물로 희석할 수 있다.",
-      "Bancroft 법칙에 따라 고HLB(친수성) 유화제는 o/w형을, 저HLB(친유성) 유화제는 w/o형을 형성하기 쉽다.",
-      "w/o형(유중수형)은 물이 분산상(내상), 기름이 연속상(외상)으로 전기전도도가 매우 낮다.",
+      "o/w형 유제는 기름이 분산상, 물이 연속상이어서 물로 쉽게 희석할 수 있다.",
+      "Bancroft 법칙에 따라 고HLB 친수성 유화제는 o/w형을, 저HLB 친유성 유화제는 w/o형을 형성하기 쉽다.",
+      "w/o형 유제는 물이 분산상, 기름이 연속상이어서 전기전도도가 매우 낮다.",
       "w/o형 유제는 외상이 기름이므로 수용성 색소를 떨어뜨리면 전체에 빠르게 확산된다."
     ],
     "answers": [
@@ -4058,7 +4058,7 @@ window.PHYS_QUESTIONS = [
       "Colloidal Micelle Coefficient — CMC 이하에서만 미셀이 자발적으로 형성된다.",
       "Critical Micelle Constant — CMC는 온도나 전해질 첨가와 무관한 절대 상수이다.",
       "Critical Membrane Concentration — CMC 이상에서 삼투압의 기울기가 급격히 커진다.",
-      "Critical Micelle Concentration — CMC 이상에서 표면장력은 거의 일정해지고 탁도(광산란)는 급격히 증가한다."
+      "Critical Micelle Concentration — CMC 이상에서 표면장력은 거의 일정해지고 탁도는 급격히 증가한다."
     ],
     "answers": [
       4
@@ -4069,7 +4069,7 @@ window.PHYS_QUESTIONS = [
       "1": "✕ 명칭 오류 및 CMC '이상'에서 미셀 형성",
       "2": "✕ CMC는 온도·전해질(이온성 계면활성제 CMC 감소)·사슬 길이에 따라 변함",
       "3": "✕ 삼투압은 입자 수에 비례하므로 미셀 회합 시 증가 기울기가 오히려 완만해짐",
-      "4": "○ CMC(Critical Micelle Concentration) 이상에서 표면장력 일정·탁도↑·삼투압 기울기↓·당량전도도↓"
+      "4": "○ CMC(Critical Micelle Concentration) 이상에서 표면장력 일정·탁도(광산란)↑·삼투압 기울기↓·당량전도도↓"
     },
     "exp": [
       "계면활성제(양친매성 물질)는 저농도에선 따로 존재하다가 일정 농도 이상에서 50개 이상 모여 미셀을 만든다. 그 시작 농도 = Critical Micelle Concentration(CMC, 임계미셀농도) (S6).",
@@ -4099,10 +4099,10 @@ window.PHYS_QUESTIONS = [
     "stem": "회합 콜로이드(association colloid)를 구성하는 기본 성분 (1)과 회합체가 형성되기 시작하는 최소 농도 (2)의 정확한 영문 표기는?",
     "options": [
       "(1) Hydrophobe → Coacervate / (2) Critical Coagulation Concentration (CCC)",
-      "(1) Amphiphile (surfactant) → Micelle / (2) Critical Micelle Concentration (CMC)",
+      "(1) Amphiphile → Micelle / (2) Critical Micelle Concentration (CMC)",
       "(1) Polymer → Hydrogel / (2) Glass Transition Temperature (Tg)",
       "(1) Liposome → Vesicle / (2) Phase Inversion Temperature (PIT)",
-      "(1) Electrolyte → Floccule / (2) Critical Flocculation Concentration"
+      "(1) Electrolyte → Floccule / (2) Critical Flocculation Concentration (CFC)"
     ],
     "answers": [
       1
@@ -4110,7 +4110,7 @@ window.PHYS_QUESTIONS = [
     "answerText": "1) Micelle (구성 성분 = amphiphile, 양친매성 물질/계면활성제) 2) Critical Micelle Concentration",
     "choiceNotes": {
       "0": "✕ CCC는 전해질에 의한 소용매성 콜로이드 응고 농도",
-      "1": "○ 양친매성 물질(amphiphile)이 Critical Micelle Concentration(CMC) 이상에서 회합해 micelle 형성",
+      "1": "○ 양친매성 물질(amphiphile, 계면활성제)이 Critical Micelle Concentration(CMC) 이상에서 회합해 micelle 형성",
       "2": "✕ Tg는 고분자 유리전이온도",
       "3": "✕ PIT는 비이온 유화제 전상 온도",
       "4": "✕ 현탁제 응집 관련 개념"
@@ -4133,11 +4133,11 @@ window.PHYS_QUESTIONS = [
     "type": "multi",
     "stem": "구형 미셀이 친수성(극성) 용매와 소수성(비극성) 용매에 각각 존재할 때의 구조와 가용화 위치에 대한 설명으로 옳은 것을 모두 고르시오.",
     "options": [
-      "수용액 내 정상 미셀에서는 난용성(소수성) 약물이 비극성 core 또는 palisade 층에 가용화된다.",
+      "수용액 내 정상 미셀에서는 난용성 소수성 약물이 비극성 코어나 palisade 층에 가용화된다.",
       "친수성 용매에서도 소수성 꼬리가 물과 접하고 친수성 머리가 내부로 숨어야 엔트로피가 증가한다.",
-      "소수성(비극성) 용매에서는 역미셀(inverted micelle)을 이루어 탄화수소 꼬리가 바깥, 친수성 머리기가 안쪽을 향한다.",
-      "친수성(수성) 용매에서는 친수성 머리기가 바깥(물 쪽), 소수성 탄화수소 꼬리가 안쪽(core)을 향한다.",
-      "소수성 용매 내 역미셀에서는 극성(친수성) 약물이 안쪽 친수성 core에 가용화될 수 있다."
+      "소수성 비극성 용매에서는 역미셀을 이루어 탄화수소 꼬리가 바깥쪽, 친수성 머리기가 안쪽을 향한다.",
+      "친수성 수성 용매에서는 친수성 머리기가 바깥쪽 물과 접하고, 소수성 탄화수소 꼬리가 안쪽 코어를 향한다.",
+      "소수성 용매 내 역미셀에서는 극성 친수성 약물이 안쪽 친수성 코어에 가용화될 수 있다."
     ],
     "answers": [
       0,
@@ -4149,7 +4149,7 @@ window.PHYS_QUESTIONS = [
     "choiceNotes": {
       "0": "○ 수용액 미셀의 비극성 core·palisade 층이 난용성 약물을 가용화",
       "1": "✕ 정반대: 소수성 꼬리가 물에서 격리되어야 소수성 효과로 안정",
-      "2": "○ 역미셀(비극성 용매): 소수성 꼬리 밖, 친수성 머리 안",
+      "2": "○ 역미셀(inverted micelle, 비극성 용매): 소수성 꼬리 밖, 친수성 머리 안",
       "3": "○ 정상 미셀(수용액): 친수성 머리 밖, 소수성 꼬리 안",
       "4": "○ 역미셀 내부 친수성 core에 극성 물질 가용화 가능"
     },
@@ -4217,7 +4217,7 @@ window.PHYS_QUESTIONS = [
       "(A) Donnan 효과 — (B) 제타전위(ζ)",
       "(A) 전기삼투 — (B) 탁도(turbidity, τ)",
       "(A) Faraday–Tyndall 효과 — (B) 금수(gold number)",
-      "(A) Faraday–Tyndall 효과(광산란) — (B) 탁도(turbidity, τ)"
+      "(A) Faraday–Tyndall 효과 — (B) 탁도(turbidity, τ)"
     ],
     "answers": [
       4
