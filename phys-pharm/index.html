@@ -314,14 +314,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-0057"></script>
-<script src="study-core.js?v=2026.12.14-0057"></script>
-<script src="data_core.js?v=2026.12.14-0057"></script>
-<script src="data_terms.js?v=2026.12.14-0057"></script>
-<script src="data_deep.js?v=2026.12.14-0057"></script>
-<script src="data_figures.js?v=2026.12.14-0057"></script>
-<script src="data_story_quiz.js?v=2026.12.14-0057"></script>
-<script src="data_questions.js?v=2026.12.14-0057"></script>
+<script src="config.js?v=2026.12.14-1138"></script>
+<script src="study-core.js?v=2026.12.14-1138"></script>
+<script src="data_core.js?v=2026.12.14-1138"></script>
+<script src="data_terms.js?v=2026.12.14-1138"></script>
+<script src="data_deep.js?v=2026.12.14-1138"></script>
+<script src="data_figures.js?v=2026.12.14-1138"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1138"></script>
+<script src="data_questions.js?v=2026.12.14-1138"></script>
 <script>
 (function () {
   "use strict";
@@ -1622,14 +1622,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (srs) html += '<span class="badge ' + (srs.lastCorrect ? 'ok' : 'bad') + '">SRS ' + (srs.level + 1) + '단계 (오답 ' + (srs.wrongCount || 0) + ')</span>';
     html += '</div>';
 
-    html += '<div class="q-stem">' + esc(q.stem) + '</div>';
+    html += '<div class="q-stem">' + esc(cleanSlideMeta(q.stem)) + '</div>';
 
     if (q.ungradable) {
       html += '<div class="box box-warn"><div class="box-title">⚠️ 미복원 채점 보류 문항 (학습용)</div>원문 선지 일부가 복원되지 않아 자동 채점·SRS·모의시험에서 제외됩니다. 아래 정답 확인으로 개념만 점검하세요.</div>';
       if (q.options && q.options.length) {
         html += '<div class="opt-list" style="margin-top:8px;">';
         q.options.forEach(function (o, i) {
-          html += '<div class="opt-btn" style="cursor:default">' + (i + 1) + ') ' + esc(o) + '</div>';
+          html += '<div class="opt-btn" style="cursor:default">' + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
         });
         html += '</div>';
       }
@@ -1649,7 +1649,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
           cls += " selected";
         }
         html += '<button class="' + cls + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOption(' + i + ')">';
-        html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + esc(o) + '</div>';
+        html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
         if (UI.revealed) {
           var note = (q.choiceNotes && q.choiceNotes[String(i)]) || (isAns ? "○ 정답 선지" : "✕ 오답 선지");
           html += '<div class="opt-note">' + esc(note) + '</div>';
@@ -2415,7 +2415,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-0057";
+      var cur = "2026.12.14-1138";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
