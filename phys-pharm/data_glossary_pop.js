@@ -804,6 +804,20 @@ window.PHYS_GLOSSARY_POP = [
     easy: "압축 속도가 너무 빠르거나 탄성 회복이 큰 분말에서 잘 생깁니다."
   },
   {
+    keys: ["CMC-Na"],
+    title: "CMC-Na (Sodium Carboxymethylcellulose · 카복시메틸셀룰로스 나트륨)",
+    tag: "공식 과학 용어 (시험 핵심)",
+    def: "음이온성 수용성 셀룰로스 유도체 고분자 — 현탁제 점증제·안정화제 및 정제 결합제로 사용.",
+    easy: "가교 형태로 만든 '크로스카르멜로오스 나트륨'은 물에 안 녹고 폭발적으로 팽창하는 초붕해제입니다."
+  },
+  {
+    keys: ["CMC"],
+    title: "CMC — 약제학 동음이의 약어 2가지! (문맥 구분 필수)",
+    tag: "공식 과학 용어 (시험 함정 주의)",
+    def: "① 20·22장(현탁제·정제): Carboxymethylcellulose(카복시메틸셀룰로스 — 점증제·결합제 고분자) / ② 21장(콜로이드·미셀): Critical Micelle Concentration(임계미셀농도 — 미셀이 형성되기 시작하는 계면활성제 최소 농도).",
+    easy: "카보폴·비검·벤토나이트·결합제와 함께 나오면 '고분자(카복시메틸셀룰로스)', 계면활성제·미셀·가용화와 함께 나오면 '임계미셀농도'입니다!"
+  },
+  {
     keys: ["진밀도", "비표면적", "공극률"],
     title: "진밀도 · 비표면적 · 공극률 (True density · Specific surface area · Porosity)",
     tag: "공식 과학 용어 (시험 핵심)",
