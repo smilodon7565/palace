@@ -384,7 +384,7 @@ function render(){
 
   $("subjects").innerHTML =
     `<thead><tr><th>과목</th>${standings.map(p => `<th>${p}</th>`).join("")}</tr></thead><tbody>` +
-    Object.entries(activeScores).map(([name, s]) => {
+    Object.entries(activeScores).sort(([a], [b]) => COURSE_CREDITS[b] - COURSE_CREDITS[a]).map(([name, s]) => {
       const r = rankSubject(s);
       const info = distSummary[name];
       const cls = [info ? "has-dist" : "", selectedSubject === name ? "active" : ""].filter(Boolean).join(" ");
