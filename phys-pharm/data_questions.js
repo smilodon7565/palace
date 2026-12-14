@@ -303,12 +303,29 @@ window.PHYS_QUESTIONS = [
     "group": "제약용 고분자의 기능 · 요구 특성",
     "freq": 2,
     "ppt": "S2 · S27",
-    "type": "essay",
-    "stem": "Polymers for Pharmaceutical Applications 5가지 이상 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "제약용 고분자(Polymers for Pharmaceutical Applications)의 약제학적 기능으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "정제의 맛 차폐(taste masking) 및 필름 코팅(film forming)",
+      "유효성분과 공유결합하여 새로운 약리 수용체 친화력을 직접 창출",
+      "매트릭스·막 시스템을 이용한 약물 방출 제어(controlled release)",
+      "액제·현탁제의 점도 및 유동성 조절(rheology modifier)",
+      "빛·산소·위산 등으로부터 유효성분 보호 및 안정화(drug protection)"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
     "answerText": "taste masking(맛 차폐), film forming/coating(필름 형성·코팅), controlled release(방출 제어), rheology modifier(점도·유동성 조절), drug protection/stabilization(약물 보호·안정화), tablet binder(결합제), targeted delivery(표적 수송), bioavailability 향상 중 5가지",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 고분자는 맛 차폐·필름 코팅에 핵심적으로 쓰임 (PPT S2, S27)",
+      "1": "✕ 제약용 고분자는 불활성 첨가제이며, 약리 활성을 직접 생성하지 않음",
+      "2": "○ 서방성·장용성 등 방출 제어의 핵심 소재 (S2, S35)",
+      "3": "○ 현탁제·겔·점안제 등에서 점도·유동성 조절 (S23, S27)",
+      "4": "○ 분해 환경으로부터 약물 보호·안정화 (S2, S27)"
+    },
     "exp": [
       "PPT S2 \"제약에서의 기능\"과 S27 \"요구 특성\"에서 그대로 고르면 된다: 코팅(film forming), 결합(binder), 맛 차폐(taste masking), 보호·안정화(protection), 약물운반체, 방출제어(controlled release), 표적수송, 점도 조절(rheology modifier).",
       "영어로 묻는 문제라 21-11 보기 표현(taste masking, film forming, control release of drug, rheology modifier, drug protection) 5개를 그대로 외워 두면 가장 안전하다."
@@ -321,8 +338,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "고분자를 배우는 이유는 첨가제 때문 — 첨가제의 상당수가 고분자라서 각 고분자의 성질을 알아야 첨가제를 이해하고 최적의 완제의약품을 설계할 수 있다."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -373,12 +390,29 @@ window.PHYS_QUESTIONS = [
     "group": "부가중합 vs 축합중합 · Copolymer(random/교대/block/graft) · Polymer blend · IPN",
     "freq": 3,
     "ppt": "S4–10",
-    "type": "essay",
-    "stem": "다음(그림 20-6, 두 개 이상의 단량체로 이루어진 고분자)을 설명하는 것은? (그림 문제)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "고분자의 단량체 배열(공중합체) 및 고분자 블렌드에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "두 종류 단량체가 규칙 없이 배열된 구조는 랜덤 공중합체(random copolymer)이다.",
+      "같은 단량체끼리 긴 덩어리로 연결된 블록 공중합체(block copolymer)는 물리적 혼합물인 블렌드(blend)와 동일하다.",
+      "주사슬 A에 다른 단량체 B 사슬이 곁가지로 결합한 구조는 그라프트 공중합체(graft copolymer)이다.",
+      "두 단량체가 규칙적으로 번갈아 배열된 구조는 교대 공중합체(alternate copolymer)이다.",
+      "기출의 전형적 비교에서 단일상 공중합체는 Tg 1개, 비혼화성 고분자 블렌드는 Tg 2개를 보인다."
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
     "answerText": "위에서부터 Homopolymer – Random copolymer – Alternate copolymer – Block copolymer – Graft copolymer",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ AABABB 형태 = 랜덤 공중합체(random copolymer) (S9)",
+      "1": "✕ 블록 공중합체는 공유결합으로 이어진 단일 분자이며, 물리적 혼합인 blend와 다름",
+      "2": "○ 주사슬에 다른 사슬이 가지로 붙으면 graft copolymer (S9)",
+      "3": "○ ABABAB 형태 = 교대 공중합체(alternate copolymer) (S9)",
+      "4": "○ 단일상 공중합체 Tg 1개 vs 비혼화성 polymer blend Tg 2개 (S10)"
+    },
     "exp": [
       "그림 순서대로: 한 종류 단량체만 = Homopolymer / 두 단량체가 무작위 = Random / 번갈아 = Alternate(교대) / 같은 것끼리 덩어리 = Block / 주사슬에 다른 사슬이 가지로 = Graft (S9).",
       "함께 나온 문구: copolymer = Tg 1개, polymer blend = Tg 2개(물리적 혼합) (S10).",
@@ -397,8 +431,8 @@ window.PHYS_QUESTIONS = [
       "세 단량체면 copolymer가 아니라 terpolymer; Pluronic은 EO·PO 블록 3개짜리 트리블록 공중합체.",
       "블렌드는 물리적 혼합이라 Tg 2개, 공중합체는 Tg 1개 — 비교 포인트."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -487,12 +521,26 @@ window.PHYS_QUESTIONS = [
     "group": "Poloxamer (Pluronic®)",
     "freq": 2,
     "ppt": "S9",
-    "type": "short",
-    "stem": "Pluronic 설명 나오고 뭔지 쓰는 문제 · nonionic triblock copolymers composed of polyoxypropylene (1 hydrophobic central chain) and polyoxyethylene (2 hydrophilic chains) · surfactant (due to amphiphilic property) : increasing aqueous solubility of poorly water-soluble drugs · inhibition of multidrug resistance in cancer cells",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "비이온성 삼원블록 공중합체(PEO–PPO–PEO)로, 저온에서는 액체였다가 체온 부근에서 가역적 열감응성 겔을 형성하는 고분자는?",
+    "options": [
+      "Poloxamer (Pluronic®)",
+      "Poly(lactic-co-glycolic acid) (PLGA)",
+      "Carbomer (Carbopol®)",
+      "Povidone (PVP)",
+      "Hypromellose (HPMC)"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "Poloxamer (Pluronic®)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ Poloxamer(Pluronic®) = 친수성 PEO–소수성 PPO–친수성 PEO 비이온성 삼원블록 공중합체",
+      "1": "✕ PLGA는 생분해성 폴리에스터 공중합체",
+      "2": "✕ Carbomer는 가교 폴리아크릴산(음이온성) 점증제",
+      "3": "✕ PVP는 비이온성 수용성 단일중합체(결합제)",
+      "4": "✕ HPMC는 셀룰로스 에터 유도체로 삼원블록 공중합체가 아님"
+    },
     "exp": [
       "제시문 키워드: nonionic triblock copolymer, 가운데 소수성 polyoxypropylene(PPO) 1개 + 양옆 친수성 polyoxyethylene(PEO) 2개 = PEO–PPO–PEO → Poloxamer(상품명 Pluronic®) (S9).",
       "양친매성이라 계면활성제로 난용성 약물 용해도↑, 찬물에 녹고 온도가 오르면 겔이 되는 온도감응성 물리적 겔(S25) 로도 출제된다."
@@ -504,14 +552,9 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "세 단량체면 copolymer가 아니라 terpolymer; Pluronic은 EO·PO 블록 3개짜리 트리블록 공중합체."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Poloxamer (Pluronic®)",
-      "Pluronic®",
-      "Poloxamer"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch17_18_21",
@@ -520,12 +563,28 @@ window.PHYS_QUESTIONS = [
     "group": "결정성 vs 무정형 고분자 · Tm(1차 전이) · Tg(2차 전이)",
     "freq": 1,
     "ppt": "S14–15",
-    "type": "essay",
-    "stem": "결정형 고분자와 무정형 고분자의 온도 증가 시 일어나는 변화를 비교 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "결정형 고분자와 무정형 고분자의 온도 증가 시 열전이 거동을 비교한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "일반적으로 동일 고분자에서 Tg는 항상 Tm보다 높다.",
+      "결정형 고분자는 녹는점(Tm)에서 결정이 용융되며 비부피(V)가 급격히 불연속적으로 증가한다(1차 열전이).",
+      "무정형 고분자는 Tg보다 낮은 온도에서는 고무상(rubbery), 높은 온도에서는 유리상(glassy)으로 존재한다.",
+      "반결정형(semicrystalline) 고분자는 결정 영역의 Tm과 무정형 영역의 Tg를 모두 나타낼 수 있다.",
+      "무정형 고분자는 뚜렷한 Tm이 없고 유리전이온도(Tg)에서 비부피-온도 곡선의 기울기만 변한다(2차 열전이)."
+    ],
+    "answers": [
+      1,
+      3,
+      4
+    ],
     "answerText": "결정형 : 녹는점(Tm)에서 결정이 용융되며 부피가 급격히 증가(1차 열전이) / 무정형 : 뚜렷한 융점 없이 유리 전이온도(Tg) 부근의 넓은 온도 범위에서 부피가 점진적으로 변하며 유리상 → 고무상으로 연화(2차 열전이)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 항상 Tg < Tm (보통 Tg ≈ 0.5~0.8 Tm [K])",
+      "1": "○ 결정 용융(Tm)은 부피·엔탈피가 불연속 변하는 1차 열전이",
+      "2": "✕ 반대: Tg 이하 = 단단한 유리상(glassy), Tg 이상 = 유연한 고무상(rubbery)",
+      "3": "○ 반결정형 고분자는 Tg와 Tm을 모두 가짐",
+      "4": "○ 유리전이(Tg)는 기울기(열팽창계수·열용량)만 변하는 2차 열전이"
+    },
     "exp": [
       "결정형: 사슬이 규칙적으로 배열되어 있다가 녹는점(Tm)에서 한꺼번에 녹음 → 부피가 급격히 증가 = 1차 열전이, DSC에서 흡열 피크 (S14–15).",
       "무정형: 불규칙한 유리 구조라 날카로운 녹는점이 없고, Tg 부근 넓은 온도 범위에서 유리상 → 고무상으로 서서히 연화 = 2차 열전이, DSC에서 기준선 이동 (S14–15).",
@@ -539,8 +598,8 @@ window.PHYS_QUESTIONS = [
       "씹는 제형(금연 껌)은 입안 37 °C에서 말랑해야 하니 Tg ≈ 37 °C 고분자를 쓴다."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -629,12 +688,28 @@ window.PHYS_QUESTIONS = [
     "group": "Tg ↑ / Tg ↓ 인자 · 가소제",
     "freq": 5,
     "ppt": "S16–17",
-    "type": "essay",
-    "stem": "Tg 문제 객관식 (보기 복원 X)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "고분자의 유리전이온도(Tg)를 높이는 요인으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "주사슬에 유연한 에터 결합(–O–)이나 긴 지방족 곁가지 도입",
+      "부피가 크고 단단한(bulky) 측쇄기 또는 극성·이온성 작용기 도입",
+      "고분자 사슬의 분자량(사슬 길이) 증가",
+      "저분자 가소제(plasticizer) 첨가",
+      "사슬 간 가교결합(cross-linking) 밀도 증가"
+    ],
+    "answers": [
+      1,
+      2,
+      4
+    ],
     "answerText": "Tg가 높아지는 조건 : 사슬 길이↑, 측쇄기 부피↑·극성(이온형), 유연성↓, 선형(곁가지↓), 교차결합↑, 가 공 속도↑, 가소제 X",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 유연한 결합·긴 지방족 곁가지는 내부 가소화 효과로 Tg를 낮춤",
+      "1": "○ bulky/극성 측쇄기 → 사슬 회전 장벽·분자간 인력↑ → Tg↑",
+      "2": "○ 사슬 길이↑ → 말단 자유부피↓ → Tg↑",
+      "3": "✕ 가소제는 사슬 사이 자유부피를 늘려 Tg를 낮춤",
+      "4": "○ 가교결합↑ → 사슬 운동 제한 → Tg↑"
+    },
     "exp": [
       "보기 복원은 안 됐지만 판단 원리는 하나: 사슬이 움직이기 어려울수록 Tg↑ (S16–17).",
       "Tg↑: 사슬 길이↑, 측쇄 부피↑·극성/이온형, 유연성↓(경직 골격), 가교↑, 가공 속도↑ / Tg↓: 짧은 사슬, 유연한사슬, 가소제."
@@ -642,8 +717,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -731,12 +806,26 @@ window.PHYS_QUESTIONS = [
     "group": "수평균 Mn · 중량평균 Mw · 다분산도 PD",
     "freq": 3,
     "ppt": "S18–19",
-    "type": "short",
-    "stem": "고분자 분자량 측정 기준 2가지는?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "다분산(polydisperse) 고분자의 평균 분자량을 표현하는 대표적인 두 기준(Mn, Mw)과 다분산지수(PDI)에 대한 설명으로 옳은 것은?",
+    "options": [
+      "수평균 분자량(Mn)과 중량평균 분자량(Mw)이 있으며, 사슬 크기가 서로 다르면 항상 Mn > Mw (PDI < 1)이다.",
+      "수평균 분자량(Mn)과 중량평균 분자량(Mw)이 있으며, 사슬 크기가 서로 다르면 항상 Mw > Mn (PDI = Mw/Mn > 1)이다.",
+      "수평균 분자량은 무거운 사슬에 더 큰 가중치를 부여하므로 항상 점도평균 분자량(Mv)보다 크다.",
+      "Mn은 광산란법으로, Mw는 삼투압법으로만 측정할 수 있다.",
+      "단분산(monodisperse) 고분자에서는 Mw가 Mn의 정확히 2배가 된다."
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "number(수평균 분자량 Mn), weight(중량평균 분자량 Mw)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 부등호 반대: 항상 Mw ≥ Mn",
+      "1": "○ 다분산 고분자에서는 Mw > Mn이며 PDI = Mw/Mn > 1 (단분산일 때만 Mn = Mw, PDI = 1)",
+      "2": "✕ 무거운 사슬 가중치가 큰 것은 Mw이며, 보통 Mn < Mv ≤ Mw",
+      "3": "✕ 반대: 삼투압(총괄성) → Mn, 광산란 → Mw",
+      "4": "✕ 단분산(모든 사슬 크기 동일)에서는 Mn = Mw, PDI = 1"
+    },
     "exp": [
       "분자량 분포가 있어 평균으로 표현: 수평균 Mn(사슬 개수 기준, number) / 중량평균 Mw(무거운 사슬에 가중, weight) (S18).",
       "Mw ≥ Mn이고, 둘의 비 PD = Mw/Mn이 1에 가까울수록 크기가 고르다."
@@ -747,15 +836,9 @@ window.PHYS_QUESTIONS = [
       "두 배치의 Mn이 똑같이 25,000이어도 PD가 1.2 vs 2.8로 다르면 성질이 다르다 → Mn만 보고 바꿔 쓰면 안 되고 Mw·PD도 확인."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "number(수평균 분자량 Mn), weight(중량평균 분자량 Mw)",
-      "수평균 분자량 Mn",
-      "중량평균 분자량 Mw",
-      "number, weight"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch17_19_21",
@@ -764,12 +847,28 @@ window.PHYS_QUESTIONS = [
     "group": "수평균 Mn · 중량평균 Mw · 다분산도 PD",
     "freq": 3,
     "ppt": "S18–19",
-    "type": "essay",
-    "stem": "(1) polymer 몰질량을 표현하는 방식 (2) polymer chain 크기가 다르다면 이 두 개의 관계는?",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "고분자의 몰질량(분자량) 표현 방식과 크기 분포에 따른 관계로 옳은 것을 모두 고르시오.",
+    "options": [
+      "사슬 크기가 서로 다른 다분산 고분자에서는 일반적으로 Mn < Mv ≤ Mw가 성립한다.",
+      "모든 고분자 사슬의 크기가 완전히 동일하면 Mn = Mw = Mv이다.",
+      "Mw는 각 사슬의 질량 분율을 가중치로 쓰므로 저분자량 사슬의 영향을 가장 크게 받는다.",
+      "삼투압법 같은 총괄성 측정은 분자 수에 비례하므로 Mw를 직접 제공한다.",
+      "대표적인 평균 분자량 표현에는 수평균(Mn), 중량평균(Mw), 점도평균(Mv)이 있다."
+    ],
+    "answers": [
+      0,
+      1,
+      4
+    ],
     "answerText": "(1) Mn(number), Mw(weight), viscosity (점도평균) (2) 크기가 같으면 Mn ≈ Mw, 크기가 다르면 Mn ≠ Mw (Mw > Mn, 다분산도가 1에서 멀어짐)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 다분산계에서는 Mn < Mv ≤ Mw 관계가 성립",
+      "1": "○ 단분산계(사슬 크기 동일)에서는 모든 평균값이 같음",
+      "2": "✕ Mw는 고분자량(무거운) 사슬의 영향을 더 크게 받음",
+      "3": "✕ 삼투압은 입자 수(몰수)에 비례하므로 Mn을 제공",
+      "4": "○ Mn(수평균), Mw(중량평균), Mv(점도평균)가 대표 3가지"
+    },
     "exp": [
       "(1) number(Mn), weight(Mw), viscosity(Mv) 세 가지 (S18; 점도평균은 Mark-Houwink 식과 연결, 21장 S24).",
       "(2) 사슬 크기가 모두 같으면 Mn = Mw(PD = 1, 단분산). 크기가 다르면 무거운 사슬이 Mw를 끌어올려 Mw > Mn, PD가 1에서 멀어진다 (S18–19 Batch 1 PD 1.2 vs Batch 2 PD 2.8)."
@@ -777,8 +876,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -788,12 +887,26 @@ window.PHYS_QUESTIONS = [
     "group": "수평균 Mn · 중량평균 Mw · 다분산도 PD",
     "freq": 3,
     "ppt": "S18–19",
-    "type": "essay",
-    "stem": "고분자 분자량 측정 기준 3가지 쓰시오. (단답형)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "고분자 분자량 측정 기준 3가지(Mn, Mw, Mv)와 각각의 대표 측정법이 바르게 짝지어진 것은?",
+    "options": [
+      "Mn — 삼투압법 / Mw — 광산란법 / Mv — 고유점도법(Mark–Houwink 식)",
+      "Mn — 고유점도법 / Mw — 삼투압법 / Mv — 광산란법",
+      "Mn — 광산란법 / Mw — 고유점도법 / Mv — 삼투압법",
+      "Mn — 광산란법 / Mw — 삼투압법 / Mv — 고유점도법",
+      "Mn — 삼투압법 / Mw — 고유점도법 / Mv — 광산란법"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "수평균 분자량(Mn), 중량평균 분자량(Mw), 점도평균 분자량(Mv)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 삼투압(총괄성) → Mn, 광산란 → Mw, 고유점도([η]=KM^a) → Mv",
+      "1": "✕ Mn·Mw·Mv 측정법 모두 오류",
+      "2": "✕ 측정법 연결 오류",
+      "3": "✕ Mn과 Mw의 측정법이 바뀜",
+      "4": "✕ Mw와 Mv의 측정법이 바뀜"
+    },
     "exp": [
       "수평균(Mn), 중량평균(Mw), 점도평균(Mv) (S18). PPT에는 Mn·Mw와 PD 계산이 나오고, 3가지를 요구하면 점도평균까지 쓴다.",
       "※ 강의자료에는 Mn, Mw와 다분산도(PD)가 나옵니다. \"3가지\"를 요구하면 2019 족보 답안처럼 viscosity(점도평균)를 추가하세요."
@@ -801,8 +914,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -812,12 +925,29 @@ window.PHYS_QUESTIONS = [
     "group": "하이드로겔 · 화학적 겔 · 물리적 겔 형성 방법",
     "freq": 2,
     "ppt": "S24–25",
-    "type": "essay",
-    "stem": "Physical gel의 형성 3가지 이상 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "물리적 겔(Physical gel)의 형성 기전과 특성에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "수소결합(hydrogen bonding)에 의한 가교망 형성",
+      "이온성 복합화(ionic complexation, 예: 음이온 알긴산 + Ca²⁺)",
+      "소수성 상호작용(hydrophobic interaction)에 의한 회합(예: Poloxamer 열감응 겔)",
+      "비가역적 공유결합 가교(covalent cross-linking)로 형성되어 온도·pH 변화에도 절대 풀리지 않는다.",
+      "결정 영역의 물리적 연결(crystallization) 또는 입체복합체(stereocomplex) 형성"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
     "answerText": "hydrogen bonding(수소결합), hydrophobic interaction(소수성 상호작용), complexation(복합체 형성)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 수소결합은 대표적 물리적 겔 기전",
+      "1": "○ 알긴산–Ca²⁺ 이온 가교는 대표적 물리적 겔 기전",
+      "2": "○ 소수성 상호작용(Poloxamer 등)은 대표적 물리적 겔 기전",
+      "3": "✕ 공유결합 가교는 화학적 겔(chemical gel)이며, 물리적 겔은 가역적임",
+      "4": "○ 결정 영역 연결·입체복합체도 물리적 겔 기전"
+    },
     "exp": [
       "물리적 겔 = 비공유결합으로 생긴 겔: 수소결합(hydrogen bonding), 소수성 상호작용(hydrophobic interaction), 복합체 형성(complexation) (S25).",
       "예: PVA(수소결합), MC·HPMC·Pluronic(온도↑ 시 소수성 상호작용으로 겔화), 알긴산 + Ca²⁺ 또는 키토산(복합체). 공유결합 가교 = 화학적 겔과 구별."
@@ -829,8 +959,8 @@ window.PHYS_QUESTIONS = [
       "온도감응성: MC, HPMC, Pluronic은 찬물에 녹고 데우면 겔이 된다. 알긴산(−) + Ca²⁺ 또는 키토산(+) = 복합체겔."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -923,12 +1053,26 @@ window.PHYS_QUESTIONS = [
     "group": "알긴산 · 카라기난 · 키토산 · 펙틴 · 잔탄검 · 히알루론산",
     "freq": 4,
     "ppt": "S33–34",
-    "type": "short",
-    "stem": "chitosan 설명 나오고 쓰는 문제 · is obtained from chitin (found in shrimp, crab, and lobster shells) · cationic polymer · gelling and adhesive properties · drug carrier, tablet excipient, disintegrant, tablet coating",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "새우·게 등 갑각류 껍질의 키틴(chitin)을 탈아세틸화하여 얻으며, 산성 조건에서 양전하를 띠어 점막부착성과 투과촉진 효과를 보이는 천연 고분자는?",
+    "options": [
+      "Xanthan gum (잔탄검)",
+      "Chitosan (키토산)",
+      "Alginic acid (알긴산)",
+      "Pectin (펙틴)",
+      "Hyaluronic acid (히알루론산)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "Chitosan (키토산)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 잔탄검은 미생물 발효 유래 음이온성 점증제",
+      "1": "○ Chitosan은 키틴의 탈아세틸화 유도체로 산성에서 –NH₃⁺ 양전하를 띠어 음전하 점막에 부착",
+      "2": "✕ 알긴산은 해조류 유래 음이온성 다당류(Ca²⁺로 겔화)",
+      "3": "✕ 펙틴은 식물 유래 음이온성 갈락투론산 다당류",
+      "4": "✕ 히알루론산은 음이온성 글리코사미노글리칸(CD44 표적)"
+    },
     "exp": [
       "키워드: chitin에서 얻음(새우·게·랍스터 껍질), cationic polymer, gelling·점막 점착성 → Chitosan (S34).",
       "셀룰로오스 다음으로 풍부한 천연 고분자, 흡수 촉진(paracellular 투과↑), 마이크로스피어·붕해제·결합제로 쓰인다."
@@ -936,14 +1080,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Chitosan (키토산)",
-      "키토산",
-      "Chitosan"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch17_21_14",
@@ -952,12 +1091,26 @@ window.PHYS_QUESTIONS = [
     "group": "알긴산 · 카라기난 · 키토산 · 펙틴 · 잔탄검 · 히알루론산",
     "freq": 4,
     "ppt": "S33–34",
-    "type": "short",
-    "stem": "히알루론산 특징 제시해주고 주관식으로 답 쓰는 문제",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "N-아세틸글루코사민과 글루쿠론산의 반복 단위로 이루어진 음이온성 생체 고분자로, 관절액·안구 유리체에 풍부하며 CD44 수용체 표적 전달에 활용되는 것은?",
+    "options": [
+      "Hyaluronic acid (히알루론산)",
+      "Ethylcellulose (에틸셀룰로스)",
+      "Chitosan (키토산)",
+      "Carrageenan (카라기난)",
+      "Guar gum (구아검)"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "Hyaluronic acid (히알루론산)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 히알루론산(HA)은 관절액·세포외기질의 음이온성 생체 고분자이자 CD44 리간드",
+      "1": "✕ 에틸셀룰로스는 수불용성 반합성 셀룰로스 유도체",
+      "2": "✕ 키토산은 갑각류 유래 양이온성 고분자",
+      "3": "✕ 카라기난은 해조류 유래 황산화 갈락탄",
+      "4": "✕ 구아검은 씨앗 유래 비이온성 갈락토만난"
+    },
     "exp": [
       "키워드: N-acetyl-D-glucosamine + β-glucuronic acid, 체내 존재, 관절염·안과·창상치유, 생체적합성·비면역원성 → Hyaluronic acid (S34).",
       "예: Solaraze 겔(2.5% HA + 3% diclofenac), Seprafilm(수술 후 유착 방지)."
@@ -965,14 +1118,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Hyaluronic acid (히알루론산)",
-      "히알루론산",
-      "Hyaluronic acid"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch17_17_7",
@@ -981,14 +1129,28 @@ window.PHYS_QUESTIONS = [
     "group": "PLGA · PEG · PEGylation",
     "freq": 4,
     "ppt": "S27 · S35",
-    "type": "essay",
-    "stem": "단백질을 PEGylation 하여 혈관 투여 시 얻을 수 있는 효과 2가지",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "단백질 의약품을 PEGylation 하여 혈관 투여할 때 얻을 수 있는 효과로 옳은 것을 모두 고르시오.",
+    "options": [
+      "용해도 및 물리화학적 안정성 향상",
+      "혈중 순환시간(반감기) 증가 및 투여 간격 연장",
+      "단백질 분해효소(protease)에 의한 분해 억제",
+      "면역원성·항원성 감소 및 대식세포(RES) 포식 회피",
+      "신장 사구체 여과에 의한 신속한 배설 촉진"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "① 혈중 순환시간(반감기) 증가 ② 면역원성 감소·단백질 분해효소로부터 보호 (그 밖에 용해도·안정성 향상)",
     "choiceNotes": {
-      "0": "혈중 순환시간(반감기) 증가 — 친수성 PEG 껍질이 옵소닌 흡착·대식세포 포획을 막고, 크기가 커져 신장 여과 감소",
-      "1": "면역원성 감소 + 단백질 분해효소로부터 보호 — PEG가 표면 항원 부위를 가림. 그 밖에 용해도·안정성 향상도 답이 된다 (S27–28 PEG, 수업에서 \"PEGylation하면 혈중 순환 시간 증가\" 강조)."
+      "0": "○ 친수성 PEG 사슬이 용해도와 안정성을 높임",
+      "1": "○ 유체역학적 크기 증가·RES 회피로 반감기 대폭 증가",
+      "2": "○ 입체 장애(steric hindrance)로 분해효소 접근 차단",
+      "3": "○ 친수성 껍질이 항원 결정기를 가려 면역원성 감소",
+      "4": "✕ 반대: 겉보기 분자량 증가로 신장 사구체 여과(배설)가 '억제'됨"
     },
     "exp": [],
     "conceptNote": [],
@@ -998,8 +1160,8 @@ window.PHYS_QUESTIONS = [
       "생분해성 고분자는 침식(erosion)으로 약을 내보낸다. 대표: PLGA(FDA 주사용 허가)."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1009,12 +1171,26 @@ window.PHYS_QUESTIONS = [
     "group": "PLGA · PEG · PEGylation",
     "freq": 4,
     "ppt": "S27 · S35",
-    "type": "essay",
-    "stem": "PEGylation 시 혈관 순환시간이 증가되는 이유는?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "단백질 약물이나 나노입자를 PEGylation 했을 때 혈관 내 순환시간이 증가하는 핵심 기전으로 가장 옳은 것은?",
+    "options": [
+      "PEG가 혈관 내피세포의 음전하와 강하게 결합해 약물을 혈관 벽에 고정시킨다.",
+      "PEG가 대식세포의 옵소닌 수용체를 직접 길항하여 체내 면역계 전체를 마비시킨다.",
+      "PEG가 표면을 강한 소수성으로 바꿔 알부민과 비가역적으로 결합함으로써 간 대사를 차단한다.",
+      "PEG가 표면에 친수성 수화 껍질(hydrophilic shell)을 형성해 혈장 단백질(옵소닌) 흡착과 대식세포(RES) 제거를 막고, 겉보기 크기를 키워 신배설을 줄인다.",
+      "PEG가 단백질의 분자량을 절반 이하로 줄여 세포 내 수동 확산을 촉진한다."
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "PEG가 표면에 친수성 껍질(hydrophilic shell)을 만들어 혈장 단백질(옵소닌) 흡착과 대식세포에 의한 포획 을 막고, 유체역학적 크기를 키워 신장 여과를 줄이기 때문",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ PEG는 비이온성 중성 고분자로 정전기 결합하지 않음",
+      "1": "✕ 대식세포 수용체를 마비시키는 것이 아니라 옵소닌 흡착 자체를 입체적으로 차단",
+      "2": "✕ PEG는 강한 친수성(비소수성) 고분자",
+      "3": "○ 친수성 수화 껍질(stealth 효과) → 옵소닌 흡착·RES 포식 회피 + 사구체 여과 감소",
+      "4": "✕ 오히려 겉보기 분자량(유체역학적 크기)이 커짐"
+    },
     "exp": [
       "PEG는 친수성 사슬이 물을 끌어안아 단백질 표면에 친수성 껍질(hydrophilic shell)을 만든다 → 혈장 단백질(옵소닌)이 잘 붙지 않아 대식세포(RES)가 인식·포획하지 못함.",
       "동시에 유체역학적 크기가 커져 사구체에서 신장 여과가 줄어든다 → 두 효과로 혈중에 오래 머문다."
@@ -1022,8 +1198,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1033,12 +1209,29 @@ window.PHYS_QUESTIONS = [
     "group": "PLGA · PEG · PEGylation",
     "freq": 4,
     "ppt": "S27 · S35",
-    "type": "essay",
-    "stem": "단백질약물을 PEGylation 하게 될 경우의 약물동태학적 변화에 대해 서술하시오. (2020 중간고사, 참고 문항)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "단백질 의약품을 PEGylation 했을 때 나타나는 약물동태학적(PK) 변화로 옳은 것을 모두 고르시오.",
+    "options": [
+      "투여 빈도(투여 간격) 단축 필요",
+      "전신 청소율(Clearance, CL) 감소",
+      "혈중농도-시간 곡선하 면적(AUC) 증가",
+      "혈중 반감기(t₁/₂) 연장",
+      "신장 사구체 여과에 의한 소실 속도 감소"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
     "answerText": "혈중 반감기·순환시간 증가(AUC 증가), 청소율 감소, 투여 간격 연장 가능",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 반감기가 길어지므로 투여 간격을 '연장'(투여 빈도 감소)할 수 있음",
+      "1": "○ RES 제거·신배설 억제 → 청소율(CL) 감소",
+      "2": "○ CL 감소 → 동일 용량에서 AUC(=Dose/CL) 증가",
+      "3": "○ 순환시간 증가 → 반감기 연장",
+      "4": "○ 유체역학적 반지름 증가로 사구체 여과 통과 감소"
+    },
     "exp": [
       "분포 : 유체역학적 크기가 커지고 친수성 껍질이 생겨 혈관 밖·조직으로의 분포가 줄고 혈중에 오래 머무름. 종양처럼혈관이 새는 조직에는 EPR 효과로 축적될 수 있음",
       "대사·제거 : 단백질 분해효소의 접근을 막아 분해 감소, 옵소닌 흡착과 대식세포(RES) 포획 감소, 신장 여과 감소(크기증가) → 청소율↓",
@@ -1049,8 +1242,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1060,12 +1253,29 @@ window.PHYS_QUESTIONS = [
     "group": "PLGA · PEG · PEGylation",
     "freq": 4,
     "ppt": "S27 · S35",
-    "type": "essay",
-    "stem": "PEG 설명 나오고 쓰는 문제, PEG로 얻을 수 있는 효과",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "Polyethylene glycol(PEG) 및 PEGylation에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "반복 단위가 –(CH₂–CH₂–O)–인 수용성·비이온성·생체적합성 고분자이다.",
+      "분자량에 따라 액체(저분자량)부터 왁스상 고체(고분자량)까지 다양한 성상을 갖는다.",
+      "단백질·리포좀 표면에 결합시키면 친수성 껍질(hydrophilic shell)을 만들어 옵소닌 흡착을 줄인다.",
+      "강한 양이온 전하를 띠어 음전하 DNA와 정전기 복합체를 형성하는 것이 주용도이다.",
+      "단백질의 면역원성 감소와 효소 분해 보호에 활용된다."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
     "answerText": "Polyethylene glycol (PEG) / PEGylation → hydrophilic shells(친수성 껍질), prolonged blood circulation(혈중 순환 연장)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ PEG = 친수성·비이온성 폴리에터 고분자",
+      "1": "○ PEG 400은 액체, PEG 4000/6000은 고체(좌제·연고 기제 등)",
+      "2": "○ 친수성 껍질 형성(stealth 효과) → 순환시간 연장",
+      "3": "✕ PEG는 중성(비이온성); DNA 복합체용 양이온 고분자는 PEI 등",
+      "4": "○ 면역원성 저감 및 프로테아제 보호 효과"
+    },
     "exp": [
       "제시문 키워드: 대표 수용성 합성 고분자, 분자량에 따라 액체(< 약 1,000)~고체, FDA 주사용 승인 → Polyethylene glycol(PEG) (S28 표 17-3).",
       "효과: 단백질·리포솜에 붙이면(PEGylation) hydrophilic shell → prolonged blood circulation(혈중 순환 연장), 면역원성↓."
@@ -1073,8 +1283,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1122,12 +1332,29 @@ window.PHYS_QUESTIONS = [
     "group": "우수한 현탁제의 성질 · 외용 로션의 조건",
     "freq": 4,
     "ppt": "S4",
-    "type": "essay",
-    "stem": "현탁제의 성질을 서술하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "이상적인 약제학적 현탁제(suspension)가 갖추어야 할 성질로 옳은 것을 모두 고르시오.",
+    "options": [
+      "침강층이 단단한 케이크(cake)를 형성하지 않아야 한다.",
+      "입자 크기 분포가 좁고 일정해 방치 중 결정 성장(오스트발트 숙성)이 최소화되어야 한다.",
+      "외용 로션으로 쓸 때는 피부에 바른 뒤 잘 흘러내리고 건조가 매우 느려야 한다.",
+      "입자가 천천히 침강하고, 침강하더라도 가볍게 흔들면 쉽게 재분산되어야 한다.",
+      "정지 시에는 점도가 높아 침강을 막고, 흔들거나 따를 때는 점도가 낮아지는 유사소성·틱소트로피 흐름이 유리하다."
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
     "answerText": "위 ①~③ + 외용 로션 조건",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ caking 방지가 최우선 과제",
+      "1": "○ 입도 균일성이 오스트발트 숙성을 줄임",
+      "2": "✕ 외용 로션은 바르기 쉽되 흘러내리지 않고 적당히 빨리 건조되어 보호막을 형성해야 함",
+      "3": "○ 느린 침강 + 쉬운 재분산은 현탁제 기본 조건",
+      "4": "○ 유사소성·틱소트로피 유동성이 저장 안정성과 사용성을 동시에 만족"
+    },
     "exp": [
       "현탁제는 입자가 응집하지 않고 균일하게 분포되어 있거나, 침전하더라도 약간의 흔들림으로 쉽게 재분산되면 물리적으로 안정한 것으로 간주한다. (S4 주요개념)",
       "서술 답안 뼈대 (S4): ① 현탁된 물질이 빨리 가라앉지 않아야 함 ② 가라앉은 입자는 딱딱한 cake를 만들지 않고 흔들면 균일하게 재분산 ③ 병에서 잘 따라지고 주사바늘을 통과하도록 점도가 너무 높지 않아야 함.",
@@ -1140,8 +1367,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "현탁제는 약물 입자가 균일하게 분포되어야 투여량에 따라 정확한 용량이 들어간다 — 균일성이 중요."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1151,24 +1378,35 @@ window.PHYS_QUESTIONS = [
     "group": "우수한 현탁제의 성질 · 외용 로션의 조건",
     "freq": 4,
     "ppt": "S4",
-    "type": "short",
-    "stem": "우수한 현탁제의 성질 — 알맞은 것을 고르시오. · 점도가 (높아 / 낮아) 현탁된 물질이 (빨리 / 늦게) 가라앉아야 한다. · 밑바닥으로 가라앉은 물질은 흔들었을 때 (어렵게 / 쉽게) 재분산된다. · (소성 / 유사소성 / 경화성) 물질은 이러한 성질을 만족한다.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "우수한 현탁제의 조건에 대한 빈칸 (A)~(D)의 조합으로 옳은 것은?\n· 정지 시 점도가 ( A ) 현탁된 물질이 ( B ) 가라앉아야 한다.\n· 밑바닥에 침강된 입자는 흔들 때 ( C ) 재분산되어야 한다.\n· 흐름 특성은 ( D ) 흐름이 바람직하다.",
+    "options": [
+      "(A) 높아 — (B) 늦게 — (C) 쉽게 — (D) 팽창성(dilatant)",
+      "(A) 높아 — (B) 늦게 — (C) 쉽게 — (D) 유사소성(pseudoplastic)",
+      "(A) 높아 — (B) 빨리 — (C) 어렵게 — (D) 뉴턴(Newtonian)",
+      "(A) 낮아 — (B) 늦게 — (C) 쉽게 — (D) 팽창성(dilatant)",
+      "(A) 낮아 — (B) 빨리 — (C) 쉽게 — (D) 유사소성(pseudoplastic)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "높아, 늦게 / 쉽게 / 유사소성",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 팽창성(dilatant)은 전단속도 증가 시 점도가 증가해 따르기 어려움",
+      "1": "○ 정지 시 점도 높음 → 늦게 침강 → 쉽게 재분산 + 흔들면 점도가 낮아지는 유사소성 흐름",
+      "2": "✕ 빨리 침강·재분산 곤란은 불량 현탁제",
+      "3": "✕ 점도가 낮으면 빨리 침강하며, 팽창성은 흔들수록 점도가 커져 부적합",
+      "4": "✕ 정지 시 점도가 낮으면 침강이 빨라짐"
+    },
     "exp": [
       "방치 상태(전단이 거의 없을 때)는 점도가 높아 침강이 느리고, 흔들 때(높은 전단)는 점도가 낮아져 잘 따라지는 유사소성 흐름이 이상적이다. (S20)"
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "높아, 늦게 / 쉽게 / 유사소성"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_23_11",
@@ -1177,22 +1415,36 @@ window.PHYS_QUESTIONS = [
     "group": "우수한 현탁제의 성질 · 외용 로션의 조건",
     "freq": 4,
     "ppt": "S4",
-    "type": "short",
-    "stem": "다음 중 우수한 현탁제를 제제하는 방법으로 옳은 것을 모두 고르시오. (보기 복원 X) ✔ · 빨리 가라앉지 않는다. ✔ · Cake 형성하지 않는다.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "우수한 현탁제를 제제화하기 위한 설계 원칙으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "단단한 케이크(cake)를 형성하지 않도록 조절된 응집(controlled flocculation)을 활용한다.",
+      "입자가 빨리 가라앉지 않도록 입자 크기를 줄이거나 분산매 점도를 적절히 높인다.",
+      "용기에서 쉽게 따를 수 있고 흔들면 균일하게 재분산되도록 구조화된 비히클(structured vehicle)을 사용한다.",
+      "입자와 분산매의 밀도차를 줄이면 Stokes 침강속도를 낮출 수 있다.",
+      "해교계(deflocculated)로만 설계하여 침강 용적비(F)를 가능한 한 0에 가깝게 만든다."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "빨리 가라앉지 않는다, cake를 형성하지 않는다",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 조절된 응집은 느슨한 침강층을 만들어 caking 방지",
+      "1": "○ v ∝ d²/η → d↓, η↑로 침강 속도 저감",
+      "2": "○ 구조화된 비히클(벤토나이트·잔탄검 등)로 재분산성·안정성 확보",
+      "3": "○ v ∝ (ρs − ρ0) → 밀도차 감소 시 침강속도 감소",
+      "4": "✕ 해교계에서 F가 너무 작으면 조밀한 caking이 발생"
+    },
     "exp": [],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "빨리 가라앉지 않는다, cake를 형성하지 않는다"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_24_7",
@@ -1453,12 +1705,26 @@ window.PHYS_QUESTIONS = [
     "group": "Stokes 법칙 · 자유 침강 vs 간섭 침강",
     "freq": 1,
     "ppt": "S7",
-    "type": "essay",
-    "stem": "1) Stokes 지름(d_st)의 정의를 쓰시오.  2) Stokes 침강속도 식을 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "Stokes 지름(d_st)의 정의와 Stokes 침강속도 식으로 바르게 짝지어진 것은?",
+    "options": [
+      "d_st: 같은 속도로 침강하는 구형 입자의 직경 / v = d(ρs − ρ0)g / (18η)",
+      "d_st: 같은 속도로 침강하는 구형 입자의 직경 / v = d²(ρs − ρ0)g / (18η)",
+      "d_st: 같은 표면적을 갖는 구형 입자의 직경 / v = 18η / [d²(ρs − ρ0)g]",
+      "d_st: 같은 부피를 갖는 구형 입자의 직경 / v = d²(ρs − ρ0)g / (18η)",
+      "d_st: 같은 속도로 침강하는 구형 입자의 반지름 / v = 2d²(ρs − ρ0)g / (9η)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "1) Stokes 지름(dst ) : 같은 속도로 침강하는 구형 입자의 직경 2) v = d 2 (ρs − ρo )g / 18ηo 개념 정리 v = d 2 (ρs − ρo )g / 18ηo (식 20-2) v : 침강 속도(cm/s), d : 입자 직경(cm), ρs , ρo : 분산상과 분산매의 밀도, g : 중력 가속도, ηo : 분산매의 점도(poise)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 직경 d가 제곱(d²)되어야 함",
+      "1": "○ Stokes 지름 = 동일 침강속도를 갖는 등가 구의 직경, v = d²(ρs−ρ0)g / (18η)",
+      "2": "✕ 식의 분자·분모가 뒤집혔고 표면적 등가 직경(d_s)과 혼동",
+      "3": "✕ 같은 부피의 구 직경은 부피 등가 직경(d_v)",
+      "4": "✕ d는 반지름이 아니라 직경(반지름 r이면 v = 2r²Δρg/(9η))"
+    },
     "exp": [
       "침강 속도를 줄이려면 : 입자 지름↓(d 2에 비례하므로 가장 효과적), 밀도차(ρs − ρo)↓, 분산매 점도 ηo↑",
       "100 mL당 고체 2 g 이하(또는 0.5 g)인 묽은 현탁제 → 입자가 서로 간섭하지 않는 자유 침강(free settling)",
@@ -1470,8 +1736,8 @@ window.PHYS_QUESTIONS = [
       "Stokes 식에서 침강을 늦추는 법: 입자 지름↓(제곱으로 효과 큼), 밀도 차↓, 분산매 점도↑. 진한 현탁제는 입자 끼리 방해해서(간섭 침강) Stokes 식이 그대로 맞지 않아 공극률 ε로 보정한다."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1481,12 +1747,26 @@ window.PHYS_QUESTIONS = [
     "group": "침강용적 F · F∞ · 응집도 β · 예제 20-3",
     "freq": 6,
     "ppt": "S10–11",
-    "type": "calc",
-    "stem": "물에 분산된 10% (v/v) 마그네슘 카보네이트 현탁제의 초기 용적은 Vo = 100 mL이고 최종 침강 용적은 Vu = 30 mL일 때, 해교된 현탁제 의 침강 용적 F∞의 값은? (단, 응결도 β = 1.3이다.)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "물에 분산된 10% (v/v) 마그네슘 카보네이트 현탁제의 초기 용적 V₀ = 100 mL, 응집계 최종 침강 용적 Vu = 30 mL이고 응집도 β = 1.3일 때, 침강용적비 F와 해교계 침강용적비 F∞는?",
+    "options": [
+      "F = 3.00, F∞ = 2.31",
+      "F = 0.30, F∞ = 0.13",
+      "F = 0.30, F∞ = 0.39",
+      "F = 0.30, F∞ ≈ 0.23",
+      "F = 0.23, F∞ = 0.30"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "F = 0.30, F∞ = 0.23 개념 정리 F = 30 / 100 = 0.30 F∞ = F / β = 0.30 / 1.3 = 0.23",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 비율을 100으로 나누지 않은 자릿수 오류",
+      "1": "✕ 공식 오적용",
+      "2": "✕ β를 나누지 않고 곱한 함정 (0.30×1.3 = 0.39)",
+      "3": "○ F = Vu/V0 = 30/100 = 0.30, β = F/F∞ → F∞ = 0.30/1.3 ≈ 0.23",
+      "4": "✕ F와 F∞가 바뀜 (항상 F ≥ F∞)"
+    },
     "exp": [
       "F = Vu/V₀ = 30/100 = 0.30 → F∞ = F/β = 0.30/1.3 = 0.23 (S10–11, 예제 20-3 그대로)",
       "함정: 문제에 \"10% (v/v)\"·\"5% w/v\" 같은 농도가 나와도 계산에 쓰지 않는다. 쓰는 값은 V₀, Vu, β 세 개뿐."
@@ -1499,8 +1779,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "F = 1일 때 제일 이상적 — 소비자가 한 달 보관해도 가라앉은 게 안 보이기 때문."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false,
     "calcExpected": 0.23,
     "calcTol": 0.03
@@ -1512,20 +1792,34 @@ window.PHYS_QUESTIONS = [
     "group": "침강용적 F · F∞ · 응집도 β · 예제 20-3",
     "freq": 6,
     "ppt": "S10–11",
-    "type": "calc",
-    "stem": "초기 용적 100 mL, 응집계의 최종 침강 용적 60 mL, 응집도 β=1.6이다. 해교계의 침강용적비 F∞를 구하시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "초기 용적 100 mL인 현탁제에서 응집계의 최종 침강 용적이 60 mL이고 응집도 β = 1.6일 때, 해교계의 침강용적비 F∞는?",
+    "options": [
+      "0.375",
+      "0.960",
+      "0.400",
+      "0.600",
+      "2.667"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "0.375",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ F = 60/100 = 0.60, F∞ = F / β = 0.60 / 1.6 = 0.375",
+      "1": "✕ F×β = 0.60×1.6 = 0.960 (곱셈 함정)",
+      "2": "✕ 1 − F = 0.400 (상등액 비율)",
+      "3": "✕ 0.600은 응집계의 침강용적비 F 자체",
+      "4": "✕ β/F = 1.6/0.60 (분자·분모 역전)"
+    },
     "exp": [
       "F=60/100=0.60, F∞=F/β=0.60/1.6=0.375입니다."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false,
     "calcExpected": 0.375,
     "calcTol": 0.01
@@ -1537,20 +1831,34 @@ window.PHYS_QUESTIONS = [
     "group": "침강용적 F · F∞ · 응집도 β · 예제 20-3",
     "freq": 6,
     "ppt": "S10–11",
-    "type": "calc",
-    "stem": "물에 분산된 5% (w/v) A라는 현탁제의 침강용적 F(∞) 계산하면? (초기용적 100 mL, 최종침강용적 72 mL, 응결도 β 1.2)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "물에 분산된 5% (w/v) 현탁제 A의 초기 용적은 100 mL, 최종 침강 용적은 72 mL, 응결도 β = 1.2이다. 해교계 침강용적비 F∞는?",
+    "options": [
+      "0.50",
+      "0.864",
+      "1.67",
+      "0.72",
+      "0.60"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "0.6 개념 정리 F = 72 / 100 = 0.72 F∞ = 0.72 / 1.2 = 0.6",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 계산 오류",
+      "1": "✕ 0.72×1.2 = 0.864 (곱셈 함정)",
+      "2": "✕ β/F = 1.2/0.72 (분자·분모 역전)",
+      "3": "✕ 0.72는 응집계 침강용적비 F",
+      "4": "○ F = 72/100 = 0.72, F∞ = 0.72 / 1.2 = 0.60"
+    },
     "exp": [
       "F = 72/100 = 0.72 → F∞ = 0.72/1.2 = 0.6 (S10–11)"
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false,
     "calcExpected": 0.6,
     "calcTol": 0.02
@@ -1562,20 +1870,34 @@ window.PHYS_QUESTIONS = [
     "group": "침강용적 F · F∞ · 응집도 β · 예제 20-3",
     "freq": 6,
     "ppt": "S10–11",
-    "type": "calc",
-    "stem": "현탁제 A의 초기 용적은 100 mL, 최종 침강 용적은 48이다. 응집도 β = 1.2일 때 해교된 현탁제 용적을 구하라.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "현탁제 A의 초기 용적은 100 mL, 응집계 최종 침강 용적은 48 mL, 응집도 β = 1.2일 때 해교계 침강용적비 F∞는?",
+    "options": [
+      "0.40",
+      "0.576",
+      "0.48",
+      "2.50",
+      "0.25"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "0.4 개념 정리 F = 48 / 100 = 0.48 F∞ = 0.48 / 1.2 = 0.4",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ F = 48/100 = 0.48, F∞ = 0.48 / 1.2 = 0.40",
+      "1": "✕ 0.48×1.2 = 0.576 (곱셈 함정)",
+      "2": "✕ 0.48은 응집계 F",
+      "3": "✕ 1/F∞ = 2.50 (역수 함정)",
+      "4": "✕ 계산 오류"
+    },
     "exp": [
       "F = 48/100 = 0.48 → F∞ = 0.48/1.2 = 0.4 (S10–11). \"해교된 현탁제 용적\"을 물으면 F∞를 답한다."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false,
     "calcExpected": 0.4,
     "calcTol": 0.02
@@ -1638,12 +1960,26 @@ window.PHYS_QUESTIONS = [
     "group": "물리적으로 안정한 현탁제 제조법 · 응집제(전해질/계면활성제/친수성 고분자)",
     "freq": 5,
     "ppt": "S15–19",
-    "type": "short",
-    "stem": "현탁제를 응결시키는 물질 3가지를 적으시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "현탁제에서 조절된 응집(controlled flocculation)을 유도하기 위해 사용하는 응집제(flocculating agent) 3가지 분류로 옳은 것은?",
+    "options": [
+      "전해질, 가소제, 소수성 활택제",
+      "가소제, 차광제, 감미제",
+      "항산화제, 킬레이트제, 보존제",
+      "전해질(electrolytes), 계면활성제(surfactants), 친수성 고분자(hydrophilic polymers)",
+      "유동화제, 활택제, 붕해제"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "전해질, 계면활성제, 친수성 고분자",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 가소제·소수성 활택제는 응집제 분류가 아님",
+      "1": "✕ 코팅·관능 개선 첨가제",
+      "2": "✕ 화학적·미생물학적 안정화 첨가제",
+      "3": "○ 응집제 3대 분류 = 전해질(제타전위 감소) · 계면활성제 · 친수성 고분자(가교 형성)",
+      "4": "✕ 고형 정제 첨가제"
+    },
     "exp": [
       "전해질 : 입자 간 전기적 장벽(zeta potential) 감소 → 가교 형성 → 느슨한 floc",
       "계면활성제 : 농도에 따라 해교(습윤) 또는 응집 — CMC의 약 15배 이상이면 응집",
@@ -1661,12 +1997,9 @@ window.PHYS_QUESTIONS = [
       "응집제 세 가지 — 전해질, 계면활성제, 친수성 고분자. 전해질은 입자 간 반발력을 줄여 상대적으로 인력이 커지게해 뭉치게 한다.",
       "침강용적비가 1이 아니면 외관상 가치가 떨어지므로 CMC·카보폴·비검·트라가칸트·벤토나이트를 쓴다."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "전해질, 계면활성제, 친수성 고분자"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_18_3",
@@ -1889,12 +2222,26 @@ window.PHYS_QUESTIONS = [
     "group": "유동학적 고찰 · 이상적인 현탁화제",
     "freq": 1,
     "ppt": "S20",
-    "type": "essay",
-    "stem": "벤토나이트와 비검의 유동학적 특성 2가지 쓰기.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "현탁제의 구조화된 비히클(structured vehicle)로 널리 쓰이는 벤토나이트(bentonite)와 비검(Veegum)의 대표적인 유동학적 특성 2가지는?",
+    "options": [
+      "팽창성(dilatant)과 뉴턴(Newtonian)",
+      "틱소트로피(thixotropy)와 유사소성(pseudoplastic)",
+      "항복값이 0인 순수 뉴턴 흐름과 이장(syneresis)",
+      "네거티브 틱소트로피와 팽창성(dilatant)",
+      "뉴턴(Newtonian)과 소성(plastic) 없는 이상 유체"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "틱소트로피(thixotropy)와 유사소성(pseudoplastic) — 방치 시 겔 상태, 교반 시 흐름을 보임",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 팽창성은 전단 시 점도 증가, 뉴턴은 점도 일정",
+      "1": "○ 벤토나이트·비검은 방치 시 겔(고점도), 교반 시 졸(저점도)로 변하고 시간 의존적 회복을 보이는 틱소트로피·유사소성 특성",
+      "2": "✕ 뉴턴 유체가 아님",
+      "3": "✕ 반대 특성",
+      "4": "✕ 비뉴턴 유체임"
+    },
     "exp": [
       "벤토나이트·비검(Veegum)은 틱소트로피이면서 유사소성인 현탁화제 → 가만히 두면 겔처럼 굳어 입자를 붙잡고, 흔들면(전단↑) 점도가 떨어져 흐른다 (S20).",
       "비교: 트라가칸트·알긴산나트륨·CMC-Na는 유사소성(전단박화)만, 글리세린은 뉴턴성이라 부적합."
@@ -1904,8 +2251,8 @@ window.PHYS_QUESTIONS = [
       "이상적인 현탁화제 = 가만히 두면 걸쭉(높은 점도), 흔들거나 따를 때 묽음(낮은 점도) = 전단박화. 유사소성(트라가칸트, 알긴산나트륨, CMC-Na) + 틱소트로피(벤토나이트, 비검)이면 방치 시 겔, 흔들면 흐름."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -1957,12 +2304,28 @@ window.PHYS_QUESTIONS = [
     "group": "유제의 정의 · o/w vs w/o · 유화제 · 판별법",
     "freq": 7,
     "ppt": "S22–23",
-    "type": "essay",
-    "stem": "유제의 종류를 2가지로 간단하게 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "유제(emulsion)의 대표적인 두 형태(o/w형과 w/o형)에 대한 비교 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "정맥주사용 지방유제는 혈액과 혼화되어야 하므로 w/o형으로 제조한다.",
+      "o/w형(수중유형)은 기름이 분산상(내상), 물이 연속상(외상)으로 물로 희석할 수 있다.",
+      "Bancroft 법칙에 따라 고HLB(친수성) 유화제는 o/w형을, 저HLB(친유성) 유화제는 w/o형을 형성하기 쉽다.",
+      "w/o형(유중수형)은 물이 분산상(내상), 기름이 연속상(외상)으로 전기전도도가 매우 낮다.",
+      "w/o형 유제는 외상이 기름이므로 수용성 색소를 떨어뜨리면 전체에 빠르게 확산된다."
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
     "answerText": "o/w형(수중유형) : 유상이 소구(분산상)로 연속상인 물에 분산 — 내복·외용, 고HLB 유화제 / w/o형(유중수 형) : 수상이 소구로 연속상인 기름에 분산 — 외용, 저HLB 유화제",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 정맥주사용 유제(프로포폴 등)는 반드시 외상이 물인 o/w형",
+      "1": "○ o/w형은 외상이 물이므로 물로 희석 가능",
+      "2": "○ Bancroft 법칙: 유화제가 더 잘 녹는 상이 연속상(외상)이 됨",
+      "3": "○ w/o형은 외상이 기름(부도체)이므로 전기전도도가 매우 낮음",
+      "4": "✕ 수용성 색소는 외상이 물인 o/w형에서 전체로 확산됨"
+    },
     "exp": [
       "o/w(수중유형): 유상이 소구(분산상), 물이 연속상 → 내복용 대부분 + 외용, HLB 9~12 유화제 (S22, S27)",
       "w/o(유중수형): 수상이 소구(분산상), 기름이 연속상 → 외용, HLB 3~6 유화제.",
@@ -1971,8 +2334,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -2228,15 +2591,25 @@ window.PHYS_QUESTIONS = [
     "group": "응집력 > 부착력 · 유화제 3종(단분자막/다분자막/고체입자막) · HLB · Bancroft",
     "freq": 6,
     "ppt": "S24–28",
-    "type": "essay",
-    "stem": "emulsifier를 3가지로 분류하라.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "유화제(emulsifier)를 계면 막 형성 기전에 따라 3가지로 분류한 것으로 옳은 것은?",
+    "options": [
+      "전해질(이중층막), 소수성 고분자(결정막), 활택제(윤활막)",
+      "용해제(단분자막), 침전제(다분자막), 흡착제(입자막)",
+      "계면활성제(다분자막), 친수성 콜로이드(단분자막), 미세 고체 입자(공유결합막)",
+      "음이온성(단분자막), 양이온성(이중막), 비이온성(삼중막)",
+      "계면활성제(단분자막), 친수성 콜로이드(다분자막), 미세 고체 입자(입자막)"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "① 계면활성제 (단분자막) ② 친수성 콜로이드 (다분자막) ③ 미세한 고체 입자 (입자막)",
     "choiceNotes": {
-      "0": "계면활성제 — 계면에 흡착해 단분자막, 계면장력 감소 (S24, S26)",
-      "1": "친수성 콜로이드(아카시아, 젤라틴) — 유적 주위에 다분자막, 계면장력은 크게 못 낮추지만 점도↑ (S28)",
-      "2": "미세한 고체 입자(벤토나이트 등) — 계면에 흡착해 입자막 (S28)"
+      "0": "✕ 유화제 분류가 아님",
+      "1": "✕ 유화제 3분류가 아님",
+      "2": "✕ 단분자막과 다분자막이 서로 뒤바뀜",
+      "3": "✕ 이온성 분류는 계면활성제 하위 분류이며 막 종류와 무관",
+      "4": "○ 유화제 3분류: ① 계면활성제(단분자막) ② 친수성 콜로이드(다분자막, 아카시아·젤라틴) ③ 미세 고체 입자(입자막, 벤토나이트·수산화마그네슘)"
     },
     "exp": [
       "공통점 : 모두 분산된 입자 주위에 막을 형성해 합일을 방지 (S24)"
@@ -2244,8 +2617,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -2718,12 +3091,26 @@ window.PHYS_QUESTIONS = [
     "group": "유제 불안정화 4가지 · 크리밍과 Stokes 법칙 · 안정화 인자",
     "freq": 10,
     "ppt": "S34–37",
-    "type": "essay",
-    "stem": "비중이 0.90인 광유를 함유하는 어떤 o/w형 유탁액을 비중이 1.05인 수상에 분산시켰을 때, 기름 입자들이 5 μm의 평균 지름을 갖고 있 고, 외부상의 점도는 0.5 poise일 때, 속도는 얼마인가?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "비중 0.90인 광유(평균 지름 d = 5 μm)가 비중 1.05, 점도 η = 0.50 P인 수상에 분산된 o/w형 유제의 크리밍 속도(g = 981 cm/s², 아래 방향 양수)는?",
+    "options": [
+      "−8.18 × 10⁻⁶ cm/s",
+      "−1.64 × 10⁻⁵ cm/s",
+      "+4.09 × 10⁻⁶ cm/s (하향 침강)",
+      "−4.09 × 10⁻⁶ cm/s (상향 크리밍)",
+      "−4.09 × 10⁻⁴ cm/s"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "−4.08 × 10 −6 cm/s (음수 = 상향 크리밍)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 분모 18 대신 9를 쓴 계산 실수",
+      "1": "✕ d = 10 μm일 때의 값(지름 2배 → 속도 4배)",
+      "2": "✕ 부호 함정: 내상(0.90) < 외상(1.05)이므로 음수(상향 크리밍)",
+      "3": "○ d = 5×10⁻⁴ cm → v = (5×10⁻⁴)²×(0.90−1.05)×981 / (18×0.50) ≈ −4.09×10⁻⁶ cm/s (음수 = 상향)",
+      "4": "✕ μm → cm 단위 환산 오류(10⁻⁴ 대신 10⁻³)"
+    },
     "exp": [
       "v = d 2 (ρs − ρo )g / 18ηo = (5 × 10 −4) 2 × (0.90 − 1.05) × 981 / (18 × 0.5) v = −4.08 × 10 −6 cm/s ≈ −0.35 cm/day d는 cm 단위로 환산(5 μm = 5 × 10 −4 cm), g = 981 cm/s 2 , ρs = 분산상(기름) 0.90, ρo = 연속상(물) 1.05",
       "속도가 음(−)인 것은 분산상 밀도 < 연속상 밀도 → 기름방울이 위로 떠오르는 상향 크리밍(o/w)을 뜻함 (S36)",
@@ -2738,8 +3125,8 @@ window.PHYS_QUESTIONS = [
       "안정화 인자 4가지 중 유화제 막이 가장 중요. 입자가 작다고·점도가 높다고 무조건 안정하지 않고 \"최적값\"이 있다. 상용적비는 50:50 근처가 가장 안정(2차적 영향)."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -2785,12 +3172,29 @@ window.PHYS_QUESTIONS = [
     "group": "유제 불안정화 4가지 · 크리밍과 Stokes 법칙 · 안정화 인자",
     "freq": 10,
     "ppt": "S34–37",
-    "type": "essay",
-    "stem": "전상의 정의를 설명하고, 제조적인 측면의 의의를 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "유제의 전상(phase inversion) 현상과 제조적 의의에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "전상은 항상 열역학적으로 불가역적인 파괴(breaking)이므로 제조 공정에는 절대 활용할 수 없다.",
+      "제조 과정에서 의도적으로 전상을 거치면 매우 미세하고 균일한 액적(나노에멀전 등)을 얻을 수 있다.",
+      "조건 변화(온도, 상 부피비, 전해질 첨가 등)에 따라 o/w형이 w/o형으로 또는 그 반대로 바뀌는 현상이다.",
+      "다가 양이온(Ca²⁺ 등)을 1가 비누(Na-oleate)로 안정화된 o/w 유제에 넣으면 w/o형으로 전상될 수 있다.",
+      "비이온성 유화제를 쓴 o/w 유제를 상전이온도(PIT) 이상으로 가열하면 친수성이 줄어 w/o형으로 전상될 수 있다."
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
     "answerText": "전상(phase inversion) : 유제가 조건 변화에 따라 그 형이 변하는 현상 (o/w ↔ w/o)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 전상은 제조에 적극 활용되며, 단순 파괴(breaking/coalescence)와 구분됨",
+      "1": "○ PIT 전상법은 저에너지로 미세 유적을 얻는 대표 제조법",
+      "2": "○ 전상의 정확한 정의 (o/w ↔ w/o)",
+      "3": "○ Na-oleate(o/w) + Ca²⁺ → Ca-oleate(친유성, w/o)로 전상",
+      "4": "○ 온도 상승 → PEO 사슬 탈수 → 친유성 증가 → PIT 이상에서 w/o 전상"
+    },
     "exp": [
       "제조적 의의 : 제조 중 전상을 조절하면 흔히 더 우수한(미세하고 균일한) 제품을 만들 수 있지만, 제조 중·후에 다른 인자(온도, 전해질, 상용적비 등)에 의해 의도치 않게 전상이 일어나는 것은 곤란하다.",
       "분산상 부피분율이 약 0.74를 넘으면 전상이 일어남 (S39)"
@@ -2798,8 +3202,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -2809,12 +3213,26 @@ window.PHYS_QUESTIONS = [
     "group": "유제 불안정화 4가지 · 크리밍과 Stokes 법칙 · 안정화 인자",
     "freq": 10,
     "ppt": "S34–37",
-    "type": "essay",
-    "stem": "(a) 크리밍에 대한 설명이 문제에 주어지고 이 설명은 어떤 개념에 대한 설명인가? (b) 이 현상이 나타나지 않게 하기 위하여 ( )을 첨가해준 다.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "유제에서 분산 액적이 밀도차로 인해 상부 또는 하부에 농축되는 가역적 현상 (A)와, Stokes 식에 따라 외상의 점도를 높여 이를 억제하기 위해 넣는 첨가제 (B)는?",
+    "options": [
+      "(A) 오스트발트 숙성 — (B) 활택제(lubricant)",
+      "(A) 합일(coalescence) — (B) 유동화제(glidant)",
+      "(A) 크리밍(creaming) — (B) 후화제/점도증가제(thickening agent)",
+      "(A) 전상(phase inversion) — (B) 붕해제(disintegrant)",
+      "(A) 크리밍(creaming) — (B) 가소제(plasticizer)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "(a) 크리밍(creaming) (b) 후화제(점도증가제, thickening agent)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 오스트발트 숙성은 용해도 차이에 의한 입자 성장",
+      "1": "✕ 합일은 비가역적 액적 융합, 유동화제는 분말용 첨가제",
+      "2": "○ 밀도차에 의한 가역적 농축 = 크리밍, 외상 점도(η)를 높여 억제 = 후화제(점도증가제)",
+      "3": "✕ 전상은 상 반전, 붕해제는 정제용 첨가제",
+      "4": "✕ 가소제는 고분자 필름 Tg 저하용"
+    },
     "exp": [
       "※ 2015 원본에서 문항 번호가 복구되지 않은 문제입니다.",
       "(a) 중력 때문에 분산된 입자·floc이 위나 아래로 분리되는 현상 = 크리밍(creaming), 흔들면 복원되는 가역 과정(S34, S36)",
@@ -2823,8 +3241,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3127,12 +3545,26 @@ window.PHYS_QUESTIONS = [
     "group": "연고 기제의 분류 : 탄화수소 · 흡수 · w/o 유제 · o/w 유제(수세성) · 수용성",
     "freq": 6,
     "ppt": "S42–44",
-    "type": "short",
-    "stem": "원래는 수분을 함유하지 않으나 수분을 흡수해서 w/o형 또는 o/w형 유제가 될 수 있는 것은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "원래는 수분을 함유하지 않으나, 상당량의 수분을 흡수하여 w/o형 또는 o/w형 유제가 될 수 있는 반고형 연고 기제는?",
+    "options": [
+      "수용성 기제 (Water-soluble base)",
+      "건식 과립 기제 (Dry granule base)",
+      "하이드로겔 기제 (Hydrogel base)",
+      "흡수 기제 (Absorption base)",
+      "유지성 기제 (Oleaginous base)"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "흡수 기제 (absorption base)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 수용성 기제(PEG 연고 등)는 물에 녹아 씻겨 나감",
+      "1": "✕ 연고 기제 분류가 아님",
+      "2": "✕ 하이드로겔은 이미 다량의 물을 함유",
+      "3": "○ 흡수 기제(무수 라놀린, 친수 바셀린 등)는 무수 상태에서 물을 흡수해 w/o 유제를 형성(일부 유화형은 추가 흡수)",
+      "4": "✕ 유지성 기제(바셀린 등)는 소수성으로 물을 거의 흡수하지 못함"
+    },
     "exp": [
       "흡수 기제 = 탄화수소 기제에 계면활성제(콜레스테롤, 라놀린 등)를 넣어 원래 물은 없지만 물을 흡수해 w/o 유제가되는 기제 (S43). 예: 친수성 바셀린, 무수 라놀린(물 35%까지 흡수).",
       "비교: 탄화수소 기제는 물을 거의 못 품고, 유제성 기제는 이미 물을 포함한 o/w."
@@ -3140,14 +3572,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "흡수 기제 (absorption base)",
-      "absorption base",
-      "흡수 기제"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_24_13",
@@ -3191,24 +3618,35 @@ window.PHYS_QUESTIONS = [
     "group": "연고 기제의 분류 : 탄화수소 · 흡수 · w/o 유제 · o/w 유제(수세성) · 수용성",
     "freq": 6,
     "ppt": "S42–44",
-    "type": "short",
-    "stem": "반고체에 대한 설명.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "반고형(semisolid) 제제에 대한 물리약학적 정의와 특성으로 가장 옳은 것은?",
+    "options": [
+      "고체 입자만 존재하고 연속 액체상이 전혀 없는 무수 분체 계",
+      "체온보다 항상 100 °C 이상 높은 융점을 가져 피부에서 전혀 연화되지 않는 계",
+      "열역학적으로 항상 투명하고 단일상 용액으로만 존재하는 계",
+      "항복값이 0이며 모든 전단속도에서 점도가 일정한 순수 뉴턴 유체 계",
+      "고체와 액체 사이의 고유한 유동학적 특성을 가지며, 정지 시 형태를 유지하다가 일정 전단응력 이상에서 흐르는 계"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "고체와 액체 사이의 고유한 특성을 갖는 계",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 연고·크림·겔 모두 액체/유상 매트릭스를 포함",
+      "1": "✕ 피부 도포 시 쉽게 퍼지고 연화되어야 함",
+      "2": "✕ 크림·페이스트는 불투명한 다상 분산계",
+      "3": "✕ 반고체는 비뉴턴 유체(항복값 존재)",
+      "4": "○ 반고체 = 고체와 액체 사이의 고유 특성(항복값·소성/유사소성 흐름으로 도포 가능)"
+    },
     "exp": [
       "반고체(반고형제) = 고체와 액체 사이의 고유한 특성을 갖는 계 — 크림, 겔, 연고, 좌제 (S41–45)."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "고체와 액체 사이의 고유한 특성을 갖는 계"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_17_12",
@@ -3285,25 +3723,33 @@ window.PHYS_QUESTIONS = [
     "group": "제로겔 · 이장 · 팽윤 · 침윤 · 젤리 · 수가",
     "freq": 6,
     "ppt": "",
-    "type": "short",
-    "stem": "다음 (A)와 (B)에 들어갈 용어로 알맞은 것을 적으시오. 겔을 얼마동안 방치하면 자연적으로 오그라들어 액체 일부가 압출되어 나오는 (A) 현상이 일어나기도 하지만, 겔에 의해 액체가 흡수되어 부피가 증가하는 (B) 현상이 나타나기도 한다.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "겔의 두 가지 현상에 대한 빈칸 (A), (B)로 옳은 것은?\n· 겔을 방치하면 자연적으로 오그라들어 내부 액체 일부가 압출되어 나오는 현상: ( A )\n· 겔이 액체를 흡수하면서 부피가 뚜렷하게 증가하는 현상: ( B )",
+    "options": [
+      "(A) 이장(syneresis) — (B) 침윤(imbibition)",
+      "(A) 크리밍(creaming) — (B) 합일(coalescence)",
+      "(A) 침윤(imbibition) — (B) 팽윤(swelling)",
+      "(A) 이장(syneresis) — (B) 팽윤(swelling)",
+      "(A) 팽윤(swelling) — (B) 이장(syneresis)"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "(A) 이장 (syneresis) (B) 팽윤 (swelling)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ B는 부피 증가가 동반되므로 침윤이 아니라 팽윤",
+      "1": "✕ 크리밍·합일은 유제의 불안정성 현상",
+      "2": "✕ 침윤은 부피 증가 없이 액체를 흡수하는 현상",
+      "3": "○ 수축+액체 압출 = 이장(syneresis), 부피 증가 동반 액체 흡수 = 팽윤(swelling)",
+      "4": "✕ A와 B가 뒤바뀜"
+    },
     "exp": [],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "(A) 이장 (syneresis) (B) 팽윤 (swelling)",
-      "syneresis",
-      "swelling",
-      "이장   팽윤"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_15___1",
@@ -3312,12 +3758,26 @@ window.PHYS_QUESTIONS = [
     "group": "제로겔 · 이장 · 팽윤 · 침윤 · 젤리 · 수가",
     "freq": 6,
     "ppt": "",
-    "type": "short",
-    "stem": "겔이 측정할 수 있을 정도의 부피 증가를 수반하지 않으면서 일정량의 액체를 흡수 가능한 성질은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "겔이 측정할 수 있을 정도의 '부피 증가를 수반하지 않으면서' 일정량의 액체를 흡수할 수 있는 성질은?",
+    "options": [
+      "틱소트로피 (Thixotropy)",
+      "침윤 (Imbibition)",
+      "이장 (Syneresis)",
+      "팽윤 (Swelling)",
+      "전상 (Phase inversion)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "침윤 (imbibition)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 틱소트로피는 전단 후 시간 의존적 겔 회복 현상",
+      "1": "○ 침윤(imbibition) = 뚜렷한 부피 증가 없이 액체를 흡수하는 성질",
+      "2": "✕ 이장(syneresis)은 수축하며 액체를 내보내는 반대 현상",
+      "3": "✕ 팽윤(swelling)은 부피 증가를 '동반'한 액체 흡수",
+      "4": "✕ 전상은 유제의 o/w ↔ w/o 전환"
+    },
     "exp": [
       "부피가 늘어나면 팽윤(swelling), 부피 증가 없이 흡수하면 침윤(imbibition)",
       "침윤(imbibition) = 겔이 눈에 띌 정도로 부피가 늘지 않으면서 일정량의 액체를 흡수하는 성질. 부피가 늘면 팽윤(swelling), 액체를 짜내면 이장(syneresis) (구판 반고체 단원)."
@@ -3325,14 +3785,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "침윤 (imbibition)",
-      "imbibition",
-      "침윤"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch20_16_11",
@@ -3413,26 +3868,35 @@ window.PHYS_QUESTIONS = [
     "group": "제로겔 · 이장 · 팽윤 · 침윤 · 젤리 · 수가",
     "freq": 6,
     "ppt": "",
-    "type": "short",
-    "stem": "유지성(oleaginous) 및 w/o형 기제 100 g이 20 °C에서 흡수하는 물의 최대량?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "20 °C에서 유지성(oleaginous) 또는 w/o형 기제 100 g이 흡수할 수 있는 물의 최대량(g)을 뜻하는 용어는?",
+    "options": [
+      "산가 (Acid value)",
+      "HLB (Hydrophile-Lipophile Balance)",
+      "수가 (Water number)",
+      "금수 (Gold number)",
+      "요오드가 (Iodine value)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "수가 (water number)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 산가 = 유지 1 g 중 유리지방산 중화에 필요한 KOH mg 수",
+      "1": "✕ HLB = 계면활성제의 친수/친유 균형 지표",
+      "2": "○ 수가(water number) = 20 °C에서 기제 100 g이 흡수 가능한 최대 물의 양",
+      "3": "✕ 금수(gold number) = 금졸 보호작용의 정량 지표(작을수록 보호력 큼)",
+      "4": "✕ 요오드가 = 유지의 불포화도 지표"
+    },
     "exp": [
       "수가(water number) = 유지성(탄화수소) 기제나 w/o 기제 100 g이 20 °C에서 품을 수 있는 물의 최대량(g). 흡수기제의 물 흡수 능력을 비교하는 지표 (구판 반고체 단원)."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "수가 (water number)",
-      "water number",
-      "수가"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch21_16_1",
@@ -3557,14 +4021,25 @@ window.PHYS_QUESTIONS = [
     "group": "친용매성 vs 소용매성 vs 회합 콜로이드 (표 21-2)",
     "freq": 6,
     "ppt": "S5 · S9",
-    "type": "essay",
-    "stem": "소용매성 콜로이드를 제작하는 방법 2가지를 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "소용매성(lyophobic) 콜로이드를 제조하는 대표적인 두 가지 방법과 각 원리의 연결로 옳은 것은?",
+    "options": [
+      "자발적 용해법(단순 교반으로 형성)과 승화법(동결건조)",
+      "분산법(큰 입자를 콜로이드 크기로 분쇄·콜로이드 밀/초음파)과 응축법(과포화 용액에서 분자·이온을 핵생성·성장시킴)",
+      "투석법(반투막 여과)과 한외여과법(압력 여과)",
+      "염석법(전해질 다량 첨가)과 코아세르베이션법(반대 전하 혼합)",
+      "분산법(분자를 화학반응으로 성장)과 응축법(큰 입자를 기계적으로 분쇄)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "분산법(dispersion method), 응축법(condensation method)",
     "choiceNotes": {
-      "0": "분산법(dispersion method) — 초음파, 전기 아크, 분쇄 같은 물리적 힘으로 큰 입자를 잘게 부숨",
-      "1": "응축법(condensation method) — 고도 과포화에서 작은 핵을 생성·성장시키거나 환원·산화·가수분해·복분해 같은 화학반응 이용"
+      "0": "✕ 자발 형성은 친용매성(lyophilic) 콜로이드의 특성",
+      "1": "○ 소용매성 콜로이드는 자발 형성되지 않아 분산법(top-down) 또는 응축법(bottom-up) 필요",
+      "2": "✕ 투석·한외여과는 콜로이드 '정제' 방법",
+      "3": "✕ 염석·코아세르베이션은 침전·상분리 현상",
+      "4": "✕ 분산법과 응축법의 설명이 서로 뒤바뀜"
     },
     "exp": [
       "※ 원본에 문항 번호가 없어 임의 번호(15-5)로 표기했습니다.",
@@ -3573,8 +4048,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3584,20 +4059,37 @@ window.PHYS_QUESTIONS = [
     "group": "친용매성 vs 소용매성 vs 회합 콜로이드 (표 21-2)",
     "freq": 6,
     "ppt": "S5 · S9",
-    "type": "essay",
-    "stem": "소용매성 콜로이드의 특성을 모두 고르시오. (보기 복원 X)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "소용매성(lyophobic) 콜로이드의 특성으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "소량의 전해질을 첨가해도 전기이중층이 압축되어 쉽게 비가역적으로 응고·침전된다.",
+      "분산상 농도가 증가해도 분산계의 점도가 분산매에 비해 크게 증가하지 않는다.",
+      "대부분 무기 입자(금졸, 황화비소졸 등)로 이루어지며 단순 혼합으로는 자발적으로 형성되지 않는다.",
+      "건조 후 분산매를 다시 넣으면 쉽게 원래의 콜로이드 상태로 가역적 재분산된다.",
+      "분산상과 분산매 사이의 친화력이 거의 없어 입자 주위에 용매층(solvent sheath)을 형성하지 않는다."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
     "answerText": "입자 주위 용매층(solvent sheath) 형성 X, 분산상–분산매 사이 친화력 거의 없음, 물에 분산된 무기 입자, 특별한 방법(분산법·응축법) 필요, 낮은 전해질 농도에서도 불안정",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 소량 전해질에도 매우 불안정(Schulze–Hardy 법칙)",
+      "1": "○ 점도 변화가 매우 작음(친용매성은 점도 크게 증가)",
+      "2": "○ 주로 무기 입자이며 분산법·응축법 등 특수 처리 필요",
+      "3": "✕ 소용매성은 비가역적; 가역적 재분산은 친용매성 콜로이드 특성",
+      "4": "○ 친화력 거의 없음 → 용매층(수화층) 없음"
+    },
     "exp": [
       "키워드 정리 (S5, 표 21-2): 용매층(solvent sheath) 없음, 분산상–분산매 친화력 거의 없음, 보통 금·은·황 같은 무기 입자, 분산법·응축법이 필요, 점도가 거의 안 변함, 아주 낮은 농도의 전해질에도 불안정(입자 전하가 중화되어 응석)."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3716,12 +4208,26 @@ window.PHYS_QUESTIONS = [
     "group": "회합 콜로이드 · 미셀 · CMC",
     "freq": 4,
     "ppt": "S6–8 · S10",
-    "type": "essay",
-    "stem": "Micelle을 형성하기 시작하는 단량체의 농도를 무엇이라고 지칭하는지 영어로 full name을 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "양친매성 단량체가 회합하여 미셀(micelle)을 형성하기 시작하는 최소 농도의 정확한 영문 명칭과 CMC 부근 물성 변화로 옳은 것은?",
+    "options": [
+      "Critical Micelle Concentration — CMC 이상에서 표면장력과 당량전도도가 모두 급격히 증가한다.",
+      "Colloidal Micelle Coefficient — CMC 이하에서만 미셀이 자발적으로 형성된다.",
+      "Critical Micelle Constant — CMC는 온도나 전해질 첨가와 무관한 절대 상수이다.",
+      "Critical Membrane Concentration — CMC 이상에서 삼투압의 기울기가 급격히 커진다.",
+      "Critical Micelle Concentration — CMC 이상에서 표면장력은 거의 일정해지고 탁도(광산란)는 급격히 증가한다."
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "Critical Micelle Concentration (CMC, 임계미셀농도)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 표면장력은 일정해지고 당량전도도는 감소",
+      "1": "✕ 명칭 오류 및 CMC '이상'에서 미셀 형성",
+      "2": "✕ CMC는 온도·전해질(이온성 계면활성제 CMC 감소)·사슬 길이에 따라 변함",
+      "3": "✕ 삼투압은 입자 수에 비례하므로 미셀 회합 시 증가 기울기가 오히려 완만해짐",
+      "4": "○ CMC(Critical Micelle Concentration) 이상에서 표면장력 일정·탁도↑·삼투압 기울기↓·당량전도도↓"
+    },
     "exp": [
       "계면활성제(양친매성 물질)는 저농도에선 따로 존재하다가 일정 농도 이상에서 50개 이상 모여 미셀을 만든다. 그 시작 농도 = Critical Micelle Concentration(CMC, 임계미셀농도) (S6).",
       "CMC 이상에서는 표면장력이 더 이상 변하지 않는다(그림 21-3)."
@@ -3735,8 +4241,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "혈액 투여 시 CMC 이하로 희석되면 미셀이 깨지므로 \"CMC 농도는 중요해요\"."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3746,21 +4252,32 @@ window.PHYS_QUESTIONS = [
     "group": "회합 콜로이드 · 미셀 · CMC",
     "freq": 4,
     "ppt": "S6–8 · S10",
-    "type": "essay",
-    "stem": "회합콜로이드를 이루는 1) 성분과 2) 최소농도를 쓰시오. (full name in English)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "회합 콜로이드(association colloid)를 구성하는 기본 성분 (1)과 회합체가 형성되기 시작하는 최소 농도 (2)의 정확한 영문 표기는?",
+    "options": [
+      "(1) Hydrophobe → Coacervate / (2) Critical Coagulation Concentration (CCC)",
+      "(1) Amphiphile (surfactant) → Micelle / (2) Critical Micelle Concentration (CMC)",
+      "(1) Polymer → Hydrogel / (2) Glass Transition Temperature (Tg)",
+      "(1) Liposome → Vesicle / (2) Phase Inversion Temperature (PIT)",
+      "(1) Electrolyte → Floccule / (2) Critical Flocculation Concentration"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "1) Micelle (구성 성분 = amphiphile, 양친매성 물질/계면활성제) 2) Critical Micelle Concentration",
     "choiceNotes": {
-      "0": "회합 콜로이드를 이루는 구조 = micelle, 구성 성분은 amphiphile(양친매성 물질, 계면활성제) (S6)",
-      "1": "미셀이 생기는 최소 농도 = Critical Micelle Concentration (S6). full name을 영어로 쓰라는 조건에 주의."
+      "0": "✕ CCC는 전해질에 의한 소용매성 콜로이드 응고 농도",
+      "1": "○ 양친매성 물질(amphiphile)이 Critical Micelle Concentration(CMC) 이상에서 회합해 micelle 형성",
+      "2": "✕ Tg는 고분자 유리전이온도",
+      "3": "✕ PIT는 비이온 유화제 전상 온도",
+      "4": "✕ 현탁제 응집 관련 개념"
     },
     "exp": [],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3770,12 +4287,29 @@ window.PHYS_QUESTIONS = [
     "group": "회합 콜로이드 · 미셀 · CMC",
     "freq": 4,
     "ppt": "S6–8 · S10",
-    "type": "essay",
-    "stem": "구형 미셀이 친수성, 소수성 용매에 있을 때 각각의 모양을 그리고 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "구형 미셀이 친수성(극성) 용매와 소수성(비극성) 용매에 각각 존재할 때의 구조와 가용화 위치에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "수용액 내 정상 미셀에서는 난용성(소수성) 약물이 비극성 core 또는 palisade 층에 가용화된다.",
+      "친수성 용매에서도 소수성 꼬리가 물과 접하고 친수성 머리가 내부로 숨어야 엔트로피가 증가한다.",
+      "소수성(비극성) 용매에서는 역미셀(inverted micelle)을 이루어 탄화수소 꼬리가 바깥, 친수성 머리기가 안쪽을 향한다.",
+      "친수성(수성) 용매에서는 친수성 머리기가 바깥(물 쪽), 소수성 탄화수소 꼬리가 안쪽(core)을 향한다.",
+      "소수성 용매 내 역미셀에서는 극성(친수성) 약물이 안쪽 친수성 core에 가용화될 수 있다."
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
     "answerText": "친수성(극성) 용매 : 친수성 머리가 바깥(물 쪽), 탄화수소 꼬리가 안쪽 → 내부는 비극성 core / 소수성(비극 성) 용매 : 극성 머리가 안쪽으로 모이고 탄화수소 사슬이 바깥 연속상 쪽 → 역미셀",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 수용액 미셀의 비극성 core·palisade 층이 난용성 약물을 가용화",
+      "1": "✕ 정반대: 소수성 꼬리가 물에서 격리되어야 소수성 효과로 안정",
+      "2": "○ 역미셀(비극성 용매): 소수성 꼬리 밖, 친수성 머리 안",
+      "3": "○ 정상 미셀(수용액): 친수성 머리 밖, 소수성 꼬리 안",
+      "4": "○ 역미셀 내부 친수성 core에 극성 물질 가용화 가능"
+    },
     "exp": [
       "그림 21-4 : 수용매에서 구형 미셀, 소수성 용매에서 역미셀, 고농도에서 층상 미셀",
       "친수성(극성) 용매(물): 친수성 머리가 바깥(물 쪽), 탄화수소 꼬리가 안쪽으로 모여 속이 비극성 core인 구형 미셀(S7)",
@@ -3785,8 +4319,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -3833,12 +4367,26 @@ window.PHYS_QUESTIONS = [
     "group": "Faraday-Tyndall 효과 · 광산란 · 탁도 · 미셀의 분자량",
     "freq": 6,
     "ppt": "S12–14",
-    "type": "essay",
-    "stem": "광산란 정의 괄호 넣기 (a) 광산란 (b) 탁도",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "콜로이드의 광학적 성질에 관한 빈칸 (A), (B)로 바르게 짝지어진 것은?\n· 콜로이드 분산계에 강한 빛을 비출 때 입자에 의해 빛이 사방으로 산란되어 빛의 경로가 뿌옇게 보이는 현상: ( A )\n· 입사광이 단위 길이를 통과할 때 산란에 의해 감소하는 빛의 세기 분율(탁한 정도): ( B )",
+    "options": [
+      "(A) 브라운 운동 — (B) 상대점도(η_rel)",
+      "(A) Donnan 효과 — (B) 제타전위(ζ)",
+      "(A) 전기삼투 — (B) 탁도(turbidity, τ)",
+      "(A) Faraday–Tyndall 효과 — (B) 금수(gold number)",
+      "(A) Faraday–Tyndall 효과(광산란) — (B) 탁도(turbidity, τ)"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "17-24 : (a) 광산란 (b) 탁도 / 19-26 : A = Faraday-Tyndall effect, B = 분자량, C = 입자의 모양·크기",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 브라운 운동은 동력학적 성질, 상대점도는 유동학적 성질",
+      "1": "✕ Donnan·제타전위는 전기적 성질",
+      "2": "✕ 전기삼투는 전기동력학 현상",
+      "3": "✕ 금수는 보호작용 지표",
+      "4": "○ 콜로이드 광산란 경로 가시화 = Faraday–Tyndall 효과, 산란에 의한 투과광 감쇠 지표 = 탁도(τ)"
+    },
     "exp": [
       "(a) 콜로이드 입자가 빛을 흩뜨리는 현상 = 광산란(light scattering), Faraday-Tyndall 효과에 의존 (S12)",
       "(b) 산란 정도를 나타내는 값 = 탁도(τ) — 입사광이 용액 1 cm를 지날 때 줄어든 세기의 분율, 분자량에 비례 (S12)",
@@ -3847,8 +4395,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4041,12 +4589,26 @@ window.PHYS_QUESTIONS = [
     "group": "브라운 운동 · 확산 · 삼투압 · 침강 · 점도",
     "freq": 5,
     "ppt": "S17–24",
-    "type": "calc",
-    "stem": "콜로이드와 삼투압 관련 그래프(그림 21-8) 주고 1) y절편을 수식으로 쓰시오. 2) 이로 인해 측정할 수 있는 콜로이드의 성질은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "콜로이드 용액의 삼투압 그래프(π/c_g 대 c_g, 식 π/c_g = RT(1/M + Bc_g))에서 y절편의 수식 (1)과 이를 통해 구하는 콜로이드의 성질 (2)는?",
+    "options": [
+      "(1) RT / M — (2) 수평균 분자량(Mn)",
+      "(1) RT / M — (2) 입자의 제타전위(ζ)",
+      "(1) 1 / Mw — (2) 중량평균 분자량(Mw)",
+      "(1) B·RT — (2) 제2 비리알 계수만 측정 가능(분자량 불가)",
+      "(1) M / RT — (2) 수평균 분자량(Mn)"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "1) RT / M 2) 분자량(M) — 삼투압법 개념 정리 π / cg = RT (1/M + Bcg ) (식 21-14)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ c_g → 0일 때 y절편 = RT/M이며, 삼투압은 총괄성(입자 수 비례)이므로 수평균 분자량(Mn)을 구함",
+      "1": "✕ 제타전위는 전기영동으로 측정",
+      "2": "✕ 1/Mw가 y절편인 것은 광산란 그래프(Hc/τ 대 c)",
+      "3": "✕ B·RT는 기울기이며, y절편으로 분자량 M을 구함",
+      "4": "✕ 분자·분모가 역전됨(RT/M이 맞음)"
+    },
     "exp": [
       "직선 I : 이상 용액(B = 0), 묽은 구형 콜로이드 / 직선 II : 분산 물질에 대해 친화력 낮은 용매 / 직선 III : 친화력 높은 용매 (선형 친용매성 콜로이드)",
       "II와 III의 y절편이 같다 → 용매 종류와 상관없이 분자량은 동일. 기울기 B는 입자의 비대칭성, 용매-용질 상호작용 정도를 반영"
@@ -4054,8 +4616,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4065,20 +4627,34 @@ window.PHYS_QUESTIONS = [
     "group": "브라운 운동 · 확산 · 삼투압 · 침강 · 점도",
     "freq": 5,
     "ppt": "S17–24",
-    "type": "calc",
-    "stem": "콜로이드계의 상대 점도(relative viscosity)를 입자의 부피 분율로 나타낸 식은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "묽은 구형 콜로이드 분산계의 상대점도(η_rel = η/η₀)를 입자의 부피분율(φ)로 나타낸 Einstein 식과 고유점도([η]) 값은?",
+    "options": [
+      "η_rel = 2.5φ (1을 더하지 않음)",
+      "η_rel = 1 + 6πφ",
+      "η_rel = 1 − 2.5φ",
+      "η_rel = 1 + 0.5φ",
+      "η_rel = 1 + 2.5φ (구형 입자의 고유점도 상수 = 2.5)"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "Einstein 식 개념 정리 ηrel = η / η0 = 1 + 2.5ϕ (Einstein 식, 식 21-21)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 2.5φ는 비점도(η_sp = η_rel − 1)이며 상대점도는 1 + 2.5φ",
+      "1": "✕ 6π는 Stokes–Einstein 확산식의 계수",
+      "2": "✕ 부호 오류(입자 첨가 시 점도 증가)",
+      "3": "✕ 계수 오류(2.5가 맞음)",
+      "4": "○ Einstein 식: η_rel = η/η₀ = 1 + 2.5φ (구형·비상호작용 묽은 콜로이드)"
+    },
     "exp": [
       "Einstein 식: η = η₀(1 + 2.5φ) → 상대점도 η_rel = η/η₀ = 1 + 2.5φ (φ = 입자 부피분율) (S23). 묽은 구형 입자 콜로이드에 적용."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4163,14 +4739,25 @@ window.PHYS_QUESTIONS = [
     "group": "전기적·입체적 안정화 · Schulze-Hardy · DLVO · Hofmeister · Coacervation",
     "freq": 7,
     "ppt": "S33–34",
-    "type": "essay",
-    "stem": "친용매성 콜로이드의 안정화 방법 2가지",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "친용매성(lyophilic) 콜로이드가 안정하게 유지되는 핵심 안정화 기전 2가지로 옳은 것은?",
+    "options": [
+      "입자 크기 증대(오스트발트 숙성)와 밀도차 증가",
+      "DLVO 인력 극대화와 반데르발스 결합 강화",
+      "전기적 안정화(표면 전하 반발)와 입체적·용매화 안정화(입자 주위 두꺼운 보호 용매층 형성)",
+      "표면 전하 완전 중화(등전점 유지)와 탈수(알코올 첨가)",
+      "전해질 소량 첨가에 의한 감작작용과 고온 가열에 의한 변성"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "전기적 안정화(분산 입자에 전기적 하전 부여), 입체적 안정화(입자 주위를 보호 용매층으로 둘러쌈)",
     "choiceNotes": {
-      "0": "전기적 안정화 — 분산 입자에 전기적 하전을 주어 서로 밀어내게 함",
-      "1": "입체적 안정화 — 입자 주위를 보호 용매층(protective solvent sheath)으로 둘러싸 충돌해도 달라붙지 않게 함(친용매성 졸에서만 가능) (S33)"
+      "0": "✕ 침강·불안정화 요인",
+      "1": "✕ 인력 극대화는 응집·침전 유발",
+      "2": "○ 친용매성 콜로이드는 ① 전기적 하전 + ② 입자 주위 용매층(수화층·입체 장애)의 이중 안정화",
+      "3": "✕ 등전점 중화 + 탈수(알코올)는 친용매성 콜로이드를 오히려 침전(염석/탈용매화)시킴",
+      "4": "✕ 감작·변성은 불안정화 요인"
     },
     "exp": [],
     "conceptNote": [],
@@ -4183,8 +4770,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "소량 전해질은 하전을 부여해 안정화, 너무 많으면 오히려 응집 — Schulze-Hardy 규칙: 반대 전하 이온의 원자가가 클수록 응석력이 빠르게 증가."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4230,20 +4817,37 @@ window.PHYS_QUESTIONS = [
     "group": "전기적·입체적 안정화 · Schulze-Hardy · DLVO · Hofmeister · Coacervation",
     "freq": 7,
     "ppt": "S33–34",
-    "type": "essay",
-    "stem": "콜로이드계 안정성? (족보 복원 미흡) 1. 라이오포빅 2. 라이오필릭 3. 시트레이트 아세테이트 아이오다이드 4. 볼츠만 뭐시기? 5. 근처에 있는 다른 내용",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "콜로이드 안정성과 Hofmeister(이액) 계열 및 Schulze–Hardy 법칙에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "친용매성 콜로이드의 염석(salting out)에서는 이온의 수화능력이 큰 Hofmeister 계열 순으로 침전력이 크다(예: citrate > acetate > iodide).",
+      "친용매성 콜로이드는 소량의 전해질에는 안정하지만, 다량의 전해질을 넣으면 탈수되어 염석될 수 있다.",
+      "DLVO 이론에서 총 상호작용 에너지는 반데르발스 인력과 전기이중층 정전기적 반발력의 합으로 설명된다.",
+      "Schulze–Hardy 법칙에 따라 소용매성 콜로이드의 응고력은 반대 전하 이온의 원자가(가수)가 클수록 급격히 증가한다.",
+      "Hofmeister 계열에서 수화능력이 가장 작은 iodide(I⁻)가 citrate보다 항상 더 강한 염석 효과를 보인다."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "복원 불가 (보기 3은 Hofmeister series 순서 : citrate > acetate > iodide로 옳은 순서)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ Hofmeister series: citrate > tartrate > sulfate > acetate > chloride > nitrate > bromide > iodide",
+      "1": "○ 친용매성 콜로이드는 수화층이 있어 소량 전해질엔 안정하나, 다량 전해질·알코올로 탈수 시 침전",
+      "2": "○ DLVO = V_A(반데르발스 인력) + V_R(전기이중층 반발력)",
+      "3": "○ Schulze–Hardy 법칙: 응고력 ∝ z⁶ (3가 ≫ 2가 ≫ 1가)",
+      "4": "✕ 반대: 수화능력이 큰 citrate가 물을 더 강하게 빼앗아 염석력이 훨씬 큼"
+    },
     "exp": [
       "보기 1~2(lyophobic/lyophilic)는 안정화 방식 비교로 S33 내용(친용매성 = 전기적 + 입체적, 소용매성 = 전하로만), 보기 3 Hofmeister 순서 citrate > acetate > iodide는 옳은 순서 (S34), 보기 4 \"볼츠만\"은 DLVO 이론(정전기반발 + 반데르발스 인력) 관련으로 추정."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4288,12 +4892,26 @@ window.PHYS_QUESTIONS = [
     "group": "전기적·입체적 안정화 · Schulze-Hardy · DLVO · Hofmeister · Coacervation",
     "freq": 7,
     "ppt": "S33–34",
-    "type": "short",
-    "stem": "음하전 및 양하전 친수성 콜로이드를 섞으면 입자들은 서로 결합해 분산계에서 분리되어 콜로이드성 응집체가 풍부한 새로운 층을 형성하 는데 이것은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "음하전 친수성 콜로이드와 양하전 친수성 콜로이드를 혼합했을 때 입자들이 서로 결합해 분산계에서 분리되며 콜로이드 응집체가 풍부한 새로운 액체층을 형성하는 현상은?",
+    "options": [
+      "염석 (Salting out)",
+      "이장 (Syneresis)",
+      "코아세르베이션 (Coacervation)",
+      "투석 (Dialysis)",
+      "감작작용 (Sensitization)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "Coacervate (coacervation)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 염석은 다량 전해질에 의한 탈수 침전",
+      "1": "✕ 이장은 겔 수축에 의한 액체 압출",
+      "2": "○ 반대 전하 친수성 콜로이드 혼합 → 콜로이드 풍부층(coacervate) 분리 = 코아세르베이션(마이크로캡슐 제조에 응용)",
+      "3": "✕ 투석은 반투막을 이용한 저분자 전해질 제거",
+      "4": "✕ 감작작용은 소용매성 졸에 반대 전하 콜로이드 소량 첨가 시 응고 촉진"
+    },
     "exp": [
       "키워드: 음하전 + 양하전 친수성 콜로이드를 섞음 → 결합해 분리 → 콜로이드 응집체가 풍부한 새 층 = Coacervate(코아세르베이트) (S34).",
       "거대분자 용액이 두 액체층으로 나뉘는 현상은 코아세르베이션(coacervation)."
@@ -4301,14 +4919,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Coacervate (coacervation)",
-      "coacervation",
-      "Coacervate"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch21_22_1",
@@ -4317,12 +4930,26 @@ window.PHYS_QUESTIONS = [
     "group": "전기적·입체적 안정화 · Schulze-Hardy · DLVO · Hofmeister · Coacervation",
     "freq": 7,
     "ppt": "S33–34",
-    "type": "calc",
-    "stem": "젤라틴은 pH 4.7에서 양전하, 아라비아고무는 음전하를 나타낸다. 산성 용액에서 두 콜로이드 용액을 섞으면 나타나는 현상은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "pH 4.7 이하의 산성 용액에서 양전하를 띠는 젤라틴(pI ≈ 4.7)과 음전하를 띠는 아라비아고무(acacia) 용액을 혼합할 때 나타나는 대표 현상과 응용은?",
+    "options": [
+      "보호작용(protective action) — 금수(gold number) 측정에 활용",
+      "케이킹(caking) — 해교 현탁제의 비가역 고결",
+      "염석(salting out) — 무기 전해질 침전",
+      "전상(phase inversion) — w/o 유제를 o/w 유제로 전환",
+      "복합 코아세르베이션(complex coacervation) — 마이크로캡슐 피막 형성에 활용"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "Coacervation (코아세르베이션)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 보호작용은 소용매성 졸 + 다량 친수성 콜로이드",
+      "1": "✕ 케이킹은 현탁제 침강 고결",
+      "2": "✕ 염석은 고농도 염 첨가 현상",
+      "3": "✕ 전상은 유제 상 반전",
+      "4": "○ 산성에서 양전하 젤라틴 + 음전하 아카시아 → 정전기적 복합 코아세르베이션(마이크로캡슐화 대표 예)"
+    },
     "exp": [
       "젤라틴의 pI = 4.7 → 그 이하 pH에서 (+), 아카시아는 (−) → 정전기적 결합 → 2개 액체층 분리. 물리적 배합금기에해당 (S34)",
       "젤라틴은 등전점(pI 4.7) 아래(산성)에서 양전하, 아라비아고무(아카시아)는 음전하 → 반대 전하끼리 결합해 두 상으로 분리 = 코아세르베이션 (S34).",
@@ -4331,8 +4958,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4342,12 +4969,26 @@ window.PHYS_QUESTIONS = [
     "group": "Sensitization · Protective action · Gold number · 차질산비스무스 예",
     "freq": 3,
     "ppt": "S35",
-    "type": "short",
-    "stem": "보호작용에 대한 정의 주어짐. 정답 : 보호작용",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "소용매성(소수성) 콜로이드 입자에 다량의 친수성 콜로이드를 첨가하면 입자 표면에 흡착·피복되어 전해질에 의한 응고로부터 안정화되는 현상은?",
+    "options": [
+      "전기삼투 (Electroosmosis)",
+      "코아세르베이션 (Coacervation)",
+      "감작작용 (Sensitization)",
+      "보호작용 (Protective action)",
+      "도난 평형 (Donnan equilibrium)"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "보호작용 (protective action)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 전기삼투는 전기장 하 액체 이동",
+      "1": "✕ 코아세르베이션은 반대 전하 친수성 콜로이드 간 상분리",
+      "2": "✕ 감작작용은 '소량' 첨가 시 응고가 촉진되는 반대 현상",
+      "3": "○ 다량의 친수성 콜로이드가 소수성 입자를 피복해 안정화 = 보호작용 (소량 첨가 시 감작작용과 구분)",
+      "4": "✕ 도난 평형은 반투막 양측 확산성 이온 분포"
+    },
     "exp": [
       "정의: 다량의 친수성 콜로이드를 소수성 입자에 가하면 표면에 흡착되어 계가 안정화 = 보호작용(protective action) (S35).",
       "반대 개념: 반대 전하 콜로이드를 소량 가하면 오히려 응고 = 감작작용(sensitization)."
@@ -4360,14 +5001,9 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "sensitization, protective action, 차질산비스무트–트라가칸트 예 — \"이런 거 반드시 기억해야 돼요\"."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "보호작용 (protective action)",
-      "protective action",
-      "보호작용"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch21_19_30",
@@ -4376,26 +5012,35 @@ window.PHYS_QUESTIONS = [
     "group": "Sensitization · Protective action · Gold number · 차질산비스무스 예",
     "freq": 3,
     "ppt": "S35",
-    "type": "short",
-    "stem": "다량의 hydrophile을 hydrophobic particles에 가해주면 흡착되어 안정화된다. (A)은 (B)로 나타낸다.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "다량의 친수성 콜로이드를 소수성 입자에 가해 안정화시키는 현상 (A)와, 이 능력을 정량화하는 지표 (B)의 해석으로 옳은 것은?",
+    "options": [
+      "(A) 감작작용 — (B) 금수(gold number): 금수가 작을수록 보호력이 크다.",
+      "(A) 보호작용 — (B) 수가(water number): 수가가 작을수록 보호력이 크다.",
+      "(A) 보호작용 — (B) 금수(gold number): 금수가 클수록 보호력이 크다.",
+      "(A) 보호작용 — (B) 금수(gold number): 금수가 작을수록 적은 양으로 보호하므로 보호력이 크다.",
+      "(A) 염석작용 — (B) HLB 값: HLB가 클수록 보호력이 크다."
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "A : 보호작용, B : gold number(금수)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 감작작용이 아니라 보호작용",
+      "1": "✕ 수가는 반고형 기제의 수분 흡수량",
+      "2": "✕ 금수는 '최소 필요량'이므로 작을수록 보호력이 큼(젤라틴 0.005~0.01이 가장 강력)",
+      "3": "○ 보호작용의 정량 지표 = 금수(gold number, 적색 금졸 10 mL의 색변화 방지에 필요한 최소 보호콜로이드 mg 수) → 작을수록 보호력 강함",
+      "4": "✕ HLB는 유화제 지표"
+    },
     "exp": [
       "A = 보호작용, B = gold number(금수) — 금 졸 10 mL에 10% NaCl 1 mL를 넣을 때 붉은색 → 자주색 변화를 막는 데 필요한 보호콜로이드의 최소 무게(mg). 작을수록 보호력이 강하다 (S35)."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "A : 보호작용, B : gold number(금수)",
-      "금수",
-      "A : 보호작용, B : gold number"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch21_24_5",
@@ -4481,12 +5126,29 @@ window.PHYS_QUESTIONS = [
     "group": "하이드로겔 · 미립자 · 마이크로에멀젼 · 리포좀 · 미셀 · 나노입자 · 나노결정 (표 21-5)",
     "freq": 8,
     "ppt": "S38–46",
-    "type": "essay",
-    "stem": "콜로이드의 약물송달시스템에 해당하는 예를 4가지 쓰고, 각 특성을 간단하게 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "콜로이드 약물송달시스템(DDS) 제형과 그 특성의 연결로 옳은 것을 모두 고르시오.",
+    "options": [
+      "마이크로에멀전(Microemulsion) — 열역학적으로 안정하고 광학적으로 투명한 액체 분산계",
+      "나노결정(Nanocrystal) — 약물 결정을 나노화해 비표면적을 극대화함으로써 용출 속도 개선",
+      "리포좀(Liposome) — 인지질 이중층 소포체로 내부 수상에 친수성, 지질막에 소수성 약물을 각각 봉입 가능",
+      "미셀(Micelle) — 양친매성 분자가 CMC 이상에서 회합해 난용성 약물을 가용화",
+      "하이드로겔(Hydrogel) — 물을 전혀 흡수하지 않는 소수성 결정 분말로 즉방성 정제에만 사용"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "하이드로겔, 미립구/미립자, (마이크로)에멀젼, 리포좀, 미셀, 나노입자, 나노결정 중 4가지 + 위 표 21-5의 특 성",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 마이크로에멀전은 일반 에멀전과 달리 열역학적 안정 + 투명",
+      "1": "○ 나노결정은 표면적 증가로 BCS II군 난용성 약물 용출 개선",
+      "2": "○ 리포좀의 대표 특성(양쪽성 약물 탑재 가능)",
+      "3": "○ 미셀의 대표 특성(난용성 약물 가용화)",
+      "4": "✕ 하이드로겔은 다량의 물을 품는 3차원 친수성 가교망"
+    },
     "exp": [
       "예) 리포좀 : 인지질 이중층, 친수성 약물은 core·소수성 약물은 이중층, 표적화 / 미셀 : 소수성 core에 난용성 약물 봉입 / 하이드로겔 : 서방형·조직공학 / 마이크로에멀젼 : 가용화 우수, 저장 기간 김",
       "※ 14-3 표 21-5는 강의에서 \"참고용으로 보라\"고 하신 부분입니다. 46"
@@ -4504,8 +5166,8 @@ window.PHYS_QUESTIONS = [
       "리포솜은 단층·다층 모두 만들 수 있다 — \"멀티라멜라가 불가능한 게 아니다\"; 친수성 약물은 안쪽 수상 공간에 탑재.",
       "나노입자는 표면적이 커 용출이 빠르므로, 서방형에는 마이크로 입자를 많이 만든다."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4515,12 +5177,29 @@ window.PHYS_QUESTIONS = [
     "group": "하이드로겔 · 미립자 · 마이크로에멀젼 · 리포좀 · 미셀 · 나노입자 · 나노결정 (표 21-5)",
     "freq": 8,
     "ppt": "S38–46",
-    "type": "essay",
-    "stem": "미셀의 형성원리, 구조, 약학적 응용을 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "미셀(micelle)의 형성 원리, 구조 및 약학적 응용에 대한 설명으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "수용액에서 탄화수소 꼬리가 내부 비극성 core를 이루고 친수성 머리기가 물 쪽을 향한다.",
+      "미셀은 항상 비가역적 공유결합으로 고정되어 있어 CMC 이하로 희석해도 절대 해리되지 않는다.",
+      "고분자 미셀은 저분자 계면활성제 미셀보다 CMC가 훨씬 낮아 혈중 희석에 대한 안정성이 높다.",
+      "양친매성 분자(계면활성제)가 임계미셀농도(CMC) 이상에서 보통 50개 이상 자발적으로 회합해 형성된다.",
+      "난용성 약물을 미셀 내부 또는 palisade 층에 봉입해 가용화(solubilization)할 수 있다."
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
     "answerText": "형성원리 : 양친매성 물질(계면활성제)이 CMC 이상에서 50개 이상 회합 / 구조 : 수용액에서 탄화수소 꼬리는 내부(소수성 core), 친수성 머리는 바깥 / 응용 : 소수성 core에 난용성 약물 봉입 → 가용화·전달, 표면 리간드 수 식",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 수용액 정상 미셀의 구조",
+      "1": "✕ 미셀은 비공유 평형 회합체이므로 CMC 이하로 희석되면 단량체로 해리됨",
+      "2": "○ 고분자 미셀의 낮은 CMC는 생체 내 희석 안정성의 핵심 장점",
+      "3": "○ CMC 이상에서 50개 이상 단량체가 자발 회합",
+      "4": "○ 난용성 약물 가용화·주사제/경구제 흡수 개선에 응용"
+    },
     "exp": [
       "형성원리: 양친매성 물질(계면활성제)이 CMC 이상에서 50개 이상 회합 (S6)",
       "구조: 수용액에서 탄화수소 꼬리는 안쪽(소수성 core), 친수성 머리는 바깥 / 비극성 용매에서는 역미셀 (S7)",
@@ -4529,8 +5208,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4540,12 +5219,26 @@ window.PHYS_QUESTIONS = [
     "group": "하이드로겔 · 미립자 · 마이크로에멀젼 · 리포좀 · 미셀 · 나노입자 · 나노결정 (표 21-5)",
     "freq": 8,
     "ppt": "S38–46",
-    "type": "short",
-    "stem": "다음의 콜로이드 제형을 써라. (세포막 구성성분과 유사한 각종 인지질로 구성 / 이중층 안쪽엔 수용성 약물, 막 사이에 지용성 약물 탑재 / 단층 or 이중층 형성 가능)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "세포막 구성성분과 유사한 인지질 이중층으로 이루어져, 안쪽 수상 공간에는 수용성 약물을, 인지질 막 사이에는 지용성 약물을 탑재할 수 있는 콜로이드 제형은?",
+    "options": [
+      "나노결정 (Nanocrystal)",
+      "고분자 미셀 (Polymeric micelle)",
+      "리포좀 (Liposome)",
+      "고체지질나노입자 (SLN)",
+      "마이크로에멀전 (Microemulsion)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "Liposome (리포좀)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 나노결정은 순수 약물 결정 입자",
+      "1": "✕ 미셀은 단일층(monolayer) 회합체로 내부 수상 공간이 없음",
+      "2": "○ 리포좀 = 인지질 이중층 소포체(수상 core + 지질 이중층 막)",
+      "3": "✕ SLN은 고체 지질 매트릭스 코어(이중층 수상 코어 아님)",
+      "4": "✕ 마이크로에멀전은 단일 계면활성제 막으로 둘러싸인 액적"
+    },
     "exp": [
       "키워드: 세포막과 비슷한 인지질, 이중층 안쪽 물 core엔 수용성 약물, 막 사이엔 지용성 약물, 단층·다층 모두 가능",
       "→ Liposome(리포솜) (S43)."
@@ -4553,14 +5246,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Liposome (리포좀)",
-      "리포좀",
-      "Liposome"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch21_19_31",
@@ -4569,12 +5257,26 @@ window.PHYS_QUESTIONS = [
     "group": "하이드로겔 · 미립자 · 마이크로에멀젼 · 리포좀 · 미셀 · 나노입자 · 나노결정 (표 21-5)",
     "freq": 8,
     "ppt": "S38–46",
-    "type": "essay",
-    "stem": "친수성 용매에서 리포좀의 형태를 간략하게 나타내고 친수성 약물과 소수성 약물이 들어가는 위치를 표시하시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "친수성(수성) 용매에 분산된 리포좀(liposome)에서 친수성 약물과 소수성(수난용성) 약물이 각각 주로 봉입되는 위치로 옳은 것은?",
+    "options": [
+      "친수성·소수성 약물 모두 반드시 리포좀 바깥 표면에만 공유결합해야 함",
+      "친수성 약물만 봉입 가능하며 소수성 약물은 리포좀에 탑재할 수 없음",
+      "친수성 약물: 내부 수성 코어(aqueous core) / 소수성 약물: 인지질 이중층 내부의 비극성 탄화수소 꼬리 영역",
+      "소수성 약물만 내부 수성 코어에 봉입 가능함",
+      "친수성 약물: 인지질 이중층 내부 탄화수소 꼬리 영역 / 소수성 약물: 내부 수성 코어"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "친수성 약물 → 안쪽 수성 core / 수난용성(소수성) 약물 → 인지질 이중층 사이의 비극성(탄화수소 꼬리) 부분",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 물리적 봉입이 기본이며 표면 공유결합이 필수 아님",
+      "1": "✕ 친수성·소수성 모두 탑재 가능한 것이 리포좀의 장점",
+      "2": "○ 친수성 약물 → 내부 수상 공간, 소수성 약물 → 인지질 이중층 막 사이의 비극성 영역",
+      "3": "✕ 소수성 약물은 수성 코어가 아니라 이중층 막 내부에 위치",
+      "4": "✕ 위치가 정반대로 바뀜"
+    },
     "exp": [
       "원리 : 리포좀은 인지질이 물속에서 친수성 머리를 내·외부 수상 쪽으로, 소수성 꼬리를 서로 마주보게 배열한 이중층구조이므로, \"like dissolves like\"에 따라 소수성 약물은 이중층의 소수성 영역에, 친수성 약물은 내부 수상에 분배된다.",
       "※ 족보 정리본(21-22)의 모범답안은 \"친수성 약물은 리포좀 내부에 봉입\"으로 되어 있으나, 문제는 \"수난용성\" 약물을 묻고 있으므로 이중층 사이가 정답입니다."
@@ -4582,8 +5284,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4697,12 +5399,26 @@ window.PHYS_QUESTIONS = [
     "group": "혼합가공된 첨가제 · Cellactose",
     "freq": 1,
     "ppt": "S15",
-    "type": "short",
-    "stem": "셀룰로스와 락토스를 혼합하여 기계적 특성을 증진시킨 첨가제는?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "α-유당 일수화물(75%)과 분말 셀룰로스(25%)를 혼합가공(co-processing)하여 단순 물리 혼합보다 뛰어난 유동성과 성형성을 갖도록 만든 대표 첨가제는?",
+    "options": [
+      "Sodium lauryl sulfate (SLS)",
+      "Colloidal silicon dioxide",
+      "Cellactose (셀락토스)",
+      "Magnesium stearate",
+      "Hypromellose (HPMC)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "Cellactose (혼합가공 첨가제, co-processed excipient)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ SLS는 음이온성 계면활성제(습윤제·친수성 활택제)",
+      "1": "✕ 콜로이드성 이산화규소는 유동화제(glidant)",
+      "2": "○ Cellactose = α-lactose monohydrate 75% + powdered cellulose 25% 혼합가공 첨가제(co-processed excipient)",
+      "3": "✕ 스테아르산 마그네슘은 소수성 활택제",
+      "4": "✕ HPMC는 단일 셀룰로스 에터 고분자"
+    },
     "exp": [
       "α-lactose monohydrate와 powdered cellulose를 75 : 25(3 : 1)로, 화학적 변화 없이 물리적으로 결합한 혼합가공첨가제 = Cellactose (S15).",
       "단순 혼합보다 압축성·정제 강도·유동성이 좋아 \"기계적 특성을 증진\"시킨다."
@@ -4715,15 +5431,9 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "α-lactose monohydrate와 powdered cellulose를 3:1로 섞으면 셀락토오스 — 이런 혼합 첨가제가 있다고 기억해 둘 것."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Cellactose (혼합가공 첨가제, co-processed excipient)",
-      "혼합가공 첨가제",
-      "co-processed excipient",
-      "Cellactose"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_15_____16_22",
@@ -4732,12 +5442,26 @@ window.PHYS_QUESTIONS = [
     "group": "균일성 · 유동성(안식각) · 압축성 · 압축성 지수",
     "freq": 9,
     "ppt": "S17–S19",
-    "type": "essay",
-    "stem": "안식각 문제 : 그림이 주어짐 (a) 여기서 θ는 무엇을 의미하는가? (b) 그림에 주어진 r, h, θ를 이용해 관계식을 서술하라. ↳  (1) θ는 무엇인가 (2) tanθ 값을 r, h를 이용하여 나타내시오 (3) 의의",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "분말을 평면에 떨어뜨려 만든 원뿔 더미의 높이 h, 밑면 반지름 r, 수평면과 이루는 각 θ에 대한 설명으로 옳은 것은?",
+    "options": [
+      "θ는 안식각이며 tan θ = r/h이고, θ가 클수록 분말 유동성이 좋다.",
+      "θ는 안식각이며 tan θ = h/(2r)이고, θ가 작을수록 응집성이 크다.",
+      "θ는 접촉각(contact angle)이며 tan θ = h/r이고, 습윤성을 측정하는 지표이다.",
+      "θ는 안식각이며 tan θ = h/r이고, θ가 45° 이상이면 유동성이 매우 우수하다.",
+      "θ는 안식각(angle of repose)이며 tan θ = h/r이고, θ가 작을수록 입자 간 마찰이 작아 분말 유동성이 좋다."
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "θ = 안식각(angle of repose) / tan θ = h/r / 의의 : 분말 입자 간 마찰(응집성)의 척도 — 안식각이 작을수록 유 동성이 좋다 tan θ = h / r",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 식(r/h)과 유동성 방향 모두 반대",
+      "1": "✕ 분모는 지름(2r)이 아니라 반지름(r), θ↓ → 응집성↓",
+      "2": "✕ 접촉각은 고체-액체 습윤성 지표(90° 기준)",
+      "3": "✕ θ가 클수록(>45~50°) 유동성이 불량",
+      "4": "○ θ = 안식각, tan θ = h/r (마찰계수에 해당), θ↓ → 마찰↓ → 유동성 우수 (보통 <30° 우수)"
+    },
     "exp": [
       "h : 깔때기로 쌓은 분말 원뿔의 높이, r : 원뿔 밑면의 반지름.",
       "안식각이 클수록 중력이 입자 간 인력에 대항하기 어려워 응집성↑·유동성↓ (23장 표 23-3 : 25~30° Excellent, 56~65° Very poor, 66° 초과 Very very poor)."
@@ -4750,8 +5474,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "유동성이 중요한 이유 : 시간당 수만~수십만 정을 생산하는데 분말이 벽에 달라붙으면 뒤에 생산되는 제품은 불량일 확률이 높다. 압축성도 정제의 경도·강도를 위해 중요."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -4761,12 +5485,26 @@ window.PHYS_QUESTIONS = [
     "group": "균일성 · 유동성(안식각) · 압축성 · 압축성 지수",
     "freq": 9,
     "ppt": "S17–S19",
-    "type": "short",
-    "stem": "A, B는? (23장 족보 수록 문항) · 비압축분말의 마찰력은 A로 측정 가능함. A의 tan 값은 마찰계수와 같음. · A값이 작을수록 B가 증가한다.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "분말의 유동성 평가에 관한 설명에서 (A), (B)에 알맞은 용어는?\n· 비압축 분말의 마찰력은 ( A )로 측정 가능하며, ( A )의 tan 값은 마찰계수와 같다.\n· ( A ) 값이 작을수록 분말의 ( B )이/가 우수하다.",
+    "options": [
+      "(A) Carr 지수 — (B) 마손도(friability)",
+      "(A) 접촉각(contact angle) — (B) 유동성(flowability)",
+      "(A) 안식각(angle of repose) — (B) 유동성(flowability)",
+      "(A) 안식각(angle of repose) — (B) 응집성(cohesiveness)",
+      "(A) Hausner 비 — (B) 압축성(compressibility)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "A : 안식각(angle of repose), B : 유동성",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ Carr 지수와 마손도는 무관",
+      "1": "✕ 접촉각은 습윤성 지표",
+      "2": "○ A = 안식각(tan θ = 마찰계수), 안식각이 작을수록 B = 유동성 우수",
+      "3": "✕ 안식각이 작을수록 응집성은 '작아짐'",
+      "4": "✕ Hausner 비는 tan 값이 마찰계수가 아님"
+    },
     "exp": [
       "안식각의 tan 값 = 마찰계수(μ) → 안식각은 분말 입자 간 마찰(응집성)의 척도.",
       "안식각이 작을수록 유동성이 좋다 (S19)."
@@ -4774,14 +5512,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "A : 안식각(angle of repose), B : 유동성",
-      "angle of repose",
-      "A : 안식각, B : 유동성"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_18_12",
@@ -5153,12 +5886,26 @@ window.PHYS_QUESTIONS = [
     "group": "부형제 정의 · 표 22-5",
     "freq": 7,
     "ppt": "S20",
-    "type": "short",
-    "stem": "제형에 첨가됨으로써 제형의 부피나 중량을 증가시켜 주는 성분",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "저용량 유효성분의 제형에 첨가되어 부피나 중량을 증가시켜 타정·충전이 가능하도록 만들어 주는 첨가제 분류와 대표 예시는?",
+    "options": [
+      "유동화제(glidant) — 알긴산, 크로스카르멜로오스 나트륨",
+      "붕해제(disintegrant) — 제2인산칼슘, 만니톨",
+      "결합제(binder) — 스테아르산 마그네슘, 콜로이드성 이산화규소",
+      "부형제(충전제, diluent/filler) — 유당(lactose), 미결정셀룰로스(MCC), 제2인산칼슘(dicalcium phosphate)",
+      "활택제(lubricant) — 유당, 포비돈(PVP)"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "부형제 / 예 : 제2인산칼슘(dicalcium phosphate)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 알긴산·크로스카르멜로오스는 붕해제",
+      "1": "✕ 제2인산칼슘·만니톨은 부형제",
+      "2": "✕ 스테아르산 Mg은 활택제, 콜로이드성 SiO₂는 유동화제",
+      "3": "○ 부형제(diluent/filler) 대표 예: lactose, MCC, dicalcium phosphate, mannitol 등",
+      "4": "✕ 유당은 부형제, PVP는 결합제"
+    },
     "exp": [
       "부형제 : 제형에 추가되어 부피·중량을 늘리는 충진제, 제형의 상당 부분을 차지 (S20).",
       "예 : 유당(lactose), 제2인산칼슘, MCC, 만니톨, 소르비톨, 전분, 수크로오스."
@@ -5166,14 +5913,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "부형제 / 예 : 제2인산칼슘(dicalcium phosphate)",
-      "dicalcium phosphate",
-      "부형제 / 예 : 제2인산칼슘"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_19_27",
@@ -5431,12 +6173,29 @@ window.PHYS_QUESTIONS = [
     "group": "결합제 정의 · 표 22-6",
     "freq": 3,
     "ppt": "S21",
-    "type": "essay",
-    "stem": "결합제로 쓰는 것을 모두 고르라. (객관식, 보기 복원 X)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "정제·과립제 제조 시 분말 입자들을 결합시켜 과립을 형성하는 결합제(binder, 표 22-6)로 쓰이는 것을 모두 고르시오.",
+    "options": [
+      "Sodium lauryl sulfate (SLS)",
+      "Hypromellose (HPMC, 하이프로멜로오스)",
+      "Povidone (PVP, 포비돈)",
+      "Pregelatinized starch (호화전분) 및 전분(starch)",
+      "Sodium carboxymethylcellulose (CMC-Na)"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
     "answerText": "HPMC(하이프로멜로오스), 포비돈(PVP), 호화전분(pregelatinized starch), CMC-Na, 전분",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ SLS는 음이온성 계면활성제(습윤제·친수성 활택제)이지 결합제가 아님",
+      "1": "○ HPMC는 대표 결합제(코팅제·방출조절제로도 쓰임)",
+      "2": "○ PVP(포비돈)는 대표 수용성 결합제",
+      "3": "○ 전분·호화전분은 대표 결합제",
+      "4": "○ CMC-Na는 대표 결합제"
+    },
     "exp": [
       "표 22-6 결합제 : HPMC, 포비돈, 호화전분, CMC-Na, 전분, 젤라틴, 당류 (S21).",
       "면허시험에는 HPMC 대신 하이프로멜로오스라는 약전명으로 나온다(수업 강조)."
@@ -5444,8 +6203,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -5455,12 +6214,26 @@ window.PHYS_QUESTIONS = [
     "group": "붕해제 · 슈퍼붕해제 · 표 22-7",
     "freq": 5,
     "ppt": "S22",
-    "type": "short",
-    "stem": "정제로의 물의 흡수를 촉진시켜 주거나, 물과 접촉 시 부풀어 정제가 팽창되도록 하여 정제를 붙잡고 있는 결합들을 깨줌",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제로의 물 흡수를 촉진하거나 물과 접촉 시 급격히 팽창하여 정제를 붙잡고 있는 결합을 깨뜨리는 첨가제 분류와 대표 예시는?",
+    "options": [
+      "습윤제(wetting agent) — 폴리소르베이트 80, SLS",
+      "붕해제(disintegrant) — 알긴산(alginic acid), 크로스카르멜로오스 나트륨, 크로스포비돈, 전분글리콜산나트륨",
+      "결합제(binder) — 포비돈(PVP), 젤라틴",
+      "활택제(lubricant) — 스테아르산 마그네슘, 스테아르산",
+      "유동화제(glidant) — 콜로이드성 이산화규소, 활석(talc)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "붕해제 (예 : alginic acid)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 습윤제는 난용성 약물 표면 젖음 개선",
+      "1": "○ 물 흡수 촉진·팽창으로 정제 붕괴 = 붕해제 (예: alginic acid 및 초붕해제 3종)",
+      "2": "✕ 결합제는 정제를 뭉치게 하는 반대 역할",
+      "3": "✕ 활택제는 타정기 금속면 마찰 감소(오히려 소수성 활택제는 붕해를 지연시킬 수 있음)",
+      "4": "✕ 유동화제는 분말 유동성 개선"
+    },
     "exp": [
       "정의 그대로 = 붕해제(disintegrant) — ① 물 흡수 촉진 ② 물과 만나 부풀어 결합을 깸 (S22). 두 작용을 다 하면 슈퍼붕해제.",
       "예 : 알긴산, 전분, MCC / 슈퍼붕해제 : croscarmellose sodium, crospovidone, sodium starch glycolate."
@@ -5472,14 +6245,9 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "슈퍼붕해제가 PPT에 빨간 글씨인 이유 : 요즘엔 덜 나오지만 예전 약사 면허시험에 많이 나왔기 때문."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "붕해제 (예 : alginic acid)",
-      "예 : alginic acid",
-      "붕해제"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_21_20",
@@ -5556,12 +6324,26 @@ window.PHYS_QUESTIONS = [
     "group": "활택제 · 1% 이하 사용 이유 · 표 22-8",
     "freq": 3,
     "ppt": "S23 · 표 22-8",
-    "type": "essay",
-    "stem": "타정용 펀치나 다이와 같은 제조 설비 중의 금속 접촉면과 제제 성분 간의 마찰력을 감소시켜 주기 위해 사용되는 물질과, 가 장 많이 사용하는 예를 1가지 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "타정용 펀치나 다이 같은 제조 설비의 금속 접촉면과 제제 성분 사이의 마찰력을 줄여 정제 배출을 원활하게 하는 첨가제 분류와 가장 흔히 쓰이는 대표 물질은?",
+    "options": [
+      "붕해제(disintegrant) — 탈크(talc)",
+      "활택제(lubricant) — 콜로이드성 이산화규소(colloidal silicon dioxide)",
+      "결합제(binder) — 스테아르산 마그네슘(magnesium stearate)",
+      "유동화제(glidant) — 스테아르산 마그네슘(magnesium stearate)",
+      "활택제(lubricant) — 스테아르산 마그네슘(magnesium stearate)"
+    ],
+    "answers": [
+      4
+    ],
     "answerText": "활택제 / 스테아르산 마그네슘(magnesium stearate)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 탈크는 유동화제/활택제이며 붕해제 아님",
+      "1": "✕ 콜로이드성 이산화규소는 유동화제(glidant)",
+      "2": "✕ 결합제 아님",
+      "3": "✕ 유동화제(glidant)는 '입자 간' 마찰 감소(대표: colloidal SiO₂)",
+      "4": "○ 금속 접촉면 마찰 감소 = 활택제(lubricant), 대표 물질 = magnesium stearate"
+    },
     "exp": [
       "펀치·다이 금속면과 제제 성분 사이 마찰을 줄이는 물질 = 활택제(lubricant), 가장 많이 쓰는 예 = magnesium stearate (S23).",
       "보통 1% 이하로 쓴다 — 많으면 소수성 막이 생겨 붕해·용출 지연."
@@ -5571,8 +6353,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "\"스테아레이트·스테아린산 붙은 건 활택제라고 생각하면 되고, 하나만 기억해야 한다면 스테아린산 마그네슘.\""
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -5615,26 +6397,35 @@ window.PHYS_QUESTIONS = [
     "group": "활택제 · 1% 이하 사용 이유 · 표 22-8",
     "freq": 3,
     "ppt": "S23 · 표 22-8",
-    "type": "short",
-    "stem": "기계에 덜 달라붙게 하는 것",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제 타정 시 분말이나 정제가 펀치·다이 등 타정기 금속 표면에 달라붙는 것(sticking)을 막기 위해 가장 대표적으로 첨가하며, 과량·장시간 혼합 시 소수성 막으로 붕해·용출을 지연시킬 수 있는 물질은?",
+    "options": [
+      "Sodium starch glycolate (전분글리콜산나트륨)",
+      "Crospovidone (크로스포비돈)",
+      "Magnesium stearate (스테아르산 마그네슘)",
+      "Povidone (포비돈)",
+      "Lactose monohydrate (유당 일수화물)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "Magnesium stearate (활택제)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 전분글리콜산나트륨은 초붕해제",
+      "1": "✕ 크로스포비돈은 초붕해제",
+      "2": "○ Magnesium stearate = 대표 소수성 활택제(부착·마찰 방지, 과혼합 시 용출 지연 주의)",
+      "3": "✕ 포비돈은 결합제",
+      "4": "✕ 유당은 부형제"
+    },
     "exp": [
       "기계(펀치·다이)에 덜 달라붙게 = 입자–설비 마찰 감소 = 활택제 → Magnesium stearate (표 22-2·22-8)."
     ],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Magnesium stearate (활택제)",
-      "활택제",
-      "Magnesium stearate"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_16_16___18_30",
@@ -5643,13 +6434,25 @@ window.PHYS_QUESTIONS = [
     "group": "유동화제(glidant)와 경화 방지제(anticaking agent) · 표 22-9",
     "freq": 3,
     "ppt": "S24 · 표 22-9",
-    "type": "essay",
-    "stem": "큰 입자들의 표면에 흡착하여 입자–입자 간 부착 및 응집력을 감소시키거나, 더 큰 입자들 사이에 분산되어 입자들 간의 마찰 력을 감소시키는 물질",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "큰 입자 표면에 흡착하여 입자–입자 간 부착·응집력과 마찰력을 줄여 분말의 유동성을 높이는 첨가제 분류와 대표 예시는?",
+    "options": [
+      "습윤제(wetting agent) — SLS, 폴록사머",
+      "활택제(lubricant) — 스테아르산 마그네슘, 수소화 식물유",
+      "부형제(diluent) — 미결정셀룰로스, 만니톨",
+      "유동화제(glidant) — 콜로이드성 이산화규소(colloidal silicon dioxide), 탈크(talc)",
+      "붕해제(disintegrant) — 크로스카르멜로오스 나트륨, 알긴산"
+    ],
+    "answers": [
+      3
+    ],
     "answerText": "유동화제 (glidant) / 예 : colloidal silicon dioxide, talc",
     "choiceNotes": {
-      "0": "큰 입자 표면 흡착 → 부착·응집력↓ ② 큰 입자 사이 분산 → 마찰↓ — 두 기전 = 유동화제 (S24)."
+      "0": "✕ 습윤제는 계면장력 저하로 젖음 개선",
+      "1": "✕ 활택제(lubricant)는 입자-금속면 마찰 감소",
+      "2": "✕ 부형제는 부피·중량 증가",
+      "3": "○ 입자–입자 간 마찰 감소 = 유동화제(glidant), 대표 예 = colloidal SiO₂, talc",
+      "4": "✕ 붕해제는 정제 붕괴 촉진"
     },
     "exp": [
       "예 : 콜로이드성 이산화규소, 탈크. 활택제(입자–기계 마찰)와 구별.",
@@ -5660,8 +6463,8 @@ window.PHYS_QUESTIONS = [
       "케이킹 방지제는 입자를 서로 붙이는 범인인 물(자유 수분)을 미리 먹어 치우는 것 — 밀가루에 물을 부으면 반죽이 되는 것과 같은 이치."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -5704,12 +6507,26 @@ window.PHYS_QUESTIONS = [
     "group": "습윤제와 가용화제 · 표 22-10",
     "freq": 1,
     "ppt": "S25 · 표 22-10",
-    "type": "short",
-    "stem": "습윤제의 정의를 주고 이것은?",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "고체 약물 입자와 물 사이의 계면장력(접촉각)을 낮추어 난용성 약물이 물에 잘 젖고 용출되도록 돕는 첨가제 분류와 대표 물질은?",
+    "options": [
+      "습윤제/가용화제(wetting/solubilizing agent) — 계면활성제(SLS, 폴리소르베이트 등)",
+      "부형제(diluent) — 제2인산칼슘",
+      "유동화제(glidant) — 콜로이드성 이산화규소",
+      "활택제(lubricant) — 스테아르산 마그네슘",
+      "결합제(binder) — 에틸셀룰로스"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "습윤제 (가용화제) — 계면활성제 / 표면 활성 물질",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 계면장력 저하·젖음 개선 = 습윤제(계면활성제, 예: SLS, polysorbate)",
+      "1": "✕ 제2인산칼슘은 수불용성 부형제",
+      "2": "✕ 유동화제는 분말 흐름 개선",
+      "3": "✕ 스테아르산 Mg은 소수성이라 오히려 젖음을 방해",
+      "4": "✕ 에틸셀룰로스는 수불용성 방출조절/코팅 고분자"
+    },
     "exp": [
       "극성·비극성 부분을 모두 가진 양친매성 물질이 계면에 흡착해 계면장력을 낮춰 습윤을 돕고, 미셀로 가용화 = 습윤제·가용화제 (S25).",
       "예 : Tween 80(폴리소르베이트 80), SLS, 폴록사머."
@@ -5717,14 +6534,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "습윤제 (가용화제)",
-      "가용화제",
-      "습윤제"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_17_24",
@@ -5733,12 +6545,26 @@ window.PHYS_QUESTIONS = [
     "group": "첨가제 종합 — 정의 ↔ 예시 연결",
     "freq": 1,
     "ppt": "S20–S25",
-    "type": "essay",
-    "stem": "예시와 종류를 연결하여 쓰시오. 1. 분말을 혼합하는 동안 분말들의 과립으로의 응집을 도와주도록 제형에 첨가시키는 물질 : ( ) 2. 정제로의 물의 흡수를 촉진시켜 주거나, 물과 접촉 시 부풀어 정제가 팽창되도록 하여 정제를 붙잡고 있는 결합들을 깨주 는 물질 : ( ) 3. 타정용 펀치나 다이와 같은 제조 설비 중의 금속 접촉면과 제제 성분 간의 마찰력을 감소시켜 주기 위해 사용하는 물질 : ( ) [예시] A: 히프로멜로오스 B: 알긴산 C: 스테아린산마그네슘 D: 탄산칼슘 E: 규산마그네슘 F: 라우릴황산나트륨 [종류] ① 결합제 ② 유동화제 ③ 붕해제 ④ 부형제 ⑤ 활택제 ⑥ 습윤제",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제 첨가제의 기능 정의(1~3)와 첨가제 분류·대표 예시를 바르게 연결한 것은?\n1. 분말 혼합 시 과립으로의 응집을 돕는 물질\n2. 물 흡수·팽창으로 정제의 결합을 깨는 물질\n3. 타정기 펀치·다이 금속면과의 마찰을 줄이는 물질",
+    "options": [
+      "1: 결합제(PVP·HPMC) / 2: 붕해제(크로스카르멜로오스·알긴산) / 3: 활택제(스테아르산 마그네슘)",
+      "1: 부형제(유당) / 2: 결합제(HPMC) / 3: 활택제(탈크)",
+      "1: 결합제(PVP) / 2: 활택제(스테아르산 마그네슘) / 3: 유동화제(SiO₂)",
+      "1: 결합제(PVP) / 2: 습윤제(SLS) / 3: 붕해제(크로스포비돈)",
+      "1: 유동화제(SiO₂) / 2: 붕해제(알긴산) / 3: 활택제(스테아르산 마그네슘)"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "1 → ①, A  2 → ③, B  3 → ⑤, C(·F)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 1=결합제(binder), 2=붕해제(disintegrant), 3=활택제(lubricant)",
+      "1": "✕ 1·2 모두 오류",
+      "2": "✕ 2와 3이 모두 틀림",
+      "3": "✕ 2·3 모두 오류",
+      "4": "✕ 1은 유동화제가 아니라 결합제"
+    },
     "exp": [
       "1 → 분말을 과립으로 응집시키는 물질 = 결합제 (S21), 예 A 히프로멜로오스",
       "2 → 물 흡수 촉진·팽윤으로 결합을 깨는 물질 = 붕해제 (S22), 예 B 알긴산",
@@ -5749,8 +6575,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -5911,12 +6737,26 @@ window.PHYS_QUESTIONS = [
     "group": "Quality by Design · CQA · CMA · CPP",
     "freq": 3,
     "ppt": "S4",
-    "type": "short",
-    "stem": "QbD에 대한 설명이 문제에 주어지고 여기서 설명하는 개념의 full name을 쓰라. ↳  Pharmaceutical Quality by Design에 관한 설명이 주어지고 full name 쓰기",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "사전에 정의된 품질 목표(QTPP)를 바탕으로 제품과 공정을 과학적으로 이해하고 품질위험관리를 통해 공정을 제어하는 체계(QbD)의 정확한 영문 풀네임은?",
+    "options": [
+      "Quality by Dissolution",
+      "Quality by Design",
+      "Quality-based Distribution",
+      "Quality by Documentation",
+      "Quantitative Bioavailability Design"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "Quality by Design (설계기반 품질고도화)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ Dissolution 아님",
+      "1": "○ QbD = Quality by Design(설계기반 품질고도화)",
+      "2": "✕ Distribution 아님",
+      "3": "✕ Documentation 아님",
+      "4": "✕ Bioavailability Design 아님"
+    },
     "exp": [
       "QbD = Quality by Design — ICH Q8 정의 : 사전 정의된 목표에서 출발해 과학과 품질 위험 관리를 바탕으로 제품·공정의 이해와 공정 제어를 강조하는 체계적 개발 접근법 (S4).",
       "구성 키워드 : CQA → CMA → CPP → 품질 관리 전략. 영문 full name을 묻는 문항이므로 철자까지 외워 두세요."
@@ -5928,14 +6768,9 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "의약품 개발에서 환자에게 진정한 의미를 가지는 것은 완제의약품 — API만 있어도 환자가 먹을 수 없으므로 제형·공정 설계가 중 요하다."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "Quality by Design (설계기반 품질고도화)",
-      "설계기반 품질고도화",
-      "Quality by Design"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch23_19_26",
@@ -5944,12 +6779,29 @@ window.PHYS_QUESTIONS = [
     "group": "프리포뮬레이션 특성 종류",
     "freq": 1,
     "ppt": "S5",
-    "type": "essay",
-    "stem": "프리포뮬레이션에 필요한 물리적 성질 (객관식, 보기 복원 X)",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "경구용 고형제 개발 시 프리포뮬레이션(preformulation) 단계에서 평가하는 약물의 핵심 '물리화학적 특성'에 해당하는 것을 모두 고르시오.",
+    "options": [
+      "고유 용출속도(intrinsic dissolution rate) 및 흡습성(hygroscopicity)",
+      "수용해도, pKa(해리상수), pH–용해도 프로필 및 log P(분배계수)",
+      "입자 크기·분포, 비표면적, 진밀도 및 분말 유동성",
+      "시판 후 약물감시(pharmacovigilance) 및 보험 약가 산정",
+      "다형성(polymorphism), 무정형, 결정 습성 및 융점"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
     "answerText": "위 평가 항목에서 고르기 — 다형, 융점, 수용성, 해리·pK, log P, 용출속도, 흡습성, 입자 크기·형태, 분말 특성, 첨 가제 호환성, 안정성, 압축성",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 용출속도·흡습성은 제형·포장 설계에 필수",
+      "1": "○ 용해도·pKa·log P는 흡수 예측의 기본",
+      "2": "○ 입도·밀도·유동성은 제조 공정(타정·과립)에 직결",
+      "3": "✕ 시판 후 감시·약가는 프리포뮬레이션 평가 항목이 아님",
+      "4": "○ 고체 상태 물리적 특성(다형·융점)은 핵심 평가 항목"
+    },
     "exp": [
       "프리포뮬레이션 평가 항목 13가지가 그대로 보기로 나옵니다 (S5).",
       "이 중 PPT가 \"물리적 특성\"으로 따로 묶은 것은 : 녹는점·Tg, 수용해도, 이온화상수, 흡습성, 습윤성, 겔 형성·팽윤, 입자 크기, 분말 용적 특성 (S6–S16)."
@@ -5959,8 +6811,8 @@ window.PHYS_QUESTIONS = [
       "프리포뮬레이션 = 본격적으로 제형을 설계하기 전에 약물의 성질을 다 재 보는 단계. 이 단계에서 \"이 약은 정제로 못 만든다\"가결정될 수도 있다."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -6265,12 +7117,26 @@ window.PHYS_QUESTIONS = [
     "group": "속방출 · 변형방출 · 지연형 방출 · 서방출 · 박동성 방출",
     "freq": 2,
     "ppt": "S21",
-    "type": "short",
-    "stem": "경구용 고형 제제에서 복용 즉시가 아닌 다른 시각에 약물이 방출되는 양상은? ↳  약이 바로 방출되지 않고 일정 시간이 지난 뒤에 방출되는 양상은? (delayed release 객관식)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "경구용 고형 제제에서 복용 직후 즉시 방출되지 않고, 일정 시간이 지나거나 특정 부위(예: 소장)에 도달한 뒤 약물이 방출되도록 설계한 방출 양상은?",
+    "options": [
+      "반복형 방출 (Repeat action)이 아닌 단순 붕해",
+      "즉방형 방출 (Immediate release)",
+      "지연형 방출 (Delayed release, 예: 장용성 제제)",
+      "속붕해 방출 (Orally disintegrating)",
+      "지속형 방출 (Extended/Sustained release)"
+    ],
+    "answers": [
+      2
+    ],
     "answerText": "지연형 방출 (delayed release)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 단순 붕해 아님",
+      "1": "✕ 즉방형은 복용 즉시 빠르게 방출",
+      "2": "○ 복용 즉시가 아닌 다른 시각·부위에서 방출 = 지연형 방출(delayed release, 대표: 장용성 코팅)",
+      "3": "✕ 구강붕해정은 구강 내 빠른 붕해",
+      "4": "✕ 지속형(서방형)은 방출 속도를 늦춰 장시간 유지(시작 시점 지연과 구분)"
+    },
     "exp": [
       "\"다른 시각에 방출\" = 지연형 / \"연장된 시간 동안\" = 서방출 — 이 한 줄 차이가 정답을 가름",
       "복용 즉시가 아니라 다른 시각에 방출 = 지연형 방출, 대표 예 장용성 코팅 (S21)",
@@ -6281,14 +7147,9 @@ window.PHYS_QUESTIONS = [
       "장용정은 위에서 안 녹고 장까지 가서 녹는다 — 복용 시각과 방출 시각이 다르니 지연형."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "지연형 방출 (delayed release)",
-      "delayed release",
-      "지연형 방출"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch23_14_4___23_23",
@@ -6297,12 +7158,29 @@ window.PHYS_QUESTIONS = [
     "group": "BCS · Class II / III 극복 전략",
     "freq": 6,
     "ppt": "S31–S34",
-    "type": "essay",
-    "stem": "경구용 약물 제형 Class Ⅱ의 문제점을 극복할 수 있는 방법을 4가지 이상 적으시오. ↳  BCS class 2에 해당하는 약물개발방안으로 옳은 것을 모두 고르시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "BCS Class II(저용해·고투과) 약물의 흡수 병목(용해·용출)을 극복하기 위한 제제화 전략으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "계면활성제·사이클로덱스트린을 이용한 가용화 및 지질 기반 제형(SEDDS/SMEDDS)",
+      "염 형성(salt formation) 또는 공결정(cocrystal)·준안정 다형 활용",
+      "입자 크기 감소(미세화·나노결정)로 비표면적 증가",
+      "고체분산체(무정형화) 및 침전 저해제(precipitation inhibitor) 병용",
+      "투과증진제(permeation enhancer)를 넣어 장 상피세포 간 치밀결합만 여는 전략"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "입자 크기 감소, 염 형성, 침전 저해제, 준안정형·용매화물, 고체분산체(무정형화), 가용화, 지질 기반 제형, 공결정",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 가용화·지질 제형 → 난용성 약물 용해 개선",
+      "1": "○ 염·공결정·준안정형 → 겉보기 용해도 증가",
+      "2": "○ 미세화·나노화 → Noyes–Whitney 식의 표면적(A) 증가 → 용출 개선",
+      "3": "○ 무정형 고체분산체 + 침전 저해제 → 과포화 용해 유지",
+      "4": "✕ 투과증진제는 투과도가 낮은 BCS Class III(고용해·저투과)의 전략"
+    },
     "exp": [
       "Class II = 용해도↓, 투과도↑ → 녹기만 하면 흡수되므로 용해도·용출 속도를 높이는 전략을 쓴다.",
       "답안 예시 : ① 입자 크기 감소(미분화·나노결정) ② 염 형성 ③ 준안정형·용매화물 이용 ④ 고체분산체(무정형화) ⑤ 계면활성제 가용화 ⑥ 지질 기반 제형(SEDDS) ⑦ 공결정 ⑧ 침전 저해제",
@@ -6313,8 +7191,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "무정형은 결정보다 에너지가 높아 잘 녹지만 다시 결정으로 돌아가려는(재결정) 성질이 있어 안정화가 과제다."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -6324,12 +7202,29 @@ window.PHYS_QUESTIONS = [
     "group": "BCS · Class II / III 극복 전략",
     "freq": 6,
     "ppt": "S31–S34 (+ 부록)",
-    "type": "essay",
-    "stem": "BCS Class Ⅲ 약제들의 문제점을 극복하기 위하여 할 수 있는 방법을 4가지 이상 적으시오. ↳  BCS class Ⅲ 약물의 투과도를 증가시키는 접근법 4가지 이상 쓰시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "BCS Class III(고용해·저투과) 약물의 투과 장벽을 극복하기 위한 제제화·개발 전략으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "이온쌍(ion pair) 형성 또는 점막부착성(mucoadhesive) 제형으로 체류시간 연장",
+      "지용성 또는 수송체 친화성을 높이는 전구약물(prodrug) 설계",
+      "장 점막 투과를 돕는 투과증진제(permeation enhancer) 첨가",
+      "경구 흡수 장벽 자체를 우회하는 대체 투여 경로(주사·경피·비강 등) 개발",
+      "단순 미세화(입자 분쇄)로 용출 속도만 높여 투과도 한계를 해결"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
     "answerText": "프로드러그, 투과 증진제, 이온쌍 형성, 생체부착성(점막 점착) 제형, 지질 기반 제형, 대체 투여 경로",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 이온쌍·점막부착 제형은 III군 개선 전략",
+      "1": "○ 프로드러그는 대표적 BCS III 투과 개선 전략",
+      "2": "○ 투과증진제는 세포막/세포간 투과도 증가",
+      "3": "○ 대체 투여 경로는 기출에서 인정된 III군 우회 전략",
+      "4": "✕ BCS III군은 이미 용해도가 높으므로 미세화(용출 개선)는 주된 해결책이 아님(BCS II군 전략)"
+    },
     "exp": [
       "Class III = 용해도↑, 투과도↓ → 녹는 건 문제없고 막을 통과시키는 전략을 쓴다.",
       "답안 예시 : ① 프로드러그(지용성 부여) ② 투과 증진제(tight junction 개방) ③ 이온쌍 형성 ④ 생체부착성 제형으로 접촉 시간↑ ⑤ 지질 기반 제형 ⑥ 대체 투여 경로 개발"
@@ -6339,8 +7234,8 @@ window.PHYS_QUESTIONS = [
     "prof": [
       "세마글루타이드는 경구 생체이용률이 약 1%에 불과해 흡수 촉진제를 함께 쓴다 — Class III형 문제의 실제 사례."
     ],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -6350,12 +7245,29 @@ window.PHYS_QUESTIONS = [
     "group": "BCS · Class II / III 극복 전략",
     "freq": 6,
     "ppt": "S31–S34 (+ 부록)",
-    "type": "short",
-    "stem": "BCS Class 3에 해당하는 약물개발 방안으로 옳은 것은? ✔ 1. 프로드러그 ✔ 2. 투과 증진제 ✔ 3. 대체 투여 경로 개발 4. 침전 저해 5. 공결정",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "BCS Class III 약물의 낮은 장관 투과도를 개선하거나 우회하기 위한 개발 방안으로 옳은 것을 모두 고르시오.",
+    "options": [
+      "염 형성을 통한 수용해도 극대화",
+      "프로드러그(prodrug) 합성",
+      "투과 증진제(permeation enhancer) 배합",
+      "대체 투여 경로(비경구 등) 개발",
+      "점막부착성 제형으로 흡수 부위 체류시간 연장"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
     "answerText": "1, 2, 3",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 염 형성으로 수용해도를 높이는 것은 BCS Class II(저용해) 전략",
+      "1": "○ 프로드러그 → 막 투과성 개선",
+      "2": "○ 투과 증진제 → 장 상피 투과 촉진",
+      "3": "○ 대체 투여 경로 → 경구 투과 장벽 우회",
+      "4": "○ 점막부착성 제형 → 흡수 부위 체류·국소 농도 구배 유지"
+    },
     "exp": [
       "4, 5 ✕ 침전 저해(과포화 유지)와 공결정은 용해도를 높이는 Class II 전략",
       "1 ○ 프로드러그 — 지용성을 높여 막 투과↑",
@@ -6367,12 +7279,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "1, 2, 3"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch23_14_8",
@@ -6381,18 +7290,28 @@ window.PHYS_QUESTIONS = [
     "group": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출",
     "freq": 4,
     "ppt": "S35–S39",
-    "type": "short",
-    "stem": "고형 정제의 제형 시험법을 4가지 이상 적으시오.",
-    "options": [],
-    "answers": [],
+    "type": "multi",
+    "stem": "고형 정제(tablet)의 약전 기준 핵심 품질(제형) 시험법에 해당하는 것을 모두 고르시오.",
+    "options": [
+      "제제 균일성 시험 (함량균일성 또는 질량편차)",
+      "HLB(친수·친유 균형) 측정 시험",
+      "정제 경도(파쇄강도) 및 마손도(friability) 시험",
+      "용출(dissolution) 시험",
+      "붕해(disintegration) 시험"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
     "answerText": "① 제제 균일성(함량·질량) ② 정제 경도 ③ 마손도 ④ 붕해 ⑤ 용출 ⑥ 안정성",
     "choiceNotes": {
-      "0": "제제 균일성 — 함량 균일성·질량 균일성 (USP ⟨ 905 ⟩  85~115%)",
-      "1": "정제 경도 — 평판 사이에서 부서지는 힘, 엄지손가락 법칙(\"툭\" 부러져 날카로운 면)",
-      "2": "마손도 — 12인치 드럼, 100회전, 무게 감소 1% 이하",
-      "3": "붕해 — 물에서 깨지는 시간 (정제 → 입자, 캡슐 → 내용물 분산)",
-      "4": "용출 — USP 장치 I(바스켓)·II(패들), 37°C",
-      "5": "안정성 — 가속·장기 안정성으로 유효기간 결정"
+      "0": "○ 제제 균일성은 개별 정제 간 약물 함량 일관성 확인",
+      "1": "✕ HLB는 유화제(계면활성제) 지표이지 정제 품질 시험법이 아님",
+      "2": "○ 경도·마손도는 기계적 강도 평가",
+      "3": "○ 용출은 시간에 따른 유효성분 용해 속도 평가",
+      "4": "○ 붕해는 정제가 규정 시간 내 풀어지는지 확인"
     },
     "exp": [
       "PPT S35–S39 순서대로 쓰면 가장 안전합니다."
@@ -6402,15 +7321,9 @@ window.PHYS_QUESTIONS = [
       "경도는 \"얼마나 단단한가\", 마손도는 \"굴려도 안 부서지나\", 붕해는 \"얼마나 빨리 깨지나\", 용출은 \"얼마나 빨리 녹아 나오나\" — 네 시험이 한 줄로 이어진다."
     ],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "① 제제 균일성(함량·질량) ② 정제 경도 ③ 마손도 ④ 붕해 ⑤ 용출 ⑥ 안정성",
-      "함량",
-      "질량",
-      "① 제제 균일성 ② 정제 경도 ③ 마손도 ④ 붕해 ⑤ 용출 ⑥ 안정성"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch23_15_강도",
@@ -6419,12 +7332,26 @@ window.PHYS_QUESTIONS = [
     "group": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출",
     "freq": 4,
     "ppt": "S35–S39",
-    "type": "essay",
-    "stem": "정제의 강도 실험 4가지를 설명하시오.",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제의 대표 품질 시험 4가지(경도·마손도·붕해·용출)에 대한 설명 중 옳지 않은 것은?",
+    "options": [
+      "용출 시험은 시간에 따라 용출액 속으로 실제 녹아 나온 유효성분의 양을 정량한다.",
+      "붕해 시험에 합격하면 약물이 반드시 충분히 용해·흡수되므로 용출 시험은 생략할 수 있다.",
+      "정제 경도(hardness) 시험은 정제를 파쇄하는 데 필요한 힘(압축 파쇄강도)을 측정한다.",
+      "마손도(friability) 시험은 회전 드럼에서 정제를 굴린 뒤 질량 손실률(%)로 표면 마모·파손 저항성을 본다.",
+      "붕해 시험은 정제가 규정 액체에서 일정 시간 내에 작은 입자로 부서져 체를 통과하는지 확인한다."
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "정제 경도(파쇄강도) 시험, 마손도 시험, 붕해 시험, 용출 시험 (제제 균일성 시험과 함께 PPT \"제형 시험\" 항목)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 용출 시험의 정확한 정의",
+      "1": "✕ 붕해는 입자로 부서지는 단계일 뿐 용해를 보장하지 않음(난용성 약물은 붕해돼도 용출 미달 가능 → 용출 시험 필수)",
+      "2": "○ 경도 시험의 정확한 정의",
+      "3": "○ 마손도 시험의 정확한 정의(일반 기준 1% 이하)",
+      "4": "○ 붕해 시험의 정확한 정의"
+    },
     "exp": [
       "엄밀히 \"강도\"를 보는 시험은 경도·마손도이고, 정제가 너무 단단하지 않은지는 붕해·용출로 확인 → 넷을 묶어 서술하면됩니다.",
       "서술 포인트 : 경도 = 평판 사이 압축 파쇄력 / 마손도 = 12인치 드럼 100회전 후 무게 감소 1% 이내 / 붕해 = 물에서 입자로 깨지는 시간 / 용출 = 매질로 녹아 나오는 속도(USP I·II, 37°C).",
@@ -6433,8 +7360,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -6444,12 +7371,26 @@ window.PHYS_QUESTIONS = [
     "group": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출",
     "freq": 4,
     "ppt": "S35–S39",
-    "type": "short",
-    "stem": "정제가 깨지거나 캡슐이 내용물을 주변에 분산시키는 데 걸리는 시간을 측정하는 시험법 (단답형)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제가 부서지거나 캡슐이 내용물을 주변 액체로 분산시켜 규정된 체망을 통과하는 데 걸리는 시간을 측정하는 품질 시험법은?",
+    "options": [
+      "붕해 시험 (Disintegration test)",
+      "제제 균일성 시험 (Uniformity of dosage units)",
+      "용출 시험 (Dissolution test)",
+      "경도 시험 (Hardness test)",
+      "마손도 시험 (Friability test)"
+    ],
+    "answers": [
+      0
+    ],
     "answerText": "붕해시험",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "○ 고형제가 부서져 분산되는 시간 측정 = 붕해 시험(disintegration test)",
+      "1": "✕ 제제 균일성은 단위 제제 간 함량·질량 편차",
+      "2": "✕ 용출 시험은 실제 '녹아 나온 약물량'을 시간에 따라 정량",
+      "3": "✕ 경도는 파쇄에 필요한 힘",
+      "4": "✕ 마손도는 회전 드럼 후 질량 손실률(%)"
+    },
     "exp": [
       "정제가 깨져 입자가 되거나 캡슐이 내용물을 분산시키는 데 걸리는 시간만 재는 시험 = 붕해시험 (S38).",
       "녹는 것(용해)까지 보는 것은 용출시험 — 단답형에서 이 둘을 바꿔 쓰면 오답."
@@ -6457,12 +7398,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "붕해시험"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch23_25_21",
@@ -6471,12 +7409,26 @@ window.PHYS_QUESTIONS = [
     "group": "제제 균일성 · 정제 경도 · 마손도 · 붕해 · 용출",
     "freq": 4,
     "ppt": "S35–S39",
-    "type": "short",
-    "stem": "드럼통 ~ 잘 견디는지? (마손도에 대한 설명 주고)",
-    "options": [],
-    "answers": [],
+    "type": "single",
+    "stem": "정제를 회전 드럼(friabilator)에 넣고 일정 횟수 회전·낙하시킨 뒤 깨지거나 마모되어 손실된 질량 백분율(%)을 측정하여 포장·운송 중 파손 저항성을 평가하는 시험은?",
+    "options": [
+      "경도 시험 (Hardness test)",
+      "마손도 시험 (Friability test)",
+      "용출 시험 (Dissolution test)",
+      "붕해 시험 (Disintegration test)",
+      "안식각 시험 (Angle of repose test)"
+    ],
+    "answers": [
+      1
+    ],
     "answerText": "마손도 (friability)",
-    "choiceNotes": {},
+    "choiceNotes": {
+      "0": "✕ 경도는 정제를 눌러 부수는 힘(파쇄강도)",
+      "1": "○ 회전 드럼 전후 질량 손실률 = 마손도(friability), 보통 1% 이하 적합",
+      "2": "✕ 용출은 녹아 나온 약물량 정량",
+      "3": "✕ 붕해는 액체 중 풀리는 시간",
+      "4": "✕ 안식각은 타정 전 분말의 유동성 평가"
+    },
     "exp": [
       "핵심 키워드 : 12인치 드럼, 100회전, 무게 변화 %, 약 1%",
       "정제를 12인치 드럼에 넣고 보통 100회전 → 팔 모양 부속이 들어 올렸다 떨어뜨림 → 먼지 제거 후 무게 감소율 측정, 1% 이하면 충분한 강도 = 마손도 (S37).",
@@ -6485,13 +7437,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
-    "ungradable": false,
-    "shortAliases": [
-      "마손도 (friability)",
-      "friability",
-      "마손도"
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   }
 ];
