@@ -730,7 +730,7 @@ window.PHYS_QUESTIONS = [
     "freq": 5,
     "ppt": "S16–17",
     "type": "multi",
-    "stem": "유리전이 온도에 대한 설명 중 옳은 것 모두 고르시오. (원본 : 슬라이드 사진)",
+    "stem": "유리전이 온도에 대한 설명 중 옳은 것 모두 고르시오.",
     "options": [
       "Tg vs polymer chain length : short polymer chain length → lower Tg value",
       "Tg vs polymer chain side group : bulky or polar side group → higher Tg value",
@@ -3860,7 +3860,7 @@ window.PHYS_QUESTIONS = [
     "options": [
       "제로겔 : 액체가 제거되어 골격구조만 남은 겔",
       "하이드로겔 : 상당히 많은 양의 물을 함유하고 있지만 비수용성이어서 국소 약물 설계에 이용",
-      "이장 : 겔을 얼마동안 방치하면 자연적으로 오그라들어 액체 일부가 압출되어 나옴 7판 반고체 단원",
+      "이장 : 겔을 얼마동안 방치하면 자연적으로 오그라들어 액체 일부가 압출되어 나옴",
       "팽윤 : 겔에 의해 액체가 흡수되어 부피가 증가",
       "젤리 : 액체 속에 점착성 기질이 풍부한 경우"
     ],
@@ -4508,7 +4508,7 @@ window.PHYS_QUESTIONS = [
     "freq": 6,
     "ppt": "S12–14",
     "type": "multi",
-    "stem": "그림 17-6(459쪽)에 해당하는 미셀을 모두 고르시오. (식 21-6 그래프가 수평 = B = 0)",
+    "stem": "광산란 그래프(Hc/τ 대 c)가 수평(B = 0)인 미셀에 해당하는 것을 모두 고르시오.",
     "options": [
       "positive",
       "non-ion",
@@ -6240,7 +6240,7 @@ window.PHYS_QUESTIONS = [
     "freq": 3,
     "ppt": "S21",
     "type": "multi",
-    "stem": "정제·과립제 제조 시 분말 입자들을 결합시켜 과립을 형성하는 결합제(binder, 표 22-6)로 쓰이는 것을 모두 고르시오.",
+    "stem": "정제·과립제 제조 시 분말 입자들을 결합시켜 과립을 형성하는 결합제(binder)로 쓰이는 것을 모두 고르시오.",
     "options": [
       "Sodium lauryl sulfate (SLS)",
       "Hypromellose (HPMC, 하이프로멜로오스)",
