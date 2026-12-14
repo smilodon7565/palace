@@ -369,7 +369,8 @@ function render(){
     return [p, pcts.length ? pcts.reduce((a,b) => a + b, 0) / pcts.length : null];
   }));
 
-  $("total").innerHTML = PEOPLE.map(p => {
+  const standings = [...PEOPLE].sort((a,b) => sum[b] - sum[a]);
+  $("total").innerHTML = standings.map(p => {
     const lead = done && sum[p] === best;
     const avgTxt = avgTop[p] !== null ? `<span class="avg-pct">평균 상위 ${avgTop[p].toFixed(1)}%</span>` : "";
     return `<div class="p${lead ? " lead" : ""}"><span class="sub">${done ? `${1 + PEOPLE.filter(q => sum[q] > sum[p]).length}위` : "-"}</span><div>${p}</div><strong>${sum[p]}</strong>${avgTxt}</div>`;
@@ -382,13 +383,13 @@ function render(){
   }
 
   $("subjects").innerHTML =
-    `<thead><tr><th>과목</th>${PEOPLE.map(p => `<th>${p}</th>`).join("")}</tr></thead><tbody>` +
+    `<thead><tr><th>과목</th>${standings.map(p => `<th>${p}</th>`).join("")}</tr></thead><tbody>` +
     Object.entries(activeScores).map(([name, s]) => {
       const r = rankSubject(s);
       const info = distSummary[name];
       const cls = [info ? "has-dist" : "", selectedSubject === name ? "active" : ""].filter(Boolean).join(" ");
       return `<tr class="${cls}" data-subj="${name}"><th><div class="subj-name"><span>${SHORT[name] || name} <small class="sub">(${COURSE_CREDITS[name]}학점)</small></span>${info ? `<span class="dist-dot">📊</span>` : ""}</div></th>` +
-        PEOPLE.map(p => {
+        standings.map(p => {
           if(typeof s[p] !== "number") return `<td class="none">–</td>`;
           const ev = evalScore(s[p], info);
           const ptHtml = r ? `<small class="pt" title="${fmtNum(r[p].point)}점 × ${COURSE_CREDITS[name]}학점">+${fmtNum(r[p].point * COURSE_CREDITS[name])}점</small>` : "";
