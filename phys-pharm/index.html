@@ -346,15 +346,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-1421"></script>
-<script src="study-core.js?v=2026.12.14-1421"></script>
-<script src="data_core.js?v=2026.12.14-1421"></script>
-<script src="data_terms.js?v=2026.12.14-1421"></script>
-<script src="data_deep.js?v=2026.12.14-1421"></script>
-<script src="data_figures.js?v=2026.12.14-1421"></script>
-<script src="data_story_quiz.js?v=2026.12.14-1421"></script>
-<script src="data_questions.js?v=2026.12.14-1421"></script>
-<script src="data_glossary_pop.js?v=2026.12.14-1421"></script>
+<script src="config.js?v=2026.12.14-1440"></script>
+<script src="study-core.js?v=2026.12.14-1440"></script>
+<script src="data_core.js?v=2026.12.14-1440"></script>
+<script src="data_terms.js?v=2026.12.14-1440"></script>
+<script src="data_deep.js?v=2026.12.14-1440"></script>
+<script src="data_figures.js?v=2026.12.14-1440"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1440"></script>
+<script src="data_questions.js?v=2026.12.14-1440"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1440"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -952,7 +952,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         : ('❌ 오답 — 복습 탭에 예약됨 (' + WRONG_LABEL + ' 뒤)');
       html += '<div class="box ' + (CQ_SESSION.isOk ? 'box-ok' : 'box-warn') + '">';
       html += '<div class="box-title">' + (CQ_SESSION.isOk ? '✅ 정답! (다음 복습 단계로 상승)' : wrongMsg) + '</div>';
-      html += esc(item.exp);
+      html += annotateGlossaryTerms(esc(item.exp));
       html += '<div style="margin-top:6px;font-size:11.5px;color:var(--muted);">🗺️ 큰 틀 위치: ' + esc(chInfo.stageLabel) + ' › ' + item.ch + '장 ' + esc(chInfo.title) + ' › ' + esc(item.groupTitle) + '</div>';
       html += '</div>';
       html += '<div class="btn-row">';
@@ -1864,13 +1864,17 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         } else if (isSel) {
           cls += " selected";
         }
-        html += '<button class="' + cls + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOption(' + i + ')">';
-        html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
         if (UI.revealed) {
           var note = (q.choiceNotes && q.choiceNotes[String(i)]) || (isAns ? "○ 정답 선지" : "✕ 오답 선지");
-          html += '<div class="opt-note">' + esc(note) + '</div>';
+          html += '<div class="' + cls + '" style="cursor:default">';
+          html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + annotateGlossaryTerms(esc(cleanSlideMeta(o))) + '</div>';
+          html += '<div class="opt-note">' + annotateGlossaryTerms(esc(note)) + '</div>';
+          html += '</div>';
+        } else {
+          html += '<button class="' + cls + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOption(' + i + ')">';
+          html += '<div>' + (q.type === "multi" ? (isSel ? '☑️ ' : '⬜ ') : '') + (i + 1) + ') ' + esc(cleanSlideMeta(o)) + '</div>';
+          html += '</button>';
         }
-        html += '</button>';
       });
       html += '</div>';
 
@@ -1902,7 +1906,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         html += '<button class="ox-btn' + (picked === false ? ' picked' : '') + '" ' + (UI.submitted ? 'disabled' : '') + ' onclick="pickOx(' + it.idx + ', false)">X</button>';
         html += '</div>';
         if (UI.revealed) {
-          html += '<div class="opt-note">정답: ' + (it.isTrue ? '○' : '✕') + (it.note ? (' — ' + esc(it.note)) : '') + '</div>';
+          html += '<div class="opt-note">정답: ' + (it.isTrue ? '○' : '✕') + (it.note ? (' — ' + annotateGlossaryTerms(esc(it.note))) : '') + '</div>';
         }
         html += '</div>';
       });
@@ -1950,18 +1954,18 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       }
 
       if (q.exp && q.exp.length) {
-        html += '<div class="box"><div class="box-title">📖 해설</div><ul class="bullet-list">';
-        q.exp.forEach(function (e) { html += '<li>' + esc(e) + '</li>'; });
+        html += '<div class="box"><div class="box-title">📖 해설 <span style="font-size:11px;font-weight:500;color:var(--muted);">(점선 밑줄 용어 클릭/호버 시 상세 설명)</span></div><ul class="bullet-list">';
+        q.exp.forEach(function (e) { html += '<li>' + annotateGlossaryTerms(esc(e)) + '</li>'; });
         html += '</ul></div>';
       }
       if (q.easy && q.easy.length) {
         html += '<div class="box box-easy"><div class="box-title">💡 쉽게 풀기</div><ul class="bullet-list">';
-        q.easy.forEach(function (e) { html += '<li>' + esc(e) + '</li>'; });
+        q.easy.forEach(function (e) { html += '<li>' + annotateGlossaryTerms(esc(e)) + '</li>'; });
         html += '</ul></div>';
       }
       if (q.prof && q.prof.length) {
         html += '<div class="box box-prof"><div class="box-title">🎓 교수님 강조</div><ul class="bullet-list">';
-        q.prof.forEach(function (p) { html += '<li>' + esc(p) + '</li>'; });
+        q.prof.forEach(function (p) { html += '<li>' + annotateGlossaryTerms(esc(p)) + '</li>'; });
         html += '</ul></div>';
       }
       var qFigs = findFiguresFor(q.ch, q.group + " " + q.stem);
@@ -2694,7 +2698,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1421";
+      var cur = "2026.12.14-1440";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
