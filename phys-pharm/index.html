@@ -268,6 +268,17 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   .ch-prog-row { grid-template-columns: 1fr; gap: 4px; }
 }
 
+/* Inline Scientific Term Popover (점선 밑줄 용어 사전) */
+.term-tip { border-bottom: 1.5px dotted #6366f1; cursor: help; border-radius: 2px; transition: background .12s; }
+.term-tip:hover, .term-tip:focus { background: #e0e7ff; outline: none; }
+.term-pop { position: fixed; z-index: 120; max-width: 340px; width: calc(100vw - 24px); background: var(--surface); border: 1.5px solid #6366f1; border-radius: 11px; padding: 12px 14px; box-shadow: 0 14px 36px rgba(15,23,42,.22); display: none; font-size: 12.5px; line-height: 1.55; }
+.term-pop.open { display: block; }
+.term-pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.term-pop-title { font-weight: 800; font-size: 13.5px; color: #312e81; line-height: 1.3; }
+.term-pop-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #eef2ff; color: #4338ca; margin-bottom: 6px; }
+.term-pop-def { color: var(--text); margin-bottom: 6px; }
+.term-pop-easy { background: #f8fafc; border-left: 3px solid #6366f1; padding: 6px 8px; border-radius: 6px; color: #334155; font-size: 12px; }
+
 @media (max-width: 600px) {
   .brand { font-size: 14px; }
   .q-stem { font-size: 14px; }
@@ -335,14 +346,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.14-1326"></script>
-<script src="study-core.js?v=2026.12.14-1326"></script>
-<script src="data_core.js?v=2026.12.14-1326"></script>
-<script src="data_terms.js?v=2026.12.14-1326"></script>
-<script src="data_deep.js?v=2026.12.14-1326"></script>
-<script src="data_figures.js?v=2026.12.14-1326"></script>
-<script src="data_story_quiz.js?v=2026.12.14-1326"></script>
-<script src="data_questions.js?v=2026.12.14-1326"></script>
+<script src="config.js?v=2026.12.14-1330"></script>
+<script src="study-core.js?v=2026.12.14-1330"></script>
+<script src="data_core.js?v=2026.12.14-1330"></script>
+<script src="data_terms.js?v=2026.12.14-1330"></script>
+<script src="data_deep.js?v=2026.12.14-1330"></script>
+<script src="data_figures.js?v=2026.12.14-1330"></script>
+<script src="data_story_quiz.js?v=2026.12.14-1330"></script>
+<script src="data_questions.js?v=2026.12.14-1330"></script>
+<script src="data_glossary_pop.js?v=2026.12.14-1330"></script>
+<div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
   "use strict";
@@ -1058,6 +1071,120 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       .replace(/"/g, "&quot;");
   }
 
+  // ===== INLINE SCIENTIFIC TERM POPOVER DICTIONARY =====
+  var TERM_POP_MAP = {};
+  var TERM_POP_RE = null;
+  (function initTermPopoverDict() {
+    var keys = [];
+    (window.PHYS_GLOSSARY_POP || []).forEach(function (entry) {
+      (entry.keys || []).forEach(function (k) {
+        if (!k || TERM_POP_MAP[k]) return;
+        TERM_POP_MAP[k] = entry;
+        keys.push(k);
+      });
+    });
+    // data_terms.js 정본 용어 50개도 자동 병합
+    (TERMS || []).forEach(function (t) {
+      var entry = {
+        title: t.ko + (t.en ? (" (" + t.en + ")") : ""),
+        tag: "공식 과학 용어 (" + t.ch + "장)",
+        def: t.def || "",
+        easy: t.etym ? ("🌱 어원·이해: " + t.etym) : ""
+      };
+      var cands = [t.ko].concat(t.aliases || []);
+      cands.forEach(function (k) {
+        if (!k || k.length < 2 || TERM_POP_MAP[k]) return;
+        if (/^[a-zA-Z0-9\-\/]+$/.test(k) && k.length < 3) return;
+        TERM_POP_MAP[k] = entry;
+        keys.push(k);
+      });
+    });
+    keys.sort(function (a, b) { return b.length - a.length; });
+    if (keys.length) {
+      var escRe = keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+      TERM_POP_RE = new RegExp("(" + escRe.join("|") + ")", "g");
+    }
+  })();
+
+  var _termPopPinned = false;
+  var _termPopHideTimer = null;
+
+  function showTermPopAt(el, pin) {
+    var pop = document.getElementById("term-pop");
+    if (!pop || !el) return;
+    var k = el.getAttribute("data-tk");
+    var entry = TERM_POP_MAP[k];
+    if (!entry) return;
+    if (_termPopHideTimer) { clearTimeout(_termPopHideTimer); _termPopHideTimer = null; }
+    if (pin) _termPopPinned = true;
+    var html = '<div class="term-pop-head"><div class="term-pop-title">' + esc(entry.title) + '</div>' +
+      '<button class="chip" style="padding:1px 7px;font-size:11px;" onclick="closeTermPop()">✕</button></div>';
+    if (entry.tag) html += '<div class="term-pop-tag">📌 ' + esc(entry.tag) + '</div>';
+    if (entry.def) html += '<div class="term-pop-def">' + esc(entry.def) + '</div>';
+    if (entry.easy) html += '<div class="term-pop-easy">💡 ' + esc(entry.easy) + '</div>';
+    pop.innerHTML = html;
+    pop.classList.add("open");
+
+    // Position safely inside viewport
+    var rect = el.getBoundingClientRect();
+    var pw = pop.offsetWidth || 320;
+    var ph = pop.offsetHeight || 160;
+    var left = Math.min(window.innerWidth - pw - 12, Math.max(12, rect.left));
+    var top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - ph - 8);
+    }
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  }
+
+  window.openTermPop = function (el, ev) {
+    if (ev) ev.stopPropagation();
+    showTermPopAt(el, true);
+  };
+  window.hoverTermPop = function (el) {
+    if (_termPopPinned) return;
+    showTermPopAt(el, false);
+  };
+  window.leaveTermPop = function () {
+    if (_termPopPinned) return;
+    _termPopHideTimer = setTimeout(function () {
+      var pop = document.getElementById("term-pop");
+      if (pop && !_termPopPinned) pop.classList.remove("open");
+    }, 180);
+  };
+  window.closeTermPop = function () {
+    _termPopPinned = false;
+    var pop = document.getElementById("term-pop");
+    if (pop) pop.classList.remove("open");
+  };
+  document.addEventListener("click", function (ev) {
+    var pop = document.getElementById("term-pop");
+    if (!pop || !pop.classList.contains("open")) return;
+    if (pop.contains(ev.target) || (ev.target.closest && ev.target.closest(".term-tip"))) return;
+    closeTermPop();
+  });
+
+  function annotateGlossaryTerms(htmlStr) {
+    if (!TERM_POP_RE) return htmlStr;
+    var parts = htmlStr.split(/(<[^>]+>)/g);
+    var inCode = false;
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg) continue;
+      if (seg.charAt(0) === "<") {
+        if (/^<code\b/i.test(seg)) inCode = true;
+        else if (/^<\/code>/i.test(seg)) inCode = false;
+        continue;
+      }
+      if (inCode) continue;
+      parts[i] = seg.replace(TERM_POP_RE, function (m) {
+        return '<span class="term-tip" data-tk="' + esc(m) + '" tabindex="0" role="button" onclick="openTermPop(this, event)" onmouseenter="hoverTermPop(this)" onmouseleave="leaveTermPop()">' + m + '</span>';
+      });
+    }
+    return parts.join("");
+  }
+
   function formatStoryHtml(text) {
     var h = esc(text);
     // **강조** 마크다운 → 노란 형광 하이라이트, `식/코드` → 깔끔한 인라인 식 표시
@@ -1066,7 +1193,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     // 핵심 방향·비교·수치·가역/비가역 자동 강조
     h = h.replace(/(가역적|비가역적|1차 열전이|2차 열전이|열역학적으로 안정|열역학적으로 불안정|나노미터|1\s*nm\s*~\s*1\s*μm|190[–\-]220\s*nm|250[–\-]300\s*nm|75\s*:\s*25|Tg\s*[↑↓]|Tm|CMC|HLB|DLVO|Schulze-Hardy|Hofmeister|Coacervation|Bancroft|Cellactose|Poloxamer|Hypromellose|하이프로멜로오스|Terpolymer|삼원중합체|unfolding|folding)/g, '<strong class="kw">$1</strong>');
     h = h.replace(/(오답 함정|재분산 불가|비가역|활성 소실)/g, '<strong class="kw-bad">$1</strong>');
-    return h;
+    return annotateGlossaryTerms(h);
   }
 
   function cleanSlideMeta(text) {
@@ -1445,6 +1572,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (chInfo.oneLine) {
       html += '<div class="adv-org">🧭 <strong>큰 틀 위치:</strong> ' + esc(chInfo.oneLine) + '</div>';
     }
+    html += '<div style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">💡 <span style="border-bottom:1.5px dotted #6366f1;">점선 밑줄</span>이 있는 과학 용어를 클릭하거나 마우스를 올리면 공식 용어 여부·정확한 정의·쉬운 이해가 바로 뜹니다.</div>';
 
     // 1. 스토리라인 3단계
     if (sq.story && sq.story.length) {
@@ -2564,7 +2692,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1326";
+      var cur = "2026.12.14-1330";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
