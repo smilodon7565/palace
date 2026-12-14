@@ -483,26 +483,27 @@ window.PHYS_QUESTIONS = [
     "freq": 3,
     "ppt": "S4–10",
     "type": "multi",
-    "stem": "copolymer의 설명으로 옳은 것을 모두 고르세요.",
+    "stem": "공중합체(copolymer)와 고분자 블렌드(polymer blend)에 대한 설명으로 옳은 것을 모두 고르시오.",
     "options": [
-      "Two Tg value",
-      "Copolymer",
-      "Block copolymer",
-      "Graft copolymer",
-      "physical blending of two different polymers in molten or in solution state"
+      "용융 상태나 용액 상태에서 두 종류의 서로 다른 고분자를 물리적으로 혼합한 것은 공중합체가 아니라 고분자 블렌드(polymer blend)이다.",
+      "공중합체는 항상 두 개의 뚜렷한 Tg를 가지며, 두 고분자의 물리적 혼합으로만 제조된다.",
+      "공중합체는 두 종류 이상의 단량체가 하나의 고분자 사슬 안에 공유결합으로 연결된 물질이다.",
+      "단일상 공중합체는 일반적으로 하나의 Tg를 보이는 반면, 비혼화성 고분자 블렌드는 두 개의 Tg를 보인다.",
+      "블록 공중합체(block copolymer)와 그라프트 공중합체(graft copolymer)는 모두 공중합체의 하위 유형이다."
     ],
     "answers": [
-      1,
+      0,
       2,
-      3
+      3,
+      4
     ],
     "answerText": "2), 3), 4) (복원본 기준)",
     "choiceNotes": {
-      "0": "✕ Tg가 두 개인 것은 polymer blend (S10)",
-      "1": "○ copolymer 자체 — 두 종류 이상의 단량체 (S9)",
-      "2": "○ block copolymer는 공중합체의 한 종류 (S9)",
-      "3": "○ graft copolymer도 공중합체의 한 종류 (S9)",
-      "4": "✕ 용융·용액 상태에서 두 고분자를 물리적으로 섞는 것 = polymer blend의 정의 (S10)"
+      "0": "○ 용융·용액 상태에서 두 고분자를 물리적으로 섞는 것 = polymer blend (S10)",
+      "1": "✕ 두 개의 Tg와 물리적 혼합은 비혼화성 polymer blend의 특징",
+      "2": "○ Copolymer = 두 종류 이상 단량체가 공유결합으로 중합된 단일 사슬 (S9)",
+      "3": "○ 단일상 공중합체 → 1개 Tg, 비혼화성 polymer blend → 2개 Tg (S10)",
+      "4": "○ Random, alternate, block, graft 모두 공중합체의 배열 유형 (S9)"
     },
     "exp": [
       "※ 원본 보기 복원이 불완전합니다. 실제 문항이 \"polymer blend에 대한 설명\"이었다면 정답은 1), 5)입니다."
@@ -510,8 +511,8 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
@@ -5958,24 +5959,28 @@ window.PHYS_QUESTIONS = [
     "group": "부형제 정의 · 표 22-5",
     "freq": 7,
     "ppt": "S20",
-    "type": "ox_partial",
-    "stem": "부형제에 대한 설명으로 옳은 것은?",
+    "type": "multi",
+    "stem": "정제·캡슐제에서 부형제(충전제, diluent/filler)의 역할과 대표 예시에 대한 설명으로 옳은 것을 모두 고르시오.",
     "options": [
-      "부피 증가",
-      "충진제로 사용",
-      "중량 증가",
-      "예시",
-      "예시 (복원 X)"
+      "유당은 환원당이므로 아민기를 가진 약물과 반응해 Maillard 갈변을 일으킬 수 있어 배합 적합성을 확인해야 한다.",
+      "스테아르산 마그네슘과 콜로이드성 이산화규소는 정제의 부피·중량을 채우는 대표적인 수용성 부형제이다.",
+      "유당(lactose), 미결정셀룰로스(MCC), 전분(starch), 만니톨, 제2인산칼슘(dicalcium phosphate) 등이 대표적이다.",
+      "저용량 유효성분에 첨가해 제형의 부피와 중량을 타정·충전 가능한 크기로 늘려 준다.",
+      "만니톨은 흡열 용해와 단맛이 있어 씹어 먹는 정제(저작정)의 부형제로 자주 쓰인다."
     ],
     "answers": [
       0,
-      1,
-      2
+      2,
+      3,
+      4
     ],
     "answerText": "1), 2), 3) + 표 22-5에 있는 예시",
     "choiceNotes": {
-      "0": "·3) ○ 부형제 = 부피·중량 증가 (S20)",
-      "1": "○ \"충진제(ﬁller)\"로도 표현 (S20)"
+      "0": "○ 환원당인 유당과 1차/2차 아민 약물의 Maillard 반응 주의",
+      "1": "✕ 스테아르산 Mg은 활택제, 콜로이드성 SiO₂는 유동화제이며 수불용성",
+      "2": "○ 표 22-5의 대표적 부형제(충전제) 목록",
+      "3": "○ 부형제(충전제)의 핵심 기능 = 부피·중량 증가",
+      "4": "○ 만니톨은 청량감·감미가 있어 저작정 부형제로 널리 활용"
     },
     "exp": [
       "예시가 lactose, dicalcium phosphate, MCC, mannitol, sorbitol, starch, sucrose 등이면 ○"
@@ -5983,46 +5988,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "복원 추정",
-    "verified": "미복원 선지 포함",
-    "ungradable": false,
-    "oxItems": [
-      {
-        "idx": 0,
-        "text": "부피 증가",
-        "restored": true,
-        "isTrue": true,
-        "note": "·3) ○ 부형제 = 부피·중량 증가 (S20)"
-      },
-      {
-        "idx": 1,
-        "text": "충진제로 사용",
-        "restored": true,
-        "isTrue": true,
-        "note": "○ \"충진제(ﬁller)\"로도 표현 (S20)"
-      },
-      {
-        "idx": 2,
-        "text": "중량 증가",
-        "restored": true,
-        "isTrue": true,
-        "note": ""
-      },
-      {
-        "idx": 3,
-        "text": "예시",
-        "restored": true,
-        "isTrue": false,
-        "note": ""
-      },
-      {
-        "idx": 4,
-        "text": "예시 (복원 X)",
-        "restored": false,
-        "isTrue": null,
-        "note": "원문 선지 미복원"
-      }
-    ]
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
+    "ungradable": false
   },
   {
     "id": "ch22_22_17",
@@ -6663,23 +6631,25 @@ window.PHYS_QUESTIONS = [
     "group": "염 ↔ 유리염기 환산 계산 (예제 22-2)",
     "freq": 1,
     "ppt": "",
-    "type": "ox_partial",
-    "stem": "유리염기 상당량으로 100 μg/0.1 mL인 국소용 겔 10 mL에 필요한 1:1 염의 질량은? (유리염기 MW 336.5, 염 MW 528.6)",
+    "type": "single",
+    "stem": "유리염기 상당량(free base equivalent) 기준으로 100 μg / 0.1 mL 농도인 국소용 겔 10 mL를 조제한다. 1:1 염을 사용할 때 필요한 염의 질량은? (유리염기 MW = 336.5, 염 MW = 528.6)",
     "options": [
-      "10.00",
-      "(복원 X)",
-      "15.71",
-      "(복원 X)",
-      "19.xx"
+      "15.71 mg",
+      "6.37 mg",
+      "1.57 mg",
+      "157.1 mg",
+      "10.00 mg"
     ],
     "answers": [
-      2
+      0
     ],
     "answerText": "약 15.71 mg",
     "choiceNotes": {
-      "0": "✕ 유리염기 상당량 10 mg에 1:1 염의 분자량을 환산해야 합니다.",
-      "2": "○ 10 mg × 528.6/336.5 ≈ 15.71 mg입니다.",
-      "4": "✕ 제시된 분자량의 비를 곱하면 약 15.71 mg입니다."
+      "0": "○ 총 유리염기량 = (100 μg / 0.1 mL) × 10 mL = 10,000 μg = 10 mg → 염 질량 = 10 × (528.6 / 336.5) ≈ 15.71 mg",
+      "1": "✕ 분자량 비를 거꾸로 곱한 함정 (10 × 336.5 / 528.6 ≈ 6.37 mg)",
+      "2": "✕ 0.1 mL 분모 환산에서 자릿수 10배 오류",
+      "3": "✕ μg → mg 단위 환산에서 자릿수 10배 오류",
+      "4": "✕ 유리염기 질량(10.00 mg) 그대로 칭량한 함정(염 분자량 환산 누락)"
     },
     "exp": [
       "표시량이 유리염기 상당량이라는 조건에서 10 mg × 528.6/336.5 ≈ 15.71 mg입니다. 염 질량 자체를 표시한 것으로 해석하면 10 mg입니다."
@@ -6687,46 +6657,9 @@ window.PHYS_QUESTIONS = [
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "변형 연습",
-    "verified": "원문 대조 완료 · 표시 기준 명시",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false,
-    "oxItems": [
-      {
-        "idx": 0,
-        "text": "10.00",
-        "restored": true,
-        "isTrue": false,
-        "note": "✕ 유리염기 상당량 10 mg에 1:1 염의 분자량을 환산해야 합니다."
-      },
-      {
-        "idx": 1,
-        "text": "(복원 X)",
-        "restored": false,
-        "isTrue": null,
-        "note": "원문 선지 미복원"
-      },
-      {
-        "idx": 2,
-        "text": "15.71",
-        "restored": true,
-        "isTrue": true,
-        "note": "○ 10 mg × 528.6/336.5 ≈ 15.71 mg입니다."
-      },
-      {
-        "idx": 3,
-        "text": "(복원 X)",
-        "restored": false,
-        "isTrue": null,
-        "note": "원문 선지 미복원"
-      },
-      {
-        "idx": 4,
-        "text": "19.xx",
-        "restored": true,
-        "isTrue": false,
-        "note": "✕ 제시된 분자량의 비를 곱하면 약 15.71 mg입니다."
-      }
-    ],
     "calcExpected": 15.71,
     "calcTol": 0.02
   },
@@ -7048,31 +6981,34 @@ window.PHYS_QUESTIONS = [
     "freq": 3,
     "ppt": "S17–S18 · 표 23-5",
     "type": "multi",
-    "stem": "기계적 성질 맞는 것 모두 고르시오.",
+    "stem": "경구용 고형제 타정 시 고려하는 약물 분말의 '기계적 성질(mechanical properties)'에 대한 설명으로 옳은 것을 모두 고르시오.",
     "options": [
-      "연성성질",
-      "메짐성특징",
-      "탄성후크법칙",
-      "가소성"
+      "메짐성(brittleness)은 소성 변형이 거의 없이 압축 시 입자가 부서져(취성 파괴) 새로운 결합면을 만드는 성질이다.",
+      "점탄성(viscoelasticity)을 가진 재료는 압축 속도(dwell time)에 따라 변형 거동이 달라진다.",
+      "탄성(elasticity)은 외력을 제거하면 원래 모양으로 되돌아가는 성질로, 선형 구간에서 Hooke의 법칙(응력 ∝ 변형률)을 따른다.",
+      "가소성(plasticity)은 항복점 이상의 외력을 가했을 때 외력을 제거해도 영구 변형이 남는 성질로, 압축 성형(타정)에 유리하다.",
+      "다형성(polymorphism)과 흡습성(hygroscopicity)은 Hooke 법칙으로 측정하는 대표적인 기계적 성질이다."
     ],
     "answers": [
+      0,
       1,
       2,
       3
     ],
     "answerText": "2), 3), 4)",
     "choiceNotes": {
-      "0": "✕ \"연성성질\"은 PPT의 기계적 특성 목록(압축성, 압축성형성, 탄성, 가소성, 점탄성, 결합, 메짐성)에 없는 표현",
-      "1": "○ 메짐성 — 소성 변형 없이 바로 깨지는 성질",
-      "2": "○ 탄성 — 하중을 빼면 복원되는 후크 법칙 영역",
-      "3": "○ 가소성 — 항복응력 이상에서 영구 변형"
+      "0": "○ 메짐성(brittleness) = 취성 파괴로 새 표면 생성(유당·제2인산칼슘 등)",
+      "1": "○ 점탄성 재료는 타정 속도·체류시간(dwell time)에 민감",
+      "2": "○ 탄성(elasticity) = 가역적 변형, Hooke 법칙 적용 (탄성이 너무 크면 타정 후 캡핑 유발)",
+      "3": "○ 가소성(plasticity) = 비가역적 소성 변형, 정제 결합 형성에 중요",
+      "4": "✕ 다형성·흡습성은 기계적 성질이 아니라 물리적 특성"
     },
     "exp": [],
     "conceptNote": [],
     "easy": [],
     "prof": [],
-    "source": "원본 확인",
-    "verified": "원문 대조 완료",
+    "source": "원본 주관식→객관식 변형",
+    "verified": "원본 개념·답안 기반 심화 선지",
     "ungradable": false
   },
   {
