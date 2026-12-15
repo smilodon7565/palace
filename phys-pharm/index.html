@@ -279,6 +279,37 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .term-pop-def { color: var(--text); margin-bottom: 6px; }
 .term-pop-easy { background: #f8fafc; border-left: 3px solid #6366f1; padding: 6px 8px; border-radius: 6px; color: #334155; font-size: 12px; }
 
+/* 5회독 누적 스피드 탭 */
+.spiral-hero { background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%); border: 1px solid #c7d2fe; border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.spiral-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.spiral-timer-box { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+.spiral-timer-val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--primary); }
+.spiral-stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+.spiral-pass-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 8px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: border-color .12s, background .12s; }
+.spiral-pass-btn:hover { border-color: var(--primary); background: var(--primary-bg); }
+.spiral-pass-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.spiral-pass-btn.active .sp-sub, .spiral-pass-btn.active .sp-stat { color: rgba(255,255,255,.9); }
+.sp-num { font-weight: 800; font-size: 13px; }
+.sp-sub { font-size: 11px; color: var(--muted); line-height: 1.25; }
+.sp-stat { font-size: 10.5px; font-weight: 700; color: var(--ok); }
+.spiral-ch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 9px; }
+.spiral-ch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.spiral-ch-title { font-weight: 800; font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
+.spiral-ch-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.spiral-layer { padding: 7px 10px; border-radius: 8px; margin-top: 6px; font-size: 13.5px; line-height: 1.62; background: var(--surface2); border-left: 3px solid var(--border); }
+.spiral-layer.is-old-dim { opacity: .82; }
+.spiral-layer.is-new { background: var(--primary-bg); border-left: 4px solid var(--primary); }
+.spiral-layer-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-right: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); vertical-align: 1px; }
+.spiral-layer.is-new .spiral-layer-tag { background: var(--primary); color: #fff; border-color: var(--primary); }
+.spiral-layer ul { margin: 4px 0 0; padding-left: 18px; }
+.spiral-layer li { margin-bottom: 3px; }
+.spiral-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .spiral-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .spiral-pass-btn { padding: 6px 3px; }
+  .sp-sub { font-size: 10px; }
+}
+
 @media (max-width: 600px) {
   .brand { font-size: 14px; }
   .q-stem { font-size: 14px; }
@@ -314,11 +345,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     </div>
   </div>
 
-  <!-- 3-Group Navigation (가이드 v1.1 §2.1) -->
+  <!-- 3-Group Navigation + 나만의 5회독 탭 -->
   <nav class="nav-groups" aria-label="주 메뉴">
     <button class="nav-grp-btn" data-grp="learn" onclick="selectGroup('learn')">📚 배우기</button>
     <button class="nav-grp-btn" data-grp="practice" onclick="selectGroup('practice')">✏️ 문제 풀기</button>
     <button class="nav-grp-btn" data-grp="exam" onclick="selectGroup('exam')">🎯 시험 대비</button>
+    <button class="nav-grp-btn" data-grp="spiral" onclick="selectGroup('spiral')">🚀 5회독</button>
   </nav>
   <div id="subnav" class="subnav"></div>
 </header>
@@ -346,15 +378,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-1652"></script>
-<script src="study-core.js?v=2026.12.15-1652"></script>
-<script src="data_core.js?v=2026.12.15-1652"></script>
-<script src="data_terms.js?v=2026.12.15-1652"></script>
-<script src="data_deep.js?v=2026.12.15-1652"></script>
-<script src="data_figures.js?v=2026.12.15-1652"></script>
-<script src="data_story_quiz.js?v=2026.12.15-1652"></script>
-<script src="data_questions.js?v=2026.12.15-1652"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-1652"></script>
+<script src="config.js?v=2026.12.15-1911"></script>
+<script src="study-core.js?v=2026.12.15-1911"></script>
+<script src="data_core.js?v=2026.12.15-1911"></script>
+<script src="data_terms.js?v=2026.12.15-1911"></script>
+<script src="data_deep.js?v=2026.12.15-1911"></script>
+<script src="data_figures.js?v=2026.12.15-1911"></script>
+<script src="data_story_quiz.js?v=2026.12.15-1911"></script>
+<script src="data_questions.js?v=2026.12.15-1911"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-1911"></script>
+<script src="data_spiral.js?v=2026.12.15-1911"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -373,6 +406,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   var FIGURES = window.PHYS_FIGURES || [];
   var STORY_QUIZ = window.PHYS_STORY_QUIZ || {};
   var QUESTIONS = window.PHYS_QUESTIONS || [];
+  var SPIRAL_DATA = window.PHYS_SPIRAL_DATA || { passes: [] };
 
   // Flatten all concept check items for cumulative SRS review
   var ALL_CONCEPT_CHECKS = [];
@@ -1068,6 +1102,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     termRevealed: false,
     termSubmitted: false,
     termDraft: "",
+    // 5회독 누적 스피드 탭 상태
+    spiralPass: 1,
+    spiralHighlightNew: true,
+    spiralQuiz: null,
+    spiralTimerSec: 600,
+    spiralTimerRunning: false,
+    spiralTimerId: null,
     termOk: null,
     // Review queue
     reviewQueue: null, // { items: [{kind, obj, qid}], idx, stats, requeued }
@@ -1381,6 +1422,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     exam: [
       { id: "review", label: "🔁 권장 복습 · 진도" },
       { id: "compact", label: "📋 D-1 압축 복습 (1장)" }
+    ],
+    spiral: [
+      { id: "spiral", label: "🚀 5회독 누적 스피드 (회독당 10분)" }
     ]
   };
 
@@ -2811,11 +2855,417 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.14-1720";
+      var cur = "2026.12.15-1911";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
     }).catch(function () {});
+  }
+
+  // ===== SPIRAL: 나만의 5회독 누적 스피드 =====
+  function getSpiralPassObj(passNum) {
+    var list = SPIRAL_DATA.passes || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].pass === passNum) return list[i];
+    }
+    return list[0] || null;
+  }
+
+  function getAllSpiralQuestions(upToPass) {
+    var out = [];
+    (SPIRAL_DATA.passes || []).forEach(function (p) {
+      if (upToPass && p.pass > upToPass) return;
+      (p.questions || []).forEach(function (q, idx) {
+        out.push({
+          qid: q.qid,
+          pass: p.pass,
+          passName: p.short + " " + p.name,
+          ch: q.ch,
+          quizIdx: idx,
+          kind: q.kind,
+          stem: q.stem,
+          payload: q.payload,
+          exp: q.exp || ""
+        });
+      });
+    });
+    return out;
+  }
+
+  function formatSpiralText(txt) {
+    var s = esc(txt || "");
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw">$1</strong>');
+    return s;
+  }
+
+  function formatMmSs(sec) {
+    var s = Math.max(0, sec | 0);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function stopSpiralTimerInternal() {
+    if (UI.spiralTimerId) {
+      clearInterval(UI.spiralTimerId);
+      UI.spiralTimerId = null;
+    }
+    UI.spiralTimerRunning = false;
+  }
+
+  window.toggleSpiralTimer = function () {
+    if (UI.spiralTimerRunning) {
+      stopSpiralTimerInternal();
+      render();
+      return;
+    }
+    if (UI.spiralTimerSec <= 0) UI.spiralTimerSec = 600;
+    UI.spiralTimerRunning = true;
+    UI.spiralTimerId = setInterval(function () {
+      UI.spiralTimerSec = Math.max(0, UI.spiralTimerSec - 1);
+      var el = document.getElementById("spiral-timer-val");
+      if (el) el.textContent = formatMmSs(UI.spiralTimerSec);
+      if (UI.spiralTimerSec <= 0) {
+        stopSpiralTimerInternal();
+        render();
+      }
+    }, 1000);
+    render();
+  };
+
+  window.resetSpiralTimer = function () {
+    stopSpiralTimerInternal();
+    UI.spiralTimerSec = 600;
+    render();
+  };
+
+  window.selectSpiralPass = function (passNum) {
+    UI.spiralPass = passNum;
+    UI.spiralQuiz = null;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.toggleSpiralHighlight = function () {
+    UI.spiralHighlightNew = !UI.spiralHighlightNew;
+    render();
+  };
+
+  window.startSpiralQuiz = function (passNum, mode) {
+    var pool = [];
+    var title = "";
+    var now = Date.now();
+    if (mode === "cumReview") {
+      var all = getAllSpiralQuestions(passNum);
+      pool = all.filter(function (q) {
+        return CORE.isWrongActive(q.qid, STATE) || (STATE.qSrs[q.qid] && CORE.isDue(q.qid, STATE, now));
+      });
+      if (!pool.length) {
+        pool = all.filter(function (q) { return !STATE.qSrs[q.qid] || !STATE.qSrs[q.qid].lastCorrect; });
+      }
+      if (!pool.length) {
+        alert("1~" + passNum + "회독까지 틀렸거나 복습 대기 중인 문제가 없습니다! 전부 맞혔어요.");
+        return;
+      }
+      pool = shuffleArr(pool).slice(0, 10);
+      title = "🔁 1~" + passNum + "회독 누적 복습 (" + pool.length + "문항)";
+    } else {
+      var pObj = getSpiralPassObj(passNum);
+      if (!pObj) return;
+      var own = getAllSpiralQuestions(passNum).filter(function (q) { return q.pass === passNum; });
+      if (mode === "unsolved") {
+        pool = own.filter(function (q) { return !STATE.qSrs[q.qid] || !STATE.qSrs[q.qid].lastCorrect; });
+        if (!pool.length) pool = own;
+        title = "✏️ " + pObj.short + " 미통과 문제 (" + pool.length + "문항)";
+      } else if (mode === "wrong") {
+        pool = own.filter(function (q) { return CORE.isWrongActive(q.qid, STATE); });
+        if (!pool.length) {
+          alert(pObj.short + "에 현재 틀린 문제가 없습니다.");
+          return;
+        }
+        title = "❌ " + pObj.short + " 틀린 문제 (" + pool.length + "문항)";
+      } else {
+        pool = own.slice();
+        title = "✏️ " + pObj.short + " 확인 문제 (" + pool.length + "문항)";
+      }
+    }
+    UI.spiralQuiz = {
+      title: title,
+      passNum: passNum,
+      mode: mode || "all",
+      items: pool,
+      idx: 0,
+      ok: 0,
+      bad: 0,
+      answered: false,
+      isOk: false,
+      picked: null,
+      draft: "",
+      prep: prepareCqItem(pool[0])
+    };
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.closeSpiralQuiz = function () {
+    UI.spiralQuiz = null;
+    render();
+  };
+
+  window.answerSpiralQuiz = function (val) {
+    var sq = UI.spiralQuiz;
+    if (!sq || sq.answered) return;
+    var item = sq.items[sq.idx];
+    var isIdk = val === -1;
+    var ok = false;
+    if (!isIdk) {
+      if (typeof val === "string" && !val.trim()) return;
+      if (item.kind === "mc") ok = val === sq.prep.ansIdx;
+      else if (item.kind === "ox") ok = val === item.payload;
+      else if (item.kind === "short") ok = CORE.gradeShortAnswer(val, item.payload);
+      else if (item.kind === "calc") ok = CORE.gradeCalculation(val, item.payload, 0.01);
+    }
+    sq.answered = true;
+    sq.isOk = ok;
+    sq.picked = val;
+    if (ok) sq.ok++; else sq.bad++;
+    CORE.recordAttempt(STATE, {
+      type: "spiral",
+      topicId: "spiral_p" + item.pass,
+      topicTitle: item.passName,
+      quizIdx: item.quizIdx,
+      qid: item.qid,
+      selected: val,
+      isCorrect: ok,
+      isIdk: isIdk
+    });
+    updateHeaderBadges();
+    render();
+  };
+
+  window.nextSpiralQuiz = function () {
+    var sq = UI.spiralQuiz;
+    if (!sq) return;
+    sq.idx++;
+    sq.answered = false;
+    sq.isOk = false;
+    sq.picked = null;
+    sq.draft = "";
+    if (sq.idx < sq.items.length) {
+      sq.prep = prepareCqItem(sq.items[sq.idx]);
+    }
+    render();
+  };
+
+  function renderSpiralQuizView(sq) {
+    var html = '<div class="card">';
+    if (sq.idx >= sq.items.length) {
+      var nextPass = sq.passNum < (SPIRAL_DATA.passes || []).length ? (sq.passNum + 1) : null;
+      html += '<div class="fig-head"><strong style="font-size:15px;">🎉 ' + esc(sq.title) + ' 완료!</strong>';
+      html += '<button class="btn" onclick="closeSpiralQuiz()">요약으로 돌아가기</button></div>';
+      html += '<div class="stat-grid" style="margin-top:10px;">';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--ok)">' + sq.ok + '</div><div class="stat-lbl">맞힘</div></div>';
+      html += '<div class="stat-box"><div class="stat-num" style="color:var(--bad)">' + sq.bad + '</div><div class="stat-lbl">틀림/모름</div></div>';
+      html += '<div class="stat-box"><div class="stat-num">' + Math.round((sq.ok / Math.max(1, sq.items.length)) * 100) + '%</div><div class="stat-lbl">정답률</div></div>';
+      html += '</div>';
+      html += '<div class="box ' + (sq.bad === 0 ? 'box-ok' : 'box-easy') + '">' +
+        (sq.bad === 0
+          ? '이번 회독 완벽 통과! 다음 회독으로 넘어가면 기존 내용이 그대로 유지된 채 핵심이 한 층 더 쌓입니다.'
+          : '틀린 문제는 자동으로 복습 목록에 저장되었습니다. 틀린 것만 한 번 더 풀거나, 바로 다음 회독으로 넘어가도 좋습니다.') + '</div>';
+      html += '<div class="btn-row">';
+      if (sq.bad > 0) {
+        html += '<button class="btn warn" onclick="startSpiralQuiz(' + sq.passNum + ', \'wrong\')">❌ 틀린 문제만 다시 풀기</button>';
+      }
+      if (nextPass) {
+        html += '<button class="btn primary" onclick="selectSpiralPass(' + nextPass + ')">🚀 ' + nextPass + '회독으로 넘어가기 →</button>';
+      }
+      html += '<button class="btn" onclick="closeSpiralQuiz()">📖 ' + sq.passNum + '회독 요약 보기</button>';
+      html += '</div></div>';
+      return html;
+    }
+
+    var item = sq.items[sq.idx];
+    html += '<div class="fig-head"><strong style="font-size:13.5px;">' + esc(sq.title) + '</strong>';
+    html += '<button class="chip" onclick="closeSpiralQuiz()">✕ 요약으로</button></div>';
+    html += '<div class="q-meta" style="margin-top:6px;">';
+    html += '<span class="badge">' + (sq.idx + 1) + ' / ' + sq.items.length + '</span>';
+    html += '<span class="badge">' + item.ch + '장</span>';
+    html += '<span class="badge src">' + esc(item.passName) + '</span>';
+    html += '</div>';
+    html += '<div class="q-stem">' + esc(item.stem) + '</div>';
+
+    if (item.kind === "mc") {
+      html += '<div class="opt-list">';
+      sq.prep.opts.forEach(function (o, i) {
+        var cls = "opt-btn";
+        if (sq.answered) {
+          if (i === sq.prep.ansIdx) cls += " correct";
+          else if (i === sq.picked) cls += " wrong";
+        }
+        html += '<button class="' + cls + '" ' + (sq.answered ? 'disabled' : '') + ' onclick="answerSpiralQuiz(' + i + ')">' + (i + 1) + ') ' + esc(o) + '</button>';
+      });
+      html += '</div>';
+    } else if (item.kind === "ox") {
+      html += '<div class="btn-row">';
+      [true, false].forEach(function (b) {
+        var cls = "btn";
+        if (sq.answered) {
+          if (b === item.payload) cls += " ok";
+          else if (b === sq.picked) cls += " bad";
+        }
+        html += '<button class="' + cls + '" style="flex:1;padding:12px;" ' + (sq.answered ? 'disabled' : '') + ' onclick="answerSpiralQuiz(' + b + ')">' + (b ? '⭕ O (맞다)' : '❌ X (틀리다)') + '</button>';
+      });
+      html += '</div>';
+    } else if (item.kind === "short" || item.kind === "calc") {
+      html += '<input id="spiral-ans-in" class="ans-input" type="text" ' + (sq.answered ? 'disabled' : '') +
+        ' value="' + esc(sq.answered && typeof sq.picked === "string" ? sq.picked : "") + '"' +
+        ' placeholder="' + (item.kind === "calc" ? '숫자 입력 (예: 0.4, 42.3)' : '정답 입력 (한글 또는 영문)') + '"' +
+        ' onkeydown="if(event.key===\'Enter\'&&!this.disabled){answerSpiralQuiz(this.value);}">';
+      if (!sq.answered) {
+        html += '<div class="btn-row"><button class="btn primary" onclick="answerSpiralQuiz(document.getElementById(\'spiral-ans-in\').value)">제출</button>';
+        html += '<button class="btn" onclick="answerSpiralQuiz(-1)">모르겠어요</button></div>';
+      }
+    }
+
+    if (!sq.answered && (item.kind === "mc" || item.kind === "ox")) {
+      html += '<div class="btn-row"><button class="btn" onclick="answerSpiralQuiz(-1)">모르겠어요 (해설 보기)</button></div>';
+    }
+
+    if (sq.answered) {
+      var ansStr = "";
+      if (item.kind === "mc") ansStr = sq.prep.opts[sq.prep.ansIdx];
+      else if (item.kind === "ox") ansStr = item.payload ? "O (맞다)" : "X (틀리다)";
+      else if (item.kind === "short") ansStr = Array.isArray(item.payload) ? item.payload[0] : String(item.payload);
+      else if (item.kind === "calc") ansStr = String(item.payload);
+
+      html += '<div class="box ' + (sq.isOk ? 'box-ok' : 'box-warn') + '">';
+      html += '<div class="box-title">' + (sq.isOk ? '✅ 정답입니다!' : '💡 정답: ' + esc(ansStr)) + '</div>';
+      html += esc(item.exp) + '</div>';
+      html += '<div class="btn-row">';
+      html += '<button class="btn primary" onclick="nextSpiralQuiz()">' + (sq.idx + 1 >= sq.items.length ? '결과 보기 →' : '다음 문제 →') + '</button>';
+      if (!sq.isOk) {
+        html += '<button class="btn" onclick="markLastCorrectUi()">✓ 맞았다고 처리</button>';
+      }
+      html += '<button class="btn" onclick="undoLastAttemptUi()">↩ 되돌리기</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderSpiral() {
+    var passes = SPIRAL_DATA.passes || [];
+    var curPass = getSpiralPassObj(UI.spiralPass);
+    if (!curPass) return '<div class="card">5회독 데이터를 불러오지 못했습니다.</div>';
+
+    var allQs = getAllSpiralQuestions(passes.length);
+    var totalSolved = allQs.filter(function (q) { return STATE.qSrs[q.qid] && STATE.qSrs[q.qid].lastCorrect; }).length;
+    var now = Date.now();
+    var cumQs = getAllSpiralQuestions(curPass.pass);
+    var cumRevCnt = cumQs.filter(function (q) {
+      return CORE.isWrongActive(q.qid, STATE) || (STATE.qSrs[q.qid] && CORE.isDue(q.qid, STATE, now));
+    }).length;
+
+    var html = '<div class="spiral-hero">';
+    html += '<div class="spiral-hero-top">';
+    html += '<div><div style="font-weight:800;font-size:16px;">🚀 ' + esc(SPIRAL_DATA.title) + '</div>';
+    html += '<div style="font-size:12.5px;color:#334155;margin-top:3px;">' + esc(SPIRAL_DATA.subtitle) + '</div></div>';
+    html += '<div class="spiral-timer-box">';
+    html += '<span>⏱</span><span id="spiral-timer-val" class="spiral-timer-val">' + formatMmSs(UI.spiralTimerSec) + '</span>';
+    html += '<button class="chip" style="padding:2px 8px;" onclick="toggleSpiralTimer()">' + (UI.spiralTimerRunning ? '일시정지' : '10분 시작') + '</button>';
+    html += '<button class="chip" style="padding:2px 7px;" onclick="resetSpiralTimer()" title="10분 초기화">↺</button>';
+    html += '</div></div>';
+    html += '<div class="btn-row" style="margin-top:10px;">';
+    html += '<span class="badge ok">전체 통과 ' + totalSolved + ' / ' + allQs.length + '문항</span>';
+    html += '<button class="chip ' + (cumRevCnt > 0 ? 'warn' : '') + '" onclick="startSpiralQuiz(' + curPass.pass + ', \'cumReview\')">🔁 1~' + curPass.pass + '회독 누적 복습' + (cumRevCnt > 0 ? ' (' + cumRevCnt + ')' : '') + '</button>';
+    html += '</div></div>';
+
+    // 5-Pass Stepper
+    html += '<div class="spiral-stepper">';
+    passes.forEach(function (p) {
+      var pQs = p.questions || [];
+      var pOk = pQs.filter(function (q) { return STATE.qSrs[q.qid] && STATE.qSrs[q.qid].lastCorrect; }).length;
+      var active = p.pass === curPass.pass;
+      html += '<button class="spiral-pass-btn' + (active ? ' active' : '') + '" onclick="selectSpiralPass(' + p.pass + ')">';
+      html += '<span class="sp-num">' + esc(p.short) + '</span>';
+      html += '<span class="sp-sub">' + esc(p.name) + '</span>';
+      html += '<span class="sp-stat">' + (pOk === pQs.length && pQs.length > 0 ? '✅ 완료' : (pOk + '/' + pQs.length)) + '</span>';
+      html += '</button>';
+    });
+    html += '</div>';
+
+    if (UI.spiralQuiz) {
+      return html + renderSpiralQuizView(UI.spiralQuiz);
+    }
+
+    // Current Pass Control Bar
+    var curQs = curPass.questions || [];
+    var curOk = curQs.filter(function (q) { return STATE.qSrs[q.qid] && STATE.qSrs[q.qid].lastCorrect; }).length;
+    var curWrong = curQs.filter(function (q) { return CORE.isWrongActive(q.qid, STATE); }).length;
+
+    html += '<div class="spiral-bar">';
+    html += '<div><strong style="font-size:14px;">' + esc(curPass.short + ' · ' + curPass.name) + '</strong>';
+    html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + ' (1~' + curPass.pass + '회독 누적 표시)</div></div>';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+    if (curPass.pass > 1) {
+      html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 추가분 강조</button>';
+    }
+    html += '<button class="btn primary" onclick="startSpiralQuiz(' + curPass.pass + ', \'all\')">✏️ ' + curPass.short + ' 10문제 풀기 (' + curOk + '/' + curQs.length + ')</button>';
+    if (curWrong > 0) {
+      html += '<button class="btn warn" onclick="startSpiralQuiz(' + curPass.pass + ', \'wrong\')">❌ 틀린 것만 (' + curWrong + ')</button>';
+    }
+    html += '</div></div>';
+
+    // Cumulative 6-Chapter Cards (Pass 1 .. curPass.pass all shown!)
+    (CFG.chapters || []).forEach(function (chMeta) {
+      var chKey = String(chMeta.ch);
+      html += '<div class="spiral-ch-card">';
+      html += '<div class="spiral-ch-head">';
+      html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
+      html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
+      html += '</div>';
+
+      for (var pIdx = 0; pIdx < passes.length; pIdx++) {
+        var p = passes[pIdx];
+        if (p.pass > curPass.pass) break;
+        var lines = (p.layers && p.layers[chKey]) || [];
+        if (!lines.length) continue;
+        var isNew = (p.pass === curPass.pass) && (curPass.pass > 1);
+        var cls = "spiral-layer";
+        if (isNew && UI.spiralHighlightNew) cls += " is-new";
+        else if (!isNew && curPass.pass > 1 && UI.spiralHighlightNew) cls += " is-old-dim";
+
+        html += '<div class="' + cls + '">';
+        html += '<span class="spiral-layer-tag">' + (isNew ? ('✨ ' + p.short + ' NEW') : p.short) + '</span>';
+        if (lines.length === 1) {
+          html += '<span>' + formatSpiralText(lines[0]) + '</span>';
+        } else {
+          html += '<ul>';
+          lines.forEach(function (ln) {
+            html += '<li>' + formatSpiralText(ln) + '</li>';
+          });
+          html += '</ul>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+
+    // Bottom CTA Bar
+    html += '<div class="card" style="text-align:center;">';
+    html += '<div style="font-weight:800;font-size:14px;margin-bottom:6px;">' + esc(curPass.short) + ' 읽기 완료! 바로 10문제로 머리에 고정하기</div>';
+    html += '<div class="btn-row" style="justify-content:center;">';
+    html += '<button class="btn primary" onclick="startSpiralQuiz(' + curPass.pass + ', \'all\')">✏️ ' + curPass.short + ' 10문제 풀기</button>';
+    if (curOk > 0 && curOk < curQs.length) {
+      html += '<button class="btn" onclick="startSpiralQuiz(' + curPass.pass + ', \'unsolved\')">안 푼/틀린 것만</button>';
+    }
+    html += '<button class="btn" onclick="startSpiralQuiz(' + curPass.pass + ', \'cumReview\')">🔁 1~' + curPass.pass + '회독 누적 복습</button>';
+    if (curPass.pass < passes.length) {
+      html += '<button class="btn ok" onclick="selectSpiralPass(' + (curPass.pass + 1) + ')">다음 ' + (curPass.pass + 1) + '회독 보기 →</button>';
+    }
+    html += '</div></div>';
+
+    return html;
   }
 
   function render() {
@@ -2830,6 +3280,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     else if (UI.sub === "termquiz") app.innerHTML = renderTermQuiz();
     else if (UI.sub === "review") app.innerHTML = renderReview();
     else if (UI.sub === "compact") app.innerHTML = renderCompact();
+    else if (UI.sub === "spiral") app.innerHTML = renderSpiral();
   }
 
   // 세션 내 재출제 큐에서 특정 qid 제거 헬퍼 (맞았다고 처리·되돌리기 시 재출제 취소)
@@ -2883,6 +3334,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       resetDrillUiState();
     } else if (o.type === "term") {
       resetTermUiState();
+    } else if (o.type === "spiral" && UI.spiralQuiz && UI.spiralQuiz.answered) {
+      if (UI.spiralQuiz.isOk) UI.spiralQuiz.ok = Math.max(0, UI.spiralQuiz.ok - 1);
+      else UI.spiralQuiz.bad = Math.max(0, UI.spiralQuiz.bad - 1);
+      UI.spiralQuiz.answered = false;
+      UI.spiralQuiz.isOk = false;
+      UI.spiralQuiz.picked = null;
     }
     updateHeaderBadges();
     render();
@@ -2895,6 +3352,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     cancelRequeuedItem(o.qid);
     UI.drillOk = true; UI.termOk = true;
     if (UI.lastResult) UI.lastResult = { ok: true, idk: false };
+    if (o.type === "spiral" && UI.spiralQuiz && UI.spiralQuiz.answered) {
+      UI.spiralQuiz.isOk = true;
+      UI.spiralQuiz.picked = o.selected;
+      UI.spiralQuiz.bad = Math.max(0, UI.spiralQuiz.bad - 1);
+      UI.spiralQuiz.ok++;
+    }
     if (o.type === "concept" && CQ_SESSION && CQ_SESSION.answered) {
       CQ_SESSION.isOk = true; CQ_SESSION.picked = o.selected;
       CQ_SESSION.bad = Math.max(0, CQ_SESSION.bad - 1); CQ_SESSION.ok++;
