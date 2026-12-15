@@ -436,16 +436,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2218"></script>
-<script src="study-core.js?v=2026.12.15-2218"></script>
-<script src="data_core.js?v=2026.12.15-2218"></script>
-<script src="data_terms.js?v=2026.12.15-2218"></script>
-<script src="data_deep.js?v=2026.12.15-2218"></script>
-<script src="data_figures.js?v=2026.12.15-2218"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2218"></script>
-<script src="data_questions.js?v=2026.12.15-2218"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2218"></script>
-<script src="data_spiral.js?v=2026.12.15-2218"></script>
+<script src="config.js?v=2026.12.15-2221"></script>
+<script src="study-core.js?v=2026.12.15-2221"></script>
+<script src="data_core.js?v=2026.12.15-2221"></script>
+<script src="data_terms.js?v=2026.12.15-2221"></script>
+<script src="data_deep.js?v=2026.12.15-2221"></script>
+<script src="data_figures.js?v=2026.12.15-2221"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2221"></script>
+<script src="data_questions.js?v=2026.12.15-2221"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2221"></script>
+<script src="data_spiral.js?v=2026.12.15-2221"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1340,16 +1340,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function annotateGlossaryTerms(htmlStr) {
     if (!TERM_POP_RE) return htmlStr;
     var parts = htmlStr.split(/(<[^>]+>)/g);
-    var inCode = false;
+    var inSkip = false;
     for (var i = 0; i < parts.length; i++) {
       var seg = parts[i];
       if (!seg) continue;
       if (seg.charAt(0) === "<") {
-        if (/^<code\b/i.test(seg)) inCode = true;
-        else if (/^<\/code>/i.test(seg)) inCode = false;
+        if (/^<(?:code|button)\b/i.test(seg)) inSkip = true;
+        else if (/^<\/(?:code|button)>/i.test(seg)) inSkip = false;
         continue;
       }
-      if (inCode) continue;
+      if (inSkip) continue;
       parts[i] = seg.replace(TERM_POP_RE, function (m, p1, offset, fullStr) {
         // 2글자 한글 용어(변성·수가 등)가 다른 한글 단어 중간(요변성·개수가·흡수가 등)에 오매칭되는 것 방지
         if (m.length <= 2 && /^[가-힣]+$/.test(m) && offset > 0 && /[가-힣]/.test(fullStr.charAt(offset - 1))) {
@@ -2926,7 +2926,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2218";
+      var cur = "2026.12.15-2221";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -2966,7 +2966,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function formatSpiralText(txt) {
     var s = esc(txt || "");
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw">$1</strong>');
-    return s;
+    return annotateGlossaryTerms(s);
   }
 
   function formatMmSs(sec) {
@@ -3626,7 +3626,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     });
 
     // 2) Remaining single **...** spans (including internal `·` lists like **SDS-PAGE·MS·초원심분리·SEC**)
-    return s.replace(/\*\*([^*]+)\*\*/g, function (_m, inner) {
+    var res = s.replace(/\*\*([^*]+)\*\*/g, function (_m, inner) {
       if (inner.indexOf("·") >= 0 && inner.indexOf("=") < 0) {
         var parts = inner.split("·").map(function (p) { return p.trim(); }).filter(Boolean);
         if (parts.length >= 2 && parts.length <= 5 && parts.every(function (p) { return !isBinaryToggleText(p); })) {
@@ -3640,6 +3640,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       }
       return renderSingleClozeSlot(inner, roomKey + "__" + (idx++), roomKey, null);
     });
+    return annotateGlossaryTerms(res);
   }
 
   window.showSpiralHint = function (roomKey) {
