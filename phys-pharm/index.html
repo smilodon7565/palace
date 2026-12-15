@@ -334,6 +334,15 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-locked-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; flex-wrap: wrap; }
 .sp-locked-lbl { font-weight: 700; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .sp-hint-txt { font-size: 12px; color: var(--prof); font-weight: 700; background: var(--prof-bg); padding: 2px 7px; border-radius: 6px; }
+/* 방 안 인라인 입력 빈칸 (Cloze) */
+.sp-cloze-wrap { display: inline-flex; align-items: center; gap: 3px; vertical-align: baseline; margin: 1px 2px; }
+.sp-cloze-in { width: 108px; max-width: 165px; padding: 2px 6px; border: 1.5px solid var(--primary); border-radius: 6px; background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--text); }
+.sp-cloze-in:focus { outline: none; box-shadow: 0 0 0 2px rgba(37,99,235,.18); }
+.sp-cloze-in.err { border-color: var(--bad); background: var(--bad-bg); }
+.sp-cloze-peek { border: 1px solid var(--border); background: var(--surface); border-radius: 5px; padding: 1px 5px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.sp-cloze-peek:hover { border-color: var(--warn); color: var(--warn); }
+.sp-cloze-ok { display: inline-block; padding: 0 5px; border-radius: 5px; background: #dcfce7; color: #166534; font-weight: 800; }
+.sp-cloze-seen { display: inline-block; padding: 0 5px; border-radius: 5px; background: #fef3c7; color: #92400e; font-weight: 800; }
 @media (max-width: 640px) {
   .spiral-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .spiral-pass-btn { padding: 7px 4px; }
@@ -409,16 +418,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2027"></script>
-<script src="study-core.js?v=2026.12.15-2027"></script>
-<script src="data_core.js?v=2026.12.15-2027"></script>
-<script src="data_terms.js?v=2026.12.15-2027"></script>
-<script src="data_deep.js?v=2026.12.15-2027"></script>
-<script src="data_figures.js?v=2026.12.15-2027"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2027"></script>
-<script src="data_questions.js?v=2026.12.15-2027"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2027"></script>
-<script src="data_spiral.js?v=2026.12.15-2027"></script>
+<script src="config.js?v=2026.12.15-2049"></script>
+<script src="study-core.js?v=2026.12.15-2049"></script>
+<script src="data_core.js?v=2026.12.15-2049"></script>
+<script src="data_terms.js?v=2026.12.15-2049"></script>
+<script src="data_deep.js?v=2026.12.15-2049"></script>
+<script src="data_figures.js?v=2026.12.15-2049"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2049"></script>
+<script src="data_questions.js?v=2026.12.15-2049"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2049"></script>
+<script src="data_spiral.js?v=2026.12.15-2049"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1140,6 +1149,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     spiralBlankState: {}, // { roomKey: "ok" | "peek" }
     spiralBlankHints: {}, // { roomKey: true }
     spiralBlankMsg: {}, // { chKey: { ok: bool, text: string } }
+    spiralClozeOn: true, // 열린 방 안 핵심어 입력 빈칸 활성화
+    spiralClozeState: {}, // { clozeId: "ok" | "peek" }
+    spiralClozeErr: {}, // { clozeId: true }
     spiralHighlightNew: true,
     spiralCollapsed: {},
     spiralQuiz: null,
@@ -2892,7 +2904,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2027";
+      var cur = "2026.12.15-2049";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3287,13 +3299,102 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
           delete UI.spiralBlankHints[k];
         }
       });
+      Object.keys(UI.spiralClozeState).forEach(function (k) {
+        if (UI.spiralClozeState[k] === "peek") {
+          delete UI.spiralClozeState[k];
+        }
+      });
     } else {
       UI.spiralBlankState = {};
       UI.spiralBlankHints = {};
+      UI.spiralClozeState = {};
     }
+    UI.spiralClozeErr = {};
     UI.spiralBlankMsg = {};
     render();
   };
+
+  window.toggleSpiralCloze = function () {
+    UI.spiralClozeOn = !UI.spiralClozeOn;
+    render();
+  };
+
+  function normClozeStr(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/↑/g, "증가")
+      .replace(/↓/g, "감소")
+      .replace(/≤/g, "<=")
+      .replace(/≥/g, ">=")
+      .replace(/−/g, "-")
+      .replace(/[\s·•\(\)\[\],_★~∼]/g, "");
+  }
+
+  function gradeInlineCloze(inputRaw, targetRaw) {
+    var inp = normClozeStr(inputRaw);
+    if (!inp) return false;
+    var tgt = normClozeStr(targetRaw);
+    if (!tgt) return false;
+    if (inp === tgt) return true;
+    if (inp.length >= 2 && (tgt.indexOf(inp) >= 0 || inp.indexOf(tgt) >= 0)) return true;
+    // Check individual tokens separated by · / , ( ) -
+    var tokens = String(targetRaw || "").split(/[·\/,\(\)\-\s]+/).map(normClozeStr).filter(function (t) { return t.length >= 2; });
+    for (var i = 0; i < tokens.length; i++) {
+      if (inp === tokens[i] || (inp.length >= 2 && tokens[i].indexOf(inp) >= 0)) return true;
+    }
+    return false;
+  }
+
+  window.checkSpiralCloze = function (clozeId, roomKey) {
+    var el = document.getElementById("sp-cz-" + clozeId);
+    if (!el) return;
+    var val = el.value.trim();
+    var target = el.getAttribute("data-target") || "";
+    if (!val) return;
+    if (gradeInlineCloze(val, target)) {
+      UI.spiralClozeState[clozeId] = "ok";
+      delete UI.spiralClozeErr[clozeId];
+      render();
+      // Auto-focus next unsolved cloze in the same room
+      var nextIn = document.querySelector('input.sp-cloze-in[data-room="' + roomKey + '"]');
+      if (nextIn) nextIn.focus();
+    } else {
+      UI.spiralClozeErr[clozeId] = true;
+      el.classList.add("err");
+      el.select();
+    }
+  };
+
+  window.peekSpiralCloze = function (clozeId) {
+    UI.spiralClozeState[clozeId] = "peek";
+    delete UI.spiralClozeErr[clozeId];
+    render();
+  };
+
+  function formatSpiralBlankNote(txt, roomKey) {
+    if (!UI.spiralClozeOn) return formatSpiralText(txt);
+    var s = esc(txt || "");
+    var idx = 0;
+    return s.replace(/\*\*([^*]+)\*\*/g, function (_m, inner) {
+      var cid = roomKey + "__" + (idx++);
+      var st = UI.spiralClozeState[cid];
+      if (st === "ok") {
+        return '<span class="sp-cloze-ok">✓ ' + inner + '</span>';
+      }
+      if (st === "peek") {
+        return '<span class="sp-cloze-seen">' + inner + '</span>';
+      }
+      var errCls = UI.spiralClozeErr[cid] ? " err" : "";
+      var w = Math.min(160, Math.max(76, inner.length * 10 + 16));
+      return '<span class="sp-cloze-wrap">' +
+        '<input id="sp-cz-' + esc(cid) + '" class="sp-cloze-in' + errCls + '" style="width:' + w + 'px" type="text"' +
+        ' data-room="' + esc(roomKey) + '" data-target="' + inner.replace(/"/g, "&quot;") + '"' +
+        ' placeholder="빈칸 입력..."' +
+        ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();checkSpiralCloze(\'' + esc(cid) + '\',\'' + esc(roomKey) + '\');}">' +
+        '<button class="sp-cloze-peek" title="정답 보기" onclick="peekSpiralCloze(\'' + esc(cid) + '\')">👀</button>' +
+        '</span>';
+    });
+  }
 
   window.showSpiralHint = function (roomKey) {
     UI.spiralBlankHints[roomKey] = true;
@@ -3408,7 +3509,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     out += '<div style="flex:1;min-width:0;">';
     out += '<div class="sp-room-title">' + esc(node.title) + '</div>';
     if (node.note) {
-      out += '<div class="sp-room-note">' + formatSpiralText(node.note) + '</div>';
+      out += '<div class="sp-room-note">' + formatSpiralBlankNote(node.note, roomKey) + '</div>';
     }
     out += '</div></div>';
     out += '<div class="sp-room-tags">';
@@ -3511,6 +3612,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div><strong style="font-size:14px;">🧩 ' + esc(curPass.short) + ' 빈방 채우기</strong>';
       html += '<div style="font-size:12px;color:var(--muted);">문맥 힌트 없이 핵심 키워드만 입력하면 방이 열리고 상세 설명이 좌르르 펼쳐집니다.</div></div>';
       html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+      html += '<button class="chip' + (UI.spiralClozeOn ? ' active' : '') + '" onclick="toggleSpiralCloze()">✍️ 방 안 빈칸 ' + (UI.spiralClozeOn ? 'ON' : 'OFF') + '</button>';
       if (curPass.pass > 1) {
         html += '<button class="chip' + (UI.spiralBlankScope === 'all' ? ' active' : '') + '" onclick="setSpiralBlankScope(\'all\')">1~' + curPass.pass + '회독 전체 빈방</button>';
         html += '<button class="chip' + (UI.spiralBlankScope === 'newOnly' ? ' active' : '') + '" onclick="setSpiralBlankScope(\'newOnly\')">' + curPass.pass + '회독 새 방만</button>';
