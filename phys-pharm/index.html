@@ -315,8 +315,25 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-room-tags { display: flex; align-items: center; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
 .sp-lvl-tag { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
 .sp-lvl-tag.is-new { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sp-key-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; white-space: nowrap; }
 .sp-more-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--prof-bg); color: var(--prof); white-space: nowrap; }
 .sp-room-children { padding: 0 10px 9px 14px; margin-left: 10px; border-left: 1.5px dashed #cbd5e1; }
+/* 빈방 채우기 모드 */
+.sp-mode-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.sp-mode-btn { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 800; color: var(--muted); text-align: center; }
+.sp-mode-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.sp-blank-input-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.sp-blank-input-row input { flex: 1; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; background: var(--surface); }
+.sp-blank-input-row input:focus { outline: none; border-color: var(--primary); }
+.sp-blank-msg { font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 7px; margin-bottom: 8px; }
+.sp-blank-msg.ok { background: var(--ok-bg); color: var(--ok); }
+.sp-blank-msg.warn { background: var(--warn-bg); color: var(--warn); }
+.sp-room.is-locked { border: 1.5px dashed #94a3b8; background: var(--surface2); }
+.sp-room.is-unlocked { border-color: #86efac; background: var(--ok-bg); }
+.sp-room.is-peeked { border-color: #fcd34d; background: var(--warn-bg); }
+.sp-locked-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; flex-wrap: wrap; }
+.sp-locked-lbl { font-weight: 700; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.sp-hint-txt { font-size: 12px; color: var(--prof); font-weight: 700; background: var(--prof-bg); padding: 2px 7px; border-radius: 6px; }
 @media (max-width: 640px) {
   .spiral-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .spiral-pass-btn { padding: 7px 4px; }
@@ -392,16 +409,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2007"></script>
-<script src="study-core.js?v=2026.12.15-2007"></script>
-<script src="data_core.js?v=2026.12.15-2007"></script>
-<script src="data_terms.js?v=2026.12.15-2007"></script>
-<script src="data_deep.js?v=2026.12.15-2007"></script>
-<script src="data_figures.js?v=2026.12.15-2007"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2007"></script>
-<script src="data_questions.js?v=2026.12.15-2007"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2007"></script>
-<script src="data_spiral.js?v=2026.12.15-2007"></script>
+<script src="config.js?v=2026.12.15-2027"></script>
+<script src="study-core.js?v=2026.12.15-2027"></script>
+<script src="data_core.js?v=2026.12.15-2027"></script>
+<script src="data_terms.js?v=2026.12.15-2027"></script>
+<script src="data_deep.js?v=2026.12.15-2027"></script>
+<script src="data_figures.js?v=2026.12.15-2027"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2027"></script>
+<script src="data_questions.js?v=2026.12.15-2027"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2027"></script>
+<script src="data_spiral.js?v=2026.12.15-2027"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1118,6 +1135,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     termDraft: "",
     // 6회독 방 안의 방 탭 상태
     spiralPass: 1,
+    spiralMode: "read", // read | blank
+    spiralBlankScope: "all", // all (1~k회독) | newOnly (k회독만)
+    spiralBlankState: {}, // { roomKey: "ok" | "peek" }
+    spiralBlankHints: {}, // { roomKey: true }
+    spiralBlankMsg: {}, // { chKey: { ok: bool, text: string } }
     spiralHighlightNew: true,
     spiralCollapsed: {},
     spiralQuiz: null,
@@ -2870,7 +2892,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2007";
+      var cur = "2026.12.15-2027";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3245,6 +3267,185 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     return cnt;
   }
 
+  window.setSpiralMode = function (mode) {
+    UI.spiralMode = mode;
+    UI.spiralQuiz = null;
+    render();
+  };
+
+  window.setSpiralBlankScope = function (scope) {
+    UI.spiralBlankScope = scope;
+    UI.spiralBlankMsg = {};
+    render();
+  };
+
+  window.resetSpiralBlank = function (onlyPeeked) {
+    if (onlyPeeked) {
+      Object.keys(UI.spiralBlankState).forEach(function (k) {
+        if (UI.spiralBlankState[k] === "peek") {
+          delete UI.spiralBlankState[k];
+          delete UI.spiralBlankHints[k];
+        }
+      });
+    } else {
+      UI.spiralBlankState = {};
+      UI.spiralBlankHints = {};
+    }
+    UI.spiralBlankMsg = {};
+    render();
+  };
+
+  window.showSpiralHint = function (roomKey) {
+    UI.spiralBlankHints[roomKey] = true;
+    render();
+  };
+
+  window.peekSpiralRoom = function (roomKey) {
+    UI.spiralBlankState[roomKey] = "peek";
+    render();
+  };
+
+  function normSpiralKey(s) {
+    return String(s || "").toLowerCase().replace(/[\s·•\-\(\)\/_,★·]/g, "");
+  }
+
+  function isSpiralRoomOpenInBlank(node, roomKey, maxPass) {
+    if (UI.spiralBlankScope === "newOnly" && (node.level || 1) < maxPass) return true;
+    return !!UI.spiralBlankState[roomKey];
+  }
+
+  function makeHintString(node) {
+    var kl = node.keyLabel || node.title || "";
+    var parts = kl.split(/[\/·]/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var first = parts[0] || kl;
+    if (first.length <= 1) return first;
+    return first.slice(0, 1) + "…" + (first.length > 2 ? (" (" + first.length + "자)") : "");
+  }
+
+  window.submitSpiralBlankInput = function (chKey) {
+    var inp = document.getElementById("sp-blank-in-" + chKey);
+    if (!inp) return;
+    var raw = inp.value.trim();
+    if (!raw) return;
+    var norm = normSpiralKey(raw);
+    if (!norm) return;
+
+    var maxPass = UI.spiralPass;
+    var roots = (SPIRAL_DATA.tree && SPIRAL_DATA.tree[chKey]) || [];
+    var matched = null;
+
+    function findMatch(nodes, prefix) {
+      for (var i = 0; i < nodes.length; i++) {
+        if (matched) return;
+        var n = nodes[i];
+        if ((n.level || 1) > maxPass) continue;
+        var key = prefix + "_" + i;
+        var open = isSpiralRoomOpenInBlank(n, key, maxPass);
+        if (!open) {
+          var keys = (n.keys || []).concat([n.keyLabel || "", n.title || ""]);
+          var hit = keys.some(function (k) {
+            var nk = normSpiralKey(k);
+            if (!nk) return false;
+            return nk === norm || (norm.length >= 2 && (nk.indexOf(norm) >= 0 || norm.indexOf(nk) >= 0));
+          });
+          if (hit) {
+            matched = { key: key, node: n };
+            return;
+          }
+        } else if (n.children && n.children.length) {
+          findMatch(n.children, key);
+        }
+      }
+    }
+
+    findMatch(roots, "ch" + chKey);
+
+    if (matched) {
+      UI.spiralBlankState[matched.key] = "ok";
+      UI.spiralBlankMsg[chKey] = { ok: true, text: '✅ "' + matched.node.title + '" 방이 열렸습니다!' };
+    } else {
+      UI.spiralBlankMsg[chKey] = { ok: false, text: '🤔 "' + raw + '"와 맞는 잠긴 방이 없어요. (열려 있는 빈방 키워드를 입력하거나 💡 힌트를 써보세요)' };
+    }
+    render();
+    var nextInp = document.getElementById("sp-blank-in-" + chKey);
+    if (nextInp) {
+      nextInp.value = "";
+      nextInp.focus();
+    }
+  };
+
+  function renderSpiralBlankNode(node, roomKey, depth, maxPass) {
+    if ((node.level || 1) > maxPass) return "";
+    var visibleKids = (node.children || []).filter(function (c) { return (c.level || 1) <= maxPass; });
+    var open = isSpiralRoomOpenInBlank(node, roomKey, maxPass);
+    var st = UI.spiralBlankState[roomKey]; // "ok" | "peek" | undefined
+    var dCls = "depth-" + Math.min(3, depth);
+
+    if (!open) {
+      var hinted = !!UI.spiralBlankHints[roomKey];
+      var html = '<div class="sp-room ' + dCls + ' is-locked">';
+      html += '<div class="sp-locked-row">';
+      html += '<div class="sp-locked-lbl"><span>🔒</span><span>빈 방</span><span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
+      if (visibleKids.length > 0) {
+        html += '<span class="sp-more-tag">안쪽에 ' + visibleKids.length + '개 하위 방</span>';
+      }
+      if (hinted) {
+        html += '<span class="sp-hint-txt">💡 ' + esc(makeHintString(node)) + '</span>';
+      }
+      html += '</div>';
+      html += '<div style="display:flex;gap:5px;">';
+      if (!hinted) {
+        html += '<button class="chip" style="padding:2px 8px;" onclick="showSpiralHint(\'' + esc(roomKey) + '\')">💡 힌트</button>';
+      }
+      html += '<button class="chip" style="padding:2px 8px;" onclick="peekSpiralRoom(\'' + esc(roomKey) + '\')">👀 열기</button>';
+      html += '</div></div></div>';
+      return html;
+    }
+
+    var stateCls = st === "ok" ? " is-unlocked" : (st === "peek" ? " is-peeked" : "");
+    var out = '<div class="sp-room ' + dCls + stateCls + '">';
+    out += '<div class="sp-room-head"><div class="sp-room-left"><span class="sp-caret">' + (st === "ok" ? "✅" : (st === "peek" ? "👀" : "🔓")) + '</span>';
+    out += '<div style="flex:1;min-width:0;">';
+    out += '<div class="sp-room-title">' + esc(node.title) + '</div>';
+    if (node.note) {
+      out += '<div class="sp-room-note">' + formatSpiralText(node.note) + '</div>';
+    }
+    out += '</div></div>';
+    out += '<div class="sp-room-tags">';
+    if (node.keyLabel) out += '<span class="sp-key-tag">🔑 ' + esc(node.keyLabel) + '</span>';
+    out += '<span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
+    out += '</div></div>';
+
+    if (visibleKids.length > 0) {
+      out += '<div class="sp-room-children">';
+      visibleKids.forEach(function (kid, kIdx) {
+        out += renderSpiralBlankNode(kid, roomKey + "_" + kIdx, depth + 1, maxPass);
+      });
+      out += '</div>';
+    }
+    out += '</div>';
+    return out;
+  }
+
+  function countBlankStats(chKey, maxPass) {
+    var total = 0, opened = 0, peeked = 0;
+    function walk(nodes, prefix) {
+      (nodes || []).forEach(function (n, i) {
+        if ((n.level || 1) > maxPass) return;
+        var key = prefix + "_" + i;
+        var isTarget = (UI.spiralBlankScope === "all") || ((n.level || 1) === maxPass);
+        if (isTarget) {
+          total++;
+          if (UI.spiralBlankState[key] === "ok") opened++;
+          else if (UI.spiralBlankState[key] === "peek") { opened++; peeked++; }
+        }
+        if (n.children) walk(n.children, key);
+      });
+    }
+    walk((SPIRAL_DATA.tree && SPIRAL_DATA.tree[chKey]) || [], "ch" + chKey);
+    return { total: total, opened: opened, peeked: peeked };
+  }
+
   function renderSpiralNode(node, roomKey, depth, maxPass) {
     if ((node.level || 1) > maxPass) return "";
     var visibleKids = (node.children || []).filter(function (c) { return (c.level || 1) <= maxPass; });
@@ -3272,6 +3473,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += '</div></div>';
     html += '<div class="sp-room-tags">';
+    if (node.keyLabel) {
+      html += '<span class="sp-key-tag" title="빈방 채우기 키워드">🔑 ' + esc(node.keyLabel) + '</span>';
+    }
     html += '<span class="sp-lvl-tag' + (isNew ? ' is-new' : '') + '">' + (isNew ? ('✨ ' + node.level + '회독 NEW') : (node.level + '회독')) + '</span>';
     if (futureCnt > 0) {
       html += '<span class="sp-more-tag">+' + futureCnt + '개 방 예고</span>';
@@ -3290,42 +3494,91 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     return html;
   }
 
+    // Mode Switch: 지도 읽기 vs 빈방 채우기
+    html += '<div class="sp-mode-tabs">';
+    html += '<button class="sp-mode-btn' + (UI.spiralMode === 'read' ? ' active' : '') + '" onclick="setSpiralMode(\'read\')">📖 지도 읽기 (🔑 키워드 표시)</button>';
+    html += '<button class="sp-mode-btn' + (UI.spiralMode === 'blank' ? ' active' : '') + '" onclick="setSpiralMode(\'blank\')">🧩 빈방 채우기 (순수 백지 인출)</button>';
+    html += '</div>';
+
     // Current Pass Control Bar
     var curQs = curPass.questions || [];
     var curOk = curQs.filter(function (q) { return STATE.qSrs[q.qid] && STATE.qSrs[q.qid].lastCorrect; }).length;
     var curWrong = curQs.filter(function (q) { return CORE.isWrongActive(q.qid, STATE); }).length;
 
-    html += '<div class="spiral-bar">';
-    html += '<div><strong style="font-size:14px;">' + esc(curPass.short + ' · ' + curPass.name) + '</strong>';
-    html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + '</div></div>';
-    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
-    if (curPass.pass > 1) {
-      html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 방 강조</button>';
-      html += '<button class="chip" onclick="setAllSpiralRooms(false)">📂 모두 펼치기</button>';
-      html += '<button class="chip" onclick="setAllSpiralRooms(true)">📁 큰 방만 접기</button>';
-    }
-    html += '<button class="btn primary" onclick="startSpiralQuiz(' + curPass.pass + ', \'all\')">✏️ ' + curPass.short + ' 10문제 풀기 (' + curOk + '/' + curQs.length + ')</button>';
-    if (curWrong > 0) {
-      html += '<button class="btn warn" onclick="startSpiralQuiz(' + curPass.pass + ', \'wrong\')">❌ 틀린 것만 (' + curWrong + ')</button>';
-    }
-    html += '</div></div>';
+    if (UI.spiralMode === "blank") {
+      var peekCount = Object.keys(UI.spiralBlankState).filter(function (k) { return UI.spiralBlankState[k] === "peek"; }).length;
+      html += '<div class="spiral-bar">';
+      html += '<div><strong style="font-size:14px;">🧩 ' + esc(curPass.short) + ' 빈방 채우기</strong>';
+      html += '<div style="font-size:12px;color:var(--muted);">문맥 힌트 없이 핵심 키워드만 입력하면 방이 열리고 상세 설명이 좌르르 펼쳐집니다.</div></div>';
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+      if (curPass.pass > 1) {
+        html += '<button class="chip' + (UI.spiralBlankScope === 'all' ? ' active' : '') + '" onclick="setSpiralBlankScope(\'all\')">1~' + curPass.pass + '회독 전체 빈방</button>';
+        html += '<button class="chip' + (UI.spiralBlankScope === 'newOnly' ? ' active' : '') + '" onclick="setSpiralBlankScope(\'newOnly\')">' + curPass.pass + '회독 새 방만</button>';
+      }
+      if (peekCount > 0) {
+        html += '<button class="chip warn" onclick="resetSpiralBlank(true)">👀 열어본 방만 다시 비우기 (' + peekCount + ')</button>';
+      }
+      html += '<button class="chip" onclick="resetSpiralBlank(false)">🔄 전체 다시 비우기</button>';
+      html += '</div></div>';
 
-    // Hierarchical 6-Chapter Rooms (방 안의 방 — Pass 1 .. curPass.pass nested!)
-    var treeData = SPIRAL_DATA.tree || {};
-    (CFG.chapters || []).forEach(function (chMeta) {
-      var chKey = String(chMeta.ch);
-      var roots = treeData[chKey] || [];
-      html += '<div class="spiral-ch-card">';
-      html += '<div class="spiral-ch-head">';
-      html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
-      html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
-      html += '</div>';
+      var treeDataBlank = SPIRAL_DATA.tree || {};
+      (CFG.chapters || []).forEach(function (chMeta) {
+        var chKey = String(chMeta.ch);
+        var roots = treeDataBlank[chKey] || [];
+        var st = countBlankStats(chKey, curPass.pass);
+        var msg = UI.spiralBlankMsg[chKey];
+        html += '<div class="spiral-ch-card">';
+        html += '<div class="spiral-ch-head">';
+        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
+        html += '<span class="badge ' + (st.opened === st.total && st.total > 0 ? 'ok' : '') + '">열림 ' + st.opened + ' / ' + st.total + (st.peeked ? (' (👀 ' + st.peeked + ')') : '') + '</span>';
+        html += '</div>';
 
-      roots.forEach(function (rNode, rIdx) {
-        html += renderSpiralNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
+        html += '<div class="sp-blank-input-row">';
+        html += '<input id="sp-blank-in-' + chKey + '" type="text" placeholder="' + chMeta.ch + '장 빈방 키워드 입력 후 Enter (예: 핵심 단어 1개)..." onkeydown="if(event.key===\'Enter\'){submitSpiralBlankInput(\'' + chKey + '\');}">';
+        html += '<button class="btn primary" onclick="submitSpiralBlankInput(\'' + chKey + '\')">열기</button>';
+        html += '</div>';
+        if (msg) {
+          html += '<div class="sp-blank-msg ' + (msg.ok ? 'ok' : 'warn') + '">' + esc(msg.text) + '</div>';
+        }
+
+        roots.forEach(function (rNode, rIdx) {
+          html += renderSpiralBlankNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
+        });
+        html += '</div>';
       });
-      html += '</div>';
-    });
+    } else {
+      html += '<div class="spiral-bar">';
+      html += '<div><strong style="font-size:14px;">' + esc(curPass.short + ' · ' + curPass.name) + '</strong>';
+      html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + ' (노란 🔑 배지가 빈방 채우기 키워드입니다)</div></div>';
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+      if (curPass.pass > 1) {
+        html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 방 강조</button>';
+        html += '<button class="chip" onclick="setAllSpiralRooms(false)">📂 모두 펼치기</button>';
+        html += '<button class="chip" onclick="setAllSpiralRooms(true)">📁 큰 방만 접기</button>';
+      }
+      html += '<button class="btn primary" onclick="startSpiralQuiz(' + curPass.pass + ', \'all\')">✏️ ' + curPass.short + ' 10문제 풀기 (' + curOk + '/' + curQs.length + ')</button>';
+      if (curWrong > 0) {
+        html += '<button class="btn warn" onclick="startSpiralQuiz(' + curPass.pass + ', \'wrong\')">❌ 틀린 것만 (' + curWrong + ')</button>';
+      }
+      html += '</div></div>';
+
+      // Hierarchical 6-Chapter Rooms (방 안의 방 — Pass 1 .. curPass.pass nested!)
+      var treeData = SPIRAL_DATA.tree || {};
+      (CFG.chapters || []).forEach(function (chMeta) {
+        var chKey = String(chMeta.ch);
+        var roots = treeData[chKey] || [];
+        html += '<div class="spiral-ch-card">';
+        html += '<div class="spiral-ch-head">';
+        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
+        html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
+        html += '</div>';
+
+        roots.forEach(function (rNode, rIdx) {
+          html += renderSpiralNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
+        });
+        html += '</div>';
+      });
+    }
 
     // Bottom CTA Bar
     html += '<div class="card" style="text-align:center;">';
