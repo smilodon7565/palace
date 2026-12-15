@@ -12,7 +12,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "단백질",
 
         keys: ["단백질", "protein", "변성", "흡착"],
-        note: "입체구조가 약해 **변성·흡착 방지**가 핵심",
+        note: "입체구조가 약해 **변성**·**흡착** 방지가 핵심",
         level: 1,
         children: [
           {
@@ -168,7 +168,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "DSC / 흡열피크·기준선",
 
                 keys: ["dsc", "열분석", "흡열", "흡열피크", "기준선"],
-                note: "DSC에서 **Tm = 흡열 피크**, **Tg = 기준선(열용량) 이동**",
+                note: "DSC에서 Tm = **흡열 피크**, Tg = **기준선 이동**(열용량)",
                 level: 4
               }
             ]
@@ -266,7 +266,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "PEG 효과 / 반감기·면역원성",
 
                 keys: ["peg", "pegylation", "반감기", "순환시간", "면역원성", "옵소닌", "auc", "청소율"],
-                note: "PEG 친수성 껍질 → 옵소닌·대식세포 회피 → ① **혈중 반감기·순환시간(AUC) ↑** ② **면역원성·청소율 ↓**",
+                note: "PEG 친수성 껍질 → 옵소닌·대식세포 회피 → ① 혈중 **반감기**·**순환시간(AUC)** **↑** ② **면역원성**·**청소율** **↓**",
                 level: 5
               },
               {
@@ -290,7 +290,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "현탁제",
 
         keys: ["현탁제", "현탁", "suspension"],
-        note: "**응집 = 재현탁 O**, **해교 = 단단한 Cake**",
+        note: "응집 = **재현탁 O**, 해교 = 단단한 **Cake**",
         level: 1,
         children: [
           {
@@ -326,7 +326,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "틱소트로피 / 오스트발트",
 
                 keys: ["유동학", "틱소트로피", "thixotropy", "유사소성", "pseudoplastic", "벤토나이트", "비검", "오스트발트", "숙성"],
-                note: "벤토나이트·비검 = **틱소트로피 + 유사소성** / **오스트발트 숙성** = 작은 입자 녹아 큰 입자에 재석출",
+                note: "벤토나이트·비검 = **틱소트로피** + **유사소성** / **오스트발트 숙성** = 작은 입자 녹아 큰 입자에 재석출",
                 level: 4
               },
               {
@@ -348,7 +348,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "유제 / 에멀전",
 
         keys: ["유제", "유탁액", "에멀전", "emulsion"],
-        note: "**크리밍 = 가역**, **합일 = 비가역**",
+        note: "크리밍 = **가역**, 합일 = **비가역**",
         level: 1,
         children: [
           {
@@ -395,7 +395,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "전상 의의 / 안정화 4인자",
 
                 keys: ["전상", "phaseinversion", "안정화", "4인자", "미세액적", "계면장력"],
-                note: "전상 의의 = 계면장력 극소화로 **미세·균일 액적** 제조 / 안정화 4인자 = 액적 크기↓·밀도차↓·연속상 점도↑·견고한 계면막",
+                note: "전상 의의 = 계면장력 극소화로 **미세**·**균일** 액적 제조 / 안정화 4인자 = 액적 크기↓·밀도차↓·연속상 점도↑·견고한 계면막",
                 level: 5
               },
               {
@@ -497,7 +497,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "Schulze-Hardy / 보호작용·금수",
 
                 keys: ["schulze", "hardy", "슐체", "하디", "원자가", "보호작용", "protective", "금수", "goldnumber"],
-                note: "소량 전해질 응집 = **Schulze-Hardy**(반대 이온 원자가↑ 급증) / 친수성 콜로이드 코팅 = **보호작용** (**금수 작을수록 우수!**)",
+                note: "소량 전해질 응집 = **Schulze-Hardy**(반대 이온 원자가↑ 급증) / 친수성 콜로이드 코팅 = **보호작용** (금수 **작을수록** 우수!)",
                 level: 3
               },
               {
@@ -590,7 +590,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "유동성 / 안식각·Carr·Hausner",
 
         keys: ["유동성", "안식각", "carr", "카르", "hausner", "하우스너"],
-        note: "**안식각 · Carr · Hausner 모두 작을수록** 유동성 우수",
+        note: "**안식각** · **Carr** · **Hausner** 모두 **작을수록** 유동성 우수",
         level: 1,
         children: [
           {
@@ -628,7 +628,7 @@ window.PHYS_SPIRAL_DATA = {
                 keyLabel: "Mg stearate·Aerosil·슈퍼붕해제·Cellactose",
 
                 keys: ["부형제", "lactose", "mcc", "붕해제", "alginic", "슈퍼붕해제", "ssg", "crospovidone", "croscarmellose", "magnesium", "stearate", "aerosil", "cellactose", "셀락토스"],
-                note: "부형(Lactose·Starch·Mannitol·DCP·MCC) / 붕해(Alginic acid + **슈퍼붕해제 3종: SSG·Crospovidone·Croscarmellose**) / 활택(**Mg stearate**) / 유동화(**Aerosil**·Talc) / **Cellactose**(α-lactose 75 : cellulose 25)",
+                note: "부형(Lactose·Starch·Mannitol·DCP·MCC) / 붕해(Alginic acid + 슈퍼붕해제 3종: **SSG**·**Crospovidone**·**Croscarmellose**) / 활택(**Mg stearate**) / 유동화(**Aerosil**·Talc) / **Cellactose**(α-lactose 75 : cellulose 25)",
                 level: 3
               },
               {
@@ -672,7 +672,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "QbD / 프리포뮬레이션",
 
         keys: ["qbd", "프리포뮬레이션", "4대성질", "물리", "기계"],
-        note: "**물리 vs 기계(탄성·경도)** 구분이 최다 함정",
+        note: "**물리** vs **기계**(**탄성**·**경도**) 구분이 최다 함정",
         level: 1,
         children: [
           {
@@ -721,7 +721,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "방출 / BCS II·III",
 
         keys: ["방출", "bcs", "class2", "class3", "지연형", "서방형"],
-        note: "**BCS II(안 녹음)** · **BCS III(못 뚫음)** 극복",
+        note: "BCS II(**안 녹음**) · BCS III(**못 뚫음**) 극복",
         level: 1,
         children: [
           {
@@ -739,7 +739,7 @@ window.PHYS_SPIRAL_DATA = {
             keyLabel: "BCS II(미분화·염) / III(프로드러그·투과)",
 
             keys: ["bcs", "class2", "class3", "미분화", "염형성", "고체분산체", "침전저해제", "프로드러그", "prodrug", "투과증진제", "이온쌍", "생체부착"],
-            note: "**Class II(용해도↓)**: ① 입자크기 감소(미분화) ② 염 형성 ③ 무정형·고체분산체 ④ 가용화·침전 저해제 / **Class III(투과도↓)**: ① **프로드러그** ② **투과 증진제** ③ **이온쌍 형성** ④ **생체부착성 고분자**",
+            note: "Class II(**용해도↓**): ① 입자크기 감소(미분화) ② 염 형성 ③ 무정형·고체분산체 ④ 가용화·침전 저해제 / Class III(**투과도↓**): ① **프로드러그** ② **투과 증진제** ③ **이온쌍 형성** ④ **생체부착성 고분자**",
             level: 5
           }
         ]
@@ -750,7 +750,7 @@ window.PHYS_SPIRAL_DATA = {
         keyLabel: "품질시험 4종",
 
         keys: ["품질시험", "시험", "균일성", "경도", "마손도", "붕해", "용출"],
-        note: "**균일성 · 경도 · 마손도 · 붕해/용출**",
+        note: "**균일성** · **경도** · **마손도** · **붕해**/**용출**",
         level: 1,
         children: [
           {
@@ -759,7 +759,7 @@ window.PHYS_SPIRAL_DATA = {
             keyLabel: "균일성·경도·마손도·붕해/용출",
 
             keys: ["균일성", "경도", "파쇄강도", "마손도", "friability", "붕해", "붕해시험", "용출", "용출시험"],
-            note: "① 제제 균일성(함량·질량) ② 경도(파쇄강도) ③ **마손도(Friability, 드럼 회전 마모)** ④ **붕해**(깨지는 시간) vs **용출**(녹는 속도)",
+            note: "① 제제 균일성(함량·질량) ② 경도(파쇄강도) ③ **마손도**(Friability, 드럼 회전 마모) ④ **붕해**(깨지는 시간) vs **용출**(녹는 속도)",
             level: 3,
             children: [
               {
