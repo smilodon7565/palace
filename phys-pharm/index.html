@@ -443,16 +443,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2307"></script>
-<script src="study-core.js?v=2026.12.15-2307"></script>
-<script src="data_core.js?v=2026.12.15-2307"></script>
-<script src="data_terms.js?v=2026.12.15-2307"></script>
-<script src="data_deep.js?v=2026.12.15-2307"></script>
-<script src="data_figures.js?v=2026.12.15-2307"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2307"></script>
-<script src="data_questions.js?v=2026.12.15-2307"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2307"></script>
-<script src="data_spiral.js?v=2026.12.15-2307"></script>
+<script src="config.js?v=2026.12.15-2313"></script>
+<script src="study-core.js?v=2026.12.15-2313"></script>
+<script src="data_core.js?v=2026.12.15-2313"></script>
+<script src="data_terms.js?v=2026.12.15-2313"></script>
+<script src="data_deep.js?v=2026.12.15-2313"></script>
+<script src="data_figures.js?v=2026.12.15-2313"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2313"></script>
+<script src="data_questions.js?v=2026.12.15-2313"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2313"></script>
+<script src="data_spiral.js?v=2026.12.15-2313"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2934,7 +2934,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2307";
+      var cur = "2026.12.15-2313";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3511,8 +3511,19 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     render();
   };
 
+  // 수치·범위 빈칸은 ~ / μm 타자 대신 시험 함정 선지 1-탭 3지선다로 변환!
+  var SPIRAL_RANGE_PILLS = {
+    "1 nm~1 μm": ["1 nm~1 μm", "1~500 nm", "> 1 μm"],
+    "190~220 nm": ["190~220 nm", "250~300 nm", "300~400 nm"],
+    "250~300 nm": ["250~300 nm", "190~220 nm", "300~400 nm"],
+    "10~100 nm": ["10~100 nm", "10~100 μm", "< 1 nm"],
+    "φ < 0.05": ["φ < 0.05", "φ < 0.50", "φ < 0.74"],
+    "φ > 0.74": ["φ > 0.74", "φ > 0.05", "φ > 0.30"]
+  };
+
   function isBinaryToggleText(txt) {
-    return /^(.*?)([↑↓])$/.test(txt) ||
+    return !!SPIRAL_RANGE_PILLS[txt] ||
+      /^(.*?)([↑↓])$/.test(txt) ||
       /^(?:(.*?)\s+)?([OX])$/.test(txt) ||
       /작을수록|클수록/.test(txt) ||
       /^(가역|비가역|빠름|느림|맑음|혼탁)$/.test(txt);
@@ -3585,28 +3596,41 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (st === "ok") return '<span class="sp-cloze-ok">✓ ' + shown + '</span>';
     if (st === "peek") return '<span class="sp-cloze-seen">' + shown + '</span>';
 
-    // 1) 1-Tap Binary Toggle detection (↑/↓, O/X, 작을수록/클수록, 가역/비가역, 빠름/느림, 맑음/혼탁)
+    // 1) 1-Tap Range/Binary Toggle detection (수치 범위 3지선다 + ↑/↓, O/X, 작을수록/클수록 등)
     var tog = null;
-    var mArrow = txt.match(/^(.*?)([↑↓])$/);
-    if (mArrow) {
-      tog = { prefix: mArrow[1], opts: ["↑", "↓"], ans: mArrow[2] };
-    } else if (/^(?:(.*?)\s+)?([OX])$/.test(txt)) {
-      var mOx = txt.match(/^(?:(.*?)\s+)?([OX])$/);
-      tog = { prefix: mOx[1] ? (mOx[1] + " ") : "", opts: ["O", "X"], ans: mOx[2] };
-    } else if (/작을수록/.test(txt) || /클수록/.test(txt)) {
-      var ansSz = /작을수록/.test(txt) ? "작을수록" : "클수록";
-      tog = { prefix: txt.replace(/작을수록|클수록/, ""), opts: ["작을수록", "클수록"], ans: ansSz };
-    } else if (/^(가역|비가역)$/.test(txt)) {
-      tog = { prefix: "", opts: ["가역", "비가역"], ans: txt };
-    } else if (/^(빠름|느림)$/.test(txt)) {
-      tog = { prefix: "", opts: ["빠름", "느림"], ans: txt };
-    } else if (/^(맑음|혼탁)$/.test(txt)) {
-      tog = { prefix: "", opts: ["맑음", "혼탁"], ans: txt };
+    if (SPIRAL_RANGE_PILLS[txt]) {
+      tog = { prefix: "", opts: SPIRAL_RANGE_PILLS[txt].slice(), ans: txt };
+    } else {
+      var mArrow = txt.match(/^(.*?)([↑↓])$/);
+      if (mArrow) {
+        tog = { prefix: mArrow[1], opts: ["↑", "↓"], ans: mArrow[2] };
+      } else if (/^(?:(.*?)\s+)?([OX])$/.test(txt)) {
+        var mOx = txt.match(/^(?:(.*?)\s+)?([OX])$/);
+        tog = { prefix: mOx[1] ? (mOx[1] + " ") : "", opts: ["O", "X"], ans: mOx[2] };
+      } else if (/작을수록/.test(txt) || /클수록/.test(txt)) {
+        var ansSz = /작을수록/.test(txt) ? "작을수록" : "클수록";
+        tog = { prefix: txt.replace(/작을수록|클수록/, ""), opts: ["작을수록", "클수록"], ans: ansSz };
+      } else if (/^(가역|비가역)$/.test(txt)) {
+        tog = { prefix: "", opts: ["가역", "비가역"], ans: txt };
+      } else if (/^(빠름|느림)$/.test(txt)) {
+        tog = { prefix: "", opts: ["빠름", "느림"], ans: txt };
+      } else if (/^(맑음|혼탁)$/.test(txt)) {
+        tog = { prefix: "", opts: ["맑음", "혼탁"], ans: txt };
+      }
     }
 
     if (tog) {
-      // 버튼 좌우 위치도 시드 기반으로 50% 랜덤 배치 (위치 암기 방지)
-      var optsOrder = hashSpiralBit(cid + ":ord") ? [tog.opts[1], tog.opts[0]] : tog.opts;
+      // 버튼 좌우 위치도 시드 기반으로 랜덤 배치 (위치 암기 방지)
+      var optsOrder = tog.opts.slice();
+      if (optsOrder.length === 2) {
+        if (hashSpiralBit(cid + ":ord")) optsOrder = [optsOrder[1], optsOrder[0]];
+      } else {
+        optsOrder.sort(function (a, b) {
+          var ha = ((UI.spiralSeed * 19 + a.charCodeAt(0) * 17 + cid.length * 11) % 97);
+          var hb = ((UI.spiralSeed * 19 + b.charCodeAt(0) * 17 + cid.length * 11) % 97);
+          return ha - hb;
+        });
+      }
       var wrongPick = UI.spiralClozeErr[cid];
       var out = '<span class="sp-tog-group">';
       if (tog.prefix) out += '<strong class="kw">' + tog.prefix + '</strong>';
