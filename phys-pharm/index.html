@@ -443,16 +443,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2321"></script>
-<script src="study-core.js?v=2026.12.15-2321"></script>
-<script src="data_core.js?v=2026.12.15-2321"></script>
-<script src="data_terms.js?v=2026.12.15-2321"></script>
-<script src="data_deep.js?v=2026.12.15-2321"></script>
-<script src="data_figures.js?v=2026.12.15-2321"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2321"></script>
-<script src="data_questions.js?v=2026.12.15-2321"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2321"></script>
-<script src="data_spiral.js?v=2026.12.15-2321"></script>
+<script src="config.js?v=2026.12.16-0821"></script>
+<script src="study-core.js?v=2026.12.16-0821"></script>
+<script src="data_core.js?v=2026.12.16-0821"></script>
+<script src="data_terms.js?v=2026.12.16-0821"></script>
+<script src="data_deep.js?v=2026.12.16-0821"></script>
+<script src="data_figures.js?v=2026.12.16-0821"></script>
+<script src="data_story_quiz.js?v=2026.12.16-0821"></script>
+<script src="data_questions.js?v=2026.12.16-0821"></script>
+<script src="data_glossary_pop.js?v=2026.12.16-0821"></script>
+<script src="data_spiral.js?v=2026.12.16-0821"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2934,7 +2934,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2321";
+      var cur = "2026.12.16-0821";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3784,6 +3784,32 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
   };
 
+  function maskTitleSpoilers(title, noteHtml) {
+    var out = String(title || "");
+    if (!noteHtml) return out;
+    // Extract unsolved input targets from noteHtml
+    var targets = [];
+    var reIn = /data-target="([^"]+)"/g;
+    var m;
+    while ((m = reIn.exec(noteHtml)) !== null) {
+      if (m[1]) targets.push(m[1]);
+    }
+    // Also check if a 1-tap range pill is still unsolved (e.g. "1 nm~1 μm")
+    Object.keys(SPIRAL_RANGE_PILLS).forEach(function (rk) {
+      if (noteHtml.indexOf("'" + rk + "'") >= 0) targets.push(rk);
+    });
+    targets.forEach(function (t) {
+      var clean = String(t).replace(/\s*\([^)]*\)/g, "").trim();
+      if (clean.length < 2) return;
+      // Flexible whitespace regex so "1 nm~1 μm" matches "1 nm ~ 1 μm" in title too
+      var escPat = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*").replace(/~/g, "\\s*~\\s*");
+      try {
+        out = out.replace(new RegExp(escPat, "gi"), "___");
+      } catch (e) {}
+    });
+    return out;
+  }
+
   function renderSpiralBlankNode(node, roomKey, depth, maxPass) {
     if ((node.level || 1) > maxPass) return "";
     var visibleKids = (node.children || []).filter(function (c) { return (c.level || 1) <= maxPass; });
@@ -3816,10 +3842,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var noteHtml = (!miniQPending && node.note) ? formatSpiralBlankNote(node.note, roomKey) : "";
     var hasUnsolvedCloze = miniQPending || (UI.spiralClozeOn && (noteHtml.indexOf("sp-cloze-in") >= 0 || noteHtml.indexOf("sp-tog-btn") >= 0));
     var stateCls = st === "ok" ? " is-unlocked" : (st === "peek" ? " is-peeked" : "");
+    var displayTitle = hasUnsolvedCloze ? maskTitleSpoilers(node.title, noteHtml) : node.title;
     var out = '<div class="sp-room ' + dCls + stateCls + '">';
     out += '<div class="sp-room-head"><div class="sp-room-top"><div class="sp-room-left"><span class="sp-caret">' + (st === "ok" ? "✅" : (st === "peek" ? "👀" : "🔓")) + '</span>';
     if (node.icon) out += '<span class="sp-room-icon">' + esc(node.icon) + '</span>';
-    out += '<div class="sp-room-title">' + esc(node.title) + '</div></div>';
+    out += '<div class="sp-room-title">' + esc(displayTitle) + '</div></div>';
     out += '<div class="sp-room-tags">';
     if (node.keyLabel && !hasUnsolvedCloze) out += '<span class="sp-key-tag">🔑 ' + esc(node.keyLabel) + '</span>';
     out += '<span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
