@@ -443,16 +443,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2304"></script>
-<script src="study-core.js?v=2026.12.15-2304"></script>
-<script src="data_core.js?v=2026.12.15-2304"></script>
-<script src="data_terms.js?v=2026.12.15-2304"></script>
-<script src="data_deep.js?v=2026.12.15-2304"></script>
-<script src="data_figures.js?v=2026.12.15-2304"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2304"></script>
-<script src="data_questions.js?v=2026.12.15-2304"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2304"></script>
-<script src="data_spiral.js?v=2026.12.15-2304"></script>
+<script src="config.js?v=2026.12.15-2307"></script>
+<script src="study-core.js?v=2026.12.15-2307"></script>
+<script src="data_core.js?v=2026.12.15-2307"></script>
+<script src="data_terms.js?v=2026.12.15-2307"></script>
+<script src="data_deep.js?v=2026.12.15-2307"></script>
+<script src="data_figures.js?v=2026.12.15-2307"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2307"></script>
+<script src="data_questions.js?v=2026.12.15-2307"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2307"></script>
+<script src="data_spiral.js?v=2026.12.15-2307"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2934,7 +2934,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2304";
+      var cur = "2026.12.15-2307";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3961,7 +3961,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         var msg = UI.spiralBlankMsg[chKey];
         html += '<div class="spiral-ch-card">';
         html += '<div class="spiral-ch-head">';
-        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
+        var blankChTitle = String(chMeta.title || "").replace(/\s*\([^)]*\)/g, "").trim();
+        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(blankChTitle) + '</div>';
         html += '<span class="badge ' + (st.opened === st.total && st.total > 0 ? 'ok' : '') + '">열림 ' + st.opened + ' / ' + st.total + (st.peeked ? (' (👀 ' + st.peeked + ')') : '') + '</span>';
         html += '</div>';
 
@@ -4007,7 +4008,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         var roots = treeData[chKey] || [];
         html += '<div class="spiral-ch-card">';
         html += '<div class="spiral-ch-head">';
-        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
+        var blankChTitle = String(chMeta.title || "").replace(/\s*\([^)]*\)/g, "").trim();
+        html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(blankChTitle) + '</div>';
         html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
         html += '</div>';
 
