@@ -434,16 +434,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2132"></script>
-<script src="study-core.js?v=2026.12.15-2132"></script>
-<script src="data_core.js?v=2026.12.15-2132"></script>
-<script src="data_terms.js?v=2026.12.15-2132"></script>
-<script src="data_deep.js?v=2026.12.15-2132"></script>
-<script src="data_figures.js?v=2026.12.15-2132"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2132"></script>
-<script src="data_questions.js?v=2026.12.15-2132"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2132"></script>
-<script src="data_spiral.js?v=2026.12.15-2132"></script>
+<script src="config.js?v=2026.12.15-2136"></script>
+<script src="study-core.js?v=2026.12.15-2136"></script>
+<script src="data_core.js?v=2026.12.15-2136"></script>
+<script src="data_terms.js?v=2026.12.15-2136"></script>
+<script src="data_deep.js?v=2026.12.15-2136"></script>
+<script src="data_figures.js?v=2026.12.15-2136"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2136"></script>
+<script src="data_questions.js?v=2026.12.15-2136"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2136"></script>
+<script src="data_spiral.js?v=2026.12.15-2136"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2923,7 +2923,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2132";
+      var cur = "2026.12.15-2136";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3665,12 +3665,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       var hinted = !!UI.spiralBlankHints[roomKey];
       var html = '<div class="sp-room ' + dCls + ' is-locked">';
       html += '<div class="sp-locked-row">';
-      html += '<div class="sp-locked-lbl"><span>🔒</span>' + (node.icon ? ('<span class="sp-room-icon">' + esc(node.icon) + '</span>') : '') + '<span>빈 방</span><span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
+      html += '<div class="sp-locked-lbl"><span>🔒</span><span>빈 방</span><span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
       if (visibleKids.length > 0) {
         html += '<span class="sp-more-tag">안쪽에 ' + visibleKids.length + '개 하위 방</span>';
       }
       if (hinted) {
-        html += '<span class="sp-hint-txt">💡 ' + esc(makeHintString(node)) + '</span>';
+        html += '<span class="sp-hint-txt">💡 ' + (node.icon ? (esc(node.icon) + ' ') : '') + esc(makeHintString(node)) + '</span>';
       }
       html += '</div>';
       html += '<div style="display:flex;gap:5px;">';
