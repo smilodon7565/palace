@@ -21,65 +21,78 @@ window.PHYS_SPIRAL_DATA = {
         "level": 1,
         "children": [
           {
-            "title": "분자량 분석법",
-            "keyLabel": "분자량 / SDS-PAGE·SEC",
+            "title": "분석법",
+            "keyLabel": "분석법",
             "keys": [
-              "분자량",
-              "sds",
-              "sdspage",
-              "ms",
-              "초원심분리",
-              "sec"
+              "분석법",
+              "분석",
+              "측정법"
             ],
-            "note": "**SDS-PAGE·MS·초원심분리·SEC**",
+            "note": "단백질은 **분자량**과 **고차구조** 분석법을 구분하는 게 핵심",
             "level": 2,
             "children": [
               {
-                "title": "SEC vs SDS-PAGE 원리 차이",
-                "keyLabel": "SEC / SDS-PAGE",
+                "title": "분자량 분석법",
+                "keyLabel": "분자량 / SDS-PAGE·SEC",
                 "keys": [
-                  "sec",
-                  "sdspage",
+                  "분자량",
                   "sds",
-                  "고유",
-                  "native",
-                  "소단위",
-                  "변성"
+                  "sdspage",
+                  "ms",
+                  "초원심분리",
+                  "sec"
                 ],
-                "note": "**SEC** = 고유(native) 크기로 분리 / **SDS-PAGE** = 변성·환원 후 소단위(subunit) 분자량 확인",
-                "level": 4
-              }
-            ]
-          },
-          {
-            "title": "고차구조 분석법",
-            "keyLabel": "고차구조 / X-ray·NMR·CD",
-            "keys": [
-              "고차구조",
-              "xray",
-              "x선",
-              "nmr",
-              "cd",
-              "ftir"
-            ],
-            "note": "**X-ray·NMR·CD·FT-IR**",
-            "level": 2,
-            "children": [
+                "note": "**SDS-PAGE·MS·초원심분리·SEC**",
+                "level": 2,
+                "children": [
+                  {
+                    "title": "SEC vs SDS-PAGE 원리 차이",
+                    "keyLabel": "SEC / SDS-PAGE",
+                    "keys": [
+                      "sec",
+                      "sdspage",
+                      "sds",
+                      "고유",
+                      "native",
+                      "소단위",
+                      "변성"
+                    ],
+                    "note": "**SEC** = 고유(native) 크기로 분리 / **SDS-PAGE** = 변성·환원 후 소단위(subunit) 분자량 확인",
+                    "level": 4
+                  }
+                ]
+              },
               {
-                "title": "CD(원편광 이색성) 파장 ★",
-                "keyLabel": "CD / 190-220·250-300",
+                "title": "고차구조 분석법",
+                "keyLabel": "고차구조 / X-ray·NMR·CD",
                 "keys": [
+                  "고차구조",
+                  "xray",
+                  "x선",
+                  "nmr",
                   "cd",
-                  "원편광",
-                  "이색성",
-                  "파장",
-                  "190",
-                  "220",
-                  "250",
-                  "300"
+                  "ftir"
                 ],
-                "note": "2차 구조 = **190~220 nm** / 3차 구조 = **250~300 nm** *(핵산 300~400 nm는 오답)*",
-                "level": 3
+                "note": "**X-ray·NMR·CD·FT-IR**",
+                "level": 2,
+                "children": [
+                  {
+                    "title": "CD(원편광 이색성) 파장 ★",
+                    "keyLabel": "CD / 190-220·250-300",
+                    "keys": [
+                      "cd",
+                      "원편광",
+                      "이색성",
+                      "파장",
+                      "190",
+                      "220",
+                      "250",
+                      "300"
+                    ],
+                    "note": "2차 구조 = **190~220 nm** / 3차 구조 = **250~300 nm** *(핵산 300~400 nm는 오답)*",
+                    "level": 3
+                  }
+                ]
               }
             ]
           },
@@ -1229,56 +1242,84 @@ window.PHYS_SPIRAL_DATA = {
         "level": 1,
         "children": [
           {
-            "title": "지연형 방출 (Delayed)",
-            "keyLabel": "지연형 / Delayed",
+            "title": "방출 양상",
+            "keyLabel": "방출 양상",
             "keys": [
-              "지연형",
-              "지연방출",
-              "delayed",
-              "장용정"
+              "방출",
+              "방출양상",
+              "지연",
+              "서방"
             ],
-            "note": "복용 즉시가 아닌 **특정 시각·부위**(예: 장용정)에서 방출",
-            "level": 2
+            "note": "복용 후 약물이 나오는 패턴 (**지연형** vs **서방형**)",
+            "level": 2,
+            "children": [
+              {
+                "title": "지연형 방출 (Delayed)",
+                "keyLabel": "지연형 / Delayed",
+                "keys": [
+                  "지연형",
+                  "지연방출",
+                  "delayed",
+                  "장용정"
+                ],
+                "note": "복용 즉시가 아닌 **특정 시각·부위**(예: 장용정)에서 방출",
+                "level": 2
+              },
+              {
+                "title": "서방형 방출 (Extended)",
+                "keyLabel": "서방형 / Extended",
+                "keys": [
+                  "서방형",
+                  "지속형",
+                  "extended",
+                  "sustained"
+                ],
+                "note": "오랜 시간에 걸쳐 **서서히** 지속 방출",
+                "level": 2
+              }
+            ]
           },
           {
-            "title": "서방형 방출 (Extended)",
-            "keyLabel": "서방형 / Extended",
+            "title": "BCS 극복 전략 ★",
+            "keyLabel": "BCS 극복",
             "keys": [
-              "서방형",
-              "지속형",
-              "extended",
-              "sustained"
+              "bcs",
+              "bcs극복",
+              "극복전략",
+              "극복"
             ],
-            "note": "오랜 시간에 걸쳐 **서서히** 지속 방출",
-            "level": 2
-          },
-          {
-            "title": "BCS Class II 극복 4가지 ★",
-            "keyLabel": "BCS II / 용해도↓",
-            "keys": [
-              "bcs2",
-              "class2",
-              "용해도",
-              "미분화",
-              "염형성",
-              "고체분산체"
-            ],
-            "note": "**용해도↓** 문제 → ① **입자크기 감소**(미분화) ② **염 형성** ③ **무정형**·**고체분산체** ④ **가용화**·**침전 저해제**",
-            "level": 5
-          },
-          {
-            "title": "BCS Class III 극복 4가지 ★",
-            "keyLabel": "BCS III / 투과도↓",
-            "keys": [
-              "bcs3",
-              "class3",
-              "투과도",
-              "프로드러그",
-              "투과증진제",
-              "이온쌍"
-            ],
-            "note": "**투과도↓** 문제 → ① **프로드러그** ② **투과 증진제** ③ **이온쌍 형성** ④ **생체부착성 고분자**",
-            "level": 5
+            "note": "**Class II**(안 녹음)와 **Class III**(못 뚫음) 4가지 전략 구분",
+            "level": 5,
+            "children": [
+              {
+                "title": "BCS Class II 극복 4가지 ★",
+                "keyLabel": "BCS II / 용해도↓",
+                "keys": [
+                  "bcs2",
+                  "class2",
+                  "용해도",
+                  "미분화",
+                  "염형성",
+                  "고체분산체"
+                ],
+                "note": "**용해도↓** 문제 → ① **입자크기 감소**(미분화) ② **염 형성** ③ **무정형**·**고체분산체** ④ **가용화**·**침전 저해제**",
+                "level": 5
+              },
+              {
+                "title": "BCS Class III 극복 4가지 ★",
+                "keyLabel": "BCS III / 투과도↓",
+                "keys": [
+                  "bcs3",
+                  "class3",
+                  "투과도",
+                  "프로드러그",
+                  "투과증진제",
+                  "이온쌍"
+                ],
+                "note": "**투과도↓** 문제 → ① **프로드러그** ② **투과 증진제** ③ **이온쌍 형성** ④ **생체부착성 고분자**",
+                "level": 5
+              }
+            ]
           }
         ]
       },
