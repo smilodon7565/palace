@@ -305,9 +305,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-room.depth-2 { border-left: 3px solid #10b981; background: var(--surface); }
 .sp-room.depth-3 { border-left: 3px solid #f59e0b; background: #fffbeb; }
 .sp-room.is-new { border-color: var(--primary); background: var(--primary-bg); box-shadow: 0 1px 6px rgba(37,99,235,.10); }
-.sp-room-head { width: 100%; border: 0; background: transparent; padding: 8px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; text-align: left; }
+.sp-room-head { width: 100%; border: 0; background: transparent; padding: 8px 11px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.sp-room-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .sp-room-head.clickable:hover { background: rgba(37,99,235,.04); }
-.sp-room-left { display: flex; align-items: flex-start; gap: 6px; flex: 1; min-width: 0; }
+.sp-room-left { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 140px; }
+.sp-room-body { width: 100%; padding-left: 20px; }
 .sp-caret { font-size: 11px; color: var(--muted); width: 14px; flex-shrink: 0; margin-top: 3px; text-align: center; }
 .sp-room-title { font-weight: 800; font-size: 13.5px; color: var(--text); line-height: 1.4; }
 .sp-room-note { font-size: 13px; color: #334155; line-height: 1.58; margin-top: 2px; font-weight: 400; }
@@ -352,7 +354,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-ch-chip.active { background: var(--text); color: #fff; border-color: var(--text); }
 .sp-ch-chip.done:not(.active) { border-color: #86efac; background: var(--ok-bg); color: var(--ok); }
 /* 2D 방 평면도 + 시각 앵커(아이콘·연상법·SVG 도식) */
-.sp-floorplan { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; align-items: start; }
+.sp-floorplan { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 10px; align-items: start; }
 .sp-floorplan > .sp-room { margin-top: 0; }
 .sp-room-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
 .sp-cue { font-size: 12px; color: #4338ca; background: #eef2ff; border-radius: 6px; padding: 3px 8px; margin-top: 4px; display: inline-block; line-height: 1.45; }
@@ -434,16 +436,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2139"></script>
-<script src="study-core.js?v=2026.12.15-2139"></script>
-<script src="data_core.js?v=2026.12.15-2139"></script>
-<script src="data_terms.js?v=2026.12.15-2139"></script>
-<script src="data_deep.js?v=2026.12.15-2139"></script>
-<script src="data_figures.js?v=2026.12.15-2139"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2139"></script>
-<script src="data_questions.js?v=2026.12.15-2139"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2139"></script>
-<script src="data_spiral.js?v=2026.12.15-2139"></script>
+<script src="config.js?v=2026.12.15-2147"></script>
+<script src="study-core.js?v=2026.12.15-2147"></script>
+<script src="data_core.js?v=2026.12.15-2147"></script>
+<script src="data_terms.js?v=2026.12.15-2147"></script>
+<script src="data_deep.js?v=2026.12.15-2147"></script>
+<script src="data_figures.js?v=2026.12.15-2147"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2147"></script>
+<script src="data_questions.js?v=2026.12.15-2147"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2147"></script>
+<script src="data_spiral.js?v=2026.12.15-2147"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2923,7 +2925,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2139";
+      var cur = "2026.12.15-2147";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3686,19 +3688,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var hasUnsolvedCloze = UI.spiralClozeOn && (noteHtml.indexOf("sp-cloze-in") >= 0 || noteHtml.indexOf("sp-tog-btn") >= 0);
     var stateCls = st === "ok" ? " is-unlocked" : (st === "peek" ? " is-peeked" : "");
     var out = '<div class="sp-room ' + dCls + stateCls + '">';
-    out += '<div class="sp-room-head"><div class="sp-room-left"><span class="sp-caret">' + (st === "ok" ? "✅" : (st === "peek" ? "👀" : "🔓")) + '</span>';
+    out += '<div class="sp-room-head"><div class="sp-room-top"><div class="sp-room-left"><span class="sp-caret">' + (st === "ok" ? "✅" : (st === "peek" ? "👀" : "🔓")) + '</span>';
     if (node.icon) out += '<span class="sp-room-icon">' + esc(node.icon) + '</span>';
-    out += '<div style="flex:1;min-width:0;">';
-    out += '<div class="sp-room-title">' + esc(node.title) + '</div>';
-    if (node.cue && !hasUnsolvedCloze) out += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
-    if (noteHtml) {
-      out += '<div class="sp-room-note">' + noteHtml + '</div>';
-    }
-    out += '</div></div>';
+    out += '<div class="sp-room-title">' + esc(node.title) + '</div></div>';
     out += '<div class="sp-room-tags">';
     if (node.keyLabel && !hasUnsolvedCloze) out += '<span class="sp-key-tag">🔑 ' + esc(node.keyLabel) + '</span>';
     out += '<span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
     out += '</div></div>';
+    if ((node.cue && !hasUnsolvedCloze) || noteHtml) {
+      out += '<div class="sp-room-body">';
+      if (node.cue && !hasUnsolvedCloze) out += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
+      if (noteHtml) out += '<div class="sp-room-note">' + noteHtml + '</div>';
+      out += '</div>';
+    }
+    out += '</div>';
     if (node.figId && !hasUnsolvedCloze) out += renderSpiralMiniFig(node.figId);
 
     if (visibleKids.length > 0) {
@@ -3749,16 +3752,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     } else {
       html += '<div class="sp-room-head">';
     }
-    html += '<div class="sp-room-left">';
+    html += '<div class="sp-room-top"><div class="sp-room-left">';
     html += '<span class="sp-caret">' + (hasKids ? (isCollapsed ? '▸' : '▾') : '·') + '</span>';
     if (node.icon) html += '<span class="sp-room-icon">' + esc(node.icon) + '</span>';
-    html += '<div style="flex:1;min-width:0;">';
-    html += '<div class="sp-room-title">' + esc(node.title) + '</div>';
-    if (node.cue) html += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
-    if (node.note) {
-      html += '<div class="' + noteCls + '">' + formatSpiralText(node.note) + '</div>';
-    }
-    html += '</div></div>';
+    html += '<div class="sp-room-title">' + esc(node.title) + '</div></div>';
     html += '<div class="sp-room-tags">';
     if (node.keyLabel) {
       html += '<span class="sp-key-tag" title="빈방 채우기 키워드">🔑 ' + esc(node.keyLabel) + '</span>';
@@ -3767,7 +3764,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (futureCnt > 0) {
       html += '<span class="sp-more-tag">+' + futureCnt + '개 방 예고</span>';
     }
-    html += '</div>';
+    html += '</div></div>';
+    if (node.cue || node.note) {
+      html += '<div class="sp-room-body">';
+      if (node.cue) html += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
+      if (node.note) html += '<div class="' + noteCls + '">' + formatSpiralText(node.note) + '</div>';
+      html += '</div>';
+    }
     html += hasKids ? '</button>' : '</div>';
     if (node.figId && !isCollapsed) html += renderSpiralMiniFig(node.figId);
 
