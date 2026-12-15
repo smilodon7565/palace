@@ -9,6 +9,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "단백질 의약품",
 
+        icon: "🧬",
+
+        cue: "종이접기처럼 약한 입체구조 → 열·흡착에 쉽게 풀림",
+
+        figId: "fig_16_protein",
+
         keyLabel: "단백질",
 
         keys: ["단백질", "protein", "변성", "흡착"],
@@ -96,6 +102,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "핵산 의약품",
 
+        icon: "🧫",
+
+        cue: "강한 음전하(−) 가닥 → 양이온(PEI) 택시로 세포 진입",
+
+        figId: "fig_16_nucleic",
+
         keyLabel: "핵산",
 
         keys: ["핵산", "dna", "rna", "유전자"],
@@ -137,6 +149,12 @@ window.PHYS_SPIRAL_DATA = {
     "17": [
       {
         title: "고분자 사슬과 열전이 (Tg / Tm)",
+
+        icon: "⛓️",
+
+        cue: "사슬이 뻣뻣할수록 Tg↑, 가소제는 사슬 사이 윤활유",
+
+        figId: "fig_17_tm_tg",
 
         keyLabel: "열전이 / Tg·Tm",
 
@@ -185,6 +203,8 @@ window.PHYS_SPIRAL_DATA = {
               {
                 title: "공중합체 & Poloxamer ★",
 
+                figId: "fig_17_copolymer",
+
                 keyLabel: "Poloxamer / 삼원중합체",
 
                 keys: ["poloxamer", "폴록사머", "pluronic", "플루로닉", "삼원중합체", "terpolymer", "블록", "block"],
@@ -215,6 +235,10 @@ window.PHYS_SPIRAL_DATA = {
       },
       {
         title: "약제용 고분자 & 물리적 겔",
+
+        icon: "🧊",
+
+        cue: "천연 양이온=키토산, 혈중 투명망토=PEG",
 
         keyLabel: "약제 고분자 / 겔",
 
@@ -287,6 +311,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "현탁제 (고체 + 액체, >1 μm)",
 
+        icon: "🧪",
+
+        cue: "비커 바닥: 느슨한 솜덩이(응집) vs 콘크리트(해교 Cake)",
+
+        figId: "fig_20_floc_defloc",
+
         keyLabel: "현탁제",
 
         keys: ["현탁제", "현탁", "suspension"],
@@ -344,6 +374,12 @@ window.PHYS_SPIRAL_DATA = {
       },
       {
         title: "유제 / 에멀전 (물 + 기름)",
+
+        icon: "🫧",
+
+        cue: "물·기름 드레싱: 흔들면 복구(크리밍) vs 완전 분리(합일)",
+
+        figId: "fig_20_emulsion",
 
         keyLabel: "유제 / 에멀전",
 
@@ -414,6 +450,10 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "반고체 (연고 · 크림 · 겔)",
 
+        icon: "🧴",
+
+        cue: "스펀지 젤리: 물 뱉기(이장) · 커지기(팽윤) · 그대로(침윤)",
+
         keyLabel: "반고체 / 연고·겔",
 
         keys: ["반고체", "반고형제", "연고", "크림", "겔", "gel"],
@@ -456,6 +496,10 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "콜로이드 3종 분류 (1 nm ~ 1 μm)",
 
+        icon: "🤝",
+
+        cue: "물과 친한 인싸(친용매) · 아싸(소용매) · 양면성(회합)",
+
         keyLabel: "콜로이드 3종",
 
         keys: ["콜로이드", "3종", "분류", "친용매", "소용매", "회합"],
@@ -484,6 +528,8 @@ window.PHYS_SPIRAL_DATA = {
           },
           {
             title: "소용매성 (Lyophobic)",
+
+            figId: "fig_21_dlvo",
 
             keyLabel: "소용매성 / DLVO",
 
@@ -514,6 +560,8 @@ window.PHYS_SPIRAL_DATA = {
           {
             title: "회합 콜로이드 (Association)",
 
+            figId: "fig_21_cmc",
+
             keyLabel: "회합 / CMC",
 
             keys: ["회합", "회합콜로이드", "association", "cmc", "임계미셀농도"],
@@ -522,6 +570,8 @@ window.PHYS_SPIRAL_DATA = {
             children: [
               {
                 title: "미셀 · 리포좀 · Krafft/Cloud 점 ★",
+
+                figId: "fig_21_liposome",
 
                 keyLabel: "미셀·리포좀 / Krafft·Cloud",
 
@@ -544,6 +594,10 @@ window.PHYS_SPIRAL_DATA = {
       },
       {
         title: "콜로이드 성질 · 전달체 · 나노 측정",
+
+        icon: "🔬",
+
+        cue: "빛(광산란) · 움직임(삼투압) · 전기(제타전위)로 나노 재기",
 
         keyLabel: "성질·전달체·나노측정",
 
@@ -587,6 +641,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "분말 유동성 지표",
 
+        icon: "⏳",
+
+        cue: "모래시계: 경사 완만(안식각↓)하고 덜 다져질수록(Carr↓) 잘 흐름",
+
+        figId: "fig_22_flow",
+
         keyLabel: "유동성 / 안식각·Carr·Hausner",
 
         keys: ["유동성", "안식각", "carr", "카르", "hausner", "하우스너"],
@@ -606,6 +666,10 @@ window.PHYS_SPIRAL_DATA = {
       },
       {
         title: "정제 5대 첨가제 + 혼합가공",
+
+        icon: "🏭",
+
+        cue: "알약 공장 5단계: 몸집(부형)→풀(결합)→흐름(유동화)→기계기름(활택)→폭탄(붕해)",
 
         keyLabel: "5대 첨가제",
 
@@ -669,6 +733,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "QbD & 프리포뮬레이션 4대 성질",
 
+        icon: "📐",
+
+        cue: "설계도 4칸: 물·열(물리) / 힘·압축(기계) / 세포막(생물) / 분해(화학)",
+
+        figId: "fig_23_mech",
+
         keyLabel: "QbD / 프리포뮬레이션",
 
         keys: ["qbd", "프리포뮬레이션", "4대성질", "물리", "기계"],
@@ -718,6 +788,12 @@ window.PHYS_SPIRAL_DATA = {
       {
         title: "방출 양상 & BCS 극복 전략",
 
+        icon: "🎯",
+
+        cue: "흡수 2관문: 안 녹으면(II) 쪼개고, 못 뚫으면(III) 변장·문열기",
+
+        figId: "fig_23_release",
+
         keyLabel: "방출 / BCS II·III",
 
         keys: ["방출", "bcs", "class2", "class3", "지연형", "서방형"],
@@ -746,6 +822,10 @@ window.PHYS_SPIRAL_DATA = {
       },
       {
         title: "정제 최종 품질시험 4종",
+
+        icon: "🥁",
+
+        cue: "출하 검사: 무게(균일성) · 누르기(경도) · 드럼(마손도) · 물속(붕해/용출)",
 
         keyLabel: "품질시험 4종",
 

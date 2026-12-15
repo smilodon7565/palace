@@ -351,6 +351,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-ch-chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
 .sp-ch-chip.active { background: var(--text); color: #fff; border-color: var(--text); }
 .sp-ch-chip.done:not(.active) { border-color: #86efac; background: var(--ok-bg); color: var(--ok); }
+/* 2D 방 평면도 + 시각 앵커(아이콘·연상법·SVG 도식) */
+.sp-floorplan { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; align-items: start; }
+.sp-floorplan > .sp-room { margin-top: 0; }
+.sp-room-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+.sp-cue { font-size: 12px; color: #4338ca; background: #eef2ff; border-radius: 6px; padding: 3px 8px; margin-top: 4px; display: inline-block; line-height: 1.45; }
+.sp-mini-fig { margin: 6px 10px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 7px 8px; cursor: zoom-in; }
+.sp-mini-fig-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.sp-mini-fig svg { width: 100%; height: auto; display: block; max-height: 170px; }
 @media (max-width: 640px) {
   .spiral-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .spiral-pass-btn { padding: 7px 4px; }
@@ -426,16 +434,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2119"></script>
-<script src="study-core.js?v=2026.12.15-2119"></script>
-<script src="data_core.js?v=2026.12.15-2119"></script>
-<script src="data_terms.js?v=2026.12.15-2119"></script>
-<script src="data_deep.js?v=2026.12.15-2119"></script>
-<script src="data_figures.js?v=2026.12.15-2119"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2119"></script>
-<script src="data_questions.js?v=2026.12.15-2119"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2119"></script>
-<script src="data_spiral.js?v=2026.12.15-2119"></script>
+<script src="config.js?v=2026.12.15-2132"></script>
+<script src="study-core.js?v=2026.12.15-2132"></script>
+<script src="data_core.js?v=2026.12.15-2132"></script>
+<script src="data_terms.js?v=2026.12.15-2132"></script>
+<script src="data_deep.js?v=2026.12.15-2132"></script>
+<script src="data_figures.js?v=2026.12.15-2132"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2132"></script>
+<script src="data_questions.js?v=2026.12.15-2132"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2132"></script>
+<script src="data_spiral.js?v=2026.12.15-2132"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1159,6 +1167,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     spiralBlankHints: {}, // { roomKey: true }
     spiralBlankMsg: {}, // { chKey: { ok: bool, text: string } }
     spiralClozeOn: true, // 열린 방 안 핵심어 입력 빈칸 활성화
+    spiralShowFigs: true, // 방 안 핵심 도식·그래프(SVG) 표시
     spiralClozeState: {}, // { clozeId: "ok" | "peek" }
     spiralClozeText: {}, // { clozeId: matchedTargetText } (순서 무관 나열 슬롯용)
     spiralClozeErr: {}, // { clozeId: true }
@@ -2914,7 +2923,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2119";
+      var cur = "2026.12.15-2132";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3337,6 +3346,23 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     render();
   };
 
+  window.toggleSpiralFigs = function () {
+    UI.spiralShowFigs = !UI.spiralShowFigs;
+    render();
+  };
+
+  function renderSpiralMiniFig(figId) {
+    if (!UI.spiralShowFigs || !figId) return "";
+    var fig = null;
+    for (var i = 0; i < FIGURES.length; i++) {
+      if (FIGURES[i].id === figId) { fig = FIGURES[i]; break; }
+    }
+    if (!fig) return "";
+    return '<div class="sp-mini-fig" onclick="openFigureModal(\'' + esc(fig.id) + '\')" title="클릭해서 크게 보기">' +
+      '<div class="sp-mini-fig-head"><span>🖼️ ' + esc(fig.title) + '</span><span>🔍 확대</span></div>' +
+      fig.svg + '</div>';
+  }
+
   function normClozeStr(s) {
     return String(s || "")
       .toLowerCase()
@@ -3639,7 +3665,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       var hinted = !!UI.spiralBlankHints[roomKey];
       var html = '<div class="sp-room ' + dCls + ' is-locked">';
       html += '<div class="sp-locked-row">';
-      html += '<div class="sp-locked-lbl"><span>🔒</span><span>빈 방</span><span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
+      html += '<div class="sp-locked-lbl"><span>🔒</span>' + (node.icon ? ('<span class="sp-room-icon">' + esc(node.icon) + '</span>') : '') + '<span>빈 방</span><span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
       if (visibleKids.length > 0) {
         html += '<span class="sp-more-tag">안쪽에 ' + visibleKids.length + '개 하위 방</span>';
       }
@@ -3659,8 +3685,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     var stateCls = st === "ok" ? " is-unlocked" : (st === "peek" ? " is-peeked" : "");
     var out = '<div class="sp-room ' + dCls + stateCls + '">';
     out += '<div class="sp-room-head"><div class="sp-room-left"><span class="sp-caret">' + (st === "ok" ? "✅" : (st === "peek" ? "👀" : "🔓")) + '</span>';
+    if (node.icon) out += '<span class="sp-room-icon">' + esc(node.icon) + '</span>';
     out += '<div style="flex:1;min-width:0;">';
     out += '<div class="sp-room-title">' + esc(node.title) + '</div>';
+    if (node.cue) out += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
     if (node.note) {
       out += '<div class="sp-room-note">' + formatSpiralBlankNote(node.note, roomKey) + '</div>';
     }
@@ -3669,6 +3697,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (node.keyLabel) out += '<span class="sp-key-tag">🔑 ' + esc(node.keyLabel) + '</span>';
     out += '<span class="sp-lvl-tag">' + (node.level || 1) + '회독</span>';
     out += '</div></div>';
+    if (node.figId) out += renderSpiralMiniFig(node.figId);
 
     if (visibleKids.length > 0) {
       out += '<div class="sp-room-children">';
@@ -3720,8 +3749,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += '<div class="sp-room-left">';
     html += '<span class="sp-caret">' + (hasKids ? (isCollapsed ? '▸' : '▾') : '·') + '</span>';
+    if (node.icon) html += '<span class="sp-room-icon">' + esc(node.icon) + '</span>';
     html += '<div style="flex:1;min-width:0;">';
     html += '<div class="sp-room-title">' + esc(node.title) + '</div>';
+    if (node.cue) html += '<div class="sp-cue">💭 ' + esc(node.cue) + '</div>';
     if (node.note) {
       html += '<div class="' + noteCls + '">' + formatSpiralText(node.note) + '</div>';
     }
@@ -3736,6 +3767,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += '</div>';
     html += hasKids ? '</button>' : '</div>';
+    if (node.figId && !isCollapsed) html += renderSpiralMiniFig(node.figId);
 
     if (hasKids && !isCollapsed) {
       html += '<div class="sp-room-children">';
@@ -3797,6 +3829,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div><strong style="font-size:14px;">🧩 ' + esc(curPass.short) + ' 빈방 채우기</strong>';
       html += '<div style="font-size:12px;color:var(--muted);">방향(↑/↓·O/X)은 1-탭 버튼, 핵심 용어는 단어별 개별 칸으로 정확히 채웁니다.</div></div>';
       html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+      html += '<button class="chip' + (UI.spiralShowFigs ? ' active' : '') + '" onclick="toggleSpiralFigs()">🖼️ 도식 ' + (UI.spiralShowFigs ? 'ON' : 'OFF') + '</button>';
       html += '<button class="chip' + (UI.spiralClozeOn ? ' active' : '') + '" onclick="toggleSpiralCloze()">✍️ 방 안 빈칸 ' + (UI.spiralClozeOn ? 'ON' : 'OFF') + '</button>';
       if (curPass.pass > 1) {
         html += '<button class="chip' + (UI.spiralBlankScope === 'all' ? ' active' : '') + '" onclick="setSpiralBlankScope(\'all\')">1~' + curPass.pass + '회독 전체 빈방</button>';
@@ -3828,9 +3861,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
           html += '<div class="sp-blank-msg ' + (msg.ok ? 'ok' : 'warn') + '">' + esc(msg.text) + '</div>';
         }
 
+        html += '<div class="sp-floorplan">';
         roots.forEach(function (rNode, rIdx) {
           html += renderSpiralBlankNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
         });
+        html += '</div>';
         if (nextChObj) {
           html += '<div class="btn-row" style="justify-content:flex-end;margin-top:10px;"><button class="btn primary" onclick="setSpiralCh(\'' + nextChObj.ch + '\')">다음 ' + esc(nextChObj.short) + ' →</button></div>';
         }
@@ -3841,6 +3876,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       html += '<div><strong style="font-size:14px;">' + esc(curPass.short + ' · ' + curPass.name) + '</strong>';
       html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + ' (노란 🔑 배지가 빈방 채우기 키워드입니다)</div></div>';
       html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+      html += '<button class="chip' + (UI.spiralShowFigs ? ' active' : '') + '" onclick="toggleSpiralFigs()">🖼️ 도식 ' + (UI.spiralShowFigs ? 'ON' : 'OFF') + '</button>';
       if (curPass.pass > 1) {
         html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 방 강조</button>';
         html += '<button class="chip" onclick="setAllSpiralRooms(false)">📂 모두 펼치기</button>';
@@ -3863,9 +3899,11 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
         html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
         html += '</div>';
 
+        html += '<div class="sp-floorplan">';
         roots.forEach(function (rNode, rIdx) {
           html += renderSpiralNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
         });
+        html += '</div>';
         if (nextChObj) {
           html += '<div class="btn-row" style="justify-content:flex-end;margin-top:10px;"><button class="btn primary" onclick="setSpiralCh(\'' + nextChObj.ch + '\')">다음 ' + esc(nextChObj.short) + ' →</button></div>';
         }
