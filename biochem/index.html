@@ -375,23 +375,23 @@ textarea.scratch:focus{outline:none;border-color:var(--primary)}
   </div>
 </div>
 
-<script src="data_core.js?v=2026.12.14-1507"></script>
-<script src="data_ch18.js?v=2026.12.14-1507"></script>
-<script src="data_ch19.js?v=2026.12.14-1507"></script>
-<script src="data_ch20_22.js?v=2026.12.14-1507"></script>
-<script src="data_past_2023.js?v=2026.12.14-1507"></script>
-<script src="data_clicker.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_a.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_b.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_c.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_d.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_e.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_f.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_g.js?v=2026.12.14-1507"></script>
-<script src="data_lessons_h.js?v=2026.12.14-1507"></script>
-<script src="data_concept_variants.js?v=2026.12.14-1507"></script>
-<script src="data_notes.js?v=2026.12.14-1507"></script>
-<script src="data_terms.js?v=2026.12.14-1507"></script>
+<script src="data_core.js?v=2026.12.15-1040"></script>
+<script src="data_ch18.js?v=2026.12.15-1040"></script>
+<script src="data_ch19.js?v=2026.12.15-1040"></script>
+<script src="data_ch20_22.js?v=2026.12.15-1040"></script>
+<script src="data_past_2023.js?v=2026.12.15-1040"></script>
+<script src="data_exam_variants.js?v=2026.12.15-1040"></script>
+<script src="data_clicker.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_a.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_b.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_c.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_d.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_e.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_f.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_g.js?v=2026.12.15-1040"></script>
+<script src="data_lessons_h.js?v=2026.12.15-1040"></script>
+<script src="data_concept_variants.js?v=2026.12.15-1040"></script>
+<script src="data_terms.js?v=2026.12.15-1040"></script>
 <script>
 // ========== 1. 데이터 통합 ==========
 const MAP_NODES = window.BIOCHEM_MAP_NODES || [];
@@ -407,7 +407,14 @@ const KOREAN_QUESTIONS = [
   ...(window.BIOCHEM_CH19_QUESTIONS || []),
   ...(window.BIOCHEM_CH20_22_QUESTIONS || []),
   ...(window.BIOCHEM_2023_QUESTIONS || [])
-];
+].map(({ id, code, ch, nodeId, tier, freq, ppt, related, lesson, archivePage }) => {
+  const variant = window.BIOCHEM_EXAM_VARIANTS[id];
+  return {
+    id, code, ch, nodeId, tier, freq, ppt, related, lesson, archivePage,
+    kind: "mc", variant: "2026-12-mc", ...variant,
+    ansText: `${"①②③④⑤"[variant.ans]} ${variant.choices[variant.ans]}`
+  };
+});
 const CLICKER_QUESTIONS = window.BIOCHEM_CLICKER_QUESTIONS || [];
 const ALL_QUESTIONS = [...KOREAN_QUESTIONS, ...CLICKER_QUESTIONS];
 
@@ -767,7 +774,8 @@ function recordAttempt(q, ok, idk, chosen, qual, missedChecks) {
     ts: now, tsIso: new Date(now).toISOString(), type: q.tier === "clicker" ? "clicker" : "exam",
     qid: q.id, code: q.code, ch: q.ch, kind: q.kind, topicId: q.nodeId || q.ch, topicTitle: q.code,
     ok: !!ok, isCorrect: !!ok, idk: !!idk, isIdk: !!idk, chosen, selected: chosen,
-    qual: s.lastQual, missedChecks: missedChecks || []
+    qual: s.lastQual, missedChecks: missedChecks || [],
+    ...(q.variant ? { variant: q.variant } : {})
   };
   appendStudyLog(logEntry);
   ui.lastUndo = { qid: q.id, prevSrs, hadSolved, hadComp, logTs: now };
@@ -838,7 +846,7 @@ function undoLastAnswer(mode) {
 
 // ========== 4. UI 상태 ==========
 const ui = {
-  tab: location.hash === "#progress" ? "progress" : "map",
+  tab: ({ "#quiz": "quiz", "#progress": "progress", "#clicker": "clicker" })[location.hash] || "map",
   selNode: "19-2",
   mapCollapsed: false,
   lessonByNode: {},
@@ -857,7 +865,7 @@ const ui = {
   qChecks: {}, qDraft: {},
   qSnapIds: null, reviewQueue: null,
   // Tab 4: English Clicker
-  cScope: "core", cCh: "all", cStat: "all", cNode: null,
+  cScope: "all", cCh: "all", cStat: "all", cNode: null,
   cIdx: 0, cPicked: null, cRevealed: false, cShowKo: false,
   cSnapIds: null, cReviewQueue: null,
   // 개념확인(레슨)
@@ -875,7 +883,6 @@ function esc(s) {
 }
 const TERM_RE = /\b(ACC|FAS|ACP|NADPH|NADH|FADH₂|FADH2|AMPK|LXR|SREBP|INSIG|CAT1|CPT1|HMG-CoA|ApoB-100|ApoC-II|HDL|LDL|VLDL|IDL|FH|NPC|PIP₂|PIP2|PIP₃|PIP3|PLC|PLA1|PLA2|PLD|DAG|IP₃|IP3|PKB|AKT|PKC|COX|LOX|PG|TXA₂|TXA2|LT|PAF|NSAID|PLP|AST|ALT|GDH|CPS I|CPS II|TCA|SAM|THF|PKU|PAH|MSUD|BCKDH|BCAA|UGT1A1|GSH|NO|GABA|SSRI|PPP|PRPP|IMP|OMP|AMP|GMP|XMP|ATCase|RNR|dUMP|dTMP|TS|DHFR|ADA|SCID|HGPRT|APRT|5-FU|FdUMP|MTX|GPCR|RTK|PI3K|MAPK|UCP1|GLUT2|GLUT4|KATP|DKA|PPARα|PPARγ|PPAR|RXR)\b|(아세틸-CoA|말로닐-CoA|카르니틴|유비퀴논|스타틴|아라키돈산|리놀레이트|요소회로|오르니틴|시트룰린|아르기니노숙시네이트|푸마레이트|말레이트|글루타티온|글루타민|알라닌|아스파르테이트|글리신|트립토판|티로신|아르기닌|비오틴|엽산|비타민 B12|요산|알로푸리놀|코리 회로|설포닐유레아|피브레이트|피오글리타존|아디포넥틴|렙틴)/g;
 const TERM_DEFS = window.BIOCHEM_TERM_DEFS || {};
-const CHOICE_NOTES = window.BIOCHEM_CHOICE_NOTES || {};
 let termToastTimer = null;
 function showTermDef(key) {
   const d = TERM_DEFS[key]; const el = document.getElementById("term-toast");
@@ -1754,14 +1761,14 @@ function renderDrillTab() {
         <span class="drill-intro-title">⚡ 생화학 드릴이란?</span>
         <button class="btn-xs" onclick="ui.drillGuideCollapsed=true;render()">▲ 안내 접기</button>
       </div>
-      <div class="drill-intro-sub">긴 족보·복수정답·⑤ 답 없음 함정 문제를 풀기 전에, <b>박미소 교수님 시험에서 가장 자주 바꿔 내는 암기 포인트만 10~20초씩 빠르게 반복 훈련</b>하는 곳입니다.</div>
+      <div class="drill-intro-sub">고난도 실전 객관식을 풀기 전에, <b>박미소 교수님 시험에서 가장 자주 바꿔 내는 암기 포인트만 10~20초씩 빠르게 반복 훈련</b>하는 곳입니다.</div>
       <div class="drill-intro-grid">
         <div class="drill-intro-item ${ui.drillSub==="switch"?"on":""}" onclick="setDrillSub('switch')"><b>⚡ 장소·스위치 (${SWITCH_DRILL.length})</b>세포질 vs 미토콘드리아, 인슐린·LXR(ON) vs AMPK·글루카곤(OFF), CPS I vs II, 수용성 vs 핵수용체 2지선다 고속 훈련</div>
         <div class="drill-intro-item ${ui.drillSub==="pair"?"on":""}" onclick="setDrillSub('pair')"><b>💊 전구체·질환·약물 (${PAIR_DRILL.length})</b>Arg→NO·Gly→헴·GSH, PKU·MSUD·FH·NPC·Lesch-Nyhan, 스타틴·5-FU·MTX·PPAR 약물 표적 1:1 짝짓기</div>
         <div class="drill-intro-item ${ui.drillSub==="atp"?"on":""}" onclick="setDrillSub('atp')"><b>🧮 ATP계산·순서 (4+6)</b>β-산화 C14·16·18·20 순 ATP 직접 계산 + 지방산 합성/β-산화/콜레스테롤/요소회로/헴 분해 탭 순서 배열</div>
         <div class="drill-intro-item ${ui.drillSub==="compare"?"on":""}" onclick="setDrillSub('compare')"><b>🧩 묶음 비교표 (${COMPARE_GROUPS.length})</b>지방산 합성 vs β-산화, 지단백질 5종, 퓨린 vs 피리미딘, 일탄소 3조효소, 당뇨 1/2형 표를 <b>🙈 가리고 떠올리기</b></div>
       </div>
-      <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 대사 지도에서 한 단원 스토리와 슬라이드를 본 직후, 이 드릴로 <b>장소·전구체·약물·ATP 공식만 2~3분 빠르게 굳히고</b> 🎯 족보·예상 실전으로 넘어가면 ⑤ 답 없음·복수정답 함정에 훨씬 덜 걸립니다.</div>
+      <div class="drill-intro-tip">💡 <b>추천 사용법:</b> 🗺️ 대사 지도에서 한 단원 스토리와 슬라이드를 본 직후, 이 드릴로 <b>장소·전구체·약물·ATP 공식만 2~3분 빠르게 굳히고</b> 🎯 족보·예상 실전 탭에서 기전과 경로를 적용해 보세요.</div>
     </div>`;
 
   document.getElementById("app").innerHTML = `
@@ -1814,7 +1821,7 @@ function unpickOrder(pickIndex) {
   render();
 }
 
-// ========== 8. 탭 3: 족보 · 예상 실전 (단일 + 복수정답 + '답 없음' + 단답/서술) ==========
+// ========== 8. 탭 3: 족보 · 예상 실전 ==========
 function computeQuizList() {
   return KOREAN_QUESTIONS.filter(q => {
     if (ui.qNode && q.nodeId !== ui.qNode) return false;
@@ -1822,9 +1829,6 @@ function computeQuizList() {
     if (ui.qTier === "past" && q.tier !== "past") return false;
     if (ui.qTier === "past2023" && !q.archivePage) return false;
     if (ui.qTier === "new" && q.tier !== "lecture_new") return false;
-    if (ui.qTier === "noans" && !q.noAnsTrap) return false;
-    if (ui.qTier === "multi" && !q.multi) return false;
-    if (ui.qTier === "written" && q.kind === "mc") return false;
     if (ui.qStat === "unsolved" && (q.ungradable || state.solvedExam.includes(q.id))) return false;
     if (ui.qStat === "wrong" && !isWrongQ(q.id)) return false;
     if (ui.qStat === "due" && !isDue(q.id)) return false;
@@ -1876,10 +1880,10 @@ function renderQuizTab(mixed = false) {
     ${ui.qNode ? `<span class="badge b-freq2">노드: ${esc(NODE_BY_ID[ui.qNode]?.name||ui.qNode)}</span><button class="btn-xs" onclick="ui.qNode=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">전체 보기</button>` : ""}
     ${["all","18","19","20","22"].map(c => `<button class="fbtn ${ui.qCh===c?"active":""}" onclick="ui.qCh='${c}';ui.qNode=null;ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${c==="all"?"전체 장":c+"장"}</button>`).join("")}
     <span class="fsep"></span>
-    ${[["all","전체 유형"],["past","기출"],["past2023","2023 기출"],["new","강의신규"],["noans","⑤ 답없음 함정"],["multi","복수정답"],["written","단답·서술"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
+    ${[["all","전체 출처"],["past","기출 기반"],["past2023","2023 기출 기반"],["new","강의 예상"]].map(([k,l]) => `<button class="fbtn ${ui.qTier===k?"active":""}" onclick="ui.qTier='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
     ${[["all","전체 상태"],["unsolved","안 푼"],["wrong","🟥 오답"],["due","🟧 복습"]].map(([k,l]) => `<button class="fbtn ${ui.qStat===k?"active":""}" onclick="ui.qStat='${k}';ui.reviewQueue=null;rebuildQuizSnap();ui.qIdx=0;resetQView();render()">${l}</button>`).join("")}
-  </div>${is2023 ? '<p class="cq-prog">2023년 복원본 중 이번 기말 범위 10개. 복원본 본문에는 중간고사로 표기되어 있습니다.</p>' : ""}`;
+  </div><p class="cq-prog">고난도 5지선다 · 각 문항에서 답 1개를 고르세요.</p>${is2023 ? '<p class="cq-prog">2023년 복원본 중 이번 기말 범위 10개. 복원본 본문에는 중간고사로 표기되어 있습니다.</p>' : ""}`;
 
   if (ui.qDone && list.length) { document.getElementById("app").innerHTML = filterHtml + doneCardHtml("q", list); return; }
   if (!list.length) {
@@ -1898,7 +1902,7 @@ function renderQuizTab(mixed = false) {
   if (q.kind === "mc" && q.choices) {
     const nums = "①②③④⑤";
     const ansArr = Array.isArray(q.ans) ? q.ans : [q.ans];
-    const choiceNotes = q.choiceNotes || CHOICE_NOTES[q.id];
+    const choiceNotes = q.choiceNotes;
     interactHtml = `<div class="choice-list">${q.choices.map((c, i) => {
       let cls = "choice-btn";
       const isPicked = q.multi ? ui.qMultiPicked.includes(i) : ui.qPicked === i;
@@ -1984,7 +1988,7 @@ function renderQuizTab(mixed = false) {
         <span class="q-code">${esc(q.code)}</span>
         <span class="badge b-ppt">${q.ch}장 · ${kindLabel(q.kind, q.multi)}</span>
         ${q.tier === "lecture_new" ? `<span class="badge b-new">🆕 강의신규</span>` : (q.freq >= 2 ? `<span class="badge b-freq6">2개년 반복</span>` : "")}
-        ${q.noAnsTrap ? `<span class="badge b-freq3">⑤ 답없음 함정</span>` : ""}
+        <span class="badge b-exp">고난도 변형</span>
         ${q.corrected ? `<span class="badge b-exp">🔧 족보교정</span>` : ""}
         ${q.archivePage ? `<span class="badge b-ppt">2023 복원본 대조 · ${esc(q.archivePage)}쪽</span>` : ""}
         ${q.ungradable ? `<span class="badge b-ppt">📚 학습용 · 채점 제외</span>` : ""}
@@ -2063,11 +2067,13 @@ function moveQuiz(delta) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ========== 9. 탭 4: 🇬🇧 영문 Clicker 집중 (핵심 50 강조 + 범위 전체 80) ==========
+// ========== 9. 탭 4: 🇬🇧 영문 Clicker ==========
 function computeClickerList() {
   return CLICKER_QUESTIONS.filter(q => {
     if (ui.cNode && q.nodeId !== ui.cNode) return false;
     if (ui.cScope === "core" && !q.core) return false;
+    if (ui.cScope === "exam" && q.pdfSupplement) return false;
+    if (ui.cScope === "pdfSupplement" && !q.pdfSupplement) return false;
     if (ui.cCh !== "all" && q.ch !== ui.cCh) return false;
     if (ui.cStat === "unsolved" && state.solvedExam.includes(q.id)) return false;
     if (ui.cStat === "wrong" && !isWrongQ(q.id)) return false;
@@ -2090,13 +2096,17 @@ function resetCView() { ui.cDone = false; ui.cPicked = null; ui.cRevealed = fals
 function renderClickerTab(mixed = false) {
   const list = getClickerList();
   if (ui.cIdx >= list.length) ui.cIdx = Math.max(0, list.length - 1);
-  const coreCnt = CLICKER_QUESTIONS.filter(q => q.core).length;
+  const scopes = [
+    ["all", "PDF 전체", CLICKER_QUESTIONS.length],
+    ["exam", "기존 시험 범위", CLICKER_QUESTIONS.filter(q => !q.pdfSupplement).length],
+    ["core", "★ 핵심", CLICKER_QUESTIONS.filter(q => q.core).length],
+    ["pdfSupplement", "PDF 추가", CLICKER_QUESTIONS.filter(q => q.pdfSupplement).length]
+  ];
   const filterHtml = mixed ? "" : `
   <div class="fbar">
     ${ui.cReviewQueue ? `<span class="badge b-srs-due">🔁 Clicker 복습 큐 (${list.length}문항)</span><button class="btn-xs" onclick="ui.cReviewQueue=null;rebuildClickerSnap();ui.cIdx=0;resetCView();render()">큐 종료</button>` : ""}
     ${ui.cNode ? `<span class="badge b-freq2">${esc(NODE_BY_ID[ui.cNode].name)}</span><button class="btn-xs" onclick="ui.cNode=null;rebuildClickerSnap();ui.cIdx=0;resetCView();render()">모든 주제 보기</button>` : ""}
-    <button class="fbtn ${ui.cScope==="core"?"active":""}" onclick="ui.cReviewQueue=null;ui.cScope='core';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">★ 핵심 강조 (${coreCnt})</button>
-    <button class="fbtn ${ui.cScope==="all"?"active":""}" onclick="ui.cReviewQueue=null;ui.cScope='all';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">범위 전체 (${CLICKER_QUESTIONS.length})</button>
+    ${scopes.map(([key,label,total]) => `<button class="fbtn ${ui.cScope===key?"active":""}" onclick="ui.cReviewQueue=null;ui.cScope='${key}';rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${label} (${total})</button>`).join("")}
     <span class="fsep"></span>
     ${[["all","전체"],["18","18장 지방산"],["19","19장 아미노산"],["20","20장 핵산"]].map(([k,l]) => `<button class="fbtn ${ui.cCh===k?"active":""}" onclick="ui.cReviewQueue=null;ui.cCh='${k}';ui.cNode=null;rebuildClickerSnap();ui.cIdx=0;resetCView();render()">${l}</button>`).join("")}
     <span class="fsep"></span>
@@ -2134,6 +2144,7 @@ function renderClickerTab(mixed = false) {
       ${canUndo ? `${lastAttemptWrong() ? `<button class="btn-xs" onclick="markCorrect()">✓ 맞았다고 처리</button>` : ""}<button class="btn-xs" onclick="undoLastAnswer('clicker')">↩ 되돌리기</button>` : ""}
     </div>
     <div class="ko-box" style="margin:6px 0 8px">🇰🇷 <b>문제 해석:</b> ${esc(q.ko)}</div>
+    ${q.pdfPage ? `<p class="cq-prog">첨부 PDF ${q.pdfPage}쪽 문제 · ${q.pdfPage + 1}쪽 응답</p>` : ""}
     ${formatRichExplain(q.explain)}
   </div>` : `<div class="btn-row">
     <button class="btn btn-soft" onclick="ui.cShowKo=!ui.cShowKo;render()">${ui.cShowKo ? "🙈 한글 해석 숨기기" : "🇰🇷 한글 핵심 해석 보기"}</button>
@@ -2145,7 +2156,8 @@ function renderClickerTab(mixed = false) {
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="q-code">${esc(q.code)}</span>
         <span class="badge b-ppt">${q.ch}장 · Lehninger Ch.${q.lehCh}</span>
-        ${q.core ? `<span class="badge b-freq6">★ 핵심 출제 유력</span>` : `<span class="badge b-ppt">범위 보충</span>`}
+        ${q.pdfSupplement ? `<span class="badge b-ppt">PDF 추가 · 이전 범위 외 분류</span>`
+          : q.core ? `<span class="badge b-freq6">★ 핵심 출제 유력</span>` : `<span class="badge b-ppt">범위 보충</span>`}
       </div>
       ${mixed ? "" : `<span style="font-size:12px;color:var(--muted)">${ui.cIdx + 1}/${list.length}</span>`}
     </div>
@@ -2429,7 +2441,7 @@ function renderMockBody() {
   if (!ui.mockActive) {
     return `<div class="card empty">
       <h2 style="margin-top:0">⏱️ 약품생화학2 실전 모의시험 (2025 전 문항 객관식 형식)</h2>
-      <p><b>한국어 객관식 25문항 (단일·복수정답·⑤ 답없음 포함) + 영문 Clicker 핵심 10문항 = 총 35문항</b>을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 푼 문항의 오답은 자동으로 복습 스케줄에 등록됩니다(안 푼 문항은 등록되지 않음).</p>
+      <p><b>한국어 고난도 5지선다 25문항 + 영문 Clicker 핵심 10문항 = 총 35문항</b>을 무작위 추출해 시간 측정하며 풉니다.<br>제출 후 푼 문항의 오답은 자동으로 복습 스케줄에 등록됩니다(안 푼 문항은 등록되지 않음).</p>
       <button class="btn btn-primary" onclick="startMockExam()">🚀 실전 모의시험 시작하기</button>
     </div>`;
   }
