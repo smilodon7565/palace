@@ -361,6 +361,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .sp-mini-fig { margin: 6px 10px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 7px 8px; cursor: zoom-in; }
 .sp-mini-fig-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 .sp-mini-fig svg { width: 100%; height: auto; display: block; max-height: 170px; }
+.sp-miniq { margin: 6px 10px 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid #c7d2fe; }
+.sp-miniq-q { font-size: 12.5px; font-weight: 800; color: #312e81; margin-bottom: 6px; }
+.sp-miniq-opts { display: flex; gap: 5px; flex-wrap: wrap; }
+.sp-miniq-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface2); font-size: 12px; font-weight: 700; color: var(--text); }
+.sp-miniq-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-bg); }
+.sp-miniq-btn.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.sp-miniq-btn.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
 @media (max-width: 640px) {
   .spiral-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .spiral-pass-btn { padding: 7px 4px; }
@@ -436,16 +443,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2221"></script>
-<script src="study-core.js?v=2026.12.15-2221"></script>
-<script src="data_core.js?v=2026.12.15-2221"></script>
-<script src="data_terms.js?v=2026.12.15-2221"></script>
-<script src="data_deep.js?v=2026.12.15-2221"></script>
-<script src="data_figures.js?v=2026.12.15-2221"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2221"></script>
-<script src="data_questions.js?v=2026.12.15-2221"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2221"></script>
-<script src="data_spiral.js?v=2026.12.15-2221"></script>
+<script src="config.js?v=2026.12.15-2227"></script>
+<script src="study-core.js?v=2026.12.15-2227"></script>
+<script src="data_core.js?v=2026.12.15-2227"></script>
+<script src="data_terms.js?v=2026.12.15-2227"></script>
+<script src="data_deep.js?v=2026.12.15-2227"></script>
+<script src="data_figures.js?v=2026.12.15-2227"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2227"></script>
+<script src="data_questions.js?v=2026.12.15-2227"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2227"></script>
+<script src="data_spiral.js?v=2026.12.15-2227"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1173,6 +1180,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     spiralClozeState: {}, // { clozeId: "ok" | "peek" }
     spiralClozeText: {}, // { clozeId: matchedTargetText } (순서 무관 나열 슬롯용)
     spiralClozeErr: {}, // { clozeId: true }
+    spiralMiniQState: {}, // { roomKey: { picked: idx, ok: bool } }
     spiralSeed: Math.floor(Math.random() * 100000), // 빈방 채우기 변주/버튼순서 시드
     spiralHighlightNew: true,
     spiralCollapsed: {},
@@ -2926,7 +2934,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2221";
+      var cur = "2026.12.15-2227";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3334,10 +3342,40 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       UI.spiralClozeText = {};
     }
     UI.spiralClozeErr = {};
+    UI.spiralMiniQState = {};
     UI.spiralBlankMsg = {};
     UI.spiralSeed = Math.floor(Math.random() * 100000);
     render();
   };
+
+  window.pickSpiralMiniQ = function (roomKey, origIdx, ansIdx) {
+    UI.spiralMiniQState[roomKey] = { picked: origIdx, ok: origIdx === ansIdx };
+    render();
+  };
+
+  function renderSpiralMiniQ(node, roomKey) {
+    if (!node || !node.miniQ) return "";
+    var mq = node.miniQ;
+    var st = UI.spiralMiniQState[roomKey];
+    var idxs = mq.opts.map(function (_o, i) { return i; });
+    // Deterministic shuffle per seed so option order varies on reset
+    idxs.sort(function (a, b) {
+      var ha = ((UI.spiralSeed * 17 + a * 31 + roomKey.length * 13) % 97);
+      var hb = ((UI.spiralSeed * 17 + b * 31 + roomKey.length * 13) % 97);
+      return ha - hb;
+    });
+    var html = '<div class="sp-miniq">';
+    html += '<div class="sp-miniq-q">⚡ 미니 확인: ' + esc(mq.q) + (st ? (st.ok ? ' <span style="color:var(--ok)">✅ 정확!</span>' : ' <span style="color:var(--bad)">❌ 다시 골라보세요</span>') : '') + '</div>';
+    html += '<div class="sp-miniq-opts">';
+    idxs.forEach(function (origI) {
+      var cls = "sp-miniq-btn";
+      if (st && st.ok && origI === mq.ans) cls += " ok";
+      else if (st && !st.ok && st.picked === origI) cls += " bad";
+      html += '<button class="' + cls + '" ' + (st && st.ok ? 'disabled' : '') + ' onclick="pickSpiralMiniQ(\'' + esc(roomKey) + '\',' + origI + ',' + mq.ans + ')">' + esc(mq.opts[origI]) + '</button>';
+    });
+    html += '</div></div>';
+    return html;
+  }
 
   window.setSpiralCh = function (chKey) {
     UI.spiralCh = String(chKey);
@@ -3769,6 +3807,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     out += '</div>';
     if (node.figId && !hasUnsolvedCloze) out += renderSpiralMiniFig(node.figId);
+    if (node.miniQ) out += renderSpiralMiniQ(node, roomKey);
 
     if (visibleKids.length > 0) {
       out += '<div class="sp-room-children">';
@@ -3839,6 +3878,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += hasKids ? '</button>' : '</div>';
     if (node.figId && !isCollapsed) html += renderSpiralMiniFig(node.figId);
+    if (node.miniQ && !isCollapsed) html += renderSpiralMiniQ(node, roomKey);
 
     if (hasKids && !isCollapsed) {
       html += '<div class="sp-room-children">';
