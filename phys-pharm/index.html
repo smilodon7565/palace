@@ -426,16 +426,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2107"></script>
-<script src="study-core.js?v=2026.12.15-2107"></script>
-<script src="data_core.js?v=2026.12.15-2107"></script>
-<script src="data_terms.js?v=2026.12.15-2107"></script>
-<script src="data_deep.js?v=2026.12.15-2107"></script>
-<script src="data_figures.js?v=2026.12.15-2107"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2107"></script>
-<script src="data_questions.js?v=2026.12.15-2107"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2107"></script>
-<script src="data_spiral.js?v=2026.12.15-2107"></script>
+<script src="config.js?v=2026.12.15-2119"></script>
+<script src="study-core.js?v=2026.12.15-2119"></script>
+<script src="data_core.js?v=2026.12.15-2119"></script>
+<script src="data_terms.js?v=2026.12.15-2119"></script>
+<script src="data_deep.js?v=2026.12.15-2119"></script>
+<script src="data_figures.js?v=2026.12.15-2119"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2119"></script>
+<script src="data_questions.js?v=2026.12.15-2119"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2119"></script>
+<script src="data_spiral.js?v=2026.12.15-2119"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1160,6 +1160,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     spiralBlankMsg: {}, // { chKey: { ok: bool, text: string } }
     spiralClozeOn: true, // 열린 방 안 핵심어 입력 빈칸 활성화
     spiralClozeState: {}, // { clozeId: "ok" | "peek" }
+    spiralClozeText: {}, // { clozeId: matchedTargetText } (순서 무관 나열 슬롯용)
     spiralClozeErr: {}, // { clozeId: true }
     spiralHighlightNew: true,
     spiralCollapsed: {},
@@ -2913,7 +2914,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2107";
+      var cur = "2026.12.15-2119";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3311,12 +3312,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       Object.keys(UI.spiralClozeState).forEach(function (k) {
         if (UI.spiralClozeState[k] === "peek") {
           delete UI.spiralClozeState[k];
+          delete UI.spiralClozeText[k];
         }
       });
     } else {
       UI.spiralBlankState = {};
       UI.spiralBlankHints = {};
       UI.spiralClozeState = {};
+      UI.spiralClozeText = {};
     }
     UI.spiralClozeErr = {};
     UI.spiralBlankMsg = {};
@@ -3375,14 +3378,48 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
   };
 
-  window.checkSpiralCloze = function (clozeId, roomKey) {
+  var SPIRAL_CLOZE_GROUPS = {}; // { gid: { cids: [...], targets: [...] } }
+
+  function getUnclaimedGroupTargets(gid) {
+    var g = SPIRAL_CLOZE_GROUPS[gid];
+    if (!g) return [];
+    var used = {};
+    g.cids.forEach(function (c) {
+      if (UI.spiralClozeState[c] && UI.spiralClozeText[c]) {
+        used[UI.spiralClozeText[c]] = (used[UI.spiralClozeText[c]] || 0) + 1;
+      }
+    });
+    var rem = [];
+    g.targets.forEach(function (t) {
+      if (used[t] > 0) { used[t]--; }
+      else rem.push(t);
+    });
+    return rem;
+  }
+
+  window.checkSpiralCloze = function (clozeId, roomKey, gid) {
     var el = document.getElementById("sp-cz-" + clozeId);
     if (!el) return;
     var val = el.value.trim();
-    var target = el.getAttribute("data-target") || "";
     if (!val) return;
-    if (gradeInlineCloze(val, target)) {
+
+    var matchedText = null;
+    if (gid && SPIRAL_CLOZE_GROUPS[gid]) {
+      var rem = getUnclaimedGroupTargets(gid);
+      for (var i = 0; i < rem.length; i++) {
+        if (gradeInlineCloze(val, rem[i])) {
+          matchedText = rem[i];
+          break;
+        }
+      }
+    } else {
+      var target = el.getAttribute("data-target") || "";
+      if (gradeInlineCloze(val, target)) matchedText = target;
+    }
+
+    if (matchedText !== null) {
       UI.spiralClozeState[clozeId] = "ok";
+      UI.spiralClozeText[clozeId] = matchedText;
       delete UI.spiralClozeErr[clozeId];
       render();
       var nextIn = document.querySelector('input.sp-cloze-in[data-room="' + roomKey + '"]');
@@ -3394,18 +3431,32 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
   };
 
-  window.peekSpiralCloze = function (clozeId) {
+  window.peekSpiralCloze = function (clozeId, gid) {
+    var txt = null;
+    if (gid && SPIRAL_CLOZE_GROUPS[gid]) {
+      var rem = getUnclaimedGroupTargets(gid);
+      txt = rem[0] || "";
+    }
     UI.spiralClozeState[clozeId] = "peek";
+    if (txt !== null) UI.spiralClozeText[clozeId] = txt;
     delete UI.spiralClozeErr[clozeId];
     render();
   };
 
-  function renderSingleClozeSlot(rawText, cid, roomKey) {
+  function isBinaryToggleText(txt) {
+    return /^(.*?)([↑↓])$/.test(txt) ||
+      /^(.*?)\s+([OX])$/.test(txt) ||
+      /작을수록|클수록/.test(txt) ||
+      /^(가역|비가역|빠름|느림)$/.test(txt);
+  }
+
+  function renderSingleClozeSlot(rawText, cid, roomKey, gid) {
     var txt = String(rawText || "").trim();
     if (!txt) return "";
     var st = UI.spiralClozeState[cid];
-    if (st === "ok") return '<span class="sp-cloze-ok">✓ ' + txt + '</span>';
-    if (st === "peek") return '<span class="sp-cloze-seen">' + txt + '</span>';
+    var shown = (gid && UI.spiralClozeText[cid]) ? UI.spiralClozeText[cid] : txt;
+    if (st === "ok") return '<span class="sp-cloze-ok">✓ ' + shown + '</span>';
+    if (st === "peek") return '<span class="sp-cloze-seen">' + shown + '</span>';
 
     // 1) 1-Tap Binary Toggle detection (↑/↓, O/X, 작을수록/클수록, 가역/비가역, 빠름/느림)
     var tog = null;
@@ -3436,15 +3487,17 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       return out;
     }
 
-    // 2) Typing input slot (1 core word/phrase)
+    // 2) Typing input slot (1 core word/phrase; 순서 무관 그룹 지원)
     var errCls2 = UI.spiralClozeErr[cid] ? " err" : "";
-    var w = Math.min(148, Math.max(66, txt.length * 10 + 14));
+    var w = gid ? 96 : Math.min(148, Math.max(66, txt.length * 10 + 14));
+    var ph = gid ? "순서 무관" : (txt.length + "자 입력");
+    var gidArg = gid ? ("'" + esc(gid) + "'") : "null";
     return '<span class="sp-cloze-wrap">' +
       '<input id="sp-cz-' + esc(cid) + '" class="sp-cloze-in' + errCls2 + '" style="width:' + w + 'px" type="text"' +
       ' data-room="' + esc(roomKey) + '" data-target="' + txt.replace(/"/g, "&quot;") + '"' +
-      ' placeholder="' + txt.length + '자 입력"' +
-      ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();checkSpiralCloze(\'' + esc(cid) + '\',\'' + esc(roomKey) + '\');}">' +
-      '<button class="sp-cloze-peek" title="정답 보기" onclick="peekSpiralCloze(\'' + esc(cid) + '\')">👀</button>' +
+      ' placeholder="' + ph + '"' +
+      ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();checkSpiralCloze(\'' + esc(cid) + '\',\'' + esc(roomKey) + '\',' + gidArg + ');}">' +
+      '<button class="sp-cloze-peek" title="정답 보기" onclick="peekSpiralCloze(\'' + esc(cid) + '\',' + gidArg + ')">👀</button>' +
       '</span>';
   }
 
@@ -3452,17 +3505,47 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (!UI.spiralClozeOn) return formatSpiralText(txt);
     var s = esc(txt || "");
     var idx = 0;
+    var gIdx = 0;
+
+    // 1) Detect consecutive bold lists separated by `·`, `+`, `/` (e.g. **변성**·**흡착**, **안식각** · **Carr** · **Hausner**)
+    s = s.replace(/\*\*([^*]+)\*\*((?:\s*[·+\/]\s*\*\*[^*]+\*\*)+)/g, function (full) {
+      var pieces = [];
+      var seps = [];
+      var re = /\*\*([^*]+)\*\*(\s*[·+\/]\s*)?/g;
+      var m;
+      while ((m = re.exec(full)) !== null) {
+        pieces.push(m[1].trim());
+        if (m[2]) seps.push(m[2]);
+      }
+      var allTypable = pieces.length >= 2 && pieces.every(function (p) { return !isBinaryToggleText(p); });
+      if (allTypable) {
+        var gid = roomKey + "__g" + (gIdx++);
+        var cids = pieces.map(function () { return roomKey + "__" + (idx++); });
+        SPIRAL_CLOZE_GROUPS[gid] = { cids: cids, targets: pieces.slice() };
+        var html = "";
+        for (var i = 0; i < pieces.length; i++) {
+          html += renderSingleClozeSlot(pieces[i], cids[i], roomKey, gid);
+          if (seps[i]) html += '<span style="color:var(--muted);font-weight:700;">' + seps[i] + '</span>';
+        }
+        return html;
+      }
+      return full;
+    });
+
+    // 2) Remaining single **...** spans (including internal `·` lists like **SDS-PAGE·MS·초원심분리·SEC**)
     return s.replace(/\*\*([^*]+)\*\*/g, function (_m, inner) {
-      // Split compound `·` phrases into individual slots so each keyword must be recalled separately!
       if (inner.indexOf("·") >= 0 && inner.indexOf("=") < 0) {
         var parts = inner.split("·").map(function (p) { return p.trim(); }).filter(Boolean);
-        if (parts.length >= 2 && parts.length <= 5) {
-          return parts.map(function (pt) {
-            return renderSingleClozeSlot(pt, roomKey + "__" + (idx++), roomKey);
+        if (parts.length >= 2 && parts.length <= 5 && parts.every(function (p) { return !isBinaryToggleText(p); })) {
+          var gid2 = roomKey + "__g" + (gIdx++);
+          var cids2 = parts.map(function () { return roomKey + "__" + (idx++); });
+          SPIRAL_CLOZE_GROUPS[gid2] = { cids: cids2, targets: parts.slice() };
+          return parts.map(function (pt, pI) {
+            return renderSingleClozeSlot(pt, cids2[pI], roomKey, gid2);
           }).join(' <span style="color:var(--muted);font-weight:700;">·</span> ');
         }
       }
-      return renderSingleClozeSlot(inner, roomKey + "__" + (idx++), roomKey);
+      return renderSingleClozeSlot(inner, roomKey + "__" + (idx++), roomKey, null);
     });
   }
 
