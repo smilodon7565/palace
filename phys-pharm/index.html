@@ -436,16 +436,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2203"></script>
-<script src="study-core.js?v=2026.12.15-2203"></script>
-<script src="data_core.js?v=2026.12.15-2203"></script>
-<script src="data_terms.js?v=2026.12.15-2203"></script>
-<script src="data_deep.js?v=2026.12.15-2203"></script>
-<script src="data_figures.js?v=2026.12.15-2203"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2203"></script>
-<script src="data_questions.js?v=2026.12.15-2203"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2203"></script>
-<script src="data_spiral.js?v=2026.12.15-2203"></script>
+<script src="config.js?v=2026.12.15-2205"></script>
+<script src="study-core.js?v=2026.12.15-2205"></script>
+<script src="data_core.js?v=2026.12.15-2205"></script>
+<script src="data_terms.js?v=2026.12.15-2205"></script>
+<script src="data_deep.js?v=2026.12.15-2205"></script>
+<script src="data_figures.js?v=2026.12.15-2205"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2205"></script>
+<script src="data_questions.js?v=2026.12.15-2205"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2205"></script>
+<script src="data_spiral.js?v=2026.12.15-2205"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2926,7 +2926,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2203";
+      var cur = "2026.12.15-2205";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3498,12 +3498,42 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     ["Class III(**투과도↓**)", "Class III(**용해도↑**)"]
   ];
 
+  // A vs B / 대칭 쌍 좌우 순서 랜덤 교환 (위치·순서 암기 방지)
+  var SPIRAL_SWAP_PAIRS = [
+    ["분자량(**SDS-PAGE·MS·초원심분리·SEC**)", " vs ", "고차구조(**X-ray·NMR·CD·FT-IR**)"],
+    ["2차 구조 = **190~220 nm**", " / ", "3차 구조 = **250~300 nm**"],
+    ["**SEC** = 고유(native) 크기로 분리", " / ", "**SDS-PAGE** = 변성·환원 후 소단위(subunit) 분자량 확인"],
+    ["**Sucrose**(일반)", ", ", "**Trehalose**(단백질 강조)"],
+    ["**siRNA** = 상보성 높은 표적 mRNA 정밀 타격", " / ", "**miRNA** = 부분 상보로 여러 표적 조절"],
+    ["**Tm** = 1차 전이(용융·부피 급증)", " / ", "**Tg** = 2차 전이(유리상 → 고무상 점진 연화)"],
+    ["Tm = **흡열 피크**", ", ", "Tg = **기준선 이동**(열용량)"],
+    ["천연 양이온 = **키토산**", " / ", "혈중 반감기 ↑ = **PEG**"],
+    ["양이온(**Chitosan**)", " vs ", "음이온(**Hyaluronic acid·Alginate·Carbomer·CMC**)"],
+    ["**키토산** = 키틴 탈아세틸화·양이온·점막부착성", " / ", "**히알루론산** = 음이온·보습·관절윤활·비면역원성"],
+    ["크리밍 = **가역**", ", ", "합일 = **비가역**"],
+    ["O/W = **Tween(HLB 8~18)**", " / ", "W/O = **Span(HLB 3~6)**"],
+    ["가역(**크리밍·응집**)", " vs ", "비가역(**합일·파괴**)"],
+    ["**미셀**(단분자층·소수성 코어)", " vs ", "**리포좀**(인지질 이중층: 수성 코어=친수성, 지질막=소수성)"],
+    ["이온성=**Krafft 점**", ", ", "비이온성=**Cloud point**"],
+    ["**활택제**(금속 펀치·다이 마찰↓)", " vs ", "**유동화제**(입자 간 마찰↓)"],
+    ["**결합제**(PVP·HPMC)", " vs ", "**습윤제**(SLS)"],
+    ["**지연형** = 특정 시각/위치(장용정)에서 방출", " / ", "**서방형** = 장시간 서서히 방출"],
+    ["**붕해**(깨지는 시간)", " vs ", "**용출**(녹는 속도)"]
+  ];
+
   function applySpiralNoteVariant(txt, roomKey) {
     var out = String(txt || "");
     for (var i = 0; i < SPIRAL_NOTE_VARIANTS.length; i++) {
       var pair = SPIRAL_NOTE_VARIANTS[i];
       if (out.indexOf(pair[0]) >= 0 && hashSpiralBit(roomKey + ":v" + i)) {
         out = out.replace(pair[0], pair[1]);
+      }
+    }
+    for (var j = 0; j < SPIRAL_SWAP_PAIRS.length; j++) {
+      var sp = SPIRAL_SWAP_PAIRS[j];
+      var full = sp[0] + sp[1] + sp[2];
+      if (out.indexOf(full) >= 0 && hashSpiralBit(roomKey + ":sw" + j)) {
+        out = out.replace(full, sp[2] + sp[1] + sp[0]);
       }
     }
     return out;
