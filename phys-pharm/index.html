@@ -436,16 +436,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2213"></script>
-<script src="study-core.js?v=2026.12.15-2213"></script>
-<script src="data_core.js?v=2026.12.15-2213"></script>
-<script src="data_terms.js?v=2026.12.15-2213"></script>
-<script src="data_deep.js?v=2026.12.15-2213"></script>
-<script src="data_figures.js?v=2026.12.15-2213"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2213"></script>
-<script src="data_questions.js?v=2026.12.15-2213"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2213"></script>
-<script src="data_spiral.js?v=2026.12.15-2213"></script>
+<script src="config.js?v=2026.12.15-2218"></script>
+<script src="study-core.js?v=2026.12.15-2218"></script>
+<script src="data_core.js?v=2026.12.15-2218"></script>
+<script src="data_terms.js?v=2026.12.15-2218"></script>
+<script src="data_deep.js?v=2026.12.15-2218"></script>
+<script src="data_figures.js?v=2026.12.15-2218"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2218"></script>
+<script src="data_questions.js?v=2026.12.15-2218"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2218"></script>
+<script src="data_spiral.js?v=2026.12.15-2218"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2926,7 +2926,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2213";
+      var cur = "2026.12.15-2218";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3475,9 +3475,9 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function isBinaryToggleText(txt) {
     return /^(.*?)([↑↓])$/.test(txt) ||
-      /^(.*?)\s+([OX])$/.test(txt) ||
+      /^(?:(.*?)\s+)?([OX])$/.test(txt) ||
       /작을수록|클수록/.test(txt) ||
-      /^(가역|비가역|빠름|느림)$/.test(txt);
+      /^(가역|비가역|빠름|느림|맑음|혼탁)$/.test(txt);
   }
 
   function hashSpiralBit(str) {
@@ -3491,7 +3491,6 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   // 방향·대비 빈칸 문맥 변주 테이블 (시드에 따라 50% 확률로 역조건 출제 → 안 읽고 누르기 방지)
   var SPIRAL_NOTE_VARIANTS = [
     ["사슬이 못 움직일수록 **Tg ↑**", "사슬이 잘 움직일수록(가소제 첨가) **Tg ↓**"],
-    ["응집 = **재현탁 O**, 해교 = **Cake** 형성", "해교 = **재현탁 X**, 해교 = **Cake** 형성"],
     ["(금수 **작을수록** 우수!)", "(금수 **클수록** 보호력 낮음!)"],
     ["모두 **작을수록** 유동성 우수", "모두 **클수록** 유동성 불량"],
     ["Class II(**용해도↓**)", "Class II(**투과도↑**)"],
@@ -3500,6 +3499,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   // A vs B / 대칭 쌍 좌우 순서 랜덤 교환 (위치·순서 암기 방지)
   var SPIRAL_SWAP_PAIRS = [
+    ["응집 = **재현탁 O**", ", ", "해교 = **Cake** 형성"],
     ["분자량(**SDS-PAGE·MS·초원심분리·SEC**)", " vs ", "고차구조(**X-ray·NMR·CD·FT-IR**)"],
     ["2차 구조 = **190~220 nm**", " / ", "3차 구조 = **250~300 nm**"],
     ["**SEC** = 고유(native) 크기로 분리", " / ", "**SDS-PAGE** = 변성·환원 후 소단위(subunit) 분자량 확인"],
@@ -3547,14 +3547,14 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     if (st === "ok") return '<span class="sp-cloze-ok">✓ ' + shown + '</span>';
     if (st === "peek") return '<span class="sp-cloze-seen">' + shown + '</span>';
 
-    // 1) 1-Tap Binary Toggle detection (↑/↓, O/X, 작을수록/클수록, 가역/비가역, 빠름/느림)
+    // 1) 1-Tap Binary Toggle detection (↑/↓, O/X, 작을수록/클수록, 가역/비가역, 빠름/느림, 맑음/혼탁)
     var tog = null;
     var mArrow = txt.match(/^(.*?)([↑↓])$/);
     if (mArrow) {
       tog = { prefix: mArrow[1], opts: ["↑", "↓"], ans: mArrow[2] };
-    } else if (/^(.*?)\s+([OX])$/.test(txt)) {
-      var mOx = txt.match(/^(.*?)\s+([OX])$/);
-      tog = { prefix: mOx[1] + " ", opts: ["O", "X"], ans: mOx[2] };
+    } else if (/^(?:(.*?)\s+)?([OX])$/.test(txt)) {
+      var mOx = txt.match(/^(?:(.*?)\s+)?([OX])$/);
+      tog = { prefix: mOx[1] ? (mOx[1] + " ") : "", opts: ["O", "X"], ans: mOx[2] };
     } else if (/작을수록/.test(txt) || /클수록/.test(txt)) {
       var ansSz = /작을수록/.test(txt) ? "작을수록" : "클수록";
       tog = { prefix: txt.replace(/작을수록|클수록/, ""), opts: ["작을수록", "클수록"], ans: ansSz };
@@ -3562,6 +3562,8 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       tog = { prefix: "", opts: ["가역", "비가역"], ans: txt };
     } else if (/^(빠름|느림)$/.test(txt)) {
       tog = { prefix: "", opts: ["빠름", "느림"], ans: txt };
+    } else if (/^(맑음|혼탁)$/.test(txt)) {
+      tog = { prefix: "", opts: ["맑음", "혼탁"], ans: txt };
     }
 
     if (tog) {
