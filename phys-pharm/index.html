@@ -434,16 +434,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2137"></script>
-<script src="study-core.js?v=2026.12.15-2137"></script>
-<script src="data_core.js?v=2026.12.15-2137"></script>
-<script src="data_terms.js?v=2026.12.15-2137"></script>
-<script src="data_deep.js?v=2026.12.15-2137"></script>
-<script src="data_figures.js?v=2026.12.15-2137"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2137"></script>
-<script src="data_questions.js?v=2026.12.15-2137"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2137"></script>
-<script src="data_spiral.js?v=2026.12.15-2137"></script>
+<script src="config.js?v=2026.12.15-2139"></script>
+<script src="study-core.js?v=2026.12.15-2139"></script>
+<script src="data_core.js?v=2026.12.15-2139"></script>
+<script src="data_terms.js?v=2026.12.15-2139"></script>
+<script src="data_deep.js?v=2026.12.15-2139"></script>
+<script src="data_figures.js?v=2026.12.15-2139"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2139"></script>
+<script src="data_questions.js?v=2026.12.15-2139"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2139"></script>
+<script src="data_spiral.js?v=2026.12.15-2139"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -2923,7 +2923,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2137";
+      var cur = "2026.12.15-2139";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
