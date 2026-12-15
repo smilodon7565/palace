@@ -279,35 +279,49 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 .term-pop-def { color: var(--text); margin-bottom: 6px; }
 .term-pop-easy { background: #f8fafc; border-left: 3px solid #6366f1; padding: 6px 8px; border-radius: 6px; color: #334155; font-size: 12px; }
 
-/* 5회독 누적 스피드 탭 */
+/* 6회독 방 안의 방(계층형 누적) 탭 */
 .spiral-hero { background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%); border: 1px solid #c7d2fe; border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
 .spiral-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .spiral-timer-box { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
 .spiral-timer-val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--primary); }
-.spiral-stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-.spiral-pass-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 8px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: border-color .12s, background .12s; }
+.spiral-stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
+.spiral-pass-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 8px 5px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: border-color .12s, background .12s; }
 .spiral-pass-btn:hover { border-color: var(--primary); background: var(--primary-bg); }
 .spiral-pass-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
 .spiral-pass-btn.active .sp-sub, .spiral-pass-btn.active .sp-stat { color: rgba(255,255,255,.9); }
 .sp-num { font-weight: 800; font-size: 13px; }
 .sp-sub { font-size: 11px; color: var(--muted); line-height: 1.25; }
 .sp-stat { font-size: 10.5px; font-weight: 700; color: var(--ok); }
-.spiral-ch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 9px; }
+.spiral-ch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
 .spiral-ch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .spiral-ch-title { font-weight: 800; font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
 .spiral-ch-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-.spiral-layer { padding: 7px 10px; border-radius: 8px; margin-top: 6px; font-size: 13.5px; line-height: 1.62; background: var(--surface2); border-left: 3px solid var(--border); }
-.spiral-layer.is-old-dim { opacity: .82; }
-.spiral-layer.is-new { background: var(--primary-bg); border-left: 4px solid var(--primary); }
-.spiral-layer-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-right: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); vertical-align: 1px; }
-.spiral-layer.is-new .spiral-layer-tag { background: var(--primary); color: #fff; border-color: var(--primary); }
-.spiral-layer ul { margin: 4px 0 0; padding-left: 18px; }
-.spiral-layer li { margin-bottom: 3px; }
 .spiral-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; }
+
+/* 계층형 방 안의 방 (Tree Rooms) */
+.sp-room { border: 1px solid var(--border); border-radius: 9px; background: var(--surface); margin-top: 7px; overflow: hidden; }
+.sp-room.depth-0 { border-left: 4px solid var(--primary); }
+.sp-room.depth-1 { border-left: 3px solid #0ea5e9; background: #f8fafc; }
+.sp-room.depth-2 { border-left: 3px solid #10b981; background: var(--surface); }
+.sp-room.depth-3 { border-left: 3px solid #f59e0b; background: #fffbeb; }
+.sp-room.is-new { border-color: var(--primary); background: var(--primary-bg); box-shadow: 0 1px 6px rgba(37,99,235,.10); }
+.sp-room-head { width: 100%; border: 0; background: transparent; padding: 8px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; text-align: left; }
+.sp-room-head.clickable:hover { background: rgba(37,99,235,.04); }
+.sp-room-left { display: flex; align-items: flex-start; gap: 6px; flex: 1; min-width: 0; }
+.sp-caret { font-size: 11px; color: var(--muted); width: 14px; flex-shrink: 0; margin-top: 3px; text-align: center; }
+.sp-room-title { font-weight: 800; font-size: 13.5px; color: var(--text); line-height: 1.4; }
+.sp-room-note { font-size: 13px; color: #334155; line-height: 1.58; margin-top: 2px; font-weight: 400; }
+.sp-room-note.is-old-dim { opacity: .82; }
+.sp-room-tags { display: flex; align-items: center; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
+.sp-lvl-tag { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.sp-lvl-tag.is-new { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sp-more-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--prof-bg); color: var(--prof); white-space: nowrap; }
+.sp-room-children { padding: 0 10px 9px 14px; margin-left: 10px; border-left: 1.5px dashed #cbd5e1; }
 @media (max-width: 640px) {
-  .spiral-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-  .spiral-pass-btn { padding: 6px 3px; }
-  .sp-sub { font-size: 10px; }
+  .spiral-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .spiral-pass-btn { padding: 7px 4px; }
+  .sp-sub { font-size: 10.5px; }
+  .sp-room-children { padding: 0 6px 8px 9px; margin-left: 6px; }
 }
 
 @media (max-width: 600px) {
@@ -350,7 +364,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     <button class="nav-grp-btn" data-grp="learn" onclick="selectGroup('learn')">📚 배우기</button>
     <button class="nav-grp-btn" data-grp="practice" onclick="selectGroup('practice')">✏️ 문제 풀기</button>
     <button class="nav-grp-btn" data-grp="exam" onclick="selectGroup('exam')">🎯 시험 대비</button>
-    <button class="nav-grp-btn" data-grp="spiral" onclick="selectGroup('spiral')">🚀 5회독</button>
+    <button class="nav-grp-btn" data-grp="spiral" onclick="selectGroup('spiral')">🚀 6회독</button>
   </nav>
   <div id="subnav" class="subnav"></div>
 </header>
@@ -378,16 +392,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-1911"></script>
-<script src="study-core.js?v=2026.12.15-1911"></script>
-<script src="data_core.js?v=2026.12.15-1911"></script>
-<script src="data_terms.js?v=2026.12.15-1911"></script>
-<script src="data_deep.js?v=2026.12.15-1911"></script>
-<script src="data_figures.js?v=2026.12.15-1911"></script>
-<script src="data_story_quiz.js?v=2026.12.15-1911"></script>
-<script src="data_questions.js?v=2026.12.15-1911"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-1911"></script>
-<script src="data_spiral.js?v=2026.12.15-1911"></script>
+<script src="config.js?v=2026.12.15-2007"></script>
+<script src="study-core.js?v=2026.12.15-2007"></script>
+<script src="data_core.js?v=2026.12.15-2007"></script>
+<script src="data_terms.js?v=2026.12.15-2007"></script>
+<script src="data_deep.js?v=2026.12.15-2007"></script>
+<script src="data_figures.js?v=2026.12.15-2007"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2007"></script>
+<script src="data_questions.js?v=2026.12.15-2007"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2007"></script>
+<script src="data_spiral.js?v=2026.12.15-2007"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1102,9 +1116,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     termRevealed: false,
     termSubmitted: false,
     termDraft: "",
-    // 5회독 누적 스피드 탭 상태
+    // 6회독 방 안의 방 탭 상태
     spiralPass: 1,
     spiralHighlightNew: true,
+    spiralCollapsed: {},
     spiralQuiz: null,
     spiralTimerSec: 600,
     spiralTimerRunning: false,
@@ -1424,7 +1439,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       { id: "compact", label: "📋 D-1 압축 복습 (1장)" }
     ],
     spiral: [
-      { id: "spiral", label: "🚀 5회독 누적 스피드 (회독당 10분)" }
+      { id: "spiral", label: "🚀 6회독 방 안의 방 (회독당 10분)" }
     ]
   };
 
@@ -2855,7 +2870,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-1911";
+      var cur = "2026.12.15-2007";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3198,6 +3213,83 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       return html + renderSpiralQuizView(UI.spiralQuiz);
     }
 
+  window.toggleSpiralRoom = function (roomKey) {
+    UI.spiralCollapsed[roomKey] = !UI.spiralCollapsed[roomKey];
+    render();
+  };
+
+  window.setAllSpiralRooms = function (collapse) {
+    UI.spiralCollapsed = {};
+    if (collapse) {
+      var tree = SPIRAL_DATA.tree || {};
+      function markAll(nodes, prefix) {
+        (nodes || []).forEach(function (n, idx) {
+          var key = prefix + "_" + idx;
+          if (n.children && n.children.length) {
+            UI.spiralCollapsed[key] = true;
+            markAll(n.children, key);
+          }
+        });
+      }
+      Object.keys(tree).forEach(function (ch) { markAll(tree[ch], "ch" + ch); });
+    }
+    render();
+  };
+
+  function countFutureDesc(node, maxPass) {
+    var cnt = 0;
+    (node.children || []).forEach(function (c) {
+      if ((c.level || 1) > maxPass) cnt++;
+      cnt += countFutureDesc(c, maxPass);
+    });
+    return cnt;
+  }
+
+  function renderSpiralNode(node, roomKey, depth, maxPass) {
+    if ((node.level || 1) > maxPass) return "";
+    var visibleKids = (node.children || []).filter(function (c) { return (c.level || 1) <= maxPass; });
+    var hasKids = visibleKids.length > 0;
+    var isCollapsed = !!UI.spiralCollapsed[roomKey];
+    var isNew = (node.level === maxPass) && (maxPass > 1);
+    var futureCnt = countFutureDesc(node, maxPass);
+
+    var dCls = "depth-" + Math.min(3, depth);
+    var roomCls = "sp-room " + dCls + (isNew && UI.spiralHighlightNew ? " is-new" : "");
+    var noteCls = "sp-room-note" + (!isNew && maxPass > 1 && UI.spiralHighlightNew ? " is-old-dim" : "");
+
+    var html = '<div class="' + roomCls + '">';
+    if (hasKids) {
+      html += '<button class="sp-room-head clickable" onclick="toggleSpiralRoom(\'' + esc(roomKey) + '\')">';
+    } else {
+      html += '<div class="sp-room-head">';
+    }
+    html += '<div class="sp-room-left">';
+    html += '<span class="sp-caret">' + (hasKids ? (isCollapsed ? '▸' : '▾') : '·') + '</span>';
+    html += '<div style="flex:1;min-width:0;">';
+    html += '<div class="sp-room-title">' + esc(node.title) + '</div>';
+    if (node.note) {
+      html += '<div class="' + noteCls + '">' + formatSpiralText(node.note) + '</div>';
+    }
+    html += '</div></div>';
+    html += '<div class="sp-room-tags">';
+    html += '<span class="sp-lvl-tag' + (isNew ? ' is-new' : '') + '">' + (isNew ? ('✨ ' + node.level + '회독 NEW') : (node.level + '회독')) + '</span>';
+    if (futureCnt > 0) {
+      html += '<span class="sp-more-tag">+' + futureCnt + '개 방 예고</span>';
+    }
+    html += '</div>';
+    html += hasKids ? '</button>' : '</div>';
+
+    if (hasKids && !isCollapsed) {
+      html += '<div class="sp-room-children">';
+      visibleKids.forEach(function (kid, kIdx) {
+        html += renderSpiralNode(kid, roomKey + "_" + kIdx, depth + 1, maxPass);
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
     // Current Pass Control Bar
     var curQs = curPass.questions || [];
     var curOk = curQs.filter(function (q) { return STATE.qSrs[q.qid] && STATE.qSrs[q.qid].lastCorrect; }).length;
@@ -3205,10 +3297,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
     html += '<div class="spiral-bar">';
     html += '<div><strong style="font-size:14px;">' + esc(curPass.short + ' · ' + curPass.name) + '</strong>';
-    html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + ' (1~' + curPass.pass + '회독 누적 표시)</div></div>';
+    html += '<div style="font-size:12px;color:var(--muted);">' + esc(curPass.goal) + '</div></div>';
     html += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
     if (curPass.pass > 1) {
-      html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 추가분 강조</button>';
+      html += '<button class="chip' + (UI.spiralHighlightNew ? ' active' : '') + '" onclick="toggleSpiralHighlight()">✨ ' + curPass.pass + '회독 방 강조</button>';
+      html += '<button class="chip" onclick="setAllSpiralRooms(false)">📂 모두 펼치기</button>';
+      html += '<button class="chip" onclick="setAllSpiralRooms(true)">📁 큰 방만 접기</button>';
     }
     html += '<button class="btn primary" onclick="startSpiralQuiz(' + curPass.pass + ', \'all\')">✏️ ' + curPass.short + ' 10문제 풀기 (' + curOk + '/' + curQs.length + ')</button>';
     if (curWrong > 0) {
@@ -3216,38 +3310,20 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     html += '</div></div>';
 
-    // Cumulative 6-Chapter Cards (Pass 1 .. curPass.pass all shown!)
+    // Hierarchical 6-Chapter Rooms (방 안의 방 — Pass 1 .. curPass.pass nested!)
+    var treeData = SPIRAL_DATA.tree || {};
     (CFG.chapters || []).forEach(function (chMeta) {
       var chKey = String(chMeta.ch);
+      var roots = treeData[chKey] || [];
       html += '<div class="spiral-ch-card">';
       html += '<div class="spiral-ch-head">';
       html += '<div class="spiral-ch-title"><span class="spiral-ch-dot" style="background:' + esc(chMeta.color) + '"></span>' + chMeta.ch + '장. ' + esc(chMeta.title) + '</div>';
       html += '<span class="badge">' + esc(chMeta.stageLabel) + '</span>';
       html += '</div>';
 
-      for (var pIdx = 0; pIdx < passes.length; pIdx++) {
-        var p = passes[pIdx];
-        if (p.pass > curPass.pass) break;
-        var lines = (p.layers && p.layers[chKey]) || [];
-        if (!lines.length) continue;
-        var isNew = (p.pass === curPass.pass) && (curPass.pass > 1);
-        var cls = "spiral-layer";
-        if (isNew && UI.spiralHighlightNew) cls += " is-new";
-        else if (!isNew && curPass.pass > 1 && UI.spiralHighlightNew) cls += " is-old-dim";
-
-        html += '<div class="' + cls + '">';
-        html += '<span class="spiral-layer-tag">' + (isNew ? ('✨ ' + p.short + ' NEW') : p.short) + '</span>';
-        if (lines.length === 1) {
-          html += '<span>' + formatSpiralText(lines[0]) + '</span>';
-        } else {
-          html += '<ul>';
-          lines.forEach(function (ln) {
-            html += '<li>' + formatSpiralText(ln) + '</li>';
-          });
-          html += '</ul>';
-        }
-        html += '</div>';
-      }
+      roots.forEach(function (rNode, rIdx) {
+        html += renderSpiralNode(rNode, "ch" + chKey + "_" + rIdx, 0, curPass.pass);
+      });
       html += '</div>';
     });
 
