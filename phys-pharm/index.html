@@ -436,16 +436,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.15-2147"></script>
-<script src="study-core.js?v=2026.12.15-2147"></script>
-<script src="data_core.js?v=2026.12.15-2147"></script>
-<script src="data_terms.js?v=2026.12.15-2147"></script>
-<script src="data_deep.js?v=2026.12.15-2147"></script>
-<script src="data_figures.js?v=2026.12.15-2147"></script>
-<script src="data_story_quiz.js?v=2026.12.15-2147"></script>
-<script src="data_questions.js?v=2026.12.15-2147"></script>
-<script src="data_glossary_pop.js?v=2026.12.15-2147"></script>
-<script src="data_spiral.js?v=2026.12.15-2147"></script>
+<script src="config.js?v=2026.12.15-2203"></script>
+<script src="study-core.js?v=2026.12.15-2203"></script>
+<script src="data_core.js?v=2026.12.15-2203"></script>
+<script src="data_terms.js?v=2026.12.15-2203"></script>
+<script src="data_deep.js?v=2026.12.15-2203"></script>
+<script src="data_figures.js?v=2026.12.15-2203"></script>
+<script src="data_story_quiz.js?v=2026.12.15-2203"></script>
+<script src="data_questions.js?v=2026.12.15-2203"></script>
+<script src="data_glossary_pop.js?v=2026.12.15-2203"></script>
+<script src="data_spiral.js?v=2026.12.15-2203"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1173,6 +1173,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     spiralClozeState: {}, // { clozeId: "ok" | "peek" }
     spiralClozeText: {}, // { clozeId: matchedTargetText } (순서 무관 나열 슬롯용)
     spiralClozeErr: {}, // { clozeId: true }
+    spiralSeed: Math.floor(Math.random() * 100000), // 빈방 채우기 변주/버튼순서 시드
     spiralHighlightNew: true,
     spiralCollapsed: {},
     spiralQuiz: null,
@@ -2925,7 +2926,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.15-2147";
+      var cur = "2026.12.15-2203";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
@@ -3334,6 +3335,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
     UI.spiralClozeErr = {};
     UI.spiralBlankMsg = {};
+    UI.spiralSeed = Math.floor(Math.random() * 100000);
     render();
   };
 
@@ -3478,6 +3480,35 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
       /^(가역|비가역|빠름|느림)$/.test(txt);
   }
 
+  function hashSpiralBit(str) {
+    var h = UI.spiralSeed || 1;
+    for (var i = 0; i < str.length; i++) {
+      h = ((h * 31) + str.charCodeAt(i)) & 0x7fffffff;
+    }
+    return (h & 1) === 1;
+  }
+
+  // 방향·대비 빈칸 문맥 변주 테이블 (시드에 따라 50% 확률로 역조건 출제 → 안 읽고 누르기 방지)
+  var SPIRAL_NOTE_VARIANTS = [
+    ["사슬이 못 움직일수록 **Tg ↑**", "사슬이 잘 움직일수록(가소제 첨가) **Tg ↓**"],
+    ["응집 = **재현탁 O**, 해교 = **Cake** 형성", "해교 = **재현탁 X**, 해교 = **Cake** 형성"],
+    ["(금수 **작을수록** 우수!)", "(금수 **클수록** 보호력 낮음!)"],
+    ["모두 **작을수록** 유동성 우수", "모두 **클수록** 유동성 불량"],
+    ["Class II(**용해도↓**)", "Class II(**투과도↑**)"],
+    ["Class III(**투과도↓**)", "Class III(**용해도↑**)"]
+  ];
+
+  function applySpiralNoteVariant(txt, roomKey) {
+    var out = String(txt || "");
+    for (var i = 0; i < SPIRAL_NOTE_VARIANTS.length; i++) {
+      var pair = SPIRAL_NOTE_VARIANTS[i];
+      if (out.indexOf(pair[0]) >= 0 && hashSpiralBit(roomKey + ":v" + i)) {
+        out = out.replace(pair[0], pair[1]);
+      }
+    }
+    return out;
+  }
+
   function renderSingleClozeSlot(rawText, cid, roomKey, gid) {
     var txt = String(rawText || "").trim();
     if (!txt) return "";
@@ -3504,10 +3535,12 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     }
 
     if (tog) {
+      // 버튼 좌우 위치도 시드 기반으로 50% 랜덤 배치 (위치 암기 방지)
+      var optsOrder = hashSpiralBit(cid + ":ord") ? [tog.opts[1], tog.opts[0]] : tog.opts;
       var wrongPick = UI.spiralClozeErr[cid];
       var out = '<span class="sp-tog-group">';
       if (tog.prefix) out += '<strong class="kw">' + tog.prefix + '</strong>';
-      tog.opts.forEach(function (opt) {
+      optsOrder.forEach(function (opt) {
         var errCls = wrongPick === opt ? " err" : "";
         out += '<button class="sp-tog-btn' + errCls + '" onclick="pickSpiralToggle(\'' + esc(cid) + '\',\'' + esc(opt) + '\',\'' + esc(tog.ans) + '\')">' + esc(opt) + '</button>';
       });
@@ -3531,7 +3564,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function formatSpiralBlankNote(txt, roomKey) {
     if (!UI.spiralClozeOn) return formatSpiralText(txt);
-    var s = esc(txt || "");
+    var s = esc(applySpiralNoteVariant(txt, roomKey));
     var idx = 0;
     var gIdx = 0;
 
