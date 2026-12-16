@@ -443,16 +443,16 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   </div>
 </div>
 
-<script src="config.js?v=2026.12.16-0821"></script>
-<script src="study-core.js?v=2026.12.16-0821"></script>
-<script src="data_core.js?v=2026.12.16-0821"></script>
-<script src="data_terms.js?v=2026.12.16-0821"></script>
-<script src="data_deep.js?v=2026.12.16-0821"></script>
-<script src="data_figures.js?v=2026.12.16-0821"></script>
-<script src="data_story_quiz.js?v=2026.12.16-0821"></script>
-<script src="data_questions.js?v=2026.12.16-0821"></script>
-<script src="data_glossary_pop.js?v=2026.12.16-0821"></script>
-<script src="data_spiral.js?v=2026.12.16-0821"></script>
+<script src="config.js?v=2026.12.16-0927"></script>
+<script src="study-core.js?v=2026.12.16-0927"></script>
+<script src="data_core.js?v=2026.12.16-0927"></script>
+<script src="data_terms.js?v=2026.12.16-0927"></script>
+<script src="data_deep.js?v=2026.12.16-0927"></script>
+<script src="data_figures.js?v=2026.12.16-0927"></script>
+<script src="data_story_quiz.js?v=2026.12.16-0927"></script>
+<script src="data_questions.js?v=2026.12.16-0927"></script>
+<script src="data_glossary_pop.js?v=2026.12.16-0927"></script>
+<script src="data_spiral.js?v=2026.12.16-0927"></script>
 <div id="term-pop" class="term-pop" role="dialog" aria-live="polite"></div>
 <script>
 (function () {
@@ -1129,17 +1129,66 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   };
 
   // Default order puts gradable questions BEFORE ungradable so first item is never ungradable (가이드 §2.3)
+  function extractExamYear(code) {
+    var ms = String(code || "").match(/\b(1[4-9]|2[0-6])\b/g);
+    if (!ms) return 0;
+    var best = 0;
+    for (var i = 0; i < ms.length; i++) {
+      var v = parseInt(ms[i], 10);
+      if (v > best) best = v;
+    }
+    return best;
+  }
+
   var SORTED_QUESTIONS = QUESTIONS.slice().sort(function (a, b) {
     if (!!a.ungradable !== !!b.ungradable) return a.ungradable ? 1 : -1;
     return 0;
   });
+
+  // 중요도순(주제별 최신 대표 1문항을 빈출도·최신순으로 전면 배치 → 이후 변형 기출 순)
+  var IMPORTANCE_QUESTIONS = (function () {
+    var byGroup = {};
+    SORTED_QUESTIONS.forEach(function (q) {
+      var gk = q.ch + "::" + (q.group || q.id);
+      if (!byGroup[gk]) byGroup[gk] = [];
+      byGroup[gk].push(q);
+    });
+    var rankMap = {};
+    Object.keys(byGroup).forEach(function (gk) {
+      byGroup[gk].sort(function (a, b) {
+        if (!!a.ungradable !== !!b.ungradable) return a.ungradable ? 1 : -1;
+        var ya = extractExamYear(a.code), yb = extractExamYear(b.code);
+        if (yb !== ya) return yb - ya;
+        return (b.freq || 1) - (a.freq || 1);
+      });
+      byGroup[gk].forEach(function (q, idx) {
+        rankMap[q.id] = idx;
+      });
+    });
+    var list = SORTED_QUESTIONS.slice().sort(function (a, b) {
+      if (!!a.ungradable !== !!b.ungradable) return a.ungradable ? 1 : -1;
+      var ra = rankMap[a.id] || 0, rb = rankMap[b.id] || 0;
+      if (ra !== rb) return ra - rb;
+      var fa = a.freq || 1, fb = b.freq || 1;
+      if (fb !== fa) return fb - fa;
+      var ya = extractExamYear(a.code), yb = extractExamYear(b.code);
+      if (yb !== ya) return yb - ya;
+      return (a.ch || 0) - (b.ch || 0);
+    });
+    list.forEach(function (q, idx) {
+      q._repRank = rankMap[q.id] || 0;
+      q._impRank = idx + 1;
+    });
+    return list;
+  })();
 
   // UI state (always reset on tab/filter change — 가이드 §4)
   var UI = {
     grp: "learn",
     sub: "concepts", // learn: concepts|terms|tables | practice: exam|drill|termquiz | exam: review|compact
     chFilter: "all",
-    examFilter: "all", // all|unsolved|wrong|due|freq|calcshort
+    examSort: "priority", // priority (중요도순) | chapter (단원순)
+    examFilter: "all", // all|core|unsolved|wrong|due|freq|calcshort
     search: "",
     activeGroupId: null, // null = 장별 목차 그리드, id = 해당 주제 집중 학습 뷰
     qIdx: 0,
@@ -1538,6 +1587,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     render();
   };
 
+  window.setExamSort = function (s) {
+    UI.examSort = s;
+    resetQuestionUiState();
+    rebuildExamList(true);
+    render();
+  };
+
   window.setExamFilter = function (f) {
     UI.examFilter = f;
     resetQuestionUiState();
@@ -1552,8 +1608,10 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
   function getFilteredExamList() {
     var now = Date.now();
-    return SORTED_QUESTIONS.filter(function (q) {
+    var base = UI.examSort === "chapter" ? SORTED_QUESTIONS : IMPORTANCE_QUESTIONS;
+    return base.filter(function (q) {
       if (UI.chFilter !== "all" && String(q.ch) !== String(UI.chFilter)) return false;
+      if (UI.examFilter === "core" && q._repRank !== 0) return false;
       if (UI.examFilter === "unsolved" && STATE.solvedExam[q.id]) return false;
       if (UI.examFilter === "wrong" && !CORE.isWrongActive(q.id, STATE)) return false;
       if (UI.examFilter === "due" && (q.ungradable || !CORE.isDue(q.id, STATE, now))) return false;
@@ -1948,8 +2006,13 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
 
     var html = renderChapterChips();
     html += '<div class="filter-row">';
+    html += '<button class="chip' + (UI.examSort === 'priority' ? ' active' : '') + '" onclick="setExamSort(\'priority\')">🔥 중요도순 (대표 먼저)</button>';
+    html += '<button class="chip' + (UI.examSort === 'chapter' ? ' active' : '') + '" onclick="setExamSort(\'chapter\')">📖 단원순</button>';
+    html += '</div>';
+    html += '<div class="filter-row">';
     var filters = [
       { id: "all", label: "전체" },
+      { id: "core", label: "⚡ 주제 대표 1문항씩" },
       { id: "unsolved", label: "🆕 안 푼 문제" },
       { id: "wrong", label: "❌ 틀린 것만 (" + wrongCnt + ")", warn: true },
       { id: "due", label: "🔁 지금 복습 (" + dueCnt + ")" },
@@ -2020,6 +2083,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
     html += '<span class="badge">' + q.ch + '장 · ' + esc(q.code) + '</span>';
     html += '<span class="badge">' + esc(getTypeLabel(q.type)) + '</span>';
     if (q.freq >= 3) html += '<span class="badge freq">' + (q.freq >= 4 ? '★' : '◆') + q.freq + '개년</span>';
+    if (UI.examSort === "priority" && q._repRank === 0) html += '<span class="badge ok">🔥 핵심 대표 #' + q._impRank + '</span>';
     if (q.ppt) html += '<span class="badge">PPT ' + esc(q.ppt) + '</span>';
     html += '<span class="badge src">' + esc(q.source) + ' · ' + esc(q.verified) + '</span>';
     if (srs) html += '<span class="badge ' + (srs.lastCorrect ? 'ok' : 'bad') + '">SRS ' + (srs.level + 1) + '단계 (오답 ' + (srs.wrongCount || 0) + ')</span>';
@@ -2934,7 +2998,7 @@ details.extra-fold .extra-inner { padding: 0 11px 11px; }
   function checkVersion() {
     if (typeof fetch !== "function" || !CFG.versionUrl) return;
     fetch(CFG.versionUrl + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var cur = "2026.12.16-0821";
+      var cur = "2026.12.16-0927";
       if (d && d.version && cur.indexOf("__APP_") !== 0 && d.version !== cur) {
         document.getElementById("update-banner").style.display = "block";
       }
